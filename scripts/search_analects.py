@@ -2,6 +2,7 @@
 import argparse
 import json
 import math
+import sys
 import unicodedata
 from collections import Counter
 from dataclasses import dataclass
@@ -94,12 +95,15 @@ def _unit_vector(counts: Counter, idf: dict[str, float]) -> dict[str, float]:
 
 def build_index(books_dir: Path) -> SearchIndex:
     records = []
+    book_paths = sorted(books_dir.glob("book-*.json"))
+    if not book_paths:
+        raise FileNotFoundError(f"No book JSON files found in {books_dir}")
 
     def add(passage_id, field, text, author, citation):
         if text and text.strip() and tokenize(text):
             records.append(TextRecord(passage_id, field, text, author, citation))
 
-    for path in sorted(books_dir.glob("book-*.json")):
+    for path in book_paths:
         book = load_json(path)
         for passage in book.get("passages", []):
             passage_id = passage["id"]
@@ -222,7 +226,11 @@ def main(argv=None) -> int:
     if args.limit < 1:
         parser.error("--limit must be positive")
 
-    index = build_index(BOOKS_DIR)
+    try:
+        index = build_index(BOOKS_DIR)
+    except FileNotFoundError as error:
+        print(error, file=sys.stderr)
+        return 1
     if args.evaluate:
         print(json.dumps(evaluate(index, load_json(EVALUATION_PATH)), ensure_ascii=False, indent=2))
         return 0
@@ -241,4 +249,5 @@ def main(argv=None) -> int:
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     raise SystemExit(main())

@@ -1,7 +1,9 @@
 """Run with: python -m unittest discover -s scripts -p test_search_analects.py -v"""
 import json
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -55,6 +57,7 @@ class SearchAnalectsTest(unittest.TestCase):
                     [
                         {
                             "kind": "scholarly_interpretation",
+                            "language": "en",
                             "text": "Learning becomes durable through practice.",
                             "author": "A. Charles Muller",
                             "source": {
@@ -95,7 +98,18 @@ class SearchAnalectsTest(unittest.TestCase):
         results = search(self.index, "practice", limit=5)
         passage_results = [result for result in results if result.passage_id == "analects.01.01"]
         self.assertEqual(len(passage_results), 1)
-        self.assertTrue(passage_results[0].evidence.citation)
+        self.assertEqual(
+            passage_results[0].evidence.field,
+            "scholarly_interpretation.en",
+        )
+        self.assertEqual(
+            passage_results[0].evidence.citation,
+            "Book 1, passage 1, inline comment 1",
+        )
+        self.assertEqual(
+            passage_results[0].evidence.text,
+            "Learning becomes durable through practice.",
+        )
 
     def test_source_only_passage_is_searchable(self):
         results = search(self.index, "有朋")
@@ -179,12 +193,60 @@ class SearchAnalectsTest(unittest.TestCase):
         self.assertAlmostEqual(summary["mrr"], 1 / 6)
         self.assertEqual(summary["per_query"][0]["first_relevant_rank"], 6)
 
+    def test_traditional_query_uses_source_spelling(self):
+        fixture_path = Path(__file__).parent / "fixtures" / "search-evaluation.json"
+        cases = json.loads(fixture_path.read_text(encoding="utf-8"))
+        case = next(case for case in cases if case["query"].startswith("有朋"))
+        self.assertEqual(case["language"], "zh-Hant")
+        self.assertEqual(case["query"], "有朋自遠方來")
+
+    def test_cli_writes_utf8_when_output_is_redirected(self):
+        script = Path(__file__).with_name("search_analects.py")
+        commands = (
+            (["--evaluate"], "學而時習之"),
+            (["--query", "學", "--limit", "1"], "學"),
+        )
+        for arguments, expected in commands:
+            with self.subTest(arguments=arguments):
+                result = subprocess.run(
+                    [sys.executable, "-X", "utf8=0", str(script), *arguments],
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                    check=False,
+                )
+                self.assertEqual(
+                    result.returncode,
+                    0,
+                    result.stderr.decode("ascii", errors="replace"),
+                )
+                self.assertIn(expected, result.stdout.decode("utf-8"))
+
     def test_evaluate_cli_prints_metrics(self):
         output = StringIO()
         with redirect_stdout(output):
             exit_code = main(["--evaluate"])
         self.assertEqual(exit_code, 0)
         self.assertIn('"hit_at_5"', output.getvalue())
+
+    def test_build_index_rejects_directory_without_book_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            books_dir = Path(temp) / "missing-books"
+            with self.assertRaises(FileNotFoundError) as context:
+                build_index(books_dir)
+        self.assertIn(str(books_dir), str(context.exception))
+
+    def test_evaluate_cli_reports_missing_corpus(self):
+        with tempfile.TemporaryDirectory() as temp:
+            books_dir = Path(temp) / "missing-books"
+            output = StringIO()
+            errors = StringIO()
+            with patch("search_analects.BOOKS_DIR", books_dir):
+                with redirect_stdout(output), redirect_stderr(errors):
+                    exit_code = main(["--evaluate"])
+        self.assertEqual(exit_code, 1)
+        self.assertIn("No book JSON files found", errors.getvalue())
+        self.assertIn(str(books_dir), errors.getvalue())
+        self.assertNotIn('"hit_at_5"', output.getvalue())
 
 
 if __name__ == "__main__":
