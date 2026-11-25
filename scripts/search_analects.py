@@ -1,0 +1,244 @@
+"""Search the local Analects corpus with a small TF-IDF baseline."""
+import argparse
+import json
+import math
+import unicodedata
+from collections import Counter
+from dataclasses import dataclass
+from pathlib import Path
+
+from validate_corpus import load_json
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+BOOKS_DIR = PROJECT_ROOT / "content" / "books"
+EVALUATION_PATH = Path(__file__).resolve().parent / "fixtures" / "search-evaluation.json"
+
+
+@dataclass(frozen=True)
+class TextRecord:
+    passage_id: str
+    field: str
+    text: str
+    author: str
+    citation: str
+
+
+@dataclass(frozen=True)
+class SearchIndex:
+    records: tuple[TextRecord, ...]
+    idf: dict[str, float]
+    vectors: tuple[dict[str, float], ...]
+
+
+@dataclass(frozen=True)
+class SearchResult:
+    passage_id: str
+    score: float
+    evidence: TextRecord
+
+
+def _is_han(character: str) -> bool:
+    name = unicodedata.name(character, "")
+    return name.startswith(("CJK UNIFIED IDEOGRAPH", "CJK COMPATIBILITY IDEOGRAPH"))
+
+
+def tokenize(text: str) -> list[str]:
+    """Keep Latin words whole and add Chinese character unigrams and bigrams."""
+    normalized = unicodedata.normalize("NFKC", text).casefold()
+    tokens = []
+    run = []
+    run_kind = None
+
+    def flush():
+        if not run:
+            return
+        value = "".join(run)
+        if run_kind == "han":
+            tokens.extend(value)
+            tokens.extend(value[index:index + 2] for index in range(len(value) - 1))
+        else:
+            tokens.append(value)
+        run.clear()
+
+    for character in normalized:
+        if _is_han(character):
+            kind = "han"
+        elif character.isalpha() or character.isdigit():
+            kind = "word"
+        else:
+            flush()
+            run_kind = None
+            continue
+
+        if run_kind != kind:
+            flush()
+            run_kind = kind
+        run.append(character)
+
+    flush()
+    return tokens
+
+
+def _unit_vector(counts: Counter, idf: dict[str, float]) -> dict[str, float]:
+    weights = {
+        term: (1 + math.log(count)) * idf[term]
+        for term, count in counts.items()
+        if term in idf
+    }
+    norm = math.sqrt(sum(weight * weight for weight in weights.values()))
+    if not norm:
+        return {}
+    return {term: weight / norm for term, weight in weights.items()}
+
+
+def build_index(books_dir: Path) -> SearchIndex:
+    records = []
+
+    def add(passage_id, field, text, author, citation):
+        if text and text.strip() and tokenize(text):
+            records.append(TextRecord(passage_id, field, text, author, citation))
+
+    for path in sorted(books_dir.glob("book-*.json")):
+        book = load_json(path)
+        for passage in book.get("passages", []):
+            passage_id = passage["id"]
+            original = passage.get("original", {})
+            original_source = original.get("source", {})
+            source_author = original_source.get("author", original_source.get("title", "The Analects"))
+            source_citation = original_source.get("citation", "")
+            add(passage_id, "classical_chinese_original", original.get("text", ""), source_author, source_citation)
+
+            variants = original.get("variants", {})
+            for variant in ("simplified", "pinyin"):
+                add(
+                    passage_id,
+                    f"original_variant.{variant}",
+                    variants.get(variant, ""),
+                    source_author,
+                    source_citation,
+                )
+
+            for translation in passage.get("translations", []):
+                source = translation.get("source", {})
+                add(
+                    passage_id,
+                    f"translation.{translation.get('language', '')}",
+                    translation.get("text", ""),
+                    translation.get("translator", ""),
+                    source.get("citation", ""),
+                )
+
+            for item in passage.get("commentary", []):
+                if item.get("kind") != "scholarly_interpretation":
+                    continue
+                source = item.get("source", {})
+                text = "\n".join(value for value in (item.get("text", ""), item.get("context", "")) if value)
+                add(
+                    passage_id,
+                    f"scholarly_interpretation.{item.get('language', '')}",
+                    text,
+                    item.get("author", ""),
+                    source.get("citation", ""),
+                )
+
+    token_counts = [Counter(tokenize(record.text)) for record in records]
+    document_frequency = Counter(
+        term for counts in token_counts for term in counts
+    )
+    record_count = len(records)
+    idf = {
+        term: math.log((1 + record_count) / (1 + frequency)) + 1
+        for term, frequency in document_frequency.items()
+    }
+    vectors = tuple(_unit_vector(counts, idf) for counts in token_counts)
+    return SearchIndex(tuple(records), idf, vectors)
+
+
+def search(index: SearchIndex, query: str, limit: int = 5) -> list[SearchResult]:
+    if limit < 1:
+        raise ValueError("limit must be positive")
+
+    query_vector = _unit_vector(Counter(tokenize(query)), index.idf)
+    if not query_vector:
+        return []
+
+    best_by_passage = {}
+    for record, vector in zip(index.records, index.vectors):
+        score = sum(query_weight * vector.get(term, 0) for term, query_weight in query_vector.items())
+        if score <= 0:
+            continue
+        current = best_by_passage.get(record.passage_id)
+        if current is None or score > current.score:
+            best_by_passage[record.passage_id] = SearchResult(record.passage_id, score, record)
+
+    return sorted(
+        best_by_passage.values(),
+        key=lambda result: (-result.score, result.passage_id),
+    )[:limit]
+
+
+def evaluate(index: SearchIndex, cases: list[dict]) -> dict:
+    per_query = []
+    for case in cases:
+        relevant = set(case["relevant_passage_ids"])
+        results = search(index, case["query"], limit=max(1, len(index.records)))
+        first_rank = next(
+            (rank for rank, result in enumerate(results, start=1) if result.passage_id in relevant),
+            None,
+        )
+        per_query.append({
+            "query": case["query"],
+            "language": case["language"],
+            "first_relevant_rank": first_rank,
+        })
+
+    query_count = len(per_query)
+    reciprocal_ranks = [
+        1 / item["first_relevant_rank"]
+        for item in per_query
+        if item["first_relevant_rank"] is not None
+    ]
+    hits = sum(
+        item["first_relevant_rank"] is not None
+        and item["first_relevant_rank"] <= 5
+        for item in per_query
+    )
+    return {
+        "query_count": query_count,
+        "hit_at_5": hits / query_count if query_count else 0.0,
+        "mrr": sum(reciprocal_ranks) / query_count if query_count else 0.0,
+        "per_query": per_query,
+    }
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--query", help="English or Traditional Chinese query")
+    mode.add_argument("--evaluate", action="store_true", help="evaluate the reviewed query set")
+    parser.add_argument("--limit", type=int, default=5, help="maximum passages to show")
+    args = parser.parse_args(argv)
+    if args.limit < 1:
+        parser.error("--limit must be positive")
+
+    index = build_index(BOOKS_DIR)
+    if args.evaluate:
+        print(json.dumps(evaluate(index, load_json(EVALUATION_PATH)), ensure_ascii=False, indent=2))
+        return 0
+
+    results = search(index, args.query, args.limit)
+    if not results:
+        print("No matching passages.")
+        return 0
+
+    for rank, result in enumerate(results, start=1):
+        evidence = result.evidence
+        print(f"{rank}. {result.passage_id}  score={result.score:.4f}  [{evidence.field}]")
+        print(f"   {evidence.author} — {evidence.citation}")
+        print(f"   {evidence.text}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

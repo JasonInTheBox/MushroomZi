@@ -113,17 +113,13 @@ These are starting hypotheses from the brief and the review above, not final dec
 - **Learning libraries:** introduce NumPy and scikit-learn, then suitable Chinese tokenization tools, Sentence Transformers, FAISS, PyTorch, and Hugging Face Transformers as the user's understanding and project needs justify them.
 - **LLM integration:** evaluate affordable providers with secure usage controls only when the product reaches that milestone. Avoid heavyweight orchestration frameworks until a concrete problem warrants one.
 
-## Proposed evolution of search
+## Search development status
 
-Build and evaluate progressively rather than assuming a more complex method is better:
+The local Python lexical baseline is implemented. It uses Latin word tokens, Chinese character unigrams and bigrams, TF-IDF, and cosine similarity over original text, available variants, translations, and attributed Muller notes. Generated project commentary remains outside this source retrieval experiment. The site has no search interface yet.
 
-1. Keyword matching.
-2. Chinese text normalization and tokenization.
-3. TF-IDF and cosine similarity.
-4. Multilingual sentence embeddings and semantic search.
-5. Vector similarity search and hybrid retrieval.
-6. Reranking and relevance evaluation.
-7. Retrieval-Augmented Generation (RAG), with passage citations and response evaluation.
+On the hand-reviewed ten-query set, the baseline scored Hit@5 **0.90** and mean reciprocal rank **0.828**. One English query, “study and practice,” found `analects.01.01` at rank 12: its 874-character English record contains additional prose that dilutes the match score. These small-set scores are diagnostic, not general quality claims.
+
+Next, evaluate how to expose the measured behavior in the static reader, likely through a generated search artifact. Measure artifact size and result quality before considering multilingual embeddings, vector search, reranking, or Retrieval-Augmented Generation (RAG).
 
 One research question is whether adding modern Chinese explanations, English descriptions, and thematic metadata to classical Chinese passages improves retrieval. Compare approaches with an evaluation set rather than relying on intuition alone.
 
@@ -225,9 +221,10 @@ The detailed project roadmap should be updated as milestones are completed. Init
 4. Build the reading experience, navigation, and UTC daily passage with attributed translations and clearly labeled generated commentary (implemented).
 5. Extract and audit the tracked HTML source into the provenance-aware corpus (complete; source-order mappings and rights checks are recorded, one passage remains source-only).
 6. Continue text preprocessing in the existing Python virtual environment (environment setup complete).
-7. Implement keyword search, tokenization, TF-IDF, cosine similarity, and an evaluation set.
-8. Progress to embeddings, multilingual and hybrid retrieval, reranking, and retrieval evaluation.
-9. Add grounded LLM features only after retrieval quality, safety, cost, and rate limits are addressed.
-10. Evaluate deployment and public release against the hard budget and service constraints.
+7. Build the local lexical search baseline and reviewed evaluation set (complete; ten queries scored Hit@5 0.90 and MRR 0.828).
+8. Evaluate a static browser search interface and measure its generated index size; this remains pending.
+9. Progress to embeddings, multilingual and hybrid retrieval, reranking, and retrieval evaluation.
+10. Add grounded LLM features only after retrieval quality, safety, cost, and rate limits are addressed.
+11. Evaluate deployment and public release against the hard budget and service constraints.
 
 The longer-term roadmap also includes frontend search integration, passage citations, situational guidance, reflective dialogue, response-quality evaluation, abuse prevention, static optimization, secure API integration, usage limits, monitoring, production checks, PyTorch experiments, custom ranking, fine-tuning experiments, advanced agents, and optional accounts or saved learning progress. These are future possibilities, not commitments for the initial release.

@@ -1,0 +1,52 @@
+[
+  {
+    "query": "study and practice",
+    "language": "en",
+    "relevant_passage_ids": ["analects.01.01"]
+  },
+  {
+    "query": "developed themselves filially and fraternally",
+    "language": "en",
+    "relevant_passage_ids": ["analects.01.02"]
+  },
+  {
+    "query": "humaneness altruism",
+    "language": "en",
+    "relevant_passage_ids": ["analects.01.02"]
+  },
+  {
+    "query": "flexibility is important",
+    "language": "en",
+    "relevant_passage_ids": ["analects.01.12"]
+  },
+  {
+    "query": "reflect on your own weak points",
+    "language": "en",
+    "relevant_passage_ids": ["analects.04.17"]
+  },
+  {
+    "query": "學而時習之",
+    "language": "zh-Hant",
+    "relevant_passage_ids": ["analects.01.01"]
+  },
+  {
+    "query": "有朋自远方来",
+    "language": "zh-Hant",
+    "relevant_passage_ids": ["analects.01.01"]
+  },
+  {
+    "query": "孝弟也者",
+    "language": "zh-Hant",
+    "relevant_passage_ids": ["analects.01.02"]
+  },
+  {
+    "query": "禮之用和爲貴",
+    "language": "zh-Hant",
+    "relevant_passage_ids": ["analects.01.12"]
+  },
+  {
+    "query": "學而不思則罔",
+    "language": "zh-Hant",
+    "relevant_passage_ids": ["analects.02.15"]
+  }
+]
