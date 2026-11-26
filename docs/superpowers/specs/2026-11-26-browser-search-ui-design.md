@@ -1,6 +1,6 @@
 # Browser Search for the Analects — Design
 
-**Status:** Draft for user approval — 2026-11-26 (UTC).
+**Status:** Approved 2026-11-26 (UTC).
 
 ## Intent
 
