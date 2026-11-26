@@ -21,7 +21,11 @@ def make_passage(number, original_text, translation=None, commentary=None, varia
         "number": number,
         "original": {
             "text": original_text,
-            "source": {"title": "The Analects", "citation": citation},
+            "source": {
+                "title": "The Analects",
+                "url": "https://example.org/analects",
+                "citation": citation,
+            },
             "variants": variants or {},
         },
         "translations": [
@@ -29,7 +33,11 @@ def make_passage(number, original_text, translation=None, commentary=None, varia
                 "language": "en",
                 "text": translation,
                 "translator": "A. Charles Muller",
-                "source": {"title": "The Analects", "citation": citation},
+                "source": {
+                    "title": "The Analects",
+                    "url": "https://example.org/analects",
+                    "citation": citation,
+                },
             }
         ] if translation else [],
         "commentary": commentary or [],
@@ -102,8 +110,12 @@ class SearchAnalectsTest(unittest.TestCase):
             ],
         )
         self.assertEqual(records[0].author, "The Analects")
+        self.assertEqual(records[0].source_title, "The Analects")
+        self.assertEqual(records[0].source_url, "https://example.org/analects")
         self.assertEqual(records[0].citation, "Book 1, passage 1")
         self.assertEqual(records[2].author, "A. Charles Muller")
+        self.assertEqual(records[2].source_title, "The Analects")
+        self.assertEqual(records[2].source_url, "https://example.org/analects")
         self.assertEqual(records[3].citation, "Book 1, passage 1, inline comment 1")
 
     def test_export_records_is_deterministic_and_excludes_generated_commentary(self):
@@ -121,7 +133,7 @@ class SearchAnalectsTest(unittest.TestCase):
         self.assertEqual(len(payload["records"]), first_count)
         self.assertEqual(
             set(payload["records"][0]),
-            {"passage_id", "field", "text", "author", "citation"},
+            {"passage_id", "field", "text", "author", "source_title", "source_url", "citation"},
         )
         self.assertNotIn("AI generated exclusive phrase", first_path.read_text(encoding="utf-8"))
 

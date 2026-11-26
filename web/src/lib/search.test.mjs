@@ -37,6 +37,21 @@ test("tokenizes English words with NFKC and case folding", () => {
     assert.deepEqual(requiredFunction("tokenize")("ＬＥＡＲＮ Practice"), ["learn", "practice"]);
 });
 
+test("centers long result excerpts on matching query text", () => {
+    const searchExcerpt = requiredFunction("searchExcerpt");
+    const text = `${"opening context ".repeat(30)}shengren${" closing context".repeat(30)}`;
+    const excerpt = searchExcerpt(text, "shengren");
+    assert.match(excerpt, /shengren/);
+    assert.match(excerpt, /^…/);
+    assert.match(excerpt, /…$/);
+});
+
+test("exports source title and URL with browser records", () => {
+    const translation = records.find((record) => record.field === "translation.en");
+    assert.equal(translation.source_title, "The Analects");
+    assert.equal(translation.source_url, "https://www.acmuller.net/con-dao/analects.html");
+});
+
 test("indexes Chinese unigrams and bigrams, including one-character queries", () => {
     const { buildSearchIndex, search, tokenize } = ranker;
     requiredFunction("buildSearchIndex");

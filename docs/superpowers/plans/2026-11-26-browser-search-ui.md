@@ -191,3 +191,11 @@ Expected: all checks pass, production output contains the rights-filtered search
 git add README.md docs/architecture-decisions.md
 git commit -m "docs: record browser search MVP"
 ```
+
+## Final review follow-up
+
+- Added source title and URL to exported records; search results now retain linked source attribution and place truncated excerpts around matching query text.
+- Clear and Retry now return keyboard focus to the search field. Browser verification confirmed source links, matching excerpts, and Clear focus. The final Retry-focus recheck could not reach the error state because the local dev server continued serving its cached index after the file was temporarily moved; the failed-fetch ranker test passed.
+- Final release gate passed: corpus validation, all 58 Python tests, all 16 web tests, lint, static build, and generated production index (1,072 records; Windows build 543,433 raw / 105,554 gzip bytes).
+- Deferred minor: a very long pasted Han query can exceed JavaScript's spread-argument limit during tokenization. The recorded artifact size is labeled as a Windows measurement because generated JSON line endings vary by build OS.
+- The reviewer did not assess semantic relevance beyond the ten-query fixture or complete Unicode case-fold equivalence; both remain future evaluation areas.

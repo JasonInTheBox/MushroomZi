@@ -38,7 +38,7 @@ The product has two goals:
 
 1. **Traditional navigation:** browse by book and passage.
 2. **Thematic exploration:** browse concepts such as learning, friendship, relationships, leadership, virtue, self-cultivation, and responsibility.
-3. **Bilingual text search:** find passages by original Chinese, simplified variants, tone-marked pinyin, available translations, and attributed scholarly notes. Results show cited evidence; generated project commentary is excluded. Search is lexical, does not promise semantic matches, and requires tone marks in pinyin queries.
+3. **Bilingual text search:** find passages by original Chinese, simplified variants, tone-marked pinyin, available translations, and attributed scholarly notes. Results show excerpts containing the matching text, the author or translator, the source title/link when available, and passage citation; generated project commentary is excluded. Search is lexical, does not promise semantic matches, and requires tone marks in pinyin queries.
 
 ## Daily passage
 

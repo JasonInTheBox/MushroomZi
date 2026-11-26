@@ -22,6 +22,8 @@ class TextRecord:
     field: str
     text: str
     author: str
+    source_title: str
+    source_url: str
     citation: str
 
 
@@ -107,9 +109,19 @@ def build_records(books_dir: Path, publishable_only: bool = False) -> tuple[Text
     if not book_paths:
         raise FileNotFoundError(f"No book JSON files found in {books_dir}")
 
-    def add(passage_id, field, text, author, citation):
+    def add(passage_id, field, text, author, source_title, source_url, citation):
         if text and text.strip() and tokenize(text):
-            records.append(TextRecord(passage_id, field, text, author, citation))
+            records.append(
+                TextRecord(
+                    passage_id,
+                    field,
+                    text,
+                    author,
+                    source_title,
+                    source_url,
+                    citation,
+                )
+            )
 
     for path in book_paths:
         book = load_json(path)
@@ -117,9 +129,19 @@ def build_records(books_dir: Path, publishable_only: bool = False) -> tuple[Text
             passage_id = passage["id"]
             original = passage.get("original", {})
             original_source = original.get("source", {})
-            source_author = original_source.get("author", original_source.get("title", "The Analects"))
+            source_title = original_source.get("title", "")
+            source_url = original_source.get("url", "")
+            source_author = original_source.get("author", source_title or "The Analects")
             source_citation = original_source.get("citation", "")
-            add(passage_id, "classical_chinese_original", original.get("text", ""), source_author, source_citation)
+            add(
+                passage_id,
+                "classical_chinese_original",
+                original.get("text", ""),
+                source_author,
+                source_title,
+                source_url,
+                source_citation,
+            )
 
             variants = original.get("variants", {})
             for variant in ("simplified", "pinyin"):
@@ -128,6 +150,8 @@ def build_records(books_dir: Path, publishable_only: bool = False) -> tuple[Text
                     f"original_variant.{variant}",
                     variants.get(variant, ""),
                     source_author,
+                    source_title,
+                    source_url,
                     source_citation,
                 )
 
@@ -140,6 +164,8 @@ def build_records(books_dir: Path, publishable_only: bool = False) -> tuple[Text
                     f"translation.{translation.get('language', '')}",
                     translation.get("text", ""),
                     translation.get("translator", ""),
+                    source.get("title", ""),
+                    source.get("url", ""),
                     source.get("citation", ""),
                 )
 
@@ -155,6 +181,8 @@ def build_records(books_dir: Path, publishable_only: bool = False) -> tuple[Text
                     f"scholarly_interpretation.{item.get('language', '')}",
                     text,
                     item.get("author", ""),
+                    source.get("title", ""),
+                    source.get("url", ""),
                     source.get("citation", ""),
                 )
 
@@ -172,6 +200,8 @@ def export_records(books_dir: Path, output_path: Path, publishable_only: bool = 
                 "field": record.field,
                 "text": record.text,
                 "author": record.author,
+                "source_title": record.source_title,
+                "source_url": record.source_url,
                 "citation": record.citation,
             }
             for record in records

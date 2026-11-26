@@ -1,4 +1,4 @@
-/** @typedef {{ passage_id: string, field: string, text: string, author: string, citation: string }} TextRecord */
+/** @typedef {{ passage_id: string, field: string, text: string, author: string, source_title: string, source_url: string, citation: string }} TextRecord */
 /** @typedef {{ records: TextRecord[], idf: Map<string, number>, vectors: Map<string, number>[], englishPassageIds: Set<string> }} SearchIndex */
 /** @typedef {{ passage_id: string, score: number, evidence: TextRecord, has_english_translation: boolean }} SearchResult */
 /** @typedef {{ query: string, language: string, relevant_passage_ids: string[] }} EvaluationCase */
@@ -48,6 +48,28 @@ export function tokenize(text) {
     }
     flush();
     return tokens;
+}
+
+/** Keep the first matching query token visible when a result is truncated. */
+export function searchExcerpt(text, query) {
+    const compact = text.replace(/\s+/g, " ").trim();
+    const characters = Array.from(compact);
+    const maxCharacters = 180;
+    if (characters.length <= maxCharacters) return compact;
+
+    const normalized = normalize(compact);
+    const match = [...new Set(tokenize(query))]
+        .map((token) => ({ token: normalize(token), index: normalized.indexOf(normalize(token)) }))
+        .filter((candidate) => candidate.index >= 0)
+        .sort((left, right) => left.index - right.index || right.token.length - left.token.length)[0];
+    const matchPosition = match
+        ? Array.from(normalized.slice(0, match.index)).length
+        : 0;
+    const start = Math.max(
+        0,
+        Math.min(matchPosition - Math.floor(maxCharacters / 2), characters.length - maxCharacters),
+    );
+    return `${start > 0 ? "…" : ""}${characters.slice(start, start + maxCharacters).join("")}${start + maxCharacters < characters.length ? "…" : ""}`;
 }
 
 function unitVector(counts, idf) {

@@ -11,12 +11,12 @@ Add a bilingual search experience to the static Analects reader so readers can f
 - The home page contains the UTC daily passage, lazy-loaded bilingual search, and a book-grouped catalog. Passage pages show the original and, where available, an English translation.
 - `scripts/search_analects.py` indexes 1,072 source evidence records and ranks unique passage IDs. Its ten reviewed English and Traditional Chinese queries score Hit@5 0.90 and MRR 0.828.
 - The app is a Next.js static export. Search runs in the browser using a generated static index; no runtime API exists. The source corpus is canonical JSON under `content/books/`.
-- The production artifact contains 1,072 text records and measures 425,513 bytes raw and 104,492 bytes gzip (Python gzip level 9).
+- The production artifact contains 1,072 text records and measures 543,433 bytes raw and 105,554 bytes gzip on the Windows build (Python gzip level 9); raw totals vary across operating systems because generated JSON uses native line endings.
 
 ## Goals
 
 - Search in English, Traditional Chinese, existing simplified variants, and pinyin where present.
-- Show one result per passage, using its highest-scoring evidence record and preserving the evidence type, author, and citation.
+- Show one result per passage, using its highest-scoring evidence record and preserving the evidence type, author, source title/URL when available, and citation.
 - Keep source text, translations, scholarly interpretation, and generated project commentary distinct. Exclude generated commentary from search.
 - Keep the site static, add no dependencies or hosted service, and send no query text to a server.
 - Match the current Python baseline on the reviewed query fixture and measure the generated asset size.
@@ -44,7 +44,7 @@ Add a bilingual search experience to the static Analects reader so readers can f
 
 Place a bilingual search field on the home page above the book catalog. The field has a clear button, an accessible label, a loading/error state, and a no-results message. A non-empty query lazy-loads the static search data; clear or empty input returns to the ordinary catalog view.
 
-Show up to five ranked results. Each result identifies the book and passage, labels the matching evidence type, displays a short excerpt with its author and citation, and links to the English and Chinese passage routes when available. Results show the matched source evidence without presenting it as generated explanation. Do not show a numeric relevance score to readers.
+Show up to five ranked results. Each result identifies the book and passage, labels the matching evidence type, displays an excerpt centered on matching text, shows its author and citation, links the source title when a URL is available, and links to the English and Chinese passage routes when available. Results show the matched source evidence without presenting it as generated explanation. Do not show a numeric relevance score to readers.
 
 The interface remains on the home page. Search supports mixed English and Chinese queries using the existing lexical behavior; it does not promise semantic matches or automatic script conversion.
 

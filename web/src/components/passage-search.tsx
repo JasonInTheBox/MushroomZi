@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { buildSearchIndex, loadSearchRecords, search } from "@/lib/search.mjs";
+import { buildSearchIndex, loadSearchRecords, search, searchExcerpt } from "@/lib/search.mjs";
 
 type SearchStatus = "idle" | "loading" | "ready" | "error";
 
@@ -22,17 +22,12 @@ function evidenceLanguage(field: string) {
     return "zh-Hant";
 }
 
-function excerpt(text: string) {
-    const compact = text.replace(/\s+/g, " ").trim();
-    const characters = Array.from(compact);
-    return characters.length > 180 ? `${characters.slice(0, 180).join("")}…` : compact;
-}
-
 export default function PassageSearch() {
     const [query, setQuery] = useState("");
     const [status, setStatus] = useState<SearchStatus>("idle");
     const [results, setResults] = useState<ReturnType<typeof search>>([]);
     const [retryVersion, setRetryVersion] = useState(0);
+    const searchInputRef = useRef<HTMLInputElement>(null);
     const indexPromise = useRef<Promise<ReturnType<typeof buildSearchIndex>> | null>(null);
 
     function updateQuery(value: string) {
@@ -42,6 +37,7 @@ export default function PassageSearch() {
     }
 
     function retrySearch() {
+        searchInputRef.current?.focus();
         setResults([]);
         setStatus("loading");
         setRetryVersion((version) => version + 1);
@@ -95,16 +91,20 @@ export default function PassageSearch() {
                 </label>
                 <input
                     id="passage-search-input"
+                    ref={searchInputRef}
                     type="search"
                     value={query}
                     onChange={(event) => updateQuery(event.target.value)}
                     aria-describedby="passage-search-help"
-                className="min-w-0 flex-1 rounded border px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                    className="min-w-0 flex-1 rounded border px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                     placeholder="學而時習之 · study and practice"
                 />
                 <button
                     type="button"
-                    onClick={() => updateQuery("")}
+                    onClick={() => {
+                        searchInputRef.current?.focus();
+                        updateQuery("");
+                    }}
                     disabled={!query}
                     aria-label="Clear search · 清除搜尋"
                     className="rounded border px-3 py-2 underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50"
@@ -145,12 +145,26 @@ export default function PassageSearch() {
                                     {evidenceLabel(result.evidence.field)}
                                 </p>
                                 <p className="mt-1 leading-relaxed" lang={evidenceLanguage(result.evidence.field)}>
-                                    {excerpt(result.evidence.text)}
+                                    {searchExcerpt(result.evidence.text, query)}
                                 </p>
-                                {(result.evidence.author || result.evidence.citation) && (
+                                {(result.evidence.author || result.evidence.source_title || result.evidence.citation) && (
                                     <p className="mt-2 text-sm">
-                                        {result.evidence.author}
-                                        {result.evidence.author && result.evidence.citation && " · "}
+                                        {result.evidence.author && result.evidence.author !== result.evidence.source_title && (
+                                            <>{result.evidence.author}{" · "}</>
+                                        )}
+                                        {result.evidence.source_title && (
+                                            result.evidence.source_url ? (
+                                                <a
+                                                    className="underline"
+                                                    href={result.evidence.source_url}
+                                                    target="_blank"
+                                                    rel="noreferrer"
+                                                >
+                                                    {result.evidence.source_title}
+                                                </a>
+                                            ) : result.evidence.source_title
+                                        )}
+                                        {result.evidence.source_title && result.evidence.citation && " · "}
                                         {result.evidence.citation}
                                     </p>
                                 )}
