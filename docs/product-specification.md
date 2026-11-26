@@ -1,6 +1,6 @@
 # Mushroom Zi — Product Specification
 
-**Status:** The static reader has bilingual passage routes, a book-grouped catalog, previous/next navigation, and a UTC-based daily passage with bilingual AI-generated explanation and modern application. The tracked Muller HTML has been imported into all 20 book files: 489 Classical Chinese passages, 488 English translation blocks, 34 attributed comments, and 59 linked footnotes. One source passage has no English translation and remains source-only; no replacement translation was generated.
+**Status:** The static reader has bilingual passage routes, a book-grouped catalog, previous/next navigation, a UTC-based daily passage with bilingual AI-generated explanation and modern application, and client-side lexical search with cited results. The tracked Muller HTML has been imported into all 20 book files: 489 Classical Chinese passages, 488 English translation blocks, 34 attributed comments, and 59 linked footnotes. One source passage has no English translation and remains source-only; no replacement translation was generated.
 
 ## Product overview
 
@@ -38,6 +38,7 @@ The product has two goals:
 
 1. **Traditional navigation:** browse by book and passage.
 2. **Thematic exploration:** browse concepts such as learning, friendship, relationships, leadership, virtue, self-cultivation, and responsibility.
+3. **Bilingual text search:** find passages by original Chinese, simplified variants, tone-marked pinyin, available translations, and attributed scholarly notes. Results show cited evidence; generated project commentary is excluded. Search is lexical, does not promise semantic matches, and requires tone marks in pinyin queries.
 
 ## Daily passage
 
@@ -61,6 +62,7 @@ Responses should cite specific passages, explain why they are relevant, separate
 - A small verified passage collection.
 - Bilingual reading and traditional and thematic exploration.
 - A deterministic daily passage.
+- Local browser search that returns up to five passages with source attribution and citations.
 - No accounts or personalized curriculum are required for the initial release.
 - AI features are part of the product direction, but core reading and daily content must not depend on them.
 

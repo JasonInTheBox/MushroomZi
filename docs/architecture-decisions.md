@@ -1,6 +1,6 @@
 # Mushroom Zi — Architecture Decisions
 
-**Status:** Initial evaluation completed. The content format (A-001) and frontend framework (A-002) were confirmed by the bilingual static route proof (2026-11-24); the local-first NLP/search path was selected on 2026-11-25 (UTC). Hosting remains open. No model provider or production deployment has been selected. Keep product behavior in [`product-specification.md`](product-specification.md).
+**Status:** The content format (A-001) and frontend framework (A-002) were confirmed by the bilingual static route proof (2026-11-24); local-first search (A-010) was selected on 2026-11-25 (UTC) and the static browser-search MVP was implemented on 2026-11-26 (UTC). Hosting remains open. No model provider or production deployment has been selected. Keep product behavior in [`product-specification.md`](product-specification.md).
 
 ## Architecture goals and constraints
 
@@ -115,11 +115,13 @@ These are starting hypotheses from the brief and the review above, not final dec
 
 ## Search development status
 
-The local Python lexical baseline is implemented. It uses Latin word tokens, Chinese character unigrams and bigrams, TF-IDF, and cosine similarity over original text, available variants, translations, and attributed Muller notes. Generated project commentary remains outside this source retrieval experiment. The site has no search interface yet.
+The local Python baseline and static browser search are implemented. Python exports text-only records from the canonical corpus; the browser constructs the TF-IDF vectors and ranks results locally. It indexes original Chinese, simplified and pinyin variants, available translations, and attributed scholarly notes. Generated project commentary is excluded. Pinyin tone marks are required. Queries stay in the browser; no search API, database, or model is used.
 
-On the hand-reviewed ten-query set, the baseline scored Hit@5 **0.90** and mean reciprocal rank **0.828**. One English query, “study and practice,” found `analects.01.01` at rank 12: its 874-character English record contains additional prose that dilutes the match score. These small-set scores are diagnostic, not general quality claims.
+`npm run dev` generates a local index that can include draft translations and notes. `npm run build` validates the corpus, then exports only `public_domain` or `licensed` translations and scholarly notes. Originals and variants remain searchable. The generated `web/public/search-index.json` is ignored by Git and is included in the static build output.
 
-Next, evaluate how to expose the measured behavior in the static reader, likely through a generated search artifact. Measure artifact size and result quality before considering multilingual embeddings, vector search, reranking, or Retrieval-Augmented Generation (RAG).
+The production index contains 1,072 records and measures 425,513 bytes raw / 104,492 bytes gzip (Python gzip level 9). The browser implementation matches the reviewed Python fixture's ten first-relevant ranks, Hit@5 **0.90**, and MRR **0.828**. This small hand-reviewed query set is diagnostic, not a general quality guarantee. The English query “study and practice” still finds `analects.01.01` at rank 12 because its translation record includes additional prose.
+
+Next, expand the reviewed evaluation set with simplified Chinese and pinyin queries, then improve and remeasure relevance. Consider multilingual embeddings, vector search, reranking, or Retrieval-Augmented Generation (RAG) only if evaluations show lexical search is insufficient.
 
 One research question is whether adding modern Chinese explanations, English descriptions, and thematic metadata to classical Chinese passages improves retrieval. Compare approaches with an evaluation set rather than relying on intuition alone.
 
@@ -194,7 +196,7 @@ This is a proposal, not a required layout. Keep the first implementation small a
 | A-007 | Initial Analects research reference | Selected; reuse assumed with citation | Use [A. Charles Muller's Analects page](http://www.acmuller.net/con-dao/analects.html) as the initial working reference. The tracked root snapshot is `Analects of Confucius 論語.html`; it links to this source but contains no clear license statement. Per user instruction, assume reuse is permitted when translator, source, and passage citation are shown; record that as user authorization, not an independently verified third-party license. | When adding sources beyond this translation. |
 | A-008 | Rights-based publishing gate | Selected | Production builds render only translations whose `rights.reuseStatus` is `public_domain` or `licensed` (`isPublishable` in `web/src/lib/content.ts`); imported Muller translations and scholarly interpretations use the user-authorized attribution basis, which is not an independently verified third-party license. The schema requires every `scholarly_interpretation` to carry a source citation and rights record; generated project commentary needs neither. Other third-party material needs its own documented rights basis. The validator rejects placeholder text (`...`, `todo`) in originals, translations, and commentary. | When the project adds another scholarly source or a different rights basis. |
 | A-009 | Daily passage and generated commentary | Selected | Select eligible passages by UTC epoch day in existing corpus order; refresh the client card at the next UTC midnight. Eligibility requires the published English translation and `project_explanation` plus `modern_application` in English and Traditional Chinese. Store the commentary as generated project content and label it clearly as AI-generated, not scholarship. No model call is made at runtime. | Revisit if local-day personalization or runtime generation becomes a product requirement. |
-| A-010 | NLP/search development path | Selected | Local-first: keep the static reader and JSON/JSON Schema corpus, use local Python for preprocessing and evaluation, and establish a tokenizer, TF-IDF/cosine baseline, and hand-checked evaluation set before adding ML packages. No live search API, database, or model provider is selected. | Browser search needs evaluated results, or a demonstrated feature requires a live service. |
+| A-010 | NLP/search development path | Selected and implemented | Local-first: keep the static reader and JSON/JSON Schema corpus; use Python for corpus validation, text-record export, and evaluation; build the TF-IDF/cosine index in the browser from a generated static artifact. Search covers source text, variants, rights-cleared translations, and attributed scholarly notes; generated commentary is excluded. Queries are not sent to a service. No live search API, database, or model provider is selected. | Expanded relevance evaluation shows a need for another retrieval approach, or a feature requires a live service. |
 | A-011 | HTML source alignment | Selected | Pair each translation with the current original passage in source order, using printed labels to propose canonical numbering. Retain repeated source entries as separate records, record numbering corrections in `content/source-import-overrides.json`, and keep unmatched originals source-only. Preserve printed labels in citations when they differ from the corpus ID. | The source edition or markup changes, or an editor identifies a pairing that needs correction. |
 
 ## Selected local-first stack and alternatives
@@ -222,8 +224,8 @@ The detailed project roadmap should be updated as milestones are completed. Init
 5. Extract and audit the tracked HTML source into the provenance-aware corpus (complete; source-order mappings and rights checks are recorded, one passage remains source-only).
 6. Continue text preprocessing in the existing Python virtual environment (environment setup complete).
 7. Build the local lexical search baseline and reviewed evaluation set (complete; ten queries scored Hit@5 0.90 and MRR 0.828).
-8. Evaluate a static browser search interface and measure its generated index size; this remains pending.
-9. Progress to embeddings, multilingual and hybrid retrieval, reranking, and retrieval evaluation.
+8. Implement a static browser search interface, filter production records by rights, and measure the generated index (complete: 1,072 records; 425,513 raw / 104,492 gzip bytes).
+9. Expand bilingual relevance evaluation, then compare embeddings, hybrid retrieval, and reranking only where the measurements show a need.
 10. Add grounded LLM features only after retrieval quality, safety, cost, and rate limits are addressed.
 11. Evaluate deployment and public release against the hard budget and service constraints.
 

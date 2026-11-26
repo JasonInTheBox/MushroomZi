@@ -21,7 +21,7 @@ pip install -r requirements.txt
 cd web && npm install
 ```
 
-Keep the virtual environment active when building: `npm run build` calls `python` to validate the corpus first.
+Keep the virtual environment active when running web commands: `npm run dev` generates local search data, and `npm run build` validates the corpus and generates production search data.
 The reader uses system font stacks, so the production build does not need to fetch fonts from the network.
 
 ## Commands
@@ -34,13 +34,19 @@ The reader uses system font stacks, so the production build does not need to fet
 | root | `python scripts/import_analects_html.py --write --overrides content/source-import-overrides.json` | Re-import the approved source mappings into the corpus |
 | root | `python scripts/search_analects.py --query "學而時習" --limit 5` | Search locally and show matching evidence with its citation |
 | root | `python scripts/search_analects.py --evaluate` | Measure Hit@5 and mean reciprocal rank on the reviewed query set |
-| `web/` | `npm run dev` | Local site at http://localhost:3000, including translations whose rights are unverified |
-| `web/` | `npm run build` | Validate, then export the static site to `web/out/` (only rights-cleared translations) |
+| `web/` | `npm run dev` | Generate a local search index, then serve http://localhost:3000, including draft translations and notes |
+| `web/` | `npm run build` | Validate, generate rights-filtered search data, and export the static site to `web/out/` |
 | `web/` | `npm run lint` | ESLint |
-| `web/` | `npm test` | Test UTC daily-passage selection |
+| `web/` | `npm test` | Test UTC daily-passage selection and browser-search ranking |
 
 CI runs the tests, lint, and build on every push and pull request (`.github/workflows/ci.yml`).
 
 The tracked HTML snapshot currently produces 489 Classical Chinese passage records, 488 English translation blocks, 34 Muller comments, and 59 linked footnotes. One original passage has no translation in the source and is kept without an English entry; its English catalog link is omitted. The mapping report records the 54 reviewed numbering adjustments.
 
-The local search command is an experiment; it does not add a search interface to the website.
+## Browser search
+
+The home page searches original Chinese, simplified variants, tone-marked pinyin, translations, and attributed scholarly notes. It shows up to five cited passages. Search runs in the browser; the site downloads one generated static text index on the first non-empty query, and the query itself is never sent to a service. Generated Mushroom Zi commentary is excluded.
+
+Development includes local draft translations and scholarly notes for review. Production includes translations and scholarly notes only when their rights status is `public_domain` or `licensed`; originals and their variants remain searchable. The generated file `web/public/search-index.json` is ignored by Git and recreated by the npm lifecycle scripts.
+
+The production index contains 1,072 records and measures **425,513 bytes raw / 104,492 bytes gzip** (gzip level 9). Node tests compare browser ranking with the reviewed Python fixture; that ten-query set is diagnostic, not a general search-quality guarantee. The next search milestone is to expand evaluation with simplified Chinese and pinyin queries and review the known English query whose relevant passage ranks at 12.

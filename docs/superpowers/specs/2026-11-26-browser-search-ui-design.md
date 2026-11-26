@@ -1,6 +1,6 @@
 # Browser Search for the Analects — Design
 
-**Status:** Approved 2026-11-26 (UTC).
+**Status:** Approved and implemented 2026-11-26 (UTC).
 
 ## Intent
 
@@ -8,10 +8,10 @@ Add a bilingual search experience to the static Analects reader so readers can f
 
 ## Current state
 
-- The home page contains the UTC daily passage and a book-grouped catalog. Passage pages show the original and, where available, an English translation.
+- The home page contains the UTC daily passage, lazy-loaded bilingual search, and a book-grouped catalog. Passage pages show the original and, where available, an English translation.
 - `scripts/search_analects.py` indexes 1,072 source evidence records and ranks unique passage IDs. Its ten reviewed English and Traditional Chinese queries score Hit@5 0.90 and MRR 0.828.
-- The app is a Next.js static export. No search UI or runtime API exists. The source corpus is canonical JSON under `content/books/`.
-- The estimated UTF-8 text-record payload is 312,911 bytes raw and 100,527 bytes gzip. This is an in-memory serialization estimate; no browser artifact has been generated yet.
+- The app is a Next.js static export. Search runs in the browser using a generated static index; no runtime API exists. The source corpus is canonical JSON under `content/books/`.
+- The production artifact contains 1,072 text records and measures 425,513 bytes raw and 104,492 bytes gzip (Python gzip level 9).
 
 ## Goals
 
@@ -86,4 +86,4 @@ Python and JavaScript Unicode normalization can differ on some characters; parit
 
 Builder check asked whether toneless pinyin should match tone-marked corpus text. The user chose to require tone marks, preserving the existing Python normalization and avoiding a separate diacritic-folding rule in the browser.
 
-After approval, implement this design on the `browser-search-ui` branch from local `main`; do not create another worktree. The next milestone is a usable static search interface with measured asset size and verified attribution behavior.
+Implementation is complete on the `browser-search-ui` branch from local `main`, without creating another worktree. The next milestone is to expand the reviewed relevance set with simplified Chinese and pinyin queries, then improve ranking based on measured failures.

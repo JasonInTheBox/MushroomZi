@@ -42,25 +42,25 @@
 - `export_records(books_dir: Path, output_path: Path, publishable_only: bool = False) -> int` writes UTF-8 JSON shaped as `{"version": 1, "records": [...]}` and returns the record count. Each record has `passage_id`, `field`, `text`, `author`, and `citation`; no vectors or generated commentary are serialized.
 - CLI mode `--export-records PATH [--publishable-only]` is mutually exclusive with `--query` and `--evaluate`.
 
-- [ ] **Step 1: Add exporter tests first**
+- [x] **Step 1: Add exporter tests first**
 
 Test deterministic record output and provenance; generated commentary exclusion; default development export including draft text; and production filtering that retains originals but removes unpublishable translations and scholarly notes.
 
-- [ ] **Step 2: Run the focused tests and confirm they fail**
+- [x] **Step 2: Run the focused tests and confirm they fail**
 
 Run: `python -m unittest discover -s scripts -p test_search_analects.py -v`
 Expected: FAIL because record export and its CLI mode are not implemented.
 
-- [ ] **Step 3: Implement shared record extraction and export**
+- [x] **Step 3: Implement shared record extraction and export**
 
 Make `build_index` consume the same record extraction helper so the CLI and browser artifact cannot diverge on searchable fields. Apply rights filtering only for `publishable_only=True`; preserve the current local CLI behavior by default.
 
-- [ ] **Step 4: Run the focused Python tests**
+- [x] **Step 4: Run the focused Python tests**
 
 Run: `python -m unittest discover -s scripts -p test_search_analects.py -v`
 Expected: exporter tests and all existing search tests pass.
 
-- [ ] **Step 5: Commit the exporter**
+- [x] **Step 5: Commit the exporter**
 
 ```bash
 git add scripts/search_analects.py scripts/test_search_analects.py
@@ -82,25 +82,25 @@ git commit -m "feat: export browser search records"
 - `loadSearchRecords() -> Promise<TextRecord[]>` fetches `/search-index.json` and rejects non-success responses.
 - `SearchIndex` stores records, IDF values, normalized document vectors, and the set of passages with an English translation.
 
-- [ ] **Step 1: Add focused Node tests first**
+- [x] **Step 1: Add focused Node tests first**
 
 Test English words, NFKC normalization, Han unigrams/bigrams, a one-character query, required pinyin tone marks, empty/no-match behavior, stable ties, per-passage deduplication with best evidence, and the failed-fetch path. Load `scripts/fixtures/search-evaluation.json` and assert first relevant ranks `[12, 1, 5, 1, 1, 1, 1, 1, 1, 1]`, Hit@5 `0.9`, and MRR `0.8283333333333334`.
 
-- [ ] **Step 2: Run the focused Node tests and confirm they fail**
+- [x] **Step 2: Run the focused Node tests and confirm they fail**
 
 Run from `web/`: `npm test -- src/lib/search.test.mjs`
 Expected: FAIL because `search.mjs` is not implemented.
 
-- [ ] **Step 3: Implement the pure browser ranker**
+- [x] **Step 3: Implement the pure browser ranker**
 
 Use the Python baseline's NFKC/case-fold behavior, token categories, TF-IDF weights, cosine score, stable passage-ID tie break, and highest-evidence aggregation. Keep the module dependency-free and add JSDoc types for the TypeScript caller.
 
-- [ ] **Step 4: Run the focused and complete Node tests**
+- [x] **Step 4: Run the focused and complete Node tests**
 
 Run from `web/`: `npm test`
 Expected: the search tests and existing daily-passage tests pass.
 
-- [ ] **Step 5: Commit the ranker**
+- [x] **Step 5: Commit the ranker**
 
 ```bash
 git add web/src/lib/search.mjs web/src/lib/search.test.mjs
@@ -118,16 +118,16 @@ git commit -m "feat: add browser Analects ranker"
 - `npm run build` runs corpus validation, then exports the same path with `--publishable-only` before static export.
 - `.gitignore` excludes only `web/public/search-index.json`; no other public assets are ignored.
 
-- [ ] **Step 1: Configure dev/build generation and ignore the output**
+- [x] **Step 1: Configure dev/build generation and ignore the output**
 
 Use the existing Python virtual environment and existing script. The exporter creates `web/public/` if needed. Keep production rights filtering explicit in `prebuild`.
 
-- [ ] **Step 2: Verify both generation modes**
+- [x] **Step 2: Verify both generation modes**
 
 Run from `web/`: `npm run predev` and `npm run prebuild`; then from the repository root run `git status --short --ignored -- web/public/search-index.json`.
 Expected: each command writes valid JSON; production output omits unpublishable records; Git reports the generated artifact as ignored.
 
-- [ ] **Step 3: Commit the build integration**
+- [x] **Step 3: Commit the build integration**
 
 ```bash
 git add web/package.json .gitignore
@@ -146,20 +146,20 @@ git commit -m "build: generate static search data"
 - It fetches and builds the index once on the first non-empty query, reuses it, and shows at most five results.
 - Each result identifies the passage, evidence type, short excerpt, author/citation, and available English/Chinese links. No numeric score is shown.
 
-- [ ] **Step 1: Implement loading, query, clear, error, and result states**
+- [x] **Step 1: Implement loading, query, clear, error, and result states**
 
 Use a labeled search input, bilingual instructions/status text, an accessible clear button, and a polite live region. Results render between the search field and the existing catalog; empty input removes the results. A failed index load shows a retry path; no query is sent to a service.
 
-- [ ] **Step 2: Add the component to the home page**
+- [x] **Step 2: Add the component to the home page**
 
 Place search before the catalog without changing daily-passage selection or passage routes. Preserve both language links when available and never link an English route for a passage with no published English translation.
 
-- [ ] **Step 3: Run checks and manually verify the user flow**
+- [x] **Step 3: Run checks and manually verify the user flow**
 
 Run from `web/`: `npm test`, `npm run lint`, and `npm run build`.
 Expected: all commands pass; the static export includes `/search-index.json`; initial page load does not fetch the index; search loads it once; results, no-results, clear, keyboard use, and retry state work.
 
-- [ ] **Step 4: Commit the UI**
+- [x] **Step 4: Commit the UI**
 
 ```bash
 git add "web/src/app/(home)/page.tsx" web/src/components/passage-search.tsx web/src/lib/search.test.mjs
@@ -171,17 +171,21 @@ git commit -m "feat: add bilingual browser search"
 **Files:**
 - Modify: `README.md`
 - Modify: `docs/architecture-decisions.md`
+- Modify: `docs/product-specification.md`
+- Modify: `docs/superpowers/specs/2026-11-26-browser-search-ui-design.md`
+- Modify: `docs/superpowers/plans/2026-11-26-browser-search-ui.md` (progress)
+- Modify: `web/src/lib/search.test.mjs` (Python interpreter discovery for clean CI)
 
-- [ ] **Step 1: Record the implemented search experience**
+- [x] **Step 1: Record the implemented search experience**
 
 Document the search behavior, local/static architecture, generation commands, measured artifact size, rights behavior, and the next quality/relevance milestone. Do not describe the CLI evaluation scores as general search-quality guarantees.
 
-- [ ] **Step 2: Run final project verification**
+- [x] **Step 2: Run final project verification**
 
 From the repository root, activate `.venv` and run `python scripts/validate_corpus.py`, `python -m unittest discover -s scripts -v`, `git diff --check`; from `web/`, run `npm test`, `npm run lint`, and `npm run build`.
 Expected: all checks pass, production output contains the rights-filtered search artifact, no generated artifact is tracked, and corpus JSON is unchanged.
 
-- [ ] **Step 3: Commit documentation and final status**
+- [x] **Step 3: Commit documentation and final status**
 
 ```bash
 git add README.md docs/architecture-decisions.md
