@@ -127,11 +127,11 @@ git commit -m "feat: add local Analects search baseline"
 **Files:**
 - No source files; update Git branch state only.
 
-- [ ] **Step 1: Fast-forward the primary checkout to the completed feature commit**
+- [x] **Step 1: Fast-forward the primary checkout to the completed feature commit**
 
 After the feature branch commit is complete, use the primary checkout at `C:\Users\Junjie Liu\Desktop\MushroomZi` and run `git merge --ff-only search-baseline` while on `main`.
 Expected: `main` contains the search baseline commit and the primary checkout is clean. If the branch has first been merged on GitHub, fetch `origin` and fast-forward local `main` to `origin/main` instead.
 
-- [ ] **Step 2: Leave future work on direct feature branches**
+- [x] **Step 2: Leave future work on direct feature branches**
 
-Confirm the primary checkout is on clean `main`. For the next task, create a normal branch from this checkout; do not create another worktree unless requested.
+Confirm the primary checkout is on clean `main`. Future tasks will start from a normal branch here; do not create another worktree unless requested.
