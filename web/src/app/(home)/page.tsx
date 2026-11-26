@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getAllPassages } from "@/lib/content";
 import DailyPassage from "@/components/daily-passage";
+import PassageSearch from "@/components/passage-search";
 
 // The static first render uses this timestamp; the client refreshes it on mount.
 const buildTimestamp = Date.now();
@@ -54,6 +55,7 @@ export default function HomePage() {
       </p>
 
       <DailyPassage passages={dailyPassages} initialTimestamp={buildTimestamp} />
+      <PassageSearch />
 
       <div className="space-y-8">
         {Array.from(passagesByBook.values(), (bookPassages) => {
