@@ -9,11 +9,12 @@ import { fileURLToPath } from "node:url";
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const rankerPath = fileURLToPath(new URL("./search.mjs", import.meta.url));
 const ranker = existsSync(rankerPath) ? await import("./search.mjs") : {};
-const pythonPath = path.join(
+const virtualenvPythonPath = path.join(
     repoRoot,
     ".venv",
     process.platform === "win32" ? "Scripts/python.exe" : "bin/python",
 );
+const pythonPath = process.env.PYTHON || (existsSync(virtualenvPythonPath) ? virtualenvPythonPath : "python");
 const tempDirectory = mkdtempSync(path.join(tmpdir(), "mushroomzi-search-"));
 const recordsPath = path.join(tempDirectory, "search-records.json");
 execFileSync(
