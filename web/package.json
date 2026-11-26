@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "python ../scripts/search_analects.py --export-records public/search-index.json",
     "dev": "next dev",
-    "prebuild": "python ../scripts/validate_corpus.py",
+    "prebuild": "python ../scripts/validate_corpus.py && python ../scripts/search_analects.py --export-records public/search-index.json --publishable-only",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
