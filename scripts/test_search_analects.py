@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import search_analects
 from search_analects import build_index, evaluate, main, search, tokenize
 
 
@@ -80,6 +81,144 @@ class SearchAnalectsTest(unittest.TestCase):
 
     def tearDown(self):
         self.temp.cleanup()
+
+    def required_search_function(self, name):
+        function = getattr(search_analects, name, None)
+        self.assertTrue(callable(function), f"search_analects.{name} is not implemented")
+        return function
+
+    def test_build_records_is_deterministic_and_preserves_provenance(self):
+        build_records = self.required_search_function("build_records")
+        records = build_records(self.books_dir)
+
+        self.assertEqual(records, build_records(self.books_dir))
+        self.assertEqual(
+            [record.field for record in records[:4]],
+            [
+                "classical_chinese_original",
+                "original_variant.simplified",
+                "translation.en",
+                "scholarly_interpretation.en",
+            ],
+        )
+        self.assertEqual(records[0].author, "The Analects")
+        self.assertEqual(records[0].citation, "Book 1, passage 1")
+        self.assertEqual(records[2].author, "A. Charles Muller")
+        self.assertEqual(records[3].citation, "Book 1, passage 1, inline comment 1")
+
+    def test_export_records_is_deterministic_and_excludes_generated_commentary(self):
+        export_records = self.required_search_function("export_records")
+        first_path = self.books_dir / "first.json"
+        second_path = self.books_dir / "second.json"
+
+        first_count = export_records(self.books_dir, first_path)
+        second_count = export_records(self.books_dir, second_path)
+
+        self.assertEqual(first_count, second_count)
+        self.assertEqual(first_path.read_bytes(), second_path.read_bytes())
+        payload = json.loads(first_path.read_text(encoding="utf-8"))
+        self.assertEqual(payload["version"], 1)
+        self.assertEqual(len(payload["records"]), first_count)
+        self.assertEqual(
+            set(payload["records"][0]),
+            {"passage_id", "field", "text", "author", "citation"},
+        )
+        self.assertNotIn("AI generated exclusive phrase", first_path.read_text(encoding="utf-8"))
+
+    def test_development_records_include_unverified_translation_and_scholarly_note(self):
+        books_dir = self.books_dir / "draft-corpus"
+        books_dir.mkdir()
+        passage = make_passage(
+            1,
+            "學而時習之",
+            "Draft translation visible during local review.",
+            [{
+                "kind": "scholarly_interpretation",
+                "language": "en",
+                "text": "Draft scholarly note visible during local review.",
+                "author": "A. Charles Muller",
+                "source": {"title": "The Analects", "citation": "Inline comment"},
+                "rights": {"reuseStatus": "unverified"},
+            }],
+        )
+        passage["translations"][0]["rights"] = {"reuseStatus": "unverified"}
+        write_book(books_dir, [passage])
+
+        texts = {record.text for record in self.required_search_function("build_records")(books_dir)}
+
+        self.assertIn("Draft translation visible during local review.", texts)
+        self.assertIn("Draft scholarly note visible during local review.", texts)
+
+    def test_publishable_export_filters_unverified_sources_but_retains_originals_and_variants(self):
+        books_dir = self.books_dir / "rights-corpus"
+        books_dir.mkdir()
+        unverified = make_passage(
+            1,
+            "吾日三省吾身",
+            "Unverified translation wording.",
+            [{
+                "kind": "scholarly_interpretation",
+                "language": "en",
+                "text": "Unverified scholarly note wording.",
+                "author": "A. Charles Muller",
+                "source": {"title": "The Analects", "citation": "Inline comment"},
+                "rights": {"reuseStatus": "permission_required"},
+            }],
+            {"simplified": "吾日三省吾身", "pinyin": "wú rì sān xǐng wú shēn"},
+        )
+        unverified["translations"][0]["rights"] = {"reuseStatus": "unverified"}
+        cleared = make_passage(
+            2,
+            "學而時習之",
+            "Licensed translation wording.",
+            [{
+                "kind": "scholarly_interpretation",
+                "language": "en",
+                "text": "Public-domain scholarly note wording.",
+                "author": "A. Charles Muller",
+                "source": {"title": "The Analects", "citation": "Inline comment"},
+                "rights": {"reuseStatus": "public_domain"},
+            }],
+        )
+        cleared["translations"][0]["rights"] = {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required",
+        }
+        write_book(books_dir, [unverified, cleared])
+
+        records = self.required_search_function("build_records")(
+            books_dir,
+            publishable_only=True,
+        )
+        fields_by_passage = {}
+        for record in records:
+            fields_by_passage.setdefault(record.passage_id, []).append(record.field)
+        texts = {record.text for record in records}
+
+        self.assertIn("classical_chinese_original", fields_by_passage["analects.01.01"])
+        self.assertIn("original_variant.simplified", fields_by_passage["analects.01.01"])
+        self.assertIn("original_variant.pinyin", fields_by_passage["analects.01.01"])
+        self.assertNotIn("translation.en", fields_by_passage["analects.01.01"])
+        self.assertNotIn("scholarly_interpretation.en", fields_by_passage["analects.01.01"])
+        self.assertIn("translation.en", fields_by_passage["analects.01.02"])
+        self.assertIn("scholarly_interpretation.en", fields_by_passage["analects.01.02"])
+        self.assertNotIn("Unverified translation wording.", texts)
+        self.assertNotIn("Unverified scholarly note wording.", texts)
+        self.assertIn("Licensed translation wording.", texts)
+        self.assertIn("Public-domain scholarly note wording.", texts)
+
+    def test_export_records_cli_writes_utf8_json_and_rejects_query_mode(self):
+        self.required_search_function("export_records")
+        output_path = self.books_dir / "cli-export.json"
+        with patch("search_analects.BOOKS_DIR", self.books_dir):
+            self.assertEqual(main(["--export-records", str(output_path)]), 0)
+            errors = StringIO()
+            with redirect_stderr(errors), self.assertRaises(SystemExit) as context:
+                main(["--export-records", str(output_path), "--query", "learn"])
+
+        self.assertEqual(context.exception.code, 2)
+        payload = json.loads(output_path.read_text(encoding="utf-8"))
+        self.assertTrue(any("學而" in record["text"] for record in payload["records"]))
 
     def test_chinese_unigrams_and_bigrams(self):
         self.assertTrue({"學", "而", "學而"}.issubset(tokenize("學而")))

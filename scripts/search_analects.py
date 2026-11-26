@@ -93,7 +93,15 @@ def _unit_vector(counts: Counter, idf: dict[str, float]) -> dict[str, float]:
     return {term: weight / norm for term, weight in weights.items()}
 
 
-def build_index(books_dir: Path) -> SearchIndex:
+def _is_publishable(item: dict) -> bool:
+    rights = item.get("rights")
+    return isinstance(rights, dict) and rights.get("reuseStatus") in {
+        "public_domain",
+        "licensed",
+    }
+
+
+def build_records(books_dir: Path, publishable_only: bool = False) -> tuple[TextRecord, ...]:
     records = []
     book_paths = sorted(books_dir.glob("book-*.json"))
     if not book_paths:
@@ -124,6 +132,8 @@ def build_index(books_dir: Path) -> SearchIndex:
                 )
 
             for translation in passage.get("translations", []):
+                if publishable_only and not _is_publishable(translation):
+                    continue
                 source = translation.get("source", {})
                 add(
                     passage_id,
@@ -136,6 +146,8 @@ def build_index(books_dir: Path) -> SearchIndex:
             for item in passage.get("commentary", []):
                 if item.get("kind") != "scholarly_interpretation":
                     continue
+                if publishable_only and not _is_publishable(item):
+                    continue
                 source = item.get("source", {})
                 text = "\n".join(value for value in (item.get("text", ""), item.get("context", "")) if value)
                 add(
@@ -146,6 +158,34 @@ def build_index(books_dir: Path) -> SearchIndex:
                     source.get("citation", ""),
                 )
 
+    return tuple(records)
+
+
+def export_records(books_dir: Path, output_path: Path, publishable_only: bool = False) -> int:
+    records = build_records(books_dir, publishable_only)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "version": 1,
+        "records": [
+            {
+                "passage_id": record.passage_id,
+                "field": record.field,
+                "text": record.text,
+                "author": record.author,
+                "citation": record.citation,
+            }
+            for record in records
+        ],
+    }
+    output_path.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return len(records)
+
+
+def build_index(books_dir: Path) -> SearchIndex:
+    records = build_records(books_dir)
     token_counts = [Counter(tokenize(record.text)) for record in records]
     document_frequency = Counter(
         term for counts in token_counts for term in counts
@@ -221,14 +261,26 @@ def main(argv=None) -> int:
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--query", help="English or Traditional Chinese query")
     mode.add_argument("--evaluate", action="store_true", help="evaluate the reviewed query set")
+    mode.add_argument("--export-records", type=Path, metavar="PATH", help="write text-only JSON search records")
     parser.add_argument("--limit", type=int, default=5, help="maximum passages to show")
+    parser.add_argument(
+        "--publishable-only",
+        action="store_true",
+        help="exclude translations and scholarly notes without cleared rights (export only)",
+    )
     args = parser.parse_args(argv)
     if args.limit < 1:
         parser.error("--limit must be positive")
+    if args.publishable_only and args.export_records is None:
+        parser.error("--publishable-only requires --export-records")
 
     try:
+        if args.export_records is not None:
+            count = export_records(BOOKS_DIR, args.export_records, args.publishable_only)
+            print(f"Exported {count} search records to {args.export_records}")
+            return 0
         index = build_index(BOOKS_DIR)
-    except FileNotFoundError as error:
+    except (FileNotFoundError, OSError) as error:
         print(error, file=sys.stderr)
         return 1
     if args.evaluate:
