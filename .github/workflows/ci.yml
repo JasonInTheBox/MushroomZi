@@ -55,9 +55,17 @@ jobs:
         working-directory: web
       - run: npm run test:e2e
         working-directory: web
+      - name: Package the verified Vercel build output
+        run: |
+          package="$RUNNER_TEMP/mushroom-zi"
+          mkdir -p "$package/.vercel/output"
+          cp web/vercel-output.json "$package/.vercel/output/config.json"
+          cp -R web/out "$package/.vercel/output/static"
+          tar -czf "$RUNNER_TEMP/mushroom-zi-vercel.tgz" -C "$package" .vercel/output
       - uses: actions/upload-artifact@v7
         with:
           name: mushroom-zi-static-site
-          path: web/out/
+          path: ${{ runner.temp }}/mushroom-zi-vercel.tgz
+          compression-level: 0
           if-no-files-found: error
           retention-days: 7

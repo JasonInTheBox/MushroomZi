@@ -45,7 +45,7 @@ The reader uses system font stacks, so the production build does not need to fet
 
 CI is configured to run tests, lint, build, and smoke-test the production export on every push and pull request (`.github/workflows/ci.yml`). The reader and Python search use `content/books/analects/`. Alignment and staging replay Git revision `758cc67`, so the migration checks need that commit in local history. For two optional full-source tests, set `MUSHROOM_ZI_MULLER_SOURCE` to a local copy of the archived HTML from that revision.
 
-For local migration tests, save the [Gutenberg UTF-8 download](https://www.gutenberg.org/ebooks/4094.txt.utf-8) unchanged at `content/raw/analects/james-legge.txt`. CI fetches it there and checks its digest against the reviewed mappings. The reader build uses the checked-in book JSON. A successful CI run uploads `mushroom-zi-static-site` from `web/out/` for release review.
+For local migration tests, save the [Gutenberg UTF-8 download](https://www.gutenberg.org/ebooks/4094.txt.utf-8) unchanged at `content/raw/analects/james-legge.txt`. CI fetches it there and checks its digest against the reviewed mappings. The reader build uses the checked-in book JSON. A successful CI run packages `web/out/` and the static Vercel route configuration in the `mushroom-zi-static-site` release artifact.
 
 The local reader uses 488 James Legge translations and retains A. Charles Muller's attributed translation for 14.37. All 489 Classical Chinese passage records remain intact. See the [source migration](docs/corpus-source-migration.md) for provenance and cutover checks.
 

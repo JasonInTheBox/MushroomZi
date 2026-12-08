@@ -69,6 +69,8 @@ Use Docker Compose to group API, local observability/test services if necessary,
 | Phase 9, optional | In LangSmith create a Developer project, review redaction/retention and add key to a local ignored env. Verify one synthetic test trace and its displayed fields. If approving Gemini, review project billing/quota and terms first, then run one synthetic benchmark. | Trace and experiment status. The local test suite can run without these. |
 | Phase 12 | In GitHub configure deployment environment, scoped secrets and branch protection if appropriate. Verify required checks, a preview and rollback procedure before production. | Verified promotion steps. Gates automated releases. |
 
+Download `mushroom-zi-static-site` from the successful run for the release commit. Extract `mushroom-zi-vercel.tgz` in an empty staging directory and link that directory to the Vercel project. The archive contains `.vercel/output/static` and `.vercel/output/config.json`. From the linked directory, `vercel deploy --prebuilt --prod --skip-domain --archive=tgz` stages those exact files. Verify the generated URL before using `vercel promote`. [Build Output API](https://vercel.com/docs/build-output-api) · [Vercel CLI](https://vercel.com/docs/cli/deploy)
+
 ## Local inference and benchmarking
 
 **Status:** Experiment plan. Hardware, model compatibility, availability and measured quality are open.
