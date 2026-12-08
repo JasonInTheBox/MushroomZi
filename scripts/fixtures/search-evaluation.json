@@ -1,28 +1,28 @@
 [
   {
-    "query": "study and practice",
+    "query": "constant perseverance and application",
     "language": "en",
     "relevant_passage_ids": ["analects.01.01"]
   },
   {
-    "query": "developed themselves filially and fraternally",
+    "query": "filial piety and fraternal submission",
     "language": "en",
     "relevant_passage_ids": ["analects.01.02"]
   },
   {
-    "query": "humaneness altruism",
-    "language": "en",
-    "relevant_passage_ids": ["analects.01.02"]
-  },
-  {
-    "query": "flexibility is important",
+    "query": "a natural ease is to be prized",
     "language": "en",
     "relevant_passage_ids": ["analects.01.12"]
   },
   {
-    "query": "reflect on your own weak points",
+    "query": "learning without thought is labour lost",
     "language": "en",
-    "relevant_passage_ids": ["analects.04.17"]
+    "relevant_passage_ids": ["analects.02.15"]
+  },
+  {
+    "query": "the way of the superior man is threefold",
+    "language": "en",
+    "relevant_passage_ids": ["analects.14.28"]
   },
   {
     "query": "學而時習之",

@@ -1,0 +1,798 @@
+{
+  "schemaVersion": 1,
+  "book": {
+    "id": "analects.book.10",
+    "number": 10,
+    "title": {
+      "chinese": "鄕黨",
+      "pinyin": "Xiang dang"
+    }
+  },
+  "passages": [
+    {
+      "id": "analects.10.01",
+      "number": 1,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "孔子於鄕黨、恂恂如也、似不能言者。其在宗廟朝廷、便便然、唯謹爾。朝與下大夫言、侃侃如也。與上大夫言、誾誾如也。君在、踧踖如也、與與如也。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 10, passage 1",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.10.01.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. Confucius, in his village, looked simple and sincere, and as if he were not able to speak.\n\n2. When he was in the prince's ancestorial temple, or in the court, he spoke minutely on every point, but cautiously.\n\n1. When he was waiting at court, in speaking with the great officers of the lower grade, he spake freely, but in a straightforward manner; in speaking with those of the higher grade, he did so blandly, but precisely.\n\n2. When the ruler was present, his manner displayed respectful uneasiness; it was grave, but self-possessed.",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book X, Chapter I (occurrence 1) / Book X, Chapter II (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.10.02",
+      "number": 2,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "君召使擯、色勃如也、足躩如也。揖所與立、左右手、衣前後、檐如也。趨進、翼如也。賓退、必復命、曰。賓不顧矣。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 10, passage 2",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.10.02.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. When the prince called him to employ him in the reception of a visitor, his countenance appeared to change, and his legs to move forward with difficulty.\n\n2. He inclined himself to the other officers among whom he stood, moving his left or right arm, as their position required, but keeping the skirts of his robe before and behind evenly adjusted.\n\n3. He hastened forward, with his arms like the wings of a bird.\n\n4. When the guest had retired, he would report to the prince, 'The visitor is not turning round any more.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book X, Chapter III (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.10.03",
+      "number": 3,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "入公門、鞠躬如也、如不容。立不中門、行不履閾。過位、色勃如也、足躩如也、其言似不足者。攝齊升堂、鞠躬如也、屛氣似不息者。出降一等、逞顏色、怡怡如也。沒階趨進、翼如也。復其位、踧踖如也。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 10, passage 3",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.10.03.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. When he entered the palace gate, he seemed to bend his body, as if it were not sufficient to admit him.\n\n2. When he was standing, he did not occupy the middle of the gate-way; when he passed in or out, he did not tread upon the threshold.\n\n3. When he was passing the vacant place of the prince, his countenance appeared to change, and his legs to bend under him, and his words came as if he hardly had breath to utter them.\n\n4. He ascended the reception hall, holding up his robe with both his hands, and his body bent; holding in his breath also, as if he dared not breathe.\n\n5. When he came out from the audience, as soon as he had descended one step, he began to relax his countenance, and had a satisfied look. When he had got to the bottom of the steps, he advanced rapidly to his place, with his arms like wings, and on occupying it, his manner still showed respectful uneasiness.",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book X, Chapter IV (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.10.04",
+      "number": 4,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "執圭、鞠躬如也、如不勝。上如揖、下如授。勃如戰色、足蹜蹜如有循。享禮、有容色。私覿、愉愉如也。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 10, passage 4",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.10.04.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. When he was carrying the scepter of his ruler, he seemed to bend his body, as if he were not able to bear its weight. He did not hold it higher than the position of the hands in making a bow, nor lower than their position in giving anything to another. His countenance seemed to change, and look apprehensive, and he dragged his feet along as if they were held by something to the ground.\n\n2. In presenting the presents with which he was charged, he wore a placid appearance.\n\n3. At his private audience, he looked highly pleased.",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book X, Chapter V (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.10.05",
+      "number": 5,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "君子不以紺緅飾、紅紫不以爲褻服。當暑、袗、絺、綌、必表而出之。緇衣羔裘、素衣麑裘、黃衣狐裘。褻裘長、短右袂。必有寢衣、長一身有半。狐貉之厚以居。去喪無所不佩。非帷裳、必殺之。羔裘玄冠、不以弔。吉月、必朝服而朝。齊、必有明衣、布。齋必變食、居必遷坐。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 10, passage 5",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.10.05.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. The superior man did not use a deep purple, or a puce colour, in the ornaments of his dress.\n\n2. Even in his undress, he did not wear anything of a red or reddish colour.\n\n3. In warm weather, he had a single garment either of coarse or fine texture, but he wore it displayed over an inner garment.\n\n4. Over lamb's fur he wore a garment of black; over fawn's fur one of white; and over fox's fur one of yellow.\n\n5. The fur robe of his undress was long, with the right sleeve short.\n\n6. He required his sleeping dress to be half as long again as his body.\n\n7. When staying at home, he used thick furs of the fox or the badger.\n\n8. When he put off mourning, he wore all the appendages of the girdle.\n\n9. His under-garment, except when it was required to be of the curtain shape, was made of silk cut narrow above and wide below.\n\n10. He did not wear lamb's fur or a black cap, on a visit of condolence.\n\n11. On the first day of the month he put on his court robes, and presented himself at court.\n\n1. When fasting, he thought it necessary to have his clothes brightly clean and made of linen cloth.\n\n2. When fasting, he thought it necessary to change his food, and also to change the place where he commonly sat in the apartment.",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book X, Chapter VI (occurrence 1) / Book X, Chapter VII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.10.06",
+      "number": 6,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "食不厭精、膾不厭細。食饐而餲魚餒而肉敗、不食。色惡不食、臭惡不食。失飪不食、不時不食。割不正不食、不得其醬、不食。肉雖多、不使勝食氣。唯酒無量、不及亂。沽酒、市脯、不食。不撤薑食、不多食。祭於公、不宿肉。祭肉、不出三日、出三日、不食之矣。食不語、寢不言。雖疏食、菜羹、瓜 祭、必齊如也。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 10, passage 6",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.10.06.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. He did not dislike to have his rice finely cleaned, nor to have his minced meat cut quite small.\n\n2. He did not eat rice which had been injured by heat or damp and turned sour, nor fish or flesh which was gone. He did not eat what was discoloured, or what was of a bad flavour, nor anything which was ill-cooked, or was not in season.\n\n3. He did not eat meat which was not cut properly, nor what was served without its proper sauce.\n\n4. Though there might be a large quantity of meat, he would not allow what he took to exceed the due proportion for the rice. It was only in wine that he laid down no limit for himself, but he did not allow himself to be confused by it.\n\n5. He did not partake of wine and dried meat bought in the market.\n\n6. He was never without ginger when he ate.\n\n7. He did not eat much.\n\n8. When he had been assisting at the prince's sacrifice, he did not keep the flesh which he received overnight. The flesh of his family sacrifice he did not keep over three days. If kept over three days, people could not eat it.\n\n9. When eating, he did not converse. When in bed, he did not speak.\n\n10. Although his food might be coarse rice and vegetable soup, he would offer a little of it in sacrifice with a grave, respectful air.",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book X, Chapter VIII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [
+        {
+          "id": "analects.10.06.muller.note.24",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "According to Zhu Xi 朱煕, the logograph 瓜 here is a corruption of 必.",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 10, passage 6, footnote note-10-24",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "themes": []
+    },
+    {
+      "id": "analects.10.07",
+      "number": 7,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "席不正不坐。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 10, passage 7",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.10.07.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "If his mat was not straight, he did not sit on it.",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book X, Chapter IX (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.10.08",
+      "number": 8,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "鄕人飮酒、杖者出、斯出矣。鄕人儺、朝服而立於阼階。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 10, passage 8",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.10.08.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. When the villagers were drinking together, on those who carried staffs going out, he went out immediately after.\n\n2. When the villagers were going through their ceremonies to drive away pestilential influences, he put on his court robes and stood on the eastern steps.",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book X, Chapter X (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [
+        {
+          "id": "analects.10.08.muller.note.25",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "阼階: The steps leading to the eastern door of the hall. The place where the host stands when greeting guests.",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 10, passage 8, footnote note-10-25",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "themes": []
+    },
+    {
+      "id": "analects.10.09",
+      "number": 9,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "問人於他邦、再拜而送之。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 10, passage 9",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.10.09.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. When he was sending complimentary inquiries to any one in another State, he bowed twice as he escorted the messenger away.",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book X, Chapter XI (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.10.10",
+      "number": 10,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "康子饋藥。拜而受之、曰。丘未達、不敢嘗。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 10, passage 10",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.10.10.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "2. Chi K'ang having sent him a present of physic, he bowed and received it, saying, 'I do not know it. I dare not taste it.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book X, Chapter XI (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.10.11",
+      "number": 11,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "廐焚、子退朝、曰。傷人乎。不問馬。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 10, passage 11",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.10.11.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The stable being burned down, when he was at court, on his return he said, 'Has any man been hurt?' He did not ask about the horses.",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book X, Chapter XII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.10.12",
+      "number": 12,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "君賜食、必正席先嘗之。君賜腥、必熟而薦之。君賜生、必畜之。侍食於君、君祭、先飯。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 10, passage 12",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.10.12.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. When the prince sent him a gift of cooked meat, he would adjust his mat, first taste it, and then give it away to others. When the prince sent him a gift of undressed meat, he would have it cooked, and offer it to the spirits of his ancestors. When the prince sent him a gift of a living animal, he would keep it alive.\n\n2. When he was in attendance on the prince and joining in the entertainment, the prince only sacrificed. He first tasted everything.",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book X, Chapter XIII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [
+        {
+          "id": "analects.10.12.muller.note.26",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "Following Bruce Brooks.",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 10, passage 12, footnote note-10-26",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "themes": []
+    },
+    {
+      "id": "analects.10.13",
+      "number": 13,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "疾、君視之、東首加朝服拖紳。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 10, passage 13",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.10.13.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "3. When he was ill and the prince came to visit him, he had his head to the east, made his court robes be spread over him, and drew his girdle across them.",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book X, Chapter XIII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.10.14",
+      "number": 14,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "君命召、不俟駕行矣。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 10, passage 14",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.10.14.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "4. When the prince's order called him, without waiting for his carriage to be yoked, he went at once.",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book X, Chapter XIII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.10.15",
+      "number": 15,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "入大廟、每事問。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 10, passage 15",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.10.15.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "When he entered the ancestral temple of the State, he asked about everything.",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book X, Chapter XIV (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.10.16",
+      "number": 16,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "朋友死、無所歸、曰。於我殯。朋友之饋、雖車馬、非祭肉、不拜。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 10, passage 16",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.10.16.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. When any of his friends died, if he had no relations who could be depended on for the necessary offices, he would say, 'I will bury him.'\n\n2. When a friend sent him a present, though it might be a carriage and horses, he did not bow.\n\n3. The only present for which he bowed was that of the flesh of sacrifice.",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book X, Chapter XV (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.10.17",
+      "number": 17,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "寢不尸。居不容 。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 10, passage 17",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.10.17.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. In bed, he did not lie like a corpse. At home, he did not put on any formal deportment.",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book X, Chapter XVI (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [
+        {
+          "id": "analects.10.17.muller.note.27",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "In a Tang stone engraving, this is written as 不客.",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 10, passage 17, footnote note-10-27",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "themes": []
+    },
+    {
+      "id": "analects.10.18",
+      "number": 18,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "見齊衰者、雖狎必變。見冕者與瞽者、雖褻必以貌。凶服者式之、式負版者。有盛饌、必變色而作。迅雷、風烈必變。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 10, passage 18",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.10.18.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "2. When he saw any one in a mourning dress, though it might be an acquaintance, he would change countenance; when he saw any one wearing the cap of full dress, or a blind person, though he might be in his undress, he would salute them in a ceremonious manner.\n\n3. To any person in mourning he bowed forward to the crossbar of his carriage; he bowed in the same way to any one bearing the tables of population.\n\n4. When he was at an entertainment where there was an abundance of provisions set before him, he would change countenance and rise up.\n\n5. On a sudden clap of thunder, or a violent wind, he would change countenance.",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book X, Chapter XVI (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.10.19",
+      "number": 19,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "升車、必正立、執綏。車中不內顧、不疾言、不親指。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 10, passage 19",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.10.19.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. When he was about to mount his carriage, he would stand straight, holding the cord.\n\n2. When he was in the carriage, he did not turn his head quite round, he did not talk hastily, he did not point with his hands.",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book X, Chapter XVII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.10.20",
+      "number": 20,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "色斯擧矣、翔而後集。曰。山梁雌雉、時哉時哉。子路共之、三嗅而作。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 10, passage 20",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.10.20.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. Seeing the countenance, it instantly rises. It flies round, and by and by settles.\n\n2. The Master said, 'There is the hen-pheasant on the hill bridge. At its season! At its season!' Tsze-lu made a motion to it. Thrice it smelt him and then rose.",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book X, Chapter XVIII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [
+        {
+          "id": "analects.10.20.muller.note.28",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "This passage is given a wide range of interpretations by commentators and translators. I take it as an episode in the midst of an excursion (perhaps for the explicit purpose of hunting, or not) by Zi Lu and Confucius where the opportunity shows itself for them to catch a hen pheasant.",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 10, passage 20, footnote note-10-28",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "themes": []
+    }
+  ]
+}

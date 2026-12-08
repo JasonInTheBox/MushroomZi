@@ -3,3 +3,6 @@ __pycache__/
 .venv/
 .worktrees/
 /web/public/search-index.json
+/artifacts/legge-stage/
+/artifacts/legge-stage-*/
+/content/raw/analects/james-legge.txt

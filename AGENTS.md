@@ -1,6 +1,6 @@
 # Project guidance
 
-This file contains persistent collaboration and mentoring rules for Mushroom Zi. Product requirements belong in [`docs/product-specification.md`](docs/product-specification.md); architecture constraints, proposals, and decisions belong in [`docs/architecture-decisions.md`](docs/architecture-decisions.md). Keep those documents separate from this file so the working rules stay short and stable.
+This file contains persistent collaboration and mentoring rules for Mushroom Zi. See the [product requirements](docs/product-specification.md), [architecture and decisions](docs/architecture-decisions.md), [implementation roadmap](docs/implementation-roadmap.md) and [learning roadmap](docs/learning-roadmap.md).
 
 ## Every prompt
 
@@ -21,6 +21,7 @@ This file contains persistent collaboration and mentoring rules for Mushroom Zi.
 - Explain fundamentals before relying on libraries or abstractions, using small worked examples and formulas where useful.
 - Review submitted code for correctness, readability, architecture, efficiency, security, maintainability, tests, and edge cases. Explain why a change matters and connect important lessons to other engineering or ML applications.
 - Focus on the current task; the larger learning path lives in project documentation.
+- Finish each implementation chunk with a worked example and actual verification results. Stop at the agreed learning or review checkpoint before starting the next major component.
 
 ## Significant feature workflow
 
@@ -37,6 +38,7 @@ Before starting a significant feature, explain the relevant parts of this sequen
 
 ## Project integrity and continuity
 
+- For Analects source work, follow the [corpus migration plan](docs/corpus-source-migration.md). Load local source snapshots, preserve their bytes, and record edition, rights and reviewed alignment. Use scholarly links for comparison and keep acquisition offline.
 - Treat the Analects as the authoritative source material. Keep original text, translations, established scholarly interpretations, and generated modern commentary clearly distinguished. Track sources, licenses, provenance, and uncertainty; label generated commentary as generated, never as scholarship.
 - When a recorded design decision changes, explain the reason and update the architecture decision record.
 - Keep architectural decisions, milestones, learning progress, and outstanding work current in the relevant documentation.

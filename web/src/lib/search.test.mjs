@@ -46,10 +46,17 @@ test("centers long result excerpts on matching query text", () => {
     assert.match(excerpt, /…$/);
 });
 
-test("exports source title and URL with browser records", () => {
-    const translation = records.find((record) => record.field === "translation.en");
-    assert.equal(translation.source_title, "The Analects");
-    assert.equal(translation.source_url, "https://www.acmuller.net/con-dao/analects.html");
+test("exports Legge and the retained Muller translation with distinct attribution", () => {
+    const translations = records.filter((record) => record.field === "translation.en");
+    assert.equal(translations.filter((record) => record.author === "James Legge").length, 488);
+    assert.deepEqual(
+        translations.filter((record) => record.author === "A. Charles Muller").map((record) => record.passage_id),
+        ["analects.14.37"],
+    );
+    const translation = translations.find((record) => record.passage_id === "analects.14.28");
+    assert.equal(translation.source_title, "The Chinese Classics — Volume 1: Confucian Analects");
+    assert.equal(translation.source_url, "https://www.gutenberg.org/ebooks/4094.txt.utf-8");
+    assert.match(translation.citation, /Book XIV, Chapter XXX\b/);
 });
 
 test("indexes Chinese unigrams and bigrams, including one-character queries", () => {
@@ -145,8 +152,12 @@ test("matches the reviewed Python evaluation ranks and metrics", () => {
     const summary = evaluateSearch(buildSearchIndex(records), cases);
     assert.deepEqual(
         summary.per_query.map((item) => item.first_relevant_rank),
-        [12, 1, 5, 1, 1, 1, 1, 1, 1, 1],
+        cases.map(() => 1),
     );
-    assert.equal(summary.hit_at_5, 0.9);
-    assert.ok(Math.abs(summary.mrr - 0.8283333333333334) < 1e-12);
+    const pythonSummary = JSON.parse(execFileSync(
+        pythonPath,
+        [path.join(repoRoot, "scripts/search_analects.py"), "--evaluate"],
+        { cwd: repoRoot, encoding: "utf8" },
+    ));
+    assert.deepEqual(summary, pythonSummary);
 });

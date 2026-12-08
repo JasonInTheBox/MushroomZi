@@ -1,0 +1,36 @@
+# HTTP API, Pydantic and TypeScript contracts
+
+**Status:** Proposed. Existing static passage URLs and browser keyword search continue to work independently. Publish a versioned FastAPI OpenAPI snapshot and generate TypeScript request/response models in CI. Use Pydantic v2 typed request/response models with field bounds, unknown input-field rejection and discriminated output unions. SQL and semantic eligibility checks remain at the relevant trust boundary.
+
+| Operation | Input and response | Authorization and behavior |
+|---|---|---|
+| `GET /healthz`, `GET /readyz` | Minimal status and optional capability enum | Internal/private. Liveness checks process only, readiness checks dependencies per feature. |
+| `GET /v1/passages/{id}` | `PassageResponse` | Read published source data through the allowed deployment boundary. Missing/retired ID returns 404 or a stable tombstone if routing requires it. |
+| `POST /v1/search` | `SearchRequest → SearchResponse` | Runtime search is private initially. The browser continues local lexical search. Use POST to keep query text out of URL logs. |
+| `POST /v1/answers` | `QuestionRequest → ChatResponse` or SSE | Stateless, authorized beta. Select SSE with `Accept: text/event-stream`. |
+| `POST /v1/conversations` | `CreateConversationRequest → Conversation` | Owner assigned from JWT; app creates UUID. |
+| `GET /v1/conversations[/{id}]` | Cursor list or detail with paginated messages | Owner only; stable time/ID cursor, bounded page size. |
+| `POST /v1/conversations/{id}/turns` | `ChatRequest → ChatResponse` or SSE | Owner only; unique turn ID, serialized order. Retry returns persisted result for identical payload or 409 on mismatch/in-progress. |
+| `GET /v1/conversations/{id}/turns/{turnId}`, `DELETE /v1/conversations/{id}` | Read status/result or accept deletion | Owner only. Disable reads on deletion and retry graph purge durably. |
+| Account CRUD | Supabase Auth plus typed RLS-protected profiles, bookmarks, progress and notes | Browser uses caller token. Server routes introduced only where an application-specific workflow needs them. |
+
+## Field contracts
+
+- **Corpus and ingestion:** Pydantic `Work`, `Book`, `Chapter`, `Passage`, `Original`, `Variant`, `Translation`, `Commentary`, `Source`, `Rights` and `SourceRef` mirror the [editorial schema](data-model.md). `IngestionManifest {schemaVersion,corpusRevision,inputChecksum,pipelineVersion}` and `IngestionReport {releaseId,added,updated,retired,reusedEmbeddings,errors[]}` are internal CLI artifacts.
+- **Passages:** `PassageResponse {id,chapterId,number,original,translations[],commentary[],themes[],corpusRevision}` shares a read projection with the runtime retrieval corpus. Public output applies rights classification, retains editorial labels and emits only approved generated project commentary where intended.
+- **Search:** `SearchRequest {query,language?,mode?,filters?,limit?}`. Initial bounds 1–500 trimmed Unicode characters and 1–20 results. Language/mode/kind are enums; filters accept bounded lists of books, languages, themes and evidence kinds. `RetrievedDocument {documentId,passageId,kind,language,text,score,revision,hash,sourceId,locator}` is internal. `SearchResponse {results[],corpusRevision,modeUsed,degraded}`, results `{passageId,rank,evidence[]}` with snippet and citation. A citation includes `documentId,passageId,contentHash,corpusRevision,kind,language,sourceId,sourceTitle,locator,attribution?,sourceUrl?,passagePath,quote?`. Citation paths and provenance are produced by the server.
+- **Questions and state:** `QuestionRequest {question,locale,activePassageId?}` with bounded nonempty text and supported locale. `ChatRequest` adds a client UUID `turnId`. `Conversation {id,updatedAt}`, `Message {id,turnId,role,status,text?,citations[]}`. Internal `ConversationState` holds conversation ID, last committed sequence, summary version, active passage, rewrite, evidence IDs, node/budget status. Supabase stores the transcript; the state can be rebuilt or discarded without duplicating messages.
+- **Answers:** `ChatResponse {turnId?,status,sections[],citations[],corpusRevision}` with `status=answered|insufficient_evidence`. Sections identify quote, interpretation, modern application or follow-up, with citation references. Only send `answered` when evidence passes server rules. For missing evidence return empty citations and an explicit message. Mark interpretations as generated and render strings as text.
+- **Tools and evaluation:** Internal `PassageLookupInput {passageId,locale}`, `EvidenceSearchInput` uses the bounded search fields, `CommentaryLookupInput {passageId,language?,sourceId?,limit?}`; outputs are rights-projected passage/evidence objects. `EvaluationRecord {caseId,split,language,queryOrMessages,goldEvidence[],relevanceGrades,expectedBehavior,corpusRevision,configId}` carries human-reviewed labels. Store metric/run output separately.
+
+```json
+{"query":"What does learning through practice mean?","mode":"hybrid","filters":{"kinds":["original","translation"]},"limit":5}
+```
+
+Validate bearer claims before user operations. Return errors as `{code,message,requestId,details?}` with 401 invalid session, 403 scope/policy restriction, 404 unavailable or foreign resources, 409 turn conflict, 422 invalid input, 429 resource cap and 503 unavailable dependency. Redact internals and credentials. Explicit user-visible degradation metadata identifies fallback search modes.
+
+## Streaming and client generation
+
+Use authenticated `fetch` with JSON POST and SSE responses. Keep provisional events to `progress {stage}` or heartbeats, optionally negotiated with future preview semantics. A single `final {response:ChatResponse}` event follows validation and, for chat, transcript commit. An `error {code,requestId,retryable}` terminal event covers failures after headers. Disconnect cancels work where supported; if a final commit won the race, recover the response by turn ID. Discard progress on reload/retry. No citation or answer is final until the terminal typed response.
+
+Expose the streaming union as a versioned JSON Schema alongside OpenAPI because OpenAPI client generation alone may produce only a stream transport type. Generate TS `PassageResponse`, `SearchRequest/Response`, `Citation`, `ChatRequest/Response`, `Conversation` and `Message` from HTTP schemas and generate or validate the SSE event union from the same server model source. Keep local browser-index types tied to the local export contract. Test examples, nullable/optional fields, error statuses and stream recovery against compiled client types. [FastAPI OpenAPI client generation](https://fastapi.tiangolo.com/advanced/generate-clients/)

@@ -105,7 +105,7 @@ export default async function PassagePage({
                     <h2 className="mb-3 text-lg font-medium">
                     {labels.translation}
                     </h2>
-                    <p lang="en" className="text-lg leading-relaxed">
+                    <p lang="en" className="whitespace-pre-line text-lg leading-relaxed">
                     {englishTranslation.text}
                     </p>
                     <p lang="en" className="mt-3 text-sm">

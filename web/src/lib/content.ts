@@ -72,6 +72,7 @@ export function getAllPassages(): ReaderPassage[] {
         "..",
         "content",
         "books",
+        "analects",
     );
 
     const filenames = readdirSync(booksDirectory)

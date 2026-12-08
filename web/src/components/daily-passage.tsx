@@ -87,7 +87,7 @@ export default function DailyPassage({
 
                     <section className="mb-6">
                         <h3 className="mb-2 font-medium">English translation <span lang="zh-Hant">· 英文翻譯</span></h3>
-                        <p lang="en" className="leading-relaxed">{passage.translation.text}</p>
+                        <p lang="en" className="whitespace-pre-line leading-relaxed">{passage.translation.text}</p>
                         <p className="mt-2 text-sm">
                             {passage.translation.translator} ·{" "}
                             {passage.translation.source.url ? (

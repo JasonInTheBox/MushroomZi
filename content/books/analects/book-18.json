@@ -1,0 +1,398 @@
+{
+  "schemaVersion": 1,
+  "book": {
+    "id": "analects.book.18",
+    "number": 18,
+    "title": {
+      "chinese": "微子",
+      "pinyin": "Weizi"
+    }
+  },
+  "passages": [
+    {
+      "id": "analects.18.01",
+      "number": 1,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "微子去之。箕子爲之奴。比干諫而死。孔子曰。殷有三仁焉 。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 18, passage 1",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.18.01.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. The Viscount of Wei withdrew from the court. The Viscount of Chi became a slave to Chau. Pi-kan remonstrated with him and died.\n\n2. Confucius said, 'The Yin dynasty possessed these three men of virtue.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XVIII, Chapter I (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.18.02",
+      "number": 2,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "柳下惠爲士師、三黜。人曰。子未可以去乎。曰。直道而事人、焉往而不三黜 枉道而事人、何必去父母之邦 。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 18, passage 2",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.18.02.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "Hui of Liu-hsia being chief criminal judge, was thrice dismissed from his office. Some one said to him, 'Is it not yet time for you, sir, to leave this?' He replied, 'Serving men in an upright way, where shall I go to, and not experience such a thrice-repeated dismissal? If I choose to serve men in a crooked way, what necessity is there for me to leave the country of my parents?'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XVIII, Chapter II (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.18.03",
+      "number": 3,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "齊景公待孔子、曰。若季氏則吾不能、以季、孟之間待之。曰。吾老矣。不能用也。孔子行。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 18, passage 3",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.18.03.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The duke Ching of Ch'i, with reference to the manner in which he should treat Confucius, said, 'I cannot treat him as I would the chief of the Chi family. I will treat him in a manner between that accorded to the chief of the Chi, and that given to the chief of the Mang family.' He also said, 'I am old; I cannot use his doctrines.' Confucius took his departure.",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XVIII, Chapter III (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.18.04",
+      "number": 4,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "齊人歸女樂、季桓子受之、三日不朝、孔子行。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 18, passage 4",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.18.04.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The people of Ch'i sent to Lu a present of female musicians, which Chi Hwan received, and for three days no court was held. Confucius took his departure.",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XVIII, Chapter IV (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.18.05",
+      "number": 5,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "楚狂接輿、歌而過孔子、曰。鳳兮 何德之衰 往者不可諫、來者猶可追。已而 已而 今之從政者殆而 孔子下、欲與之言。趨而辟之、不得與之言。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 18, passage 5",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.18.05.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. The madman of Ch'u, Chieh-yu, passed by Confucius, singing and saying, 'O FANG! O FANG! How is your virtue degenerated! As to the past, reproof is useless; but the future may still be provided against. Give up your vain pursuit. Give up your vain pursuit. Peril awaits those who now engage in affairs of government.'\n\n2. Confucius alighted and wished to converse with him, but Chieh-yu hastened away, so that he could not talk with him.",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XVIII, Chapter V (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.18.06",
+      "number": 6,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "長沮桀溺耦而耕。孔子過之、使子路問津焉。長沮曰。夫執輿者爲誰 子路曰。爲孔丘。曰。是魯孔丘與 曰。是也。曰。是知津矣。問於桀溺、桀溺曰。子爲誰 曰。爲仲由。曰。是魯孔丘之徒與 對曰。然。曰。滔滔者、天下皆是也、而誰以易之 且而與其從辟人之士也、豈若從辟世之士哉。耰而不輟。子路行以吿、夫子憮然曰。鳥獸不可與同群 吾非斯人之徒與而誰與 天下有道、丘不與易也。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 18, passage 6",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.18.06.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. Ch'ang-tsu and Chieh-ni were at work in the field together, when Confucius passed by them, and sent Tsze-lu to inquire for the ford.\n\n2. Ch'ang-tsu said, 'Who is he that holds the reins in the carriage there?' Tsze-lu told him, 'It is K'ung Ch'iu.' 'Is it not K'ung Ch'iu of Lu?' asked he. 'Yes,' was the reply, to which the other rejoined, 'He knows the ford.'\n\n3. Tsze-lu then inquired of Chieh-ni, who said to him, 'Who are you, sir?' He answered, 'I am Chung Yu.' 'Are you not the disciple of K'ung Ch'iu of Lu?' asked the other. 'I am,' replied he, and then Chieh-ni said to him, 'Disorder, like a swelling flood, spreads over the whole empire, and who is he that will change its state for you? Than follow one who merely withdraws from this one and that one, had you not better follow those who have withdrawn from the world altogether?' With this he fell to covering up the seed, and proceeded with his work, without stopping.\n\n4. Tsze-lu went and reported their remarks, when the Master observed with a sigh, 'It is impossible to associate with birds and beasts, as if they were the same with us. If I associate not with these people,-- with mankind,-- with whom shall I associate? If right principles prevailed through the empire, there would be no use for me to change its state.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XVIII, Chapter VI (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.18.07",
+      "number": 7,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子路從而後、遇丈人、以杖荷蓧子路問曰。子見夫子乎。丈人曰。四體不勤、五穀不分、孰爲夫子 植其杖而芸。子路拱而立。止子路宿、殺雞爲黍而食之、見其二子焉。明日、子路行以吿。子曰。隱者也。使子路反見之。至、則行矣。子路曰。不士無義。長幼之節、不可廢也。君臣之義、如之何其廢之 欲潔其身、而亂大倫。君子之仕也、行其義也。道之不行、已知之矣。。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 18, passage 7",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.18.07.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. Tsze-lu, following the Master, happened to fall behind, when he met an old man, carrying across his shoulder on a staff a basket for weeds. Tsze-lu said to him, 'Have you seen my master, sir!' The old man replied, 'Your four limbs are unaccustomed to toil; you cannot distinguish the five kinds of grain:-- who is your master?' With this, he planted his staff in the ground, and proceeded to weed.\n\n2. Tsze-lu joined his hands across his breast, and stood before him.\n\n3. The old man kept Tsze-lu to pass the night in his house, killed a fowl, prepared millet, and feasted him. He also introduced to him his two sons.\n\n4. Next day, Tsze-lu went on his way, and reported his adventure. The Master said, 'He is a recluse,' and sent Tsze-lu back to see him again, but when he got to the place, the old man was gone.\n\n5. Tsze-lu then said to the family, 'Not to take office is not righteous. If the relations between old and young may not be neglected, how is it that he sets aside the duties that should be observed between sovereign and minister? Wishing to maintain his personal purity, he allows that great relation to come to confusion. A superior man takes office, and performs the righteous duties belonging to it. As to the failure of right principles to make progress, he is aware of that.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XVIII, Chapter VII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.18.08",
+      "number": 8,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "逸民：伯夷、叔齊、虞仲、夷逸、朱張、柳下惠、少連。子曰。不降其志、不辱其身、伯夷叔齊與 謂柳下惠、少連。降志辱身矣。言中倫、行中慮、其斯而已矣。謂虞仲、夷逸。隱居放言、身中淸、廢中權。我則異於是、無可無不可。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 18, passage 8",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.18.08.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. The men who have retired to privacy from the world have been Po-i, Shu-ch'i, Yu-chung, I-yi, Chu-chang, Hui of Liu-hsia, and Shao-lien.\n\n2. The Master said, 'Refusing to surrender their wills, or to submit to any taint in their persons;-- such, I think, were Po-i and Shu-ch'i.\n\n3. 'It may be said of Hui of Liu-hsia, and of Shao-lien, that they surrendered their wills, and submitted to taint in their persons, but their words corresponded with reason, and their actions were such as men are anxious to see. This is all that is to be remarked in them.\n\n4. 'It may be said of Yu-chung and I-yi, that, while they hid themselves in their seclusion, they gave a license to their words; but, in their persons, they succeeded in preserving their purity, and, in their retirement, they acted according to the exigency of the times.\n\n5. 'I am different from all these. I have no course for which I am predetermined, and no course against which I am predetermined.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XVIII, Chapter VIII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.18.09",
+      "number": 9,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "大師摯適齊。亞飯干適楚。三飯繚適蔡。四飯缺適秦。鼓方叔、入於河。播鼗武、入於漢。少師陽、擊磬襄、入於海。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 18, passage 9",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.18.09.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. The grand music master, Chih, went to Ch'i.\n\n2. Kan, the master of the band at the second meal, went to Ch'u. Liao, the band master at the third meal, went to Ts'ai. Chueh, the band master at the fourth meal, went to Ch'in.\n\n3. Fang-shu, the drum master, withdrew to the north of the river.\n\n4. Wu, the master of the hand drum, withdrew to the Han.\n\n5. Yang, the assistant music master, and Hsiang, master of the musical stone, withdrew to an island in the sea.",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XVIII, Chapter IX (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.18.10",
+      "number": 10,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "周公謂魯公、曰。君子不施其親、不使大臣怨乎不以。故舊無大故、則不棄也。無求備於一人。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 18, passage 10",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.18.10.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The duke of Chau addressed his son, the duke of Lu, saying, 'The virtuous prince does not neglect his relations. He does not cause the great ministers to repine at his not employing them. Without some great cause, he does not dismiss from their offices the members of old families. He does not seek in one man talents for every employment.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XVIII, Chapter X (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.18.11",
+      "number": 11,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "周有八士。伯達、伯适、仲突、仲忽、叔夜、叔夏、季隨、季騧。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 18, passage 11",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.18.11.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "To Chau belonged the eight officers, Po-ta, Po-kwo, Chung-tu, Chung-hwu, Shu-ya, Shu-hsia, Chi-sui, and Chi-kwa.",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XVIII, Chapter XI (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    }
+  ]
+}

@@ -1,0 +1,1614 @@
+{
+  "schemaVersion": 1,
+  "book": {
+    "id": "analects.book.14",
+    "number": 14,
+    "title": {
+      "chinese": "憲問",
+      "pinyin": "Xian wen"
+    }
+  },
+  "passages": [
+    {
+      "id": "analects.14.01",
+      "number": 1,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "憲問恥。子曰。邦有道穀、邦無道穀。恥也。克、伐、怨、欲、不行焉、可以爲仁矣。子曰。可以爲難矣、仁則吾不知也。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 1",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.01.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "Hsien asked what was shameful. The Master said, 'When good government prevails in a state, to be thinking only of salary; and, when bad government prevails, to be thinking, in the same way, only of salary;-- this is shameful.'\n\n1. 'When the love of superiority, boasting, resentments, and covetousness are repressed, this may be deemed perfect virtue.'\n\n2. The Master said, 'This may be regarded as the achievement of what is difficult. But I do not know that it is to be deemed perfect virtue.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter I (occurrence 1) / Book XIV, Chapter II (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.02",
+      "number": 2,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。士而懷居、不足以爲士矣。。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 2",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.02.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'The scholar who cherishes the love of comfort is not fit to be deemed a scholar.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter III (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.03",
+      "number": 3,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。邦有道、危言、危行。邦無道、危行、言孫。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 3",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.03.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'When good government prevails in a state, language may be lofty and bold, and actions the same. When bad government prevails, the actions may be lofty and bold, but the language may be with some reserve.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter IV (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.04",
+      "number": 4,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。有德者必有言。有言者不必有德。仁者必有勇。勇者不必有仁。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 4",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.04.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'The virtuous will be sure to speak correctly, but those whose speech is good may not always be virtuous. Men of principle are sure to be bold, but those who are bold may not always be men of principle.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter V (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.05",
+      "number": 5,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "南宮适問於孔子曰。羿善射奡盪舟倶不得其死．然．禹稷躬稼而有天下夫子不答。南宮适出、子曰。君子哉若人 尚德哉若人 。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 5",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.05.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "Nan-kung Kwo, submitting an inquiry to Confucius, said, 'I was skillful at archery, and Ao could move a boat along upon the land, but neither of them died a natural death. Yu and Chi personally wrought at the toils of husbandry, and they became possessors of the kingdom.' The Master made no reply; but when Nan-kung Kwo went out, he said, 'A superior man indeed is this! An esteemer of virtue indeed is this!'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter VI (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [
+        {
+          "id": "analects.14.05.muller.note.36",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "Yi and Ao are ancient legendary figures famous for their superhuman feats.",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 14, passage 5, footnote note-14-36",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "themes": []
+    },
+    {
+      "id": "analects.14.07",
+      "number": 7,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰、君子而不仁者有矣夫、未有小人而仁者也。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 7",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.07.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'Superior men, and yet not always virtuous, there have been, alas! But there never has been a mean man, and, at the same time, virtuous.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter VII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.08",
+      "number": 8,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰、愛之能勿勞乎、忠焉能勿誨乎。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 8",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.08.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'Can there be love which does not lead to strictness with its object? Can there be loyalty which does not lead to the instruction of its object?'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter VIII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.11",
+      "number": 11,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰、貧而無怨難、富而無驕易。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 11",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.11.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'To be poor without murmuring is difficult. To be rich without being proud is easy.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XI (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.12",
+      "number": 12,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子路問成人、子曰、若臧武仲之知、公綽之不欲、卞莊子之勇、冉求之藝、文之以禮樂、亦可以爲成人矣、曰、今之成人者、何必然、見利思義、見危授命、久要不忘平生之言、亦可以爲成人矣。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 12",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.12.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. Tsze-lu asked what constituted a COMPLETE man. The Master said, 'Suppose a man with the knowledge of Tsang Wu-chung, the freedom from covetousness of Kung-ch'o, the bravery of Chwang of Pien, and the varied talents of Zan Ch'iu; add to these the accomplishments of the rules of propriety and music:-- such a one might be reckoned a COMPLETE man.'\n\n2. He then added, 'But what is the necessity for a complete man of the present day to have all these things? The man, who in the view of gain, thinks of righteousness; who in the view of danger is prepared to give up his life; and who does not forget an old agreement however far back it extends:-- such a man may be reckoned a COMPLETE man.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XIII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [
+        {
+          "id": "analects.14.12.muller.note.37",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "Translators and interpreters of the Analects are divided into the group that takes 久要 as “an old promise” and those who take it as “enduring difficulty” with a slightly greater number preferring the former interpretation. However, we feel that this interpretation accords more closely with the thought of Confucius. See, for example, Analects 4:2: 不仁者、不可以久處約. Furthermore, the logograph 久 is not commonly used to represent something “old” or “former” (古, 故, 昔). Rather, it means to maintain an activity over a long period of time. Confusion on the part of modern interpreters may be influenced by the homophony of 久 and 舊.",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 14, passage 12, footnote note-14-37",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "themes": []
+    },
+    {
+      "id": "analects.14.13",
+      "number": 13,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子問公叔文子於公明賈、曰。信乎。夫子不言不笑不取乎。公明賈對曰。以吿者過也 夫子時然後言、人不厭其言。樂然後笑、人不厭其笑。義然後取、人不厭其取。子曰。其然 豈其然乎。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 13",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.13.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. The Master asked Kung-ming Chia about Kung-shu Wan, saying, 'Is it true that your master speaks not, laughs not, and takes not?'\n\n2. Kung-ming Chia replied, 'This has arisen from the reporters going beyond the truth.-- My master speaks when it is the time to speak, and so men do not get tired of his speaking. He laughs when there is occasion to be joyful, and so men do not get tired of his laughing. He takes when it is consistent with righteousness to do so, and so men do not get tired of his taking.' The Master said, 'So! But is it so with him?'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XIV (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.15",
+      "number": 15,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。晉文公譎而不正。齊桓公正而不譎。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 15",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.15.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'The duke Wan of Tsin was crafty and not upright. The duke Hwan of Ch'i was upright and not crafty.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XVI (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [
+        {
+          "id": "analects.14.15.muller.note.38",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "晉文公: Jìn Wen Gong. (Reign 637-628 BCE) Duke Wen of Jin 晉. The second of the Five Hegemons 五覇 of the Spring and Autumn period 春秋時代. The second son of Duke Xian 獻公, he went into exile for 19 years to avoid the plots of his mother-in-law Concubine Li 驪姫. As duke, with the assistance of able ministers as Zhao Cui 趙衰 and Gu Yan 狐偃, he established the supremacy of Jin as the leader of the states in central China to oppose Chu 楚. Also called 晉文 and often paired with Duke Huan 桓公 of Qi 齊 as 齊桓晉文.",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 14, passage 15, footnote note-14-38",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        },
+        {
+          "id": "analects.14.15.muller.note.39",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "齊桓公: Qi Huan Gong. Duke Huan of Qi 齊, who died in 643 BCE. He was one of the “five hegemons” 五霸 who held power in the 7th century. Younger brother of Xiang Gong 襄公, first name Xiao Bai 小白, also known as Huan 桓. Since his older brother Xiang Gong was in the business of assassinating those around him, the younger brothers escaped to neighboring states, with Huan taking refuge in Ju 莒. When Xiang Gong was assassinated by his people, he was invited to return, and take up the throne. At the recommendation of Bao Shuya 鞄叔牙 he took the clever Guan Zhong 管仲 as his prime minister. Respecting the royal house of Zhou 周室, he vanquished Yi Qiu 夷秋, and assembling all the nobles, unified the realm. 論語, 憲問",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 14, passage 15, footnote note-14-39",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "themes": []
+    },
+    {
+      "id": "analects.14.16",
+      "number": 16,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子路曰。桓公殺公子糾、召忽死之、管仲不死。曰。未仁乎。 子曰。桓公九合諸侯、不以兵車、管仲之力也。如其仁 如其仁 。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 16",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.16.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. Tsze-lu said, 'The Duke Hwan caused his brother Chiu to be killed, when Shao Hu died with his master, but Kwan Chung did not die. May not I say that he was wanting in virtue?'\n\n2. The Master said, 'The Duke Hwan assembled all the princes together, and that not with weapons of war and chariots:-- it was all through the influence of Kwan Chung. Whose beneficence was like his? Whose beneficence was like his?'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XVII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [
+        {
+          "id": "analects.14.16.muller.note.40",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "公子糾:Gong Zijiu. A man of Qi 齊 during the Spring and Autumn period. Young brother of Xiang Gong 襄公. When Xiang began executing those around him, the younger brothers escaped from the country, with Jiu 糾 going to Lu 魯 and Xiao Bai 小白 going to Ju 莒. When Xiang was assassinated by his people, Xiao Bai was asked to return to take the throne, and Lu raised a force and sent Jiu away, allowing Xiao Bai to arrive to Qi first and take the throne as Huan Gong 桓公. In the end, the people of Lu killed Zi Jiu in Shengdu 笙瀆. In Analects 14:16, Confucius seems to be saying that he was killed by his older brother Huang Gong. 左氏、荘、八",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 14, passage 16, footnote note-14-40",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        },
+        {
+          "id": "analects.14.16.muller.note.41",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "召忽: Zhao Hu. A grandmaster of Qi 齊 during the Spring and Autumn period 春秋時代, a colleague of Guan Zhong 管仲. He was originally loyal to the older brother of Duke Huan 桓公, so when his lord was assassinated by Huan, he took his own life as well. 論語, 憲問 (DDB)",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 14, passage 16, footnote note-14-41",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        },
+        {
+          "id": "analects.14.16.muller.note.42",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "See note on 3:22 for bio of Guan Zhong.",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 14, passage 16, footnote note-14-42",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "themes": []
+    },
+    {
+      "id": "analects.14.17",
+      "number": 17,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子貢曰。管仲非仁者與桓公殺公子糾、不能死、又相之。 子曰。管仲相桓公、霸諸侯、一匡天下。民到于今受其賜。微管仲、吾其被髮左衽矣。豈若匹夫匹婦之爲諒也、自經於溝瀆、而莫之知也 。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 17",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.17.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. Tsze-kung said, 'Kwan Chung, I apprehend, was wanting in virtue. When the Duke Hwan caused his brother Chiu to be killed, Kwan Chung was not able to die with him. Moreover, he became prime minister to Hwan.'\n\n2. The Master said, 'Kwan Chung acted as prime minister to the Duke Hwan, made him leader of all the princes, and united and rectified the whole kingdom. Down to the present day, the people enjoy the gifts which he conferred. But for Kwan Chung, we should now be wearing our hair unbound, and the lappets of our coats buttoning on the left side.\n\n3. 'Will you require from him the small fidelity of common men and common women, who would commit suicide in a stream or ditch, no one knowing anything about them?'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XVIII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [
+        {
+          "id": "analects.14.17.muller.note.43",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "左衽: Fastening one's garment on the left side; a style of the nomadic tribes on the fringes of China. The Chinese (as well as Koreans and Japanese) fastened their garments on the right side. 微管仲､吾其被髪左衽矣論語, 憲問 [左袵]",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 14, passage 17, footnote note-14-43",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "themes": []
+    },
+    {
+      "id": "analects.14.18",
+      "number": 18,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "公叔文子之臣大夫僎、與文子同升諸公。子聞之曰。可以爲文』 矣。。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 18",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.18.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. The great officer, Hsien, who had been family-minister to Kung-shu Wan, ascended to the prince's court in company with Wan.\n\n2. The Master, having heard of it, said, 'He deserved to be considered WAN (the accomplished).'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XIX (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.19",
+      "number": 19,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子言衞靈公之無道也、康子曰。夫如是、奚而不喪 孔子曰。仲叔圉治賓客、祝鮀治宗廟、王孫賈治軍旅。夫如是、奚其喪 。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 19",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.19.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. The Master was speaking about the unprincipled course of the duke Ling of Wei, when Ch'i K'ang said, 'Since he is of such a character, how is it he does not lose his State?'\n\n2. Confucius said, 'The Chung-shu Yu has the superintendence of his guests and of strangers; the litanist, T'o, has the management of his ancestral temple; and Wang-sun Chia has the direction of the army and forces:-- with such officers as these, how should he lose his State?'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XX (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.20",
+      "number": 20,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。其言之不怍、則爲之也難 。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 20",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.20.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'He who speaks without modesty will find it difficult to make his words good.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XXI (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.21",
+      "number": 21,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "陳成子弒簡公。孔子沐浴而朝、吿於哀公曰。陳恆弒其君、請討之。公曰。吿夫三子。 孔子曰。以吾從大夫之後、不敢不吿也 君曰。吿夫三子。』 者 之三子吿、不可。孔子曰。以吾從大夫子後、不敢不吿也 。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 21",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.21.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. Chan Ch'ang murdered the Duke Chien of Ch'i.\n\n2. Confucius bathed, went to court, and informed the duke Ai, saying, 'Chan Hang has slain his sovereign. I beg that you will undertake to punish him.'\n\n3. The duke said, 'Inform the chiefs of the three families of it.'\n\n4. Confucius retired, and said, 'Following in the rear of the great officers, I did not dare not to represent such a matter, and my prince says, \"Inform the chiefs of the three families of it.\"'\n\n5. He went to the chiefs, and informed them, but they would not act. Confucius then said, 'Following in the rear of the great officers, I did not dare not to represent such a matter.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XXII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.22",
+      "number": 22,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子路問事君。子曰。勿欺也、而犯之。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 22",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.22.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "Tsze-lu asked how a ruler should be served. The Master said, 'Do not impose on him, and, moreover, withstand him to his face.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XXIII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.23",
+      "number": 23,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。君子上達。小人下達。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 23",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.23.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'The progress of the superior man is upwards; the progress of the mean man is downwards.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XXIV (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.24",
+      "number": 24,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。古之學者爲己。今之學者爲人。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 24",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.24.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'In ancient times, men learned with a view to their own improvement. Now-a-days, men learn with a view to the approbation of others.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XXV (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.25",
+      "number": 25,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "蘧伯玉使人於孔子。孔子與之坐、而問焉。曰。夫子何爲 對曰。夫子欲寡其過而未能也。 使者出。子曰。使乎。使乎。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 25",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.25.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. Chu Po-yu sent a messenger with friendly inquiries to Confucius.\n\n2. Confucius sat with him, and questioned him. 'What,' said he, 'is your master engaged in?' The messenger replied, 'My master is anxious to make his faults few, but he has not yet succeeded.' He then went out, and the Master said, 'A messenger indeed! A messenger indeed!'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XXVI (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.26",
+      "number": 26,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。不在其位、不謀其政。曾子曰。君子思不出其位。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 26",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.26.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'He who is not in any particular office, has nothing to do with plans for the administration of its duties.'\n\nThe philosopher Tsang said, 'The superior man, in his thoughts, does not go out of his place.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XXVII (occurrence 1) / Book XIV, Chapter XXVIII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.27",
+      "number": 27,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。君子恥其言而過其行。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 27",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.27.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'The superior man is modest in his speech, but exceeds in his actions.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XXIX (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.28",
+      "number": 28,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。君子道者三、我無能焉。仁者不憂。知者不惑。勇者不懼。子貢曰。夫子自道也 。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 28",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.28.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. The Master said, 'The way of the superior man is threefold, but I am not equal to it. Virtuous, he is free from anxieties; wise, he is free from perplexities; bold, he is free from fear.\n\n2. Tsze-kung said, 'Master, that is what you yourself say.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XXX (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.29",
+      "number": 29,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子貢方人。子曰。賜也、賢乎哉。夫我則不暇 。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 29",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.29.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "Tsze-kung was in the habit of comparing men together. The Master said, 'Tsze must have reached a high pitch of excellence! Now, I have not leisure for this.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XXXI (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.30",
+      "number": 30,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。不患人之不己知、患其不能也。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 30",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.30.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'I will not be concerned at men's not knowing me; I will be concerned at my own want of ability.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XXXII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.31",
+      "number": 31,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。不逆詐』 、不億不信』 。抑亦先覺者、是賢乎。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 31",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.31.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'He who does not anticipate attempts to deceive him, nor think beforehand of his not being believed, and yet apprehends these things readily (when they occur);-- is he not a man of superior worth?'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XXXIII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.32",
+      "number": 32,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "微生畝謂孔子曰。丘何爲是栖栖者與。無乃爲侫乎。孔子曰。非敢爲侫也、疾固也。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 32",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.32.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. Wei-shang Mau said to Confucius, 'Ch'iu, how is it that you keep roosting about? Is it not that you are an insinuating talker?'\n\n2. Confucius said, 'I do not dare to play the part of such a talker, but I hate obstinacy.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XXXIV (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.33",
+      "number": 33,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。驥不稱其力、稱其德也。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 33",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.33.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'A horse is called a ch'i, not because of its strength, but because of its other good qualities.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XXXV (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [
+        {
+          "id": "analects.14.33.muller.note.44",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "The dictionaries gloss 驥 as “a horse that can run a thousand li in a single day.” Arthur Waley departs from the other translators by taking it to be the name of a great horse of antiquity. This seems to be to make sense, but he does not provide textual support for this interpretation, and we have not been able to locate it ourselves. It is not clear why Confucius is quoted as having said this here, but perhaps he would like to imply that even an animal has this kind of inner fortitude and dedication, so how much more in the case of human beings?",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 14, passage 33, footnote note-14-44",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "themes": []
+    },
+    {
+      "id": "analects.14.34",
+      "number": 34,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "或曰。以德報怨、何如。子曰。何以報德 以直報怨、以德報德。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 34",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.34.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. Some one said, 'What do you say concerning the principle that injury should be recompensed with kindness?'\n\n2. The Master said, 'With what then will you recompense kindness?\n\n3. 'Recompense injury with justice, and recompense kindness with kindness.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XXXVI (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [
+        {
+          "id": "analects.14.34.muller.note.45",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "Also translated elsewhere, by context, as “rightness.”",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 14, passage 34, footnote note-14-45",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "themes": []
+    },
+    {
+      "id": "analects.14.35",
+      "number": 35,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。莫我知也夫 子貢曰。何爲其莫知子也。 子曰。不怨天、不尤人。下學而上達。知我者、其天乎。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 35",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.35.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. The Master said, 'Alas! there is no one that knows me.'\n\n2. Tsze-kung said, 'What do you mean by thus saying-- that no one knows you?' The Master replied, 'I do not murmur against Heaven. I do not grumble against men. My studies lie low, and my penetration rises high. But there is Heaven;-- that knows me!'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XXXVII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.36",
+      "number": 36,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "公伯寮愬子路於季孫、子服景伯以吿、曰。夫子固有惑志於公伯寮、吾力猶能肆諸市朝。子曰。道之將行也與 命也。道之將廢也與 命也。公伯寮其如命何 。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 36",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.36.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. The Kung-po Liao, having slandered Tsze-lu to Chi-sun, Tsze-fu Ching-po informed Confucius of it, saying, 'Our master is certainly being led astray by the Kung-po Liao, but I have still power enough left to cut Liao off, and expose his corpse in the market and in the court.'\n\n2. The Master said, 'If my principles are to advance, it is so ordered. If they are to fall to the ground, it is so ordered. What can the Kung-po Liao do where such ordering is concerned?'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XXXVIII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.37",
+      "number": 37,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。賢者辟世、其次辟地、其次辟色、其次辟言。子曰。作者七人矣。。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, passage 37",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.37.en.muller",
+          "language": "en",
+          "text": "The Master said: “A worthy becomes free of the world, then he becomes free of his land; then he becomes free from lust; then he becomes free from language.”",
+          "translator": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 14, passage 37",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.38",
+      "number": 38,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。賢者辟世、其次辟地、其次辟色、其次辟言。子曰。作者七人矣。。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, printed label 14-37 (mapped to passage 38)",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.38.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. The Master said, 'Some men of worth retire from the world.\n\n2. Some retire from particular states.\n\n3. Some retire because of disrespectful looks.\n\n4. Some retire because of contradictory language.'\n\nThe Master said, 'Those who have done this are seven men.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XXXIX (occurrence 1) / Book XIV, Chapter XL (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.39",
+      "number": 39,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子路宿於石門。晨門曰。奚自 子路曰。自孔氏。曰。是知其不可而爲之者與 。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, printed label 14-38 (mapped to passage 39)",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.39.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "Tsze-lu happening to pass the night in Shih-man, the gatekeeper said to him, 'Whom do you come from?' Tsze-lu said, 'From Mr. K'ung.' 'It is he,-- is it not?'-- said the other, 'who knows the impracticable nature of the times and yet will be doing in them.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XLI (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.40",
+      "number": 40,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子撃磬於衞。有荷蕢而過孔氏之門者、曰。有心哉、撃磬乎。旣而曰。鄙哉、硜硜乎。莫己知也、斯已而已矣。深則厲、淺則揭。』 子曰。果哉。末之難矣。。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, printed label 14-39 (mapped to passage 40)",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.40.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. The Master was playing, one day, on a musical stone in Wei, when a man, carrying a straw basket, passed the door of the house where Confucius was, and said, 'His heart is full who so beats the musical stone.'\n\n2. A little while after, he added, 'How contemptible is the one-ideaed obstinacy those sounds display! When one is taken no notice of, he has simply at once to give over his wish for public employment. \"Deep water must be crossed with the clothes on; shallow water may be crossed with the clothes held up.\"'\n\n3. The Master said, 'How determined is he in his purpose! But this is not difficult!'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XLII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.41",
+      "number": 41,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子張曰。書云：高宗諒陰三年不言』 何謂也 子曰。何必高宗 古之人皆然。君薨、百官總己以聽於僴宰、三年。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, printed label 14-40 (mapped to passage 41)",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.41.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. Tsze-chang said, 'What is meant when the Shu says that Kao-tsung, while observing the usual imperial mourning, was for three years without speaking?'\n\n2. The Master said, 'Why must Kao-tsung be referred to as an example of this? The ancients all did so. When the sovereign died, the officers all attended to their several duties, taking instructions from the prime minister for three years.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XLIII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.42",
+      "number": 42,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。上好禮、則民易使也。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, printed label 14-41 (mapped to passage 42)",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.42.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'When rulers love to observe the rules of propriety, the people respond readily to the calls on them for service.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XLIV (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.43",
+      "number": 43,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子路問君子。子曰。脩己以敬。曰。如斯而已乎。曰。脩己以安人。曰。如斯而已乎。曰。脩己以安百姓。脩己以安百姓、堯舜其猶病諸。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, printed label 14-42 (mapped to passage 43)",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.43.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "Tsze-lu asked what constituted the superior man. The Master said, 'The cultivation of himself in reverential carefulness.' 'And is this all?' said Tsze-lu. 'He cultivates himself so as to give rest to others,' was the reply. 'And is this all?' again asked Tsze-lu. The Master said, 'He cultivates himself so as to give rest to all the people. He cultivates himself so as to give rest to all the people:-- even Yao and Shun were still solicitous about this.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XLV (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.44",
+      "number": 44,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "原壤夷俟。子曰。幼而不孫弟、長而無述焉、老而不死、是爲賊。以杖叩其脛。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, printed label 14-43 (mapped to passage 44)",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.44.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "Yuan Zang was squatting on his heels, and so waited the approach of the Master, who said to him, 'In youth not humble as befits a junior; in manhood, doing nothing worthy of being handed down; and living on to old age:-- this is to be a pest.' With this he hit him on the shank with his staff.",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XLVI (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.14.45",
+      "number": 45,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "闕黨童子將命。或問之曰。益者與 子曰。吾見其居於位也、見其與先生竝行也。非求益者也、欲速成者也。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 14, printed label 14-44 (mapped to passage 45)",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.14.45.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. A youth of the village of Ch'ueh was employed by Confucius to carry the messages between him and his visitors. Some one asked about him, saying, 'I suppose he has made great progress.'\n\n2. The Master said, 'I observe that he is fond of occupying the seat of a full-grown man; I observe that he walks shoulder to shoulder with his elders. He is not one who is seeking to make progress in learning. He wishes quickly to become a man.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XLVI (occurrence 2)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    }
+  ]
+}

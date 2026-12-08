@@ -8,11 +8,9 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
-from validate_corpus import load_json
+from validate_corpus import BOOKS_DIR, load_json
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-BOOKS_DIR = PROJECT_ROOT / "content" / "books"
 EVALUATION_PATH = Path(__file__).resolve().parent / "fixtures" / "search-evaluation.json"
 
 

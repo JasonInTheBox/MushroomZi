@@ -1,0 +1,1079 @@
+{
+  "schemaVersion": 1,
+  "book": {
+    "id": "analects.book.13",
+    "number": 13,
+    "title": {
+      "chinese": "子路",
+      "pinyin": "Zi Lu"
+    }
+  },
+  "passages": [
+    {
+      "id": "analects.13.01",
+      "number": 1,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子路問政。子曰。先之、勞之。請益。曰。無倦。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 1",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.01.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. Tsze-lu asked about government. The Master said, 'Go before the people with your example, and be laborious in their affairs.'\n\n2. He requested further instruction, and was answered, 'Be not weary (in these things).'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter I (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.13.02",
+      "number": 2,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "仲弓爲季氏宰、問政。子曰。先有司、赦小過、擧賢才。曰。焉知賢才而擧之 曰。擧爾所不知、人其舍諸 。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 2",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.02.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. Chung-kung, being chief minister to the Head of the Chi family, asked about government. The Master said, 'Employ first the services of your various officers, pardon small faults, and raise to office men of virtue and talents.'\n\n2. Chung-kung said, 'How shall I know the men of virtue and talent, so that I may raise them to office?' He was answered, 'Raise to office those whom you know. As to those whom you do not know, will others neglect them?'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter II (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.13.03",
+      "number": 3,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子路曰。衞君待子而爲政、子將奚先 子曰。必也正名乎。子路曰。有是哉。子之迂也 奚其正 子曰。野哉、由也 君子於其所不知、蓋闕如也。名不正、則言不訓。言不訓、則事不成。事不成、則禮樂不興。禮樂不興、則刑罰不中。刑罰不中、則民無所措手足。故君子名之必可言也、言之必可行也。君子於其言、無所苟而已矣。。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 3",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.03.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. Tsze-lu said, 'The ruler of Wei has been waiting for you, in order with you to administer the government. What will you consider the first thing to be done?'\n\n2. The Master replied, 'What is necessary is to rectify names.'\n\n3. 'So, indeed!' said Tsze-lu. 'You are wide of the mark! Why must there be such rectification?'\n\n4. The Master said, 'How uncultivated you are, Yu! A superior man, in regard to what he does not know, shows a cautious reserve.\n\n5. 'If names be not correct, language is not in accordance with the truth of things. If language be not in accordance with the truth of things, affairs cannot be carried on to success.\n\n6. 'When affairs cannot be carried on to success, proprieties and music will not flourish. When proprieties and music do not flourish, punishments will not be properly awarded. When punishments are not properly awarded, the people do not know how to move hand or foot.\n\n7. 'Therefore a superior man considers it necessary that the names he uses may be spoken appropriately, and also that what he speaks may be carried out appropriately. What the superior man requires, is just that in his words there may be nothing incorrect.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter III (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.13.04",
+      "number": 4,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "樊遲請學稼、子曰。吾不如老農。請學爲圃、曰。吾不如老圃。樊遲出、子曰。小人哉、樊須也。上好禮、則民莫敢不敬。上好義、則民莫敢不服。上好信、則民莫敢不用情。夫如是、則四方之民、襁負其子而至矣。焉用稼 。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 4",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.04.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. Fan Ch'ih requested to be taught husbandry. The Master said, 'I am not so good for that as an old husbandman.' He requested also to be taught gardening, and was answered, 'I am not so good for that as an old gardener.'\n\n2. Fan Ch'ih having gone out, the Master said, 'A small man, indeed, is Fan Hsu!\n\n3. If a superior love propriety, the people will not dare not to be reverent. If he love righteousness, the people will not dare not to submit to his example. If he love good faith, the people will not dare not to be sincere. Now, when these things obtain, the people from all quarters will come to him, bearing their children on their backs;-- what need has he of a knowledge of husbandry?'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter IV (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.13.05",
+      "number": 5,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。誦詩三百。授之以政、不達。使於四方、不能專對。雖多、亦奚以爲 。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 5",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.05.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'Though a man may be able to recite the three hundred odes, yet if, when intrusted with a governmental charge, he knows not how to act, or if, when sent to any quarter on a mission, he cannot give his replies unassisted, notwithstanding the extent of his learning, of what practical use is it?'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter V (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [
+        {
+          "id": "analects.13.05.muller.note.34",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "Please see discussion of da in reference to 12:20.",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 13, passage 5, footnote note-13-34",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "themes": []
+    },
+    {
+      "id": "analects.13.06",
+      "number": 6,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。其身正、不令而行。其身不正、雖令不從。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 6",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.06.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'When a prince's personal conduct is correct, his government is effective without the issuing of orders. If his personal conduct is not correct, he may issue orders, but they will not be followed.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter VI (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.13.07",
+      "number": 7,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。魯、衞之政、兄弟也。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 7",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.07.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'The governments of Lu and Wei are brothers.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter VII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [
+        {
+          "id": "analects.13.07.muller.note.35",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "The rulers of Lu and Wei ( Zhougong Jidan 周公姫旦 and Kang Shu 康叔) were actually brothers, whose military tactics were similar. Confucius. Commentators suggest that Confucius was disillusioned to find that things in Wei were no better than in Lu.",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 13, passage 7, footnote note-13-35",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "themes": []
+    },
+    {
+      "id": "analects.13.08",
+      "number": 8,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子謂衞公子荊善居屋：始有、曰。苟合矣。』 少有、曰。苟完矣。』 富有、曰。苟美矣。』 。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 8",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.08.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said of Ching, a scion of the ducal family of Wei, that he knew the economy of a family well. When he began to have means, he said, 'Ha! here is a collection!' When they were a little increased, he said, 'Ha! this is complete!' When he had become rich, he said, 'Ha! this is admirable!'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter VIII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.13.09",
+      "number": 9,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子適衞、冉有僕。子曰。庶矣哉。冉有曰。旣庶矣、又何加焉 曰。富之。曰。旣富矣、又何加焉 曰。教之。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 9",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.09.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. When the Master went to Wei, Zan Yu acted as driver of his carriage.\n\n2. The Master observed, 'How numerous are the people!'\n\n3. Yu said, 'Since they are thus numerous, what more shall be done for them?' 'Enrich them,' was the reply.\n\n4. 'And when they have been enriched, what more shall be done?' The Master said, 'Teach them.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter IX (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.13.10",
+      "number": 10,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。苟有用我者、期月而已可也、三年有成。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 10",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.10.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'If there were (any of the princes) who would employ me, in the course of twelve months, I should have done something considerable. In three years, the government would be perfected.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter X (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.13.11",
+      "number": 11,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。善人爲邦百年、亦可以勝殘去殺矣。』 誠哉是言也 。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 11",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.11.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, '\"If good men were to govern a country in succession for a hundred years, they would be able to transform the violently bad, and dispense with capital punishments.\" True indeed is this saying!'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter XI (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.13.12",
+      "number": 12,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。如有王者、必世而後仁。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 12",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.12.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'If a truly royal ruler were to arise, it would still require a generation, and then virtue would prevail.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter XII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.13.13",
+      "number": 13,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。苟正其身矣、於從政乎何有 不能正其身、如正人何 。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 13",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.13.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'If a minister make his own conduct correct, what difficulty will he have in assisting in government? If he cannot rectify himself, what has he to do with rectifying others?'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter XIII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.13.14",
+      "number": 14,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "冉子退朝。子曰、何晏也。對曰。有政。子曰。其事也。 如有政、雖不吾以、吾其與聞之 。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 14",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.14.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The disciple Zan returning from the court, the Master said to him, 'How are you so late?' He replied, 'We had government business.' The Master said, 'It must have been family affairs. If there had been government business, though I am not now in office, I should have been consulted about it.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter XIV (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.13.15",
+      "number": 15,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "定公問：一言而可以興邦、有諸 孔子對曰。言不可以若是其幾也 人之言曰。爲君難、爲臣不易。』 如知爲君之難也、不幾乎一言而興邦乎。曰。一言而喪邦、有諸 孔子對曰。言不可以若是其幾也 人之言曰。予無樂乎爲君、唯其言而莫予違也。』 如其善而莫之違也、不亦善乎。如不善而莫之違也、不幾乎一言而喪邦乎。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 15",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.15.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. The Duke Ting asked whether there was a single sentence which could make a country prosperous. Confucius replied, 'Such an effect cannot be expected from one sentence.\n\n2. 'There is a saying, however, which people have-- \"To be a prince is difficult; to be a minister is not easy.\"\n\n3. 'If a ruler knows this,-- the difficulty of being a prince,-- may there not be expected from this one sentence the prosperity of his country?'\n\n4. The duke then said, 'Is there a single sentence which can ruin a country?' Confucius replied, 'Such an effect as that cannot be expected from one sentence. There is, however, the saying which people have-- \"I have no pleasure in being a prince, but only in that no one can offer any opposition to what I say!\"\n\n5. 'If a ruler's words be good, is it not also good that no one oppose them? But if they are not good, and no one opposes them, may there not be expected from this one sentence the ruin of his country?'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter XV (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.13.16",
+      "number": 16,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "葉公問政。子曰。近者說、遠者來。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 16",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.16.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. The Duke of Sheh asked about government.\n\n2. The Master said, 'Good government obtains, when those who are near are made happy, and those who are far off are attracted.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter XVI (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.13.17",
+      "number": 17,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子夏爲莒父宰、問政。子曰。無欲速。無見小利。欲速則不達。見小利則大事不成。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 17",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.17.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "Tsze-hsia, being governor of Chu-fu, asked about government. The Master said, 'Do not be desirous to have things done quickly; do not look at small advantages. Desire to have things done quickly prevents their being done thoroughly. Looking at small advantages prevents great affairs from being accomplished.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter XVII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.13.18",
+      "number": 18,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "葉公語孔子曰。吾黨有直躬者。其父攘羊而子證之。 孔子曰。吾黨之直者異於是。父爲子隱、子爲父隱、直在其中矣。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 18",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.18.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. The Duke of Sheh informed Confucius, saying, 'Among us here there are those who may be styled upright in their conduct. If their father have stolen a sheep, they will bear witness to the fact.'\n\n2. Confucius said, 'Among us, in our part of the country, those who are upright are different from this. The father conceals the misconduct of the son, and the son conceals the misconduct of the father. Uprightness is to be found in this.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter XVIII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.13.19",
+      "number": 19,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "樊遲問仁。子曰。居處恭、執事敬、與人忠。雖之夷狄、不可棄也。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 19",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.19.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "Fan Ch'ih asked about perfect virtue. The Master said, 'It is, in retirement, to be sedately grave; in the management of business, to be reverently attentive; in intercourse with others, to be strictly sincere. Though a man go among rude, uncultivated tribes, these qualities may not be neglected.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter XIX (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.13.20",
+      "number": 20,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子貢問曰。何如斯可謂之士矣。子曰。行己有恥。使於四方、不辱君命。可謂士矣。曰。敢問其次 曰。宗族稱孝焉、鄕黨稱弟焉。曰。敢問其次 曰。言必信、行必果。硜硜然、小人哉。抑亦可以爲次矣。曰。今之從政者何如 子曰。噫 斗筲之人、何足算也 。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 20",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.20.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. Tsze-kung asked, saying, 'What qualities must a man possess to entitle him to be called an officer? The Master said, 'He who in his conduct of himself maintains a sense of shame, and when sent to any quarter will not disgrace his prince's commission, deserves to be called an officer.'\n\n3. Tsze-kung pursued, 'I venture to ask who may be placed in the next lower rank?' And he was told, 'He whom the circle of his relatives pronounce to be filial, whom his fellow-villagers and neighbours pronounce to be fraternal.'\n\n3. Again the disciple asked, 'I venture to ask about the class still next in order.' The Master said, 'They are determined to be sincere in what they say, and to carry out what they do. They are obstinate little men. Yet perhaps they may make the next class.'\n\n4. Tsze-kung finally inquired, 'Of what sort are those of the present day, who engage in government?' The Master said 'Pooh! they are so many pecks and hampers, not worth being taken into account.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter XX (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.13.21",
+      "number": 21,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。不得中行而與之、必也狂狷乎。狂者進取、狷者有所不爲也。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 21",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.21.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'Since I cannot get men pursuing the due medium, to whom I might communicate my instructions, I must find the ardent and the cautiously-decided. The ardent will advance and lay hold of truth; the cautiously-decided will keep themselves from what is wrong.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter XXI (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [
+        {
+          "id": "analects.13.21.muller.comment.01",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "“Adamant” is a translation of guang 狂 which can also be translated into English as “crazy,” “wild,” “unbridled” etc., referring to the sort of personality we often associate with poets, painters and musicians. Important Confucian thinkers such as Mencius and Wang Yangming understood a measure of uncontrolledness to be a useful ingredient of the personality of the person who was striving for the Way.",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 13, passage 21, inline comment 1",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "themes": []
+    },
+    {
+      "id": "analects.13.22",
+      "number": 22,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。南人有言曰。人而無恆、不可以作巫醫。』 善夫不恆其德、或承之羞。』 子曰。不占而已矣。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 22",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.22.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. The Master said, 'The people of the south have a saying-- \"A man without constancy cannot be either a wizard or a doctor.\" Good!\n\n2. 'Inconstant in his virtue, he will be visited with disgrace.'\n\n3. The Master said, 'This arises simply from not attending to the prognostication.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter XXII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.13.23",
+      "number": 23,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。君子和而不同。小人同而不和。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 23",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.23.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'The superior man is affable, but not adulatory; the mean man is adulatory, but not affable.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter XXIII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.13.24",
+      "number": 24,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子貢問曰。鄕人皆好之、何如 子曰。未可也。鄕人皆惡之、何如 子曰。未可也。不如鄕人之善者好之、其不善者惡之。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 24",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.24.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "Tsze-kung asked, saying, 'What do you say of a man who is loved by all the people of his neighborhood?' The Master replied, 'We may not for that accord our approval of him.' 'And what do you say of him who is hated by all the people of his neighborhood?' The Master said, 'We may not for that conclude that he is bad. It is better than either of these cases that the good in the neighborhood love him, and the bad hate him.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter XXIV (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.13.25",
+      "number": 25,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。君子易事而難說也。說之不以道、不說也。及其使人也、器之。小人難事而易說也。說之雖不以道、說也。及其使人也、求備焉。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 25",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.25.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'The superior man is easy to serve and difficult to please. If you try to please him in any way which is not accordant with right, he will not be pleased. But in his employment of men, he uses them according to their capacity. The mean man is difficult to serve, and easy to please. If you try to please him, though it be in a way which is not accordant with right, he may be pleased. But in his employment of men, he wishes them to be equal to everything.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter XXV (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.13.26",
+      "number": 26,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。君子泰而不驕。小人驕而不泰。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 26",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.26.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'The superior man has a dignified ease without pride. The mean man has pride without a dignified ease.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter XXVI (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.13.27",
+      "number": 27,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。剛、毅、木、訥、近仁。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 27",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.27.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'The firm, the enduring, the simple, and the modest are near to virtue.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter XXVII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.13.28",
+      "number": 28,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子路問曰。何如斯可謂之士矣。子曰。切切、偲偲、怡怡如也、可謂士矣。朋友切切偲偲、兄弟怡怡。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, passage 28",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.28.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "Tsze-lu asked, saying, 'What qualities must a man possess to entitle him to be called a scholar?' The Master said, 'He must be thus,-- earnest, urgent, and bland:-- among his friends, earnest and urgent; among his brethren, bland.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter XXVIII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.13.29",
+      "number": 29,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。善人教民七年、亦可以卽戎矣。子曰。以不教民戰、是謂棄之。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 13, printed label 13-29-30 (mapped to passage 29)",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.13.29.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'Let a good man teach the people seven years, and they may then likewise be employed in war.'\n\nThe Master said, 'To lead an uninstructed people to war, is to throw them away.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIII, Chapter XXIX (occurrence 1) / Book XIII, Chapter XXX (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    }
+  ]
+}
