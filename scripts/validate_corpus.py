@@ -4,11 +4,14 @@ import sys
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
+from pydantic import ValidationError
 from referencing import Registry, Resource
+
+from corpus_models import BookRecord
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-BOOKS_DIR = PROJECT_ROOT / "content" / "books"
+BOOKS_DIR = PROJECT_ROOT / "content" / "books" / "analects"
 BOOK_SCHEMA_PATH = PROJECT_ROOT / "content" / "schema" / "book.schema.json"
 PASSAGE_SCHEMA_PATH = BOOK_SCHEMA_PATH.with_name("passage.schema.json")
 
@@ -44,7 +47,7 @@ def build_book_validator():
         format_checker=Draft202012Validator.FORMAT_CHECKER,
     )
 
-def semantic_errors(book_data, path, seen_passage_ids):
+def semantic_errors(book_data, path, seen_ids):
     """Check relationships between IDs, numbers, and filenames."""
     errors = []
     book_number = book_data["book"]["number"]
@@ -101,14 +104,18 @@ def semantic_errors(book_data, path, seen_passage_ids):
                         f"{field} is still a placeholder"
                     )
 
-        previous_path = seen_passage_ids.get(passage_id)
-        if previous_path is not None:
-            errors.append(
-                f"{path.name}: duplicate passage ID {passage_id!r}; "
-                f"also found in {previous_path.name}"
-            )
-        else:
-            seen_passage_ids[passage_id] = path
+        record_ids = [("passage", passage_id)]
+        record_ids.extend(("translation", item["id"]) for item in passage["translations"])
+        record_ids.extend(("commentary", item["id"]) for item in passage["commentary"])
+        for kind, record_id in record_ids:
+            key = (kind, record_id)
+            if key in seen_ids:
+                errors.append(
+                    f"{path.name}: duplicate {kind} ID {record_id!r}; "
+                    f"also found in {seen_ids[key].name}"
+                )
+            else:
+                seen_ids[key] = path
 
         passage_id_match = PASSAGE_ID_PATTERN.fullmatch(passage_id)
         if passage_id_match is None:
@@ -136,6 +143,26 @@ def semantic_errors(book_data, path, seen_passage_ids):
 
     return errors
 
+def book_errors(book_data, path, validator, seen_ids):
+    """Apply the version 1 schema, typed checks, and corpus-wide ID checks."""
+    errors = []
+    for error in validator.iter_errors(book_data):
+        location = ".".join(str(part) for part in error.absolute_path)
+        errors.append(f"{path.name}: {location or '(document)'}: {error.message}")
+    if errors:
+        return errors
+
+    try:
+        BookRecord.model_validate(book_data)
+    except ValidationError as error:
+        for issue in error.errors(include_url=False):
+            location = ".".join(str(part) for part in issue["loc"])
+            errors.append(f"{path.name}: {location or '(document)'}: {issue['msg']}")
+        return errors
+
+    return semantic_errors(book_data, path, seen_ids)
+
+
 def main():
     book_files = sorted(BOOKS_DIR.glob("book-*.json"))
     if not book_files:
@@ -144,7 +171,7 @@ def main():
 
     validator = build_book_validator()
     all_errors = []
-    seen_passage_ids = {}
+    seen_ids = {}
     validated_files = 0
 
     for path in book_files:
@@ -160,21 +187,8 @@ def main():
             all_errors.append(f"{path.name}: could not read file: {error}")
             continue
 
-        schema_errors = list(validator.iter_errors(book_data))
-        if schema_errors:
-            for error in schema_errors:
-                location = ".".join(str(part) for part in error.absolute_path)
-                all_errors.append(
-                    f"{path.name}: {location or '(document)'}: "
-                    f"{error.message}"
-                )
-            # Skip semantic checks if required fields are missing or invalid.
-            continue
-
+        all_errors.extend(book_errors(book_data, path, validator, seen_ids))
         validated_files += 1
-        all_errors.extend(
-            semantic_errors(book_data, path, seen_passage_ids)
-        )
 
     if all_errors:
         print(f"Corpus validation failed with {len(all_errors)} issue(s):")

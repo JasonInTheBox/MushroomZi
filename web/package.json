@@ -3,12 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "python ../scripts/search_analects.py --export-records public/search-index.json",
     "dev": "next dev",
-    "prebuild": "python ../scripts/validate_corpus.py",
+    "prebuild": "python ../scripts/validate_corpus.py && python ../scripts/search_analects.py --export-records public/search-index.json --publishable-only",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test"
+    "test": "node --test",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "next": "16.4.6",
@@ -16,6 +18,7 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
+    "@playwright/test": "1.61.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^20",
     "@types/react": "^19",

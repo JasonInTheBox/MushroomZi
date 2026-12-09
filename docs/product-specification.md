@@ -1,15 +1,12 @@
 # Mushroom Zi — Product Specification
 
-**Status:** The static reader has bilingual passage routes, a book-grouped catalog, previous/next navigation, and a UTC-based daily passage with bilingual AI-generated explanation and modern application. The tracked Muller HTML has been imported into all 20 book files: 489 Classical Chinese passages, 488 English translation blocks, 34 attributed comments, and 59 linked footnotes. One source passage has no English translation and remains source-only; no replacement translation was generated.
+**Status:** The public static reader has bilingual routes, navigation, a UTC daily card and client-side search. It uses 488 James Legge translations and retains the attributed Muller translation for 14.37. The Chinese originals of all 489 passages are preserved. [Live reader](https://mushroom-zi.vercel.app) · [Corpus migration](corpus-source-migration.md)
 
 ## Product overview
 
 Mushroom Zi (蘑菇子) is a public, bilingual, interactive web application dedicated to the *Analects* (《论语》). Its name is a playful reference to 君子 (*junzi*), the exemplary person in Confucian thought, combined with a mushroom identity.
 
-The product has two goals:
-
-1. Help people understand the *Analects* and consider how its ideas apply to everyday life.
-2. Give the developer a structured, long-term path for learning full-stack engineering, NLP, machine learning, LLM engineering, retrieval, and eventually AI agents through building the project.
+The product helps people understand the *Analects* and consider how its ideas apply to everyday life.
 
 ## Audiences and principles
 
@@ -22,7 +19,7 @@ The product has two goals:
 
 - The corpus covers all 20 books of the *Analects* in per-book JSON files.
 - Preserve source order and printed source labels when the HTML numbering is inconsistent; the cited mapping report and overrides record canonical IDs.
-- Use [A. Charles Muller's Analects page](http://www.acmuller.net/con-dao/analects.html) as the initial working reference when researching passages. The user has instructed us to assume reuse is permitted when citation is provided; record that authorization basis and precise source attribution for each translation, without claiming an independently verified third-party license.
+- Use reviewed English from the local Legge transcription, with the edition and original locator cited. Use the Chinese Text Project as a scholarly comparison source. [Legge transcription](https://www.gutenberg.org/ebooks/4094) · [Chinese Text Project](https://ctext.org/analects/ens)
 - A passage may include:
   - Classical Chinese source text.
   - One or more English translations.
@@ -31,13 +28,14 @@ The product has two goals:
   - Multiple interpretations when reliable sources support them.
   - Translation references, source attribution, license information, and provenance.
 - Distinguish source text, translations, established scholarly interpretation, and original modern or AI-generated commentary.
-- Store Muller inline comments and linked footnotes as separate, cited scholarly interpretations with their own rights records; do not present them as generated Mushroom Zi commentary.
+- Keep earlier inline comments and linked footnotes independently attributed and subject to their own rights review. Label generated Mushroom Zi commentary explicitly.
 - Chinese and English are both supported. Simplified and traditional Chinese forms and pinyin may be added where useful.
 
 ## Ways to explore
 
 1. **Traditional navigation:** browse by book and passage.
 2. **Thematic exploration:** browse concepts such as learning, friendship, relationships, leadership, virtue, self-cultivation, and responsibility.
+3. **Bilingual text search:** find passages by original Chinese, simplified variants, tone-marked pinyin, available translations, and attributed scholarly notes. Results show excerpts containing the matching text, the author or translator, the source title/link when available, and passage citation; generated project commentary is excluded. Search is lexical, does not promise semantic matches, and requires tone marks in pinyin queries.
 
 ## Daily passage
 
@@ -56,13 +54,14 @@ Planned capabilities:
 
 Responses should cite specific passages, explain why they are relevant, separate quotations from interpretation and modern application, and acknowledge uncertainty or differing interpretations.
 
-## Initial release scope
+## Public literature release scope
 
-- A small verified passage collection.
-- Bilingual reading and traditional and thematic exploration.
+- A rights-reviewed projection of all 20 Analects books.
+- Bilingual reading and book/passage navigation. Thematic exploration and broader Simplified Chinese coverage are planned.
 - A deterministic daily passage.
-- No accounts or personalized curriculum are required for the initial release.
-- AI features are part of the product direction, but core reading and daily content must not depend on them.
+- Local browser search that returns up to five passages with source attribution and citations.
+- Initial reading and browser search work without an account. Accounts, bookmarks, notes and reading progress follow after the foundation.
+- Core reading and daily content remain available when AI is offline. The private beta adds semantic and hybrid search, cross-language retrieval, cited question answering and interpretation comparison in stages. Learning exercises, quizzes, external MCP clients and advanced research follow the [roadmap](implementation-roadmap.md).
 
 ## Design and experience
 

@@ -8,7 +8,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from validate_corpus import build_book_validator, semantic_errors
+from validate_corpus import BOOKS_DIR, book_errors, build_book_validator
 
 
 BOOK_ANCHOR = re.compile(r"^div-(\d+)$")
@@ -523,12 +523,7 @@ def write_books(books, output_dir):
     for book in books:
         number = book["book"]["number"]
         path = Path(f"book-{number:02}.json")
-        schema_errors = list(validator.iter_errors(book))
-        for error in schema_errors:
-            location = ".".join(str(part) for part in error.absolute_path)
-            errors.append(f"{path.name}: {location or '(document)'}: {error.message}")
-        if not schema_errors:
-            errors.extend(semantic_errors(book, path, seen_ids))
+        errors.extend(book_errors(book, path, validator, seen_ids))
         serialized[path.name] = json.dumps(book, ensure_ascii=False, indent=2) + "\n"
     if errors:
         raise ValueError("refusing to write invalid corpus:\n- " + "\n- ".join(errors))
@@ -775,7 +770,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Audit source passage labels and write a review report.")
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--report", type=Path, help="Markdown path for the proposed mapping report")
-    modes.add_argument("--write", action="store_true", help="write the resolved corpus to content/books")
+    modes.add_argument("--write", action="store_true", help="write the resolved corpus to content/books/analects")
+    parser.add_argument("--source", type=Path, default=SOURCE_PATH, help="local Muller HTML snapshot")
     parser.add_argument("--overrides", type=Path, help="reviewed source mapping overrides (required with --write)")
     args = parser.parse_args(argv)
     if args.write and args.overrides is None:
@@ -784,7 +780,7 @@ def main(argv=None):
         parser.error("--overrides can only be used with --write")
     if args.report:
         report_path = args.report.resolve()
-        books_path = (PROJECT_ROOT / "content" / "books").resolve()
+        books_path = BOOKS_DIR.parent.resolve()
         try:
             report_path.relative_to(books_path)
         except ValueError:
@@ -793,7 +789,7 @@ def main(argv=None):
             print("Report path must not be inside content/books.", file=sys.stderr)
             return 1
     try:
-        parsed = parse_source_html(SOURCE_PATH.read_text(encoding="utf-8"))
+        parsed = parse_source_html(args.source.read_text(encoding="utf-8"))
         if args.report:
             report = build_mapping_report(parsed)
             report_path.parent.mkdir(parents=True, exist_ok=True)
@@ -807,15 +803,22 @@ def main(argv=None):
         overrides = json.loads(args.overrides.read_text(encoding="utf-8"))
         existing_books = {
             data["book"]["number"]: data
-            for path in (PROJECT_ROOT / "content" / "books").glob("book-*.json")
+            for path in BOOKS_DIR.glob("book-*.json")
             for data in [json.loads(path.read_text(encoding="utf-8"))]
         }
         books = build_corpus(parsed, overrides, existing_books)
-        write_books(books, PROJECT_ROOT / "content" / "books")
+        if any(
+            item["translator"] == "James Legge"
+            for book in existing_books.values()
+            for passage in book["passages"]
+            for item in passage["translations"]
+        ):
+            raise ValueError("cannot write the historical Muller corpus over active Legge books")
+        write_books(books, BOOKS_DIR)
     except (OSError, ValueError) as error:
         print(f"Analects import stopped: {error}", file=sys.stderr)
         return 1
-    print(f"Wrote {len(books)} sourced books to content/books.")
+    print(f"Wrote {len(books)} sourced books to {BOOKS_DIR}.")
     return 0
 
 

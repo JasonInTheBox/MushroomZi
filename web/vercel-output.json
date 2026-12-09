@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "routes": [
+    { "src": "^/$", "dest": "/index.html" },
+    { "handle": "filesystem" },
+    {
+      "src": "^/((?:en|zh)/passage/analects\\.[0-9]{2}\\.[0-9]{2})$",
+      "dest": "/$1.html",
+      "check": true
+    },
+    { "handle": "error" },
+    { "src": "^/.*$", "dest": "/404.html", "status": 404 }
+  ]
+}

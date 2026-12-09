@@ -1,233 +1,114 @@
-# Mushroom Zi — Architecture Decisions
+# Mushroom Zi 2.0 architecture and decisions
 
-**Status:** Initial evaluation completed. The content format (A-001) and frontend framework (A-002) were confirmed by the bilingual static route proof (2026-11-24); the local-first NLP/search path was selected on 2026-11-25 (UTC). Hosting remains open. No model provider or production deployment has been selected. Keep product behavior in [`product-specification.md`](product-specification.md).
+**Status:** Target design. The [migration inspection](corpus-source-migration.md) records the current corpus and path status. See the [product specification](product-specification.md) for requirements and the [implementation roadmap](implementation-roadmap.md) for sequencing.
 
-## Architecture goals and constraints
-
-- Start with the simplest design that supports the initial public reading experience and a carefully verified corpus.
-- Keep clear boundaries between the frontend, source content and metadata, NLP preprocessing, search and retrieval, LLM generation, orchestration, evaluation, and deployment.
-- The Python ML pipeline may run locally and produce reusable artifacts (for example, embeddings or search indexes) for a lightweight production application. An always-running Python service is not a requirement.
-- Introduce infrastructure only to meet a demonstrated need. Do not add a hosted database before one is needed.
-- Preserve a structured path from simple lexical search to evaluated semantic retrieval and grounded generation.
-
-### Hard operating constraints
-
-- Annual operating cost must remain below **$20**, preferably $0.
-- No mandatory paid database, always-on paid server, uncapped usage-based billing, or exposed API keys.
-- AI requests need strict rate and usage limits, hard cost/model caps, and graceful failure when providers are unavailable.
-- Core reading and daily lessons must remain available without AI services.
-- Start on a free hosting subdomain; a custom domain is optional.
-- A free tier must not be assumed permanent or sufficient for unlimited public traffic. Verify current pricing, limits, and restrictions before recommending a provider or deployment design.
-
-## Initial architecture review — 2026-10-11
-
-### Frontend options
-
-| Option | Fit for Mushroom Zi | Trade-off |
-|---|---|---|
-| **Next.js with static export** | Build one HTML page for every known book, passage, and language route. Next.js can generate dynamic route segments at build time from a finite list. This puts the passage text in the initial HTML, which supports direct links, sharing, and search discovery. | More framework concepts and build rules. Static export excludes request-time features such as middleware, redirects, cookies, server actions, and default image optimization. New/changed corpus entries require a rebuild and redeploy. |
-| **React + Vite SPA** | Vite creates a static bundle that can be deployed to a static host. It is a lean choice when most content is behind one client-rendered app and SEO is less central. | The default build is a bundle rather than HTML generated for every route. Route fallback and pre-rendering for passage pages would need additional setup. Vite supports SSR, but its documented SSR production flow has separate client and server builds plus a server entry. |
-
-**Recommendation:** use Next.js, React, TypeScript, and Tailwind CSS with static export for the first public reader. Passage pages are public, relatively stable, and enumerable from the corpus, so build-time generation fits the product better than a browser-only shell. Use explicit locale paths such as `/en/...` and `/zh/...`; do not depend on request-time language detection or redirects in a static export. Keep interactivity in small client-side components and pre-render the content itself.
-
-This is a recommendation to validate with one passage in both languages. If that route-generation exercise feels like needless framework overhead, React + Vite remains a valid alternative, with a deliberate plan for route-level pre-rendering and direct-link handling.
-
-### Python and backend options
-
-| Option | Best fit | Why it is deferred or selected |
-|---|---|---|
-| **No production Python server initially** | Static reading, date-based daily passage, and early client-side keyword matching. | **Recommended for v1.** Python can still be used locally for text validation, preprocessing, experiments, and generating reusable search artifacts. There is no need to operate an API while the public features are build-time content or browser-side logic. |
-| **FastAPI when a live API is justified** | A focused retrieval or AI API. | Preferred future Python service candidate: type hints drive request parsing, validation, and OpenAPI documentation. A deployed API still needs a running service or serverless runtime, security, restarts, resource limits, and usage controls. |
-| **Django if the product becomes database-backed** | Editorial admin, accounts, permissions, forms, and relational data in one application. | Powerful when those built-in features solve a real need. Those capabilities are unnecessary for version-controlled content and no initial accounts, so Django would add framework surface without helping the first release. |
-
-**Recommendation:** start with local Python scripts, not FastAPI or Django. Add a runtime only when a feature cannot reasonably be precomputed or run in the browser. If the first server-side feature is a narrow retrieval/LLM endpoint, evaluate FastAPI; if content editing, accounts, and a relational application become central, compare Django again. Any LLM key must stay server-side, and provider/API usage limits must be enforced outside the browser.
-
-### Content, search, and deployment shape
+| Layer | Definitive stack |
+|---|---|
+| Web | Next.js App Router, React, TypeScript, Tailwind CSS, Vercel, Vitest and Playwright |
+| Python | FastAPI, Pydantic and Pytest |
+| Data and identity | Version-controlled JSON, Supabase PostgreSQL and Auth, RLS, SQL migrations and pgvector |
+| Retrieval | TF-IDF, BM25, BAAI/bge-m3, Hugging Face, Sentence Transformers, PyTorch, NumPy and scikit-learn where appropriate, cosine similarity, SQL/application metadata filters, RRF, and BAAI/bge-reranker-v2-m3 as the first reranking candidate |
+| AI | Ollama on the personal PC, LangChain, LangGraph, FastMCP, LangSmith and optional Gemini. Evaluate Qwen, Llama and Gemma first, then DeepSeek or Mistral where hardware permits. Deep Agents is an advanced-phase candidate. |
+| Infrastructure | Docker, Docker Compose, GitHub Actions and Tailscale |
 
 ```mermaid
 flowchart LR
-  C[Verified version-controlled corpus] --> B[Next.js build]
-  B --> H[Static HTML and assets]
-  H --> U[Reader's browser]
-  P[Local Python preprocessing] --> I[Optional generated search artifacts]
-  I --> B
-  U -. future, bounded requests .-> A[Optional API for retrieval or AI]
+  Git[Editorial JSON] --> Build[Next.js build and offline projection]
+  Build --> Vercel[Vercel static reader]
+  Vercel --> Public[Public browser: reader and lexical search]
+  Public <-->|Auth and RLS CRUD| SB[Supabase Auth and PostgreSQL]
+  Git --> Import[Operator-run validation and ingestion]
+  Import --> SB
+  Beta[Authorized tailnet browser] --> Serve[Tailscale Serve HTTPS]
+  Serve --> PC[PC: beta UI and FastAPI]
+  Beta <-->|Beta session| SB
+  PC <-->|TLS: JWKS, SQL and user-scoped data| SB
+  PC --> ML[PC: embedding and reranking]
+  PC --> Ollama[PC: Ollama on loopback or private network]
+  Client[Authorized MCP client] --> MCP[Private FastMCP]
+  MCP -->|Read-only shared library services| PC
+  PC -.->|Opt-in sanitized traces| LS[LangSmith]
+  PC -.->|Explicit public-data experiment| Gemini[Gemini]
 ```
 
-- Keep the initial corpus in version control, with stable IDs and source/translation provenance. A structured file format is preferable for nested translations, themes, and interpretations; choose JSON or Markdown after shaping a small real sample.
-- Generate every published passage and language route at build time. A correction to text or translation triggers a rebuild, which keeps the deployed corpus reviewable and reproducible.
-- The daily selection can be computed in the browser from the user's current date and a deterministic passage list. The initial site does not need a database or scheduled job.
-- Start with browser-side keyword matching. Later, local Python code can produce tokenized text, TF-IDF tables, embeddings, or vector indexes as build artifacts. Add a live API only if browser-side or build-time retrieval is insufficient.
-- A future public LLM endpoint cannot be protected by client-side limits alone. It needs a server-side secret, request and token caps, abuse controls, and a defined failure path. Do not implement it as part of the static-reader milestone.
+- **Next.js build:** Read validated corpus, generate the finite set of locale and passage paths, and publish rights-filtered HTML and search records for a specific corpus revision. Preserve /, /en/passage/{id}, /zh/passage/{id} and UTC selection.
+- **Browser:** Hydrate the daily card, local search and catalog. Build TF-IDF on first use, with baseline queries staying on-device. Public account pages can be a static shell using Supabase Auth and RLS with a publishable key and the signed-in user token. Private UI calls FastAPI on the same origin and keeps stream progress in memory.
+- **FastAPI:** Thin routes validate inputs and identity, call retrieval and assistant services, enforce deadlines and limits, and validate output. Coordinate DB and model I/O asynchronously. Bound CPU/GPU jobs with a shared executor or queue. MCP shares library logic and rights policy.
+- **PostgreSQL:** Enforces keys, transactions and RLS, executes metadata/vector queries and stores user state. Static reading and basic search continue through DB or PC outages.
+- **Personal PC:** Runs private FastAPI, Ollama, encoders, reranker, synchronization and benchmark jobs. Requests are synchronous or streamed from the client’s perspective. Ingestion and indexing run as operator jobs. Optional external services receive data only according to the approved data policy.
 
-### Static hosting options checked on 2026-10-11
+## Repository layout
 
-| Host | Current documented fit | Limits to keep in view |
-|---|---|---|
-| **Cloudflare Pages** | Recommended candidate for the static proof. Its guide explicitly supports Next.js static export, Git-based rebuilds, preview deployments, and a free `*.pages.dev` subdomain. Cloudflare currently documents static asset requests as free and unlimited. | Free plan documents 500 builds/month, one concurrent build, 20,000 files per site, and 25 MiB maximum per file. Pages Functions invoke Workers usage limits, so keep the initial project static and re-check limits before adding functions. |
-| **GitHub Pages** | Good alternative if the repository is public and the project should live entirely alongside its source. GitHub Free includes Pages for public repositories. | Published site limit 1 GB, soft 100 GB/month bandwidth limit, soft 10 builds/hour limit (except a custom Actions build), and 10-minute deployment timeout. GitHub states Pages is not for running an online business or SaaS. |
+| Location | Responsibility and migration |
+|---|---|
+| `web/` | Keep the existing frontend, add Vitest and Playwright there. Move to `apps/web/` only when useful. |
+| `apps/api/` | Installable Python package, routes, schemas, corpus, retrieval, RAG, agents and Pytest. Introduce modules when their consumers exist. |
+| `content/` | Editorial books in `books/analects/`, schema and source metadata. Raw Legge TXT lives separately in `raw/analects/`. [Corpus migration](corpus-source-migration.md) records the path and source provenance. |
+| `supabase/` | Versioned migrations, synthetic seeds and RLS tests. |
+| `scripts/` | Corpus tools, indexing, evaluation and maintenance entry points. |
+| `evaluations/`, `artifacts/` | Reviewed fixtures and reproducible manifests/reports in Git; ignored derived indexes and raw benchmarks. |
+| `mcp_server/`, `infrastructure/` | FastMCP transport and tests; Compose and deployment files when needed. |
+| `docs/`, `.github/workflows/` | Product, architecture, contracts and roadmaps; deterministic CI and explicit release jobs. |
 
-Both can host static files without a paid application server. For the current feature set, Cloudflare Pages has a more comfortable documented static-traffic allowance, while GitHub Pages reduces the number of separate services if the repository is public. **No provider is permanently approved by this note:** verify plan terms and actual limits again before deployment. The hosting cost review does not cover a future API or model provider.
+A later web move must update npm Python hooks, corpus loader, Node fixture lookup, generated-asset ignore, CI paths/cache, nested agent rule, Vercel root and docs. Verify URL set, rights-filtered asset and production export before and after. Keep the historical HTML mapping evidence available for the legacy importer.
 
-Cloudflare currently points new full-stack projects toward Workers, while its Pages documentation still provides a specific path for static Next.js exports. Treat Pages here as a static-file host; revisit the runtime platform if Mushroom Zi later needs SSR or server-side AI endpoints.
+Use snake_case Python and SQL identifiers, kebab-case frontend files and camelCase on existing JSON/web boundaries. UI uses generated HTTP types and feature clients. API routes and MCP handlers depend on services, which depend on retrieval and storage adapters. Corpus validation/projection stays reusable by CLI and ingestion. Domain models avoid framework and model SDK dependencies. CI publishes only static pages and the rights-filtered text index. Rebuild runtime indexes from pinned corpus/model inputs. Keep weights, caches, secrets and checkpoint dumps out of Git.
 
-### Sources for this review
+## Contracts and open decisions
 
-- Next.js, [Static Exports](https://nextjs.org/docs/app/guides/static-exports) and [`generateStaticParams`](https://nextjs.org/docs/app/api-reference/functions/generate-static-params).
-- Vite, [Building for Production](https://vite.dev/guide/build), [Static Deployment](https://vite.dev/guide/static-deploy), and [SSR](https://vite.dev/guide/ssr).
-- FastAPI, [Python type hints](https://fastapi.tiangolo.com/python-types/) and [deployment concepts](https://fastapi.tiangolo.com/deployment/concepts/).
-- Django, [Getting started](https://www.djangoproject.com/start/), [authentication](https://docs.djangoproject.com/en/6.0/topics/auth/), and [admin site](https://docs.djangoproject.com/en/6.0/ref/contrib/admin/).
-- Cloudflare, [Next.js static export guide](https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/), [Pages overview](https://developers.cloudflare.com/pages/), [Pages function pricing](https://developers.cloudflare.com/pages/functions/pricing/), and [Pages limits](https://developers.cloudflare.com/pages/platform/limits/).
-- GitHub, [Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
-- Google Search Central, [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics).
+- [Data model and ingestion](data-model.md) and [API and streaming](api-reference.md)
+- [Retrieval and evaluation](retrieval.md) and [AI workflows](ai-system.md)
+- [Local inference](deployment.md#local-inference-and-benchmarking) and [deployment and security](deployment.md)
+- [Implementation milestones](implementation-roadmap.md)
 
-The review uses framework and provider documentation available on the date above. These limits can change; repeat the pricing/terms check before launch.
+## Verification by layer
 
-### Risks and decisions still open
+| Lane | Checks and fixtures |
+|---|---|
+| Pull request CI | Validate publication eligibility and stable IDs, check migrations on a fresh isolated database when introduced, use Pytest for corpus/API and provider stubs, Vitest for ranking/UI state, and Playwright for static routes, accessibility flows and assistant fallback. Include generated OpenAPI/type drift checks and negative ownership cases. |
+| Release verification | Compare deployed static routes and index to the approved artifact, verify restart/readiness and role isolation in the target environment, and exercise restore and offline behavior. |
+| Separate experiment jobs | Pin model/corpus/fixture versions for retrieval and generation evaluation, run model/hardware benchmarks on the PC, and record the trade-offs and evidence at each review gate. |
 
-| Topic | Risk or unresolved choice | Suggested timing |
-|---|---|---|
-| Translation rights | The user authorizes assuming reuse of the Muller translation when it is cited. Record this as user authorization, not an independently verified third-party license; do not extend it to other sources. | While curating additional translations. |
-| Daily passage boundary | UTC is the universal day boundary. The static homepage selects from its eligible corpus in browser code and refreshes at UTC midnight; the date-to-index rule is covered by tests. | Revisit only if the product explicitly adopts local-day personalization. |
-| Bilingual URLs | Decide stable locale paths and language-switch behavior. Static export favors explicit `/en/` and `/zh/` pages over request-time locale redirects. | Before passage routes and SEO metadata. |
-| Search artifacts | Token tables and especially embeddings can make downloads larger. Keep source text separate from derived search data and measure asset size before shipping a larger model/index. | As search advances beyond keyword matching. |
-| Public AI endpoint | Browser code cannot keep provider keys secret or enforce a trustworthy per-user cost cap. A future endpoint needs a separate runtime, abuse controls, and a verified budget. | Before any LLM integration. |
+Review Legge alignment and publication scope before a public preview. Confirm beta cohort, whether to share a hosted beta database, conversation retention, and model/quality release targets at their respective gates. Proposed defaults are a separate beta environment, same-origin tailnet UI, and streaming progress followed by a validated final response. [Next.js static export reference](https://nextjs.org/docs/app/guides/static-exports)
 
-### Proposed Phase 1 sequence
+## Decisions and operating constraints
 
-1. Draft and review the content record shape using one properly sourced passage.
-2. Select a stable passage-ID convention and record a small verified corpus with translation rights/provenance.
-3. Create the frontend and generate static passage routes in both English and Chinese (implemented).
-4. Add book/passage navigation and the UTC daily passage with attributed translations and clearly labeled generated commentary (implemented).
-5. Review responsive layout, keyboard access, reduced motion, and the initial SEO metadata before expanding the corpus.
+### Hard operating constraints
 
-Step 1 comes first so the data model and provenance are settled before framework setup locks in a data shape.
+Annual operating cost stays **below $20**, preferably $0. No mandatory paid database, always-on paid server, uncapped usage-based billing or exposed API keys. Enforce server-side rate, usage, model and spending limits before public AI or paid provider use. Core reading, daily lessons and browser search stay available through AI and DB outages. Start on a free subdomain. Recheck plans, quotas and terms before deployment. [Dated provider review](deployment.md#cost-and-restrictions-checked-december-4-2026)
 
-## Candidate direction
+### A-001, A-007, A-008, A-011 · Corpus and evidence
 
-These are starting hypotheses from the brief and the review above, not final decisions:
+**Status:** Version-controlled JSON and stable passage IDs retained. The local corpus uses the reviewed Legge translations and retains Muller's attributed 14.37 while its scope is unresolved.
 
-- **Frontend:** Current recommendation is Next.js, React, TypeScript, and Tailwind CSS with static export. Keep React + Vite as the simpler alternative if the static route proof shows Next.js adds unnecessary overhead.
-- **Backend and ML:** Python is preferred for the NLP and ML ecosystem. Use local preprocessing first; compare FastAPI and Django only when a runtime backend is justified.
-- **Content and storage:** version-controlled JSON or Markdown for passage content; SQLite for local experiments; FAISS for local vector retrieval; PostgreSQL with pgvector or Supabase only if a demonstrated persistent or hosted database need appears.
-- **Learning libraries:** introduce NumPy and scikit-learn, then suitable Chinese tokenization tools, Sentence Transformers, FAISS, PyTorch, and Hugging Face Transformers as the user's understanding and project needs justify them.
-- **LLM integration:** evaluate affordable providers with secure usage controls only when the product reaches that milestone. Avoid heavyweight orchestration frameworks until a concrete problem warrants one.
+**Context and options:** JSON per book supports editorial diffs and reproducible imports. Markdown simplifies long notes and complicates record validation. DB-first editing offers concurrent edits and requires a new editorial history and review model.
 
-## Proposed evolution of search
+**Decision and consequences:** JSON remains authoritative and PostgreSQL is a runtime projection. Acquire Legge from the immutable local Gutenberg #4094 TXT. Use CTP as an editorial reference, with neither a website fetch nor an external literature API in the application pipeline. Align using Chinese text and reviewed locators, preserving the established Chinese text and IDs. Retain the older corpus and its source-order mapping as historical evidence, with separate rights review for any continued use of its material. Record attribution and release eligibility explicitly. Revisit source handling when additional editions or concurrent editing warrant it. [Migration plan](corpus-source-migration.md) · [Corpus contract](data-model.md)
 
-Build and evaluate progressively rather than assuming a more complex method is better:
+### A-002, A-003, A-004, A-005 · Static reader and runtime services
 
-1. Keyword matching.
-2. Chinese text normalization and tokenization.
-3. TF-IDF and cosine similarity.
-4. Multilingual sentence embeddings and semantic search.
-5. Vector similarity search and hybrid retrieval.
-6. Reranking and relevance evaluation.
-7. Retrieval-Augmented Generation (RAG), with passage citations and response evaluation.
+**Status:** Static Next.js retained. The definitive 2.0 stack supersedes Django exploration, hosted database deferral and the Cloudflare Pages/GitHub Pages candidacy.
 
-One research question is whether adding modern Chinese explanations, English descriptions, and thematic metadata to classical Chinese passages improves retrieval. Compare approaches with an evaluation set rather than relying on intuition alone.
+**Context and options:** Static-only delivery covers the original reader. A live API for all reads would improve freshness and require service availability for the core experience. Adding runtime services beside the static reader preserves availability and supports account and AI features.
 
-## Initial content model requirements
+**Decision and consequences:** Use Vercel, FastAPI and Supabase for distinct roles. Start public account functionality with the static shell, scoped browser access and RLS. Add the runtime incrementally. Keep current web/corpus paths until a move can be verified end to end. Revisions require a static build and coherent runtime sync. Revisit request-time Next.js for demonstrated server-session or freshness needs.
 
-The corpus model should support at least:
+Build the first static release in GitHub Actions and use the verified artifact for the staged Vercel deployment. GitHub Actions supplies Python and the corpus files for prebuild validation. Vercel receives the static output and its routes. [Deployment steps](deployment.md#external-gates)
 
-- Stable passage identifiers independent of displayed language or text revisions.
-- Book and passage ordering, original classical Chinese text, and optional text variants such as simplified/traditional Chinese and pinyin.
-- Multiple translations with language, translator or source attribution, license/provenance, and edition or citation details.
-- Multiple interpretations and commentary entries, each attributed and classified (for example, scholarly interpretation versus project-authored modern application).
-- Themes and concepts linked in a way that supports thematic browsing and later retrieval experiments.
-- A clear distinction between primary source material, translations, interpretations, and generated content.
+### A-009, A-010 · Daily selection and retrieval
 
-The concrete JSON/Markdown schema remains an implementation design task; fields and identifiers should be reviewed against the first verified passages before the schema is treated as stable.
+**Status:** UTC daily selection and browser TF-IDF implemented. Evidence-level hybrid ranking proposed.
 
-### Conceptual record shape
+**Context and options:** Browser ranking is viable on the small corpus and keeps queries local. Runtime-only ranking creates an availability dependency. Separate optional BM25, dense retrieval and reranking support more complex queries at additional latency. Evaluate each stage against the lexical baseline.
 
-The following is a field-level design sketch, not a committed file format or validated schema:
+**Decision and consequences:** Preserve current UTC behavior, source attribution and basic search. Evaluate each ranker independently. Fuse at document identity, then group by passage while preserving distinct citations. Start exact cosine at current scale. Revisit HNSW after measuring recall, storage and latency. [Retrieval](retrieval.md)
 
-```text
-Passage
-  id                  stable canonical ID (independent of wording and language)
-  book                book number and display name
-  sequence            order within the book
-  source_text         classical Chinese text and source reference
-  text_variants       optional simplified/traditional forms and pinyin
-  translations[]      language, text, translator, edition/source, license, citation
-  interpretations[]   kind, language, text, author/source, citation, provenance
-  themes[]            stable concept IDs and display labels
-```
+### A-006, A-012 · Model and workflow boundary
 
-Translations and interpretations are collections because a passage may have more than one. Each commentary item needs a type that makes scholarly interpretation distinguishable from project-authored explanation, modern application, or generated output. The canonical passage ID should survive edits to a translation or display label; avoid deriving identity solely from text, which may be corrected or normalized later.
+**Status:** Ollama, LangChain, LangGraph and Tailscale selected. Model, beta cohort and any public AI remain open.
 
-## NLP and multilingual text considerations
+**Context and options:** Direct public-Vercel browser calls to private FastAPI introduce cross-origin and private network constraints. Bridging a Vercel function to the tailnet requires dedicated networking. A same-origin beta site on the PC requires authorized tailnet access and reduces cross-origin complexity.
 
-- Classical Chinese generally does not provide modern word boundaries, and grammatical conventions differ from modern Chinese. A modern Chinese segmenter may not produce appropriate tokens for the source text.
-- Modern Chinese explanations can supply useful vocabulary and context, but must remain distinct from classical source text so experiments can measure whether adding them helps retrieval.
-- English translations express interpretations and may use different wording or segmentation for the same passage. Treat language and text type as explicit metadata in retrieval experiments.
-- Preserve the authoritative source strings as entered and verified. Produce normalized/tokenized search representations as derived data with a documented preprocessing version; normalization should not silently replace source text or erase meaningful variants.
-- Build evaluation queries in both languages and across text types. Track whether a result is relevant to the query and whether the cited passage actually supports the generated response.
+**Decision and consequences:** Use a private same-origin beta and an initial two-step LangChain chain. Introduce LangGraph with multi-turn state and use scoped read-only MCP after service contracts stabilize. Local inference is the default. Gemini is an explicit optional experiment. PC availability controls AI availability. Revisit after measurements and review public access separately. [AI workflows](ai-system.md) · [Deployment](deployment.md)
 
-Topics to learn in sequence include Unicode and normalization, Chinese tokenization and word segmentation, classical-versus-modern Chinese NLP, bag-of-words, TF-IDF, cosine similarity, vector-space models, information retrieval, precision/recall/ranking metrics, embeddings, transformer and attention basics, multilingual semantic similarity, vector search, hybrid retrieval, reranking, RAG, prompt/context construction, structured outputs, grounding, hallucination reduction, evaluation, token usage, latency, and inference cost. Later experiments may cover PyTorch, training loops, loss and optimization, fine-tuning and parameter-efficient adaptation, learning-to-rank, recommendations, tool calling, agent orchestration, state/memory, and personalization. Introduce each after its prerequisites and when it serves a real project question.
-
-## Repository organization proposal
-
-Keep user-facing requirements and architectural learning records distinct from application code. A possible structure as the project grows:
-
-```text
-AGENTS.md
-docs/
-  product-specification.md
-  architecture-decisions.md
-  learning-roadmap.md        # add when milestone tracking needs more room
-content/                     # version-controlled source corpus and metadata
-web/                          # frontend application
-ml/                           # Python preprocessing, experiments, and evaluation
-```
-
-This is a proposal, not a required layout. Keep the first implementation small and introduce directories when they have actual contents.
-
-## Decision log
-
-| ID | Topic | Status | Current position | Revisit when |
-|---|---|---|---|---|
-| A-001 | Initial content source | Selected | One JSON file per book in `content/books/`, validated against `content/schema/*.schema.json` by `scripts/validate_corpus.py`. `npm run build` runs the validator first (`prebuild`). | Long-form commentary becomes awkward to author in JSON. |
-| A-002 | Frontend framework | Selected | Next.js + React + TypeScript + Tailwind (via `@tailwindcss/postcss`) with static export. Two root layouts: `(home)` for `/` and `[lang]` for `/en/...` and `/zh/...`, so `<html lang>` matches each page. Types in `web/src/lib/content.ts` are hand-written and cover the fields pages read, including generated commentary. | Schema changes become frequent enough to justify generated types. |
-| A-003 | Python runtime | Recommended | No production Python server at launch. Use local scripts for preprocessing; evaluate FastAPI for a future narrow API, Django if a database-backed editorial/account product is justified. | A feature requires live server-side processing. |
-| A-004 | Database | Deferred | No hosted database for the initial release; use local or version-controlled data until persistence needs are concrete. | User accounts, edits, or dynamic data become necessary. |
-| A-005 | Static hosting | Recommended | Cloudflare Pages is the current static-host candidate; GitHub Pages is an alternative for a public repository. Recheck price, plan terms, and limits before deploy. | Before first public deployment. |
-| A-006 | AI/model provider | Deferred | No provider selected. Verify current price, rate/cost caps, key handling, privacy terms, and failure behavior when AI integration is evaluated. | Grounded LLM integration milestone. |
-| A-007 | Initial Analects research reference | Selected; reuse assumed with citation | Use [A. Charles Muller's Analects page](http://www.acmuller.net/con-dao/analects.html) as the initial working reference. The tracked root snapshot is `Analects of Confucius 論語.html`; it links to this source but contains no clear license statement. Per user instruction, assume reuse is permitted when translator, source, and passage citation are shown; record that as user authorization, not an independently verified third-party license. | When adding sources beyond this translation. |
-| A-008 | Rights-based publishing gate | Selected | Production builds render only translations whose `rights.reuseStatus` is `public_domain` or `licensed` (`isPublishable` in `web/src/lib/content.ts`); imported Muller translations and scholarly interpretations use the user-authorized attribution basis, which is not an independently verified third-party license. The schema requires every `scholarly_interpretation` to carry a source citation and rights record; generated project commentary needs neither. Other third-party material needs its own documented rights basis. The validator rejects placeholder text (`...`, `todo`) in originals, translations, and commentary. | When the project adds another scholarly source or a different rights basis. |
-| A-009 | Daily passage and generated commentary | Selected | Select eligible passages by UTC epoch day in existing corpus order; refresh the client card at the next UTC midnight. Eligibility requires the published English translation and `project_explanation` plus `modern_application` in English and Traditional Chinese. Store the commentary as generated project content and label it clearly as AI-generated, not scholarship. No model call is made at runtime. | Revisit if local-day personalization or runtime generation becomes a product requirement. |
-| A-010 | NLP/search development path | Selected | Local-first: keep the static reader and JSON/JSON Schema corpus, use local Python for preprocessing and evaluation, and establish a tokenizer, TF-IDF/cosine baseline, and hand-checked evaluation set before adding ML packages. No live search API, database, or model provider is selected. | Browser search needs evaluated results, or a demonstrated feature requires a live service. |
-| A-011 | HTML source alignment | Selected | Pair each translation with the current original passage in source order, using printed labels to propose canonical numbering. Retain repeated source entries as separate records, record numbering corrections in `content/source-import-overrides.json`, and keep unmatched originals source-only. Preserve printed labels in citations when they differ from the corpus ID. | The source edition or markup changes, or an editor identifies a pairing that needs correction. |
-
-## Selected local-first stack and alternatives
-
-The alternatives were reviewed against official documentation on 2026-11-24 (UTC). The user selected **A. Local-first** on 2026-11-25 (UTC). This selects the local learning and search path; hosting and any model provider remain undecided.
-
-Keep the current Next.js + TypeScript + Tailwind static reader and the JSON-per-book corpus. Next.js static export creates HTML per known route, but does not support features that need request-time server behavior ([static export guide](https://nextjs.org/docs/app/guides/static-exports)). Keep Python local for validation, tokenization, search experiments, and evaluation.
-
-| Path | Stack | Trade-off |
-|---|---|---|
-| **A. Local-first — selected** | Existing static reader + JSON/JSON Schema + local Python; build a small tokenizer, TF-IDF, cosine ranking, and a hand-checked evaluation set before adding ML packages. Then compare the baseline with `scikit-learn`'s [`TfidfVectorizer`](https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html). | Lowest infrastructure and cost; no live AI endpoint. Its documented default token pattern is word-oriented, so Chinese search will need an evaluated character n-gram or custom-tokenizer path. |
-| **B. Small live search API — deferred** | Keep the frontend; add FastAPI for request validation and search endpoints, plus SQLite FTS5 for a small local keyword index ([FastAPI](https://fastapi.tiangolo.com/tutorial/first-steps/), [SQLite FTS5](https://www.sqlite.org/fts5.html)). | Enables live queries, but introduces a Python runtime and API deployment. Keep the corpus JSON as the editorial source of truth. |
-| **C. Retrieval backend — deferred** | FastAPI + PostgreSQL full-text search; add pgvector only after evaluation shows embeddings improve retrieval ([PostgreSQL text search](https://www.postgresql.org/docs/current/textsearch.html), [pgvector](https://github.com/pgvector/pgvector)). | Supports combined lexical/vector search and mutable data, with more deployment and operations work. Any hosting choice must first fit the project's $20/year ceiling. |
-
-Paths B and C remain deferred. Do not choose a model provider or hosting provider yet; recheck current pricing, limits, and terms if a server-backed feature is selected.
-
-## Learning and delivery sequence
-
-The detailed project roadmap should be updated as milestones are completed. Initial sequence:
-
-1. Compare architecture options and record decisions.
-2. Set up the repository and design a provenance-aware content schema.
-3. Curate a small passage collection; the seeded Muller translations use the user-authorized attribution basis.
-4. Build the reading experience, navigation, and UTC daily passage with attributed translations and clearly labeled generated commentary (implemented).
-5. Extract and audit the tracked HTML source into the provenance-aware corpus (complete; source-order mappings and rights checks are recorded, one passage remains source-only).
-6. Continue text preprocessing in the existing Python virtual environment (environment setup complete).
-7. Implement keyword search, tokenization, TF-IDF, cosine similarity, and an evaluation set.
-8. Progress to embeddings, multilingual and hybrid retrieval, reranking, and retrieval evaluation.
-9. Add grounded LLM features only after retrieval quality, safety, cost, and rate limits are addressed.
-10. Evaluate deployment and public release against the hard budget and service constraints.
-
-The longer-term roadmap also includes frontend search integration, passage citations, situational guidance, reflective dialogue, response-quality evaluation, abuse prevention, static optimization, secure API integration, usage limits, monitoring, production checks, PyTorch experiments, custom ranking, fine-tuning experiments, advanced agents, and optional accounts or saved learning progress. These are future possibilities, not commitments for the initial release.
+The pre-2.0 decision history remains in Git at `758cc67:docs/architecture-decisions.md`. Completed milestone plans and specs are available in the same revision under docs/superpowers/. The corpus mapping review remains linked from the migration plan.

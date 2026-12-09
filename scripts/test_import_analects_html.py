@@ -27,6 +27,7 @@ except ImportError:
 
 
 FIXTURE = Path(__file__).parent / "fixtures" / "analects-import-sample.html"
+ARCHIVE_PATH = os.environ.get("MUSHROOM_ZI_MULLER_SOURCE")
 
 
 class ParseSourceHtmlTest(unittest.TestCase):
@@ -172,25 +173,26 @@ class MappingReportTest(unittest.TestCase):
     def test_report_mode_never_changes_book_files(self):
         self.assertTrue(callable(main), "report CLI is not implemented")
         project_root = Path(__file__).resolve().parents[1]
-        books_dir = project_root / "content" / "books"
+        books_dir = project_root / "content" / "books" / "analects"
         before = {path.name: path.read_bytes() for path in books_dir.glob("book-*.json")}
+        self.assertTrue(before)
         with TemporaryDirectory() as temporary_directory:
             report_path = Path(temporary_directory) / "report.md"
-            self.assertEqual(main(["--report", str(report_path)]), 0)
+            self.assertEqual(main(["--source", str(FIXTURE), "--report", str(report_path)]), 0)
             self.assertTrue(report_path.exists())
             self.assertEqual(before, {path.name: path.read_bytes() for path in books_dir.glob("book-*.json")})
 
     def test_report_mode_refuses_a_corpus_output_path(self):
         project_root = Path(__file__).resolve().parents[1]
-        book_path = project_root / "content" / "books" / "book-01.json"
+        book_path = project_root / "content" / "books" / "analects" / "book-01.json"
         before = book_path.read_bytes()
         self.assertNotEqual(main(["--report", str(book_path)]), 0)
         self.assertEqual(book_path.read_bytes(), before)
 
+    @unittest.skipUnless(ARCHIVE_PATH, "Set MUSHROOM_ZI_MULLER_SOURCE to test the archived HTML.")
     def test_live_source_counts_books_markers_and_note_links(self):
         self.assertTrue(callable(build_mapping_report), "mapping report is not implemented")
-        source_path = Path(__file__).resolve().parents[1] / "Analects of Confucius 論語.html"
-        parsed = parse_source_html(source_path.read_text(encoding="utf-8"))
+        parsed = parse_source_html(Path(ARCHIVE_PATH).read_text(encoding="utf-8"))
         report = build_mapping_report(parsed)
         self.assertEqual(report["counts"]["books"], 20)
         self.assertEqual(report["counts"]["original_passages"], 489)
@@ -204,10 +206,9 @@ class MappingReportTest(unittest.TestCase):
         self.assertEqual(sum(len(item["comments"]) for item in report_items), 34)
         self.assertEqual(len({note["id"] for item in report_items for note in item["notes"]}), 59)
 
+    @unittest.skipUnless(ARCHIVE_PATH, "Set MUSHROOM_ZI_MULLER_SOURCE to test the archived HTML.")
     def test_live_numbering_anomalies_keep_source_order_and_printed_labels(self):
-        parsed = parse_source_html(
-            (Path(__file__).resolve().parents[1] / "Analects of Confucius 論語.html").read_text(encoding="utf-8")
-        )
+        parsed = parse_source_html(Path(ARCHIVE_PATH).read_text(encoding="utf-8"))
         report = build_mapping_report(parsed)
         book14 = {item["passage_number"]: item for item in report["books"][13]["pairings"]}
         self.assertEqual(book14[37]["original"], book14[38]["original"])
@@ -380,8 +381,9 @@ class MappingReportTest(unittest.TestCase):
     def test_write_refuses_invalid_override_without_changing_files(self):
         self.assertTrue(callable(main), "write CLI is not implemented")
         project_root = Path(__file__).resolve().parents[1]
-        books_dir = project_root / "content" / "books"
+        books_dir = project_root / "content" / "books" / "analects"
         before = {path.name: path.read_bytes() for path in books_dir.glob("book-*.json")}
+        self.assertTrue(before)
         with TemporaryDirectory() as temporary_directory:
             override_path = Path(temporary_directory) / "overrides.json"
             override_path.write_text(
@@ -391,8 +393,17 @@ class MappingReportTest(unittest.TestCase):
                 }]}),
                 encoding="utf-8",
             )
-            self.assertNotEqual(main(["--write", "--overrides", str(override_path)]), 0)
+            self.assertNotEqual(main(["--source", str(FIXTURE), "--write", "--overrides", str(override_path)]), 0)
         self.assertEqual(before, {path.name: path.read_bytes() for path in books_dir.glob("book-*.json")})
+
+    def test_legacy_write_cannot_reintroduce_muller_translations_into_active_books(self):
+        with TemporaryDirectory() as temporary_directory:
+            override_path = Path(temporary_directory) / "overrides.json"
+            override_path.write_text('{"schemaVersion": 1, "mappings": []}', encoding="utf-8")
+            with patch("import_analects_html.write_books") as writer:
+                result = main(["--source", str(FIXTURE), "--write", "--overrides", str(override_path)])
+        self.assertEqual(result, 1)
+        writer.assert_not_called()
 
     def test_writer_validates_then_writes_all_books_to_output_directory(self):
         self.assertTrue(callable(write_books), "corpus writer is not implemented")

@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "book": {
+    "id": "analects.book.20",
+    "number": 20,
+    "title": {
+      "chinese": "堯曰",
+      "pinyin": "Yao yue"
+    }
+  },
+  "passages": [
+    {
+      "id": "analects.20.01",
+      "number": 1,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "堯曰。咨。爾舜。天之曆數在爾躬、允執其中。四海困窮、天祿永終。舜亦以命禹。曰。予小子履、敢用玄牡、敢昭吿于皇皇后帝。有罪不敢赦、帝臣不蔽、簡在帝心。朕躬有罪、無以萬方。萬方有罪、罪在朕躬。周有大賚、善人是富。雖有周親、不如仁人。百姓有過、在予一人。謹權量、審法度、修廢官、四方之政行焉。興滅國、繼絕世、擧逸民、天下之民歸心焉。所重、民、食、喪、祭。寛則得衆、信則民任焉。 敏則有功、公則說。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 20, passage 1",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.20.01.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. Yao said, 'Oh! you, Shun, the Heaven-determined order of succession now rests in your person. Sincerely hold fast the due Mean. If there shall be distress and want within the four seas, the Heavenly revenue will come to a perpetual end.'\n\n2. Shun also used the same language in giving charge to Yu.\n\n3. T'ang said, 'I the child Li, presume to use a dark-coloured victim, and presume to announce to Thee, O most great and sovereign God, that the sinner I dare not pardon, and thy ministers, O God, I do not keep in obscurity. The examination of them is by thy mind, O God. If, in my person, I commit offences, they are not to be attributed to you, the people of the myriad regions. If you in the myriad regions commit offences, these offences must rest on my person.'\n\n4. Chau conferred great gifts, and the good were enriched.\n\n5. 'Although he has his near relatives, they are not equal to my virtuous men. The people are throwing blame upon me, the One man.'\n\n6. He carefully attended to the weights and measures, examined the body of the laws, restored the discarded officers, and the good government of the kingdom took its course.\n\n7. He revived States that had been extinguished, restored families whose line of succession had been broken, and called to office those who had retired into obscurity, so that throughout the kingdom the hearts of the people turned towards him.\n\n8. What he attached chief importance to, were the food of the people, the duties of mourning, and sacrifices.\n\n9. By his generosity, he won all. By his sincerity, he made the people repose trust in him. By his earnest activity, his achievements were great. By his justice, all were delighted.",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XX, Chapter I (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [
+        {
+          "id": "analects.20.01.muller.note.59",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "Most translators take 百姓 as “the common people.” However, the earlier meaning of this term is 百官. During earlier periods, the common people did not have their own surnames, and so used that of their local lord or official. Since we are speaking of Yao and Shun, this is certainly one of the earliest recorded periods in Chinese history.",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 20, passage 1, footnote note-20-59",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "themes": []
+    },
+    {
+      "id": "analects.20.02",
+      "number": 2,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子張問於孔子、曰、何如斯可以從政矣。子曰。尊五美、屛四惡、斯可以從政矣。子張曰。何謂五美。子曰。君子惠而不費、勞而不怨、欲而不貪、泰而不驕、威而不猛。子張曰。何謂惠而不費。子曰、因民之所利而利之、斯不亦惠而不費乎。擇可勞而勞之、又誰怨。欲仁而得仁、又焉貪。君子無衆寡、無小大、無敢慢、斯不亦泰而不驕乎。君子正其衣冠、尊其瞻視、儼然人望而畏之、斯不亦威而不猛乎。子張曰。何謂四惡。子曰。不教而殺謂之虐。不戒視成謂之暴。慢令致期謂之賊。猶之與人也、出納之吝、謂之有司。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 20, passage 2",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.20.02.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. Tsze-chang asked Confucius, saying, 'In what way should a person in authority act in order that he may conduct government properly?' The Master replied, 'Let him honour the five excellent, and banish away the four bad, things;-- then may he conduct government properly.' Tsze-chang said, 'What are meant by the five excellent things?' The Master said, 'When the person in authority is beneficent without great expenditure; when he lays tasks on the people without their repining; when he pursues what he desires without being covetous; when he maintains a dignified ease without being proud; when he is majestic without being fierce.'\n\n2. Tsze-chang said, 'What is meant by being beneficent without great expenditure?' The Master replied, 'When the person in authority makes more beneficial to the people the things from which they naturally derive benefit;-- is not this being beneficent without great expenditure? When he chooses the labours which are proper, and makes them labour on them, who will repine? When his desires are set on benevolent government, and he secures it, who will accuse him of covetousness? Whether he has to do with many people or few, or with things great or small, he does not dare to indicate any disrespect;-- is not this to maintain a dignified ease without any pride? He adjusts his clothes and cap, and throws a dignity into his looks, so that, thus dignified, he is looked at with awe;-- is not this to be majestic without being fierce?'\n\n3. Tsze-chang then asked, 'What are meant by the four bad things?' The Master said, 'To put the people to death without having instructed them;-- this is called cruelty. To require from them, suddenly, the full tale of work, without having given them warning;-- this is called oppression. To issue orders as if without urgency, at first, and, when the time comes, to insist on them with severity;-- this is called injury. And, generally, in the giving pay or rewards to men, to do it in a stingy way;-- this is called acting the part of a mere official.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XX, Chapter II (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.20.03",
+      "number": 3,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。不知命、無以爲君子也。不知禮、無以立也。不知言、無以知人也。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 20, passage 3",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.20.03.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. The Master said, 'Without recognising the ordinances of Heaven, it is impossible to be a superior man.\n\n2. 'Without an acquaintance with the rules of Propriety, it is impossible for the character to be established.\n\n3. 'Without knowing the force of words, it is impossible to know men.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XX, Chapter III (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    }
+  ]
+}

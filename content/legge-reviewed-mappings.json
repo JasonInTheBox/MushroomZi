@@ -1,0 +1,5262 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "id": "analects-legge-gutenberg-4094",
+    "title": "The Chinese Classics — Volume 1: Confucian Analects",
+    "edition": "Project Gutenberg #4094, updated December 27, 2020",
+    "contributors": [
+      "James Legge",
+      "Rick Davis"
+    ],
+    "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+    "snapshotSha256": "e92780d776ce096aac09e8416a70e1d421d3074de9e35c852c0565b456e42d30",
+    "rights": {
+      "status": "public_domain",
+      "basis": "Project Gutenberg lists the Legge text as public domain in the United States.",
+      "reference": "https://www.gutenberg.org/ebooks/4094"
+    }
+  },
+  "corpusSha256": "00e4d2d13f8872f46aa8bfc63457d49ca66a7355705ecc849e6885531a1547b5",
+  "mappings": [
+    {
+      "passageId": "analects.01.01",
+      "chineseHeadings": [
+        93
+      ],
+      "englishHeadings": [
+        96
+      ],
+      "reason": "The three subparagraphs follow the same sequence about practice, visiting friends and remaining untroubled when unrecognized."
+    },
+    {
+      "passageId": "analects.01.02",
+      "chineseHeadings": [
+        103
+      ],
+      "englishHeadings": [
+        105
+      ],
+      "reason": "Both sections match Youzi's argument from filial and fraternal conduct to social order and the roots of benevolence. The English continuation after the interleaved Chinese completes the second section."
+    },
+    {
+      "passageId": "analects.01.03",
+      "chineseHeadings": [
+        113
+      ],
+      "englishHeadings": [
+        119
+      ],
+      "reason": "The single saying links polished words and an ingratiating appearance with a scarcity of virtue."
+    },
+    {
+      "passageId": "analects.01.04",
+      "chineseHeadings": [
+        114
+      ],
+      "englishHeadings": [
+        121
+      ],
+      "reason": "Tsang's self-examination covers all three points in order: serving others faithfully, sincerity with friends, and putting his teacher's instruction into practice."
+    },
+    {
+      "passageId": "analects.01.05",
+      "chineseHeadings": [
+        128
+      ],
+      "englishHeadings": [
+        132
+      ],
+      "reason": "The saying on governing a thousand chariots includes care and sincerity in affairs, economy and care for the people, and employing them at the right season."
+    },
+    {
+      "passageId": "analects.01.06",
+      "chineseHeadings": [
+        129
+      ],
+      "englishHeadings": [
+        136
+      ],
+      "reason": "The duties at home and abroad and the closing instruction to study after doing them align. Legge prints 眾 for 衆."
+    },
+    {
+      "passageId": "analects.01.07",
+      "chineseHeadings": [
+        131
+      ],
+      "englishHeadings": [
+        142
+      ],
+      "reason": "Tsze-hsia's examples cover valuing the virtuous, serving parents and ruler, and speaking sincerely to friends. Both raw English ranges are needed to reach his conclusion about learning."
+    },
+    {
+      "passageId": "analects.01.08",
+      "chineseHeadings": [
+        148
+      ],
+      "englishHeadings": [
+        155
+      ],
+      "reason": "All four sections agree in order: gravity and learning, faithfulness and sincerity, choice of friends, and correcting faults."
+    },
+    {
+      "passageId": "analects.01.09",
+      "chineseHeadings": [
+        150
+      ],
+      "englishHeadings": [
+        161
+      ],
+      "reason": "Tsang's saying moves from funeral and ancestral rites to the virtue of the people. Legge prints 慎 for 愼."
+    },
+    {
+      "passageId": "analects.01.10",
+      "chineseHeadings": [
+        167
+      ],
+      "englishHeadings": [
+        172
+      ],
+      "reason": "The first section asks whether the Master seeks political information or receives it. Tsze-kung's answer in the second section attributes it to the Master's demeanor."
+    },
+    {
+      "passageId": "analects.01.11",
+      "chineseHeadings": [
+        170
+      ],
+      "englishHeadings": [
+        180
+      ],
+      "reason": "The saying follows conduct before and after a father's death and closes with the three-year test of filial conduct."
+    },
+    {
+      "passageId": "analects.01.12",
+      "chineseHeadings": [
+        185
+      ],
+      "englishHeadings": [
+        190
+      ],
+      "reason": "The two sections praise ease in ritual and then give the limit: ease still needs to be governed by propriety."
+    },
+    {
+      "passageId": "analects.01.13",
+      "chineseHeadings": [
+        187
+      ],
+      "englishHeadings": [
+        198
+      ],
+      "reason": "The passage covers keeping agreements grounded in rightness, avoiding shame through proper respect, and relying on suitable associates."
+    },
+    {
+      "passageId": "analects.01.14",
+      "chineseHeadings": [
+        189
+      ],
+      "englishHeadings": [
+        204
+      ],
+      "reason": "Modest food and lodging, care in action and speech, and seeking principled company form the same argument about love of learning. Legge prints 慎 for 愼."
+    },
+    {
+      "passageId": "analects.01.15",
+      "chineseHeadings": [
+        209
+      ],
+      "englishHeadings": [
+        216
+      ],
+      "reason": "The exchange follows the same three turns about poverty and riches, the cutting and polishing lines from the Odes, and knowing what follows from one example. Legge prints 告 for 吿."
+    },
+    {
+      "passageId": "analects.01.16",
+      "chineseHeadings": [
+        229
+      ],
+      "englishHeadings": [
+        232
+      ],
+      "reason": "The closing saying contrasts concern about being unknown with concern about failing to know others."
+    },
+    {
+      "passageId": "analects.02.01",
+      "chineseHeadings": [
+        240
+      ],
+      "englishHeadings": [
+        241
+      ],
+      "reason": "Government by virtue and the fixed polar star toward which other stars turn agree. Legge prints 眾 for 衆."
+    },
+    {
+      "passageId": "analects.02.02",
+      "chineseHeadings": [
+        245
+      ],
+      "englishHeadings": [
+        250
+      ],
+      "reason": "Both texts summarize the intent of the three hundred poems in a single statement about upright thought."
+    },
+    {
+      "passageId": "analects.02.03",
+      "chineseHeadings": [
+        246
+      ],
+      "englishHeadings": [
+        253
+      ],
+      "reason": "The two sections contrast laws and punishments with virtue and ritual, with shame as the point of contrast."
+    },
+    {
+      "passageId": "analects.02.04",
+      "chineseHeadings": [
+        248
+      ],
+      "englishHeadings": [
+        260
+      ],
+      "reason": "All six ages from fifteen through seventy appear in the same order. The Chinese prints the fifth subsection label twice, while the English numbers the final age six."
+    },
+    {
+      "passageId": "analects.02.05",
+      "chineseHeadings": [
+        267
+      ],
+      "englishHeadings": [
+        274
+      ],
+      "reason": "All three turns agree: Meng Yi asks what filial conduct is, Fan Chi seeks clarification, and the Master specifies ritual service, burial and sacrifice. Legge prints 告 for 吿."
+    },
+    {
+      "passageId": "analects.02.06",
+      "chineseHeadings": [
+        285
+      ],
+      "englishHeadings": [
+        290
+      ],
+      "reason": "Mang Wu asks about filial piety and the response concerns parents' anxiety about illness."
+    },
+    {
+      "passageId": "analects.02.07",
+      "chineseHeadings": [
+        286
+      ],
+      "englishHeadings": [
+        293
+      ],
+      "reason": "Tsze-yu asks about filial piety. The answer distinguishes reverent care for parents from providing support alone, using dogs and horses as the comparison."
+    },
+    {
+      "passageId": "analects.02.08",
+      "chineseHeadings": [
+        288
+      ],
+      "englishHeadings": [
+        298
+      ],
+      "reason": "Tsze-hsia's question receives the same response about demeanor, doing the work for elders, and serving them food and drink."
+    },
+    {
+      "passageId": "analects.02.09",
+      "chineseHeadings": [
+        305
+      ],
+      "englishHeadings": [
+        310
+      ],
+      "reason": "Hui listens all day, seems dull, and shows understanding in his own conduct. The Legge Chinese prints 回 and 退兒 where the canonical text has 囘 and 退而."
+    },
+    {
+      "passageId": "analects.02.10",
+      "chineseHeadings": [
+        307
+      ],
+      "englishHeadings": [
+        315
+      ],
+      "reason": "The three observations match in order. Legge numbers the two repetitions of the closing question separately while the Chinese groups them under its fourth subsection."
+    },
+    {
+      "passageId": "analects.02.11",
+      "chineseHeadings": [
+        309
+      ],
+      "englishHeadings": [
+        320
+      ],
+      "reason": "Both texts connect revisiting old knowledge and gaining new understanding with becoming a teacher."
+    },
+    {
+      "passageId": "analects.02.12",
+      "chineseHeadings": [
+        324
+      ],
+      "englishHeadings": [
+        329
+      ],
+      "reason": "The whole saying is the short comparison of an accomplished person with a utensil."
+    },
+    {
+      "passageId": "analects.02.13",
+      "chineseHeadings": [
+        325
+      ],
+      "englishHeadings": [
+        331
+      ],
+      "reason": "Zigong asks about the exemplary person and the reply puts action ahead of speech. Legge prints 後 for 后."
+    },
+    {
+      "passageId": "analects.02.14",
+      "chineseHeadings": [
+        326
+      ],
+      "englishHeadings": [
+        334
+      ],
+      "reason": "Both lines set the broad-minded superior person against the partisan petty person, then reverse the terms for the contrast."
+    },
+    {
+      "passageId": "analects.02.15",
+      "chineseHeadings": [
+        327
+      ],
+      "englishHeadings": [
+        336
+      ],
+      "reason": "The two clauses contrast learning without thought with thought without learning in the same order."
+    },
+    {
+      "passageId": "analects.02.16",
+      "chineseHeadings": [
+        328
+      ],
+      "englishHeadings": [
+        338
+      ],
+      "reason": "Both texts consist of one warning about pursuing strange doctrines."
+    },
+    {
+      "passageId": "analects.02.17",
+      "chineseHeadings": [
+        341
+      ],
+      "englishHeadings": [
+        344
+      ],
+      "reason": "The first printed XVII addresses Yu and defines knowledge by distinguishing what is known from what is unknown."
+    },
+    {
+      "passageId": "analects.02.18",
+      "chineseHeadings": [
+        342
+      ],
+      "englishHeadings": [
+        348
+      ],
+      "reason": "The second printed XVII begins with Tsze-chang seeking official emolument and continues with advice about cautious words and conduct, matching the Chinese chapter XVIII."
+    },
+    {
+      "passageId": "analects.02.19",
+      "chineseHeadings": [
+        360
+      ],
+      "englishHeadings": [
+        365
+      ],
+      "reason": "Duke Ai asks about securing allegiance. The reply contrasts raising the upright over the crooked with raising the crooked over the upright. Legge prints 舉 for 擧."
+    },
+    {
+      "passageId": "analects.02.20",
+      "chineseHeadings": [
+        362
+      ],
+      "englishHeadings": [
+        370
+      ],
+      "reason": "Ji Kang's three questions are followed by the matching three answers on dignity, filial kindness and advancing the good while teaching the incompetent. Legge prints 舉 for 擧."
+    },
+    {
+      "passageId": "analects.02.21",
+      "chineseHeadings": [
+        364
+      ],
+      "englishHeadings": [
+        377
+      ],
+      "reason": "The question about holding office and the reply from the Book of Documents agree in order. The second English range completes the reply about filial and brotherly duties as government."
+    },
+    {
+      "passageId": "analects.02.22",
+      "chineseHeadings": [
+        382
+      ],
+      "englishHeadings": [
+        390
+      ],
+      "reason": "Both texts compare a person without trustworthiness to large and small carriages missing their yoking fittings."
+    },
+    {
+      "passageId": "analects.02.23",
+      "chineseHeadings": [
+        384
+      ],
+      "englishHeadings": [
+        394
+      ],
+      "reason": "Tsze-chang's question about ten generations is followed by the same sequence of changes from Xia to Yin to Zhou and the extension to a hundred generations."
+    },
+    {
+      "passageId": "analects.02.24",
+      "chineseHeadings": [
+        405
+      ],
+      "englishHeadings": [
+        407
+      ],
+      "reason": "Both sections agree in order: sacrificing to another's spirits as flattery, and failing to act on what is right as lack of courage."
+    },
+    {
+      "passageId": "analects.03.01",
+      "chineseHeadings": [
+        415
+      ],
+      "englishHeadings": [
+        416
+      ],
+      "reason": "The Chi chief's eight rows of dancers and the question about tolerating this act agree."
+    },
+    {
+      "passageId": "analects.03.02",
+      "chineseHeadings": [
+        420
+      ],
+      "englishHeadings": [
+        424
+      ],
+      "reason": "The three families use the Yong ode when clearing the sacrifice, followed by the quotation about princes and the Son of Heaven and the question about the families' hall."
+    },
+    {
+      "passageId": "analects.03.03",
+      "chineseHeadings": [
+        421
+      ],
+      "englishHeadings": [
+        429
+      ],
+      "reason": "The repeated question considers the place of ritual and then music for someone without humanity."
+    },
+    {
+      "passageId": "analects.03.04",
+      "chineseHeadings": [
+        422
+      ],
+      "englishHeadings": [
+        433
+      ],
+      "reason": "Lin Fang asks about the basis of ritual and receives both contrasts, frugality over lavishness and grief over polished mourning. Legge reads 與其 where the canonical text has 與齊."
+    },
+    {
+      "passageId": "analects.03.05",
+      "chineseHeadings": [
+        440
+      ],
+      "englishHeadings": [
+        445
+      ],
+      "reason": "Both texts compare eastern and northern peoples having rulers with the central states."
+    },
+    {
+      "passageId": "analects.03.06",
+      "chineseHeadings": [
+        441
+      ],
+      "englishHeadings": [
+        448
+      ],
+      "reason": "The Chi family's Mount Tai sacrifice, Ran You's inability to intervene and the reference back to Lin Fang all agree."
+    },
+    {
+      "passageId": "analects.03.07",
+      "chineseHeadings": [
+        454
+      ],
+      "englishHeadings": [
+        458
+      ],
+      "reason": "The saying moves from an exemplary person's lack of contention to archery, bows, ascent and descent, and a drink. Legge prints 飲 for 飮."
+    },
+    {
+      "passageId": "analects.03.08",
+      "chineseHeadings": [
+        455
+      ],
+      "englishHeadings": [
+        463
+      ],
+      "reason": "The same exchange links the quoted verse, plain ground for paint, the place of ritual and the Master's readiness to discuss the Odes. Legge has 後 in both responses and an additional 已 near the close."
+    },
+    {
+      "passageId": "analects.03.10",
+      "chineseHeadings": [
+        475
+      ],
+      "englishHeadings": [
+        484
+      ],
+      "reason": "The great sacrifice and the Master's refusal to look on after the libation agree. Legge prints 既 for 旣."
+    },
+    {
+      "passageId": "analects.03.11",
+      "chineseHeadings": [
+        476
+      ],
+      "englishHeadings": [
+        486
+      ],
+      "reason": "The Master disclaims knowing the meaning of the great sacrifice, then points to his palm to illustrate what knowing it would make possible."
+    },
+    {
+      "passageId": "analects.03.12",
+      "chineseHeadings": [
+        492
+      ],
+      "englishHeadings": [
+        496
+      ],
+      "reason": "Both parts of the saying concern sacrificing as if those addressed were present and one's own participation. The first block of Chinese XII ends before its section numbering restarts with Wangsun Jia.",
+      "chineseSlices": [
+        {
+          "headingLine": 492,
+          "start": 0,
+          "end": 31
+        }
+      ]
+    },
+    {
+      "passageId": "analects.03.13",
+      "chineseHeadings": [
+        492
+      ],
+      "englishHeadings": [
+        501
+      ],
+      "reason": "The restarted Chinese block corresponds to English XIII. Wangsun Jia asks about courting the stove over the corner and is told that one who offends Heaven has nowhere to pray. Legge's Chinese includes the digitizer's character description at the stove.",
+      "chineseSlices": [
+        {
+          "headingLine": 492,
+          "start": 32,
+          "end": 92
+        }
+      ]
+    },
+    {
+      "passageId": "analects.03.14",
+      "chineseHeadings": [
+        507
+      ],
+      "englishHeadings": [
+        511
+      ],
+      "reason": "The Zhou comparison with its two predecessors and the Master's decision to follow Zhou agree. The Chinese heading gap reflects unmarked XIII in the previous parser unit."
+    },
+    {
+      "passageId": "analects.03.15",
+      "chineseHeadings": [
+        508
+      ],
+      "englishHeadings": [
+        514
+      ],
+      "reason": "The Master asks about everything in the grand temple. The critic cites his origin and the Master identifies the inquiry as ritual itself. Legge prints 鄹 rather than 鄒."
+    },
+    {
+      "passageId": "analects.03.16",
+      "chineseHeadings": [
+        510
+      ],
+      "englishHeadings": [
+        520
+      ],
+      "reason": "Both versions say that piercing the leather is secondary in archery because people differ in strength."
+    },
+    {
+      "passageId": "analects.03.17",
+      "chineseHeadings": [
+        524
+      ],
+      "englishHeadings": [
+        530
+      ],
+      "reason": "The first English XVII concerns Zigong's wish to stop the offering and the contrast between valuing the sheep and the ritual. Legge prints 告 for 吿."
+    },
+    {
+      "passageId": "analects.03.18",
+      "chineseHeadings": [
+        526
+      ],
+      "englishHeadings": [
+        535
+      ],
+      "reason": "The second English XVII contains the saying about proper service to a ruler being taken as flattery. It follows the sheep offering and precedes Duke Ding's question."
+    },
+    {
+      "passageId": "analects.03.19",
+      "chineseHeadings": [
+        527
+      ],
+      "englishHeadings": [
+        538
+      ],
+      "reason": "Duke Ding asks how rulers and ministers should deal with one another. Both replies call for propriety from rulers and fidelity from ministers. The English label is XIX after the second printed XVII."
+    },
+    {
+      "passageId": "analects.03.20",
+      "chineseHeadings": [
+        529
+      ],
+      "englishHeadings": [
+        543
+      ],
+      "reason": "The Guan Ju ode is evaluated on joy and sorrow without excess in both passages. Legge prints 睢 where the canonical text has 雎."
+    },
+    {
+      "passageId": "analects.03.21",
+      "chineseHeadings": [
+        547
+      ],
+      "englishHeadings": [
+        552
+      ],
+      "reason": "Duke Ai's question leads to the same three dynasties' trees and wordplay about fear, followed by the Master's three comments on what is already done. Legge prints 既 for 旣."
+    },
+    {
+      "passageId": "analects.03.22",
+      "chineseHeadings": [
+        550
+      ],
+      "englishHeadings": [
+        561
+      ],
+      "reason": "The full exchange covers Guan Zhong's capacity, household and officers, screens and inverted-cup stands. English combines the elaboration into three numbered paragraphs where Chinese marks five sections."
+    },
+    {
+      "passageId": "analects.03.23",
+      "chineseHeadings": [
+        573
+      ],
+      "englishHeadings": [
+        581
+      ],
+      "reason": "The music master's instruction describes the opening, harmony, distinct voices and continuity through the close. The corresponding English unit is printed XXXII between XXII and XXIV. Legge prints 繳 where the canonical text has 皦."
+    },
+    {
+      "passageId": "analects.03.24",
+      "chineseHeadings": [
+        588
+      ],
+      "englishHeadings": [
+        592
+      ],
+      "reason": "The border warden at Yi sees the Master and comforts the disciples using the image of Heaven's wooden-tongued bell. English XXIV follows the misprinted XXXII."
+    },
+    {
+      "passageId": "analects.03.26",
+      "chineseHeadings": [
+        591
+      ],
+      "englishHeadings": [
+        604
+      ],
+      "reason": "The saying condemns high position without generosity, ritual without reverence, and mourning without grief. Legge prints 寬 for 寛."
+    },
+    {
+      "passageId": "analects.04.01",
+      "chineseHeadings": [
+        615
+      ],
+      "englishHeadings": [
+        618
+      ],
+      "reason": "Both versions ask about choosing a neighborhood where humane conduct prevails."
+    },
+    {
+      "passageId": "analects.04.02",
+      "chineseHeadings": [
+        616
+      ],
+      "englishHeadings": [
+        622
+      ],
+      "reason": "Hardship and enjoyment are contrasted for those without virtue, followed by the responses of the humane and the wise."
+    },
+    {
+      "passageId": "analects.04.03",
+      "chineseHeadings": [
+        627
+      ],
+      "englishHeadings": [
+        632
+      ],
+      "reason": "Both sayings give the humane person alone the capacity to love or hate others. Legge prints 惟 for 唯."
+    },
+    {
+      "passageId": "analects.04.04",
+      "chineseHeadings": [
+        628
+      ],
+      "englishHeadings": [
+        634
+      ],
+      "reason": "The saying links setting one's will on humanity with the absence of wrongdoing."
+    },
+    {
+      "passageId": "analects.04.05",
+      "chineseHeadings": [
+        629
+      ],
+      "englishHeadings": [
+        636
+      ],
+      "reason": "All sections align on acquiring wealth and rank appropriately, avoiding poverty appropriately, and holding to humanity through meals, haste and danger. Legge includes 所 before 惡 and prints 顛 where the canonical text has 顚."
+    },
+    {
+      "passageId": "analects.04.06",
+      "chineseHeadings": [
+        648
+      ],
+      "englishHeadings": [
+        652
+      ],
+      "reason": "All three sections agree on loving virtue and hating its opposite, applying one's strength for a day, and the Master's never having seen the exceptional case."
+    },
+    {
+      "passageId": "analects.04.07",
+      "chineseHeadings": [
+        651
+      ],
+      "englishHeadings": [
+        663
+      ],
+      "reason": "The saying considers faults characteristic of a group and what those faults reveal about virtue."
+    },
+    {
+      "passageId": "analects.04.08",
+      "chineseHeadings": [
+        667
+      ],
+      "englishHeadings": [
+        671
+      ],
+      "reason": "The first printed Chinese VIII and English VIII both link hearing the Way in the morning with dying that evening."
+    },
+    {
+      "passageId": "analects.04.09",
+      "chineseHeadings": [
+        668
+      ],
+      "englishHeadings": [
+        673
+      ],
+      "reason": "The second printed Chinese VIII belongs with English IX. Both concern a student of the Way ashamed of poor clothes and food."
+    },
+    {
+      "passageId": "analects.04.10",
+      "chineseHeadings": [
+        669
+      ],
+      "englishHeadings": [
+        676
+      ],
+      "reason": "The exemplary person takes no fixed position for or against and follows what is right. The label X follows the two printed Chinese VIIIs."
+    },
+    {
+      "passageId": "analects.04.11",
+      "chineseHeadings": [
+        670
+      ],
+      "englishHeadings": [
+        679
+      ],
+      "reason": "Both texts contrast virtue and laws with comfort and favors in parallel clauses."
+    },
+    {
+      "passageId": "analects.04.12",
+      "chineseHeadings": [
+        685
+      ],
+      "englishHeadings": [
+        690
+      ],
+      "reason": "The single saying links pursuit of self-interest with resentment."
+    },
+    {
+      "passageId": "analects.04.13",
+      "chineseHeadings": [
+        686
+      ],
+      "englishHeadings": [
+        692
+      ],
+      "reason": "The two rhetorical questions describe governing with the deference appropriate to ritual and the relation of such deference to ritual."
+    },
+    {
+      "passageId": "analects.04.14",
+      "chineseHeadings": [
+        687
+      ],
+      "englishHeadings": [
+        697
+      ],
+      "reason": "Both pairs of concerns contrast lacking office with fitness for it and being unknown with becoming worthy of recognition."
+    },
+    {
+      "passageId": "analects.04.15",
+      "chineseHeadings": [
+        688
+      ],
+      "englishHeadings": [
+        701
+      ],
+      "reason": "The Master tells Zeng Shen of the unifying thread, and Zeng explains loyalty and consideration to the others after the Master leaves."
+    },
+    {
+      "passageId": "analects.04.16",
+      "chineseHeadings": [
+        707
+      ],
+      "englishHeadings": [
+        713
+      ],
+      "reason": "Both clauses contrast attention to righteousness with attention to gain. Legge prints 喻 for 喩."
+    },
+    {
+      "passageId": "analects.04.17",
+      "chineseHeadings": [
+        708
+      ],
+      "englishHeadings": [
+        716
+      ],
+      "reason": "The saying recommends emulating the worthy and examining oneself when meeting someone of unlike character."
+    },
+    {
+      "passageId": "analects.04.18",
+      "chineseHeadings": [
+        709
+      ],
+      "englishHeadings": [
+        720
+      ],
+      "reason": "The same sequence advises gentle remonstrance with parents, continued respect if refused, and forbearance without complaint. Legge prints 幾 for 几."
+    },
+    {
+      "passageId": "analects.04.19",
+      "chineseHeadings": [
+        727
+      ],
+      "englishHeadings": [
+        732
+      ],
+      "reason": "The saying on travel while parents live gives both the distance restriction and the need for a definite destination."
+    },
+    {
+      "passageId": "analects.04.20",
+      "chineseHeadings": [
+        728
+      ],
+      "englishHeadings": [
+        735
+      ],
+      "reason": "Keeping to one's father's way for three years is given as a test of filial conduct."
+    },
+    {
+      "passageId": "analects.04.21",
+      "chineseHeadings": [
+        729
+      ],
+      "englishHeadings": [
+        738
+      ],
+      "reason": "Remembering parents' years is presented as a cause of both joy and fear."
+    },
+    {
+      "passageId": "analects.04.22",
+      "chineseHeadings": [
+        730
+      ],
+      "englishHeadings": [
+        741
+      ],
+      "reason": "The ancients are said to speak cautiously from concern that their actions might fall short."
+    },
+    {
+      "passageId": "analects.04.23",
+      "chineseHeadings": [
+        731
+      ],
+      "englishHeadings": [
+        744
+      ],
+      "reason": "The short saying links restraint with seldom making mistakes."
+    },
+    {
+      "passageId": "analects.04.24",
+      "chineseHeadings": [
+        746
+      ],
+      "englishHeadings": [
+        749
+      ],
+      "reason": "The exemplary person wishes to be slow to speak and diligent in action."
+    },
+    {
+      "passageId": "analects.04.25",
+      "chineseHeadings": [
+        747
+      ],
+      "englishHeadings": [
+        751
+      ],
+      "reason": "Both versions say that virtue has neighbors."
+    },
+    {
+      "passageId": "analects.04.26",
+      "chineseHeadings": [
+        748
+      ],
+      "englishHeadings": [
+        753
+      ],
+      "reason": "Ziyou warns against repeated remonstrance to rulers and repeated correction of friends, with different consequences."
+    },
+    {
+      "passageId": "analects.05.01",
+      "chineseHeadings": [
+        760
+      ],
+      "englishHeadings": [
+        762
+      ],
+      "reason": "The first sections cover Kung-ye Ch'ang's imprisonment without guilt and the Master giving his own daughter in marriage.",
+      "chineseSlices": [
+        {
+          "headingLine": 760,
+          "start": 0,
+          "end": 33
+        }
+      ],
+      "englishSlices": [
+        {
+          "headingLine": 762,
+          "start": 0,
+          "end": 178
+        }
+      ]
+    },
+    {
+      "passageId": "analects.05.02",
+      "chineseHeadings": [
+        760
+      ],
+      "englishHeadings": [
+        762
+      ],
+      "reason": "The second sections concern Nan Yung's prospects under good and bad government and marriage to the older brother's daughter.",
+      "chineseSlices": [
+        {
+          "headingLine": 760,
+          "start": 33,
+          "end": 65
+        }
+      ],
+      "englishSlices": [
+        {
+          "headingLine": 762,
+          "start": 179,
+          "end": 400
+        }
+      ]
+    },
+    {
+      "passageId": "analects.05.03",
+      "chineseHeadings": [
+        770
+      ],
+      "englishHeadings": [
+        775
+      ],
+      "reason": "The Master praises Zijian and infers the presence of virtuous people in Lu from his character."
+    },
+    {
+      "passageId": "analects.05.04",
+      "chineseHeadings": [
+        771
+      ],
+      "englishHeadings": [
+        778
+      ],
+      "reason": "Zigong asks how he is regarded and the Master calls him a gemmed sacrificial vessel."
+    },
+    {
+      "passageId": "analects.05.05",
+      "chineseHeadings": [
+        782
+      ],
+      "englishHeadings": [
+        786
+      ],
+      "reason": "The same two sections ask whether Yung needs eloquence, and answer that glib speech attracts resentment while his virtue is uncertain. Legge prints 佞 for 侫."
+    },
+    {
+      "passageId": "analects.05.06",
+      "chineseHeadings": [
+        784
+      ],
+      "englishHeadings": [
+        793
+      ],
+      "reason": "The Master wants Qidiao Kai to take office and is pleased by his reply that he is not yet assured."
+    },
+    {
+      "passageId": "analects.05.07",
+      "chineseHeadings": [
+        785
+      ],
+      "englishHeadings": [
+        796
+      ],
+      "reason": "The raft, Zilu's delight and the Master's response about his daring form the same sequence."
+    },
+    {
+      "passageId": "analects.05.08",
+      "chineseHeadings": [
+        802
+      ],
+      "englishHeadings": [
+        808
+      ],
+      "reason": "The four sections question the humanity of Yu, Qiu and Chi, describe their respective capacities, and withhold judgments about virtue."
+    },
+    {
+      "passageId": "analects.05.09",
+      "chineseHeadings": [
+        823
+      ],
+      "englishHeadings": [
+        828
+      ],
+      "reason": "Zigong compares hearing one and knowing two with Hui hearing one and knowing ten, and the Master confirms the comparison. Legge prints 回 for 囘."
+    },
+    {
+      "passageId": "analects.05.10",
+      "chineseHeadings": [
+        826
+      ],
+      "englishHeadings": [
+        835
+      ],
+      "reason": "Zai Yu sleeps by day, prompting the rotten wood and wall analogies and the change from taking words on trust to observing conduct."
+    },
+    {
+      "passageId": "analects.05.11",
+      "chineseHeadings": [
+        845
+      ],
+      "englishHeadings": [
+        849
+      ],
+      "reason": "The putative example of resoluteness is dismissed because Shen Cheng is governed by desires."
+    },
+    {
+      "passageId": "analects.05.12",
+      "chineseHeadings": [
+        846
+      ],
+      "englishHeadings": [
+        853
+      ],
+      "reason": "Zigong states the reciprocal maxim and the Master says he has yet to attain it."
+    },
+    {
+      "passageId": "analects.05.13",
+      "chineseHeadings": [
+        848
+      ],
+      "englishHeadings": [
+        856
+      ],
+      "reason": "Both versions distinguish the Master's accessible instruction from rare discourse about human nature and Heaven's Way."
+    },
+    {
+      "passageId": "analects.05.14",
+      "chineseHeadings": [
+        862
+      ],
+      "englishHeadings": [
+        867
+      ],
+      "reason": "Zilu fears hearing something new before he has put the previous teaching into practice."
+    },
+    {
+      "passageId": "analects.05.15",
+      "chineseHeadings": [
+        863
+      ],
+      "englishHeadings": [
+        870
+      ],
+      "reason": "Kong Wenzi's posthumous designation is explained by eagerness to learn and willingness to ask people below him."
+    },
+    {
+      "passageId": "analects.05.16",
+      "chineseHeadings": [
+        865
+      ],
+      "englishHeadings": [
+        875
+      ],
+      "reason": "Zichan's four qualities concern personal conduct, serving superiors, sustaining the people and employing them justly."
+    },
+    {
+      "passageId": "analects.05.17",
+      "chineseHeadings": [
+        882
+      ],
+      "englishHeadings": [
+        886
+      ],
+      "reason": "Yan Ping Zhong maintains respect even in longstanding friendships."
+    },
+    {
+      "passageId": "analects.05.19",
+      "chineseHeadings": [
+        884
+      ],
+      "englishHeadings": [
+        894
+      ],
+      "reason": "Both cases align: Ziwen takes and leaves office three times and briefs his successor, and Chen Wenzi abandons his horses and leaves successive states after his ruler is killed. Both answers distinguish loyalty or purity from established humanity. The source has several small wording differences with the canonical Chinese."
+    },
+    {
+      "passageId": "analects.05.20",
+      "chineseHeadings": [
+        906
+      ],
+      "englishHeadings": [
+        916
+      ],
+      "reason": "Ji Wen thinks three times before acting and the Master says twice will do."
+    },
+    {
+      "passageId": "analects.05.21",
+      "chineseHeadings": [
+        907
+      ],
+      "englishHeadings": [
+        918
+      ],
+      "reason": "Ning Wu displays wisdom when the state is ordered and apparent foolishness in disorder, with the second harder to match."
+    },
+    {
+      "passageId": "analects.05.22",
+      "chineseHeadings": [
+        925
+      ],
+      "englishHeadings": [
+        929
+      ],
+      "reason": "In Chen the Master calls to return and describes his students as accomplished yet still needing direction."
+    },
+    {
+      "passageId": "analects.05.23",
+      "chineseHeadings": [
+        927
+      ],
+      "englishHeadings": [
+        934
+      ],
+      "reason": "Bo Yi and Shu Qi disregard prior wrongs, and resentment is consequently scarce."
+    },
+    {
+      "passageId": "analects.05.24",
+      "chineseHeadings": [
+        928
+      ],
+      "englishHeadings": [
+        937
+      ],
+      "reason": "Wei-sheng Gao borrows the requested vinegar from his neighbor, questioning his title to uprightness. Legge prints 醃 where the canonical text has 醯 and the English says vinegar."
+    },
+    {
+      "passageId": "analects.05.25",
+      "chineseHeadings": [
+        941
+      ],
+      "englishHeadings": [
+        947
+      ],
+      "reason": "The first block of Chinese XXIV and English XXIV both give the two examples of conduct shunned by Zuo Qiuming and Confucius. The Chinese slice ends before the unheaded wishes dialogue.",
+      "chineseSlices": [
+        {
+          "headingLine": 941,
+          "start": 0,
+          "end": 41
+        }
+      ]
+    },
+    {
+      "passageId": "analects.05.26",
+      "chineseHeadings": [
+        941
+      ],
+      "englishHeadings": [
+        953
+      ],
+      "reason": "The Chinese section restart in XXIV corresponds to all four paragraphs of English XXV, in which Zilu, Yan Yuan and the Master state their wishes.",
+      "chineseSlices": [
+        {
+          "headingLine": 941,
+          "start": 42,
+          "end": 140
+        }
+      ]
+    },
+    {
+      "passageId": "analects.05.27",
+      "chineseHeadings": [
+        963
+      ],
+      "englishHeadings": [
+        969
+      ],
+      "reason": "Both texts lament the absence of anyone who both notices his faults and reproaches himself. Legge includes 內 before 自訟. Chinese XXVI follows the unmarked XXV."
+    },
+    {
+      "passageId": "analects.05.28",
+      "chineseHeadings": [
+        964
+      ],
+      "englishHeadings": [
+        972
+      ],
+      "reason": "The same closing saying finds fidelity in ten households while marking the Master's distinctive love of learning."
+    },
+    {
+      "passageId": "analects.06.01",
+      "chineseHeadings": [
+        979
+      ],
+      "englishHeadings": [
+        982
+      ],
+      "reason": "The first sections say that Yung may occupy the place of a ruler and end before Chung-kung's next question.",
+      "chineseSlices": [
+        {
+          "headingLine": 979,
+          "start": 0,
+          "end": 14
+        }
+      ],
+      "englishSlices": [
+        {
+          "headingLine": 982,
+          "start": 0,
+          "end": 77
+        }
+      ]
+    },
+    {
+      "passageId": "analects.06.02",
+      "chineseHeadings": [
+        979
+      ],
+      "englishHeadings": [
+        982
+      ],
+      "reason": "Sections two through four contain Chung-kung's question about Zisang Bozi, the distinctions within simplicity and the Master's assent. The canonical 不亦不可乎 differs from the TXT's 不亦可乎, which the English follows.",
+      "chineseSlices": [
+        {
+          "headingLine": 979,
+          "start": 14,
+          "end": 84
+        }
+      ],
+      "englishSlices": [
+        {
+          "headingLine": 982,
+          "start": 78,
+          "end": 576
+        }
+      ]
+    },
+    {
+      "passageId": "analects.06.03",
+      "chineseHeadings": [
+        994
+      ],
+      "englishHeadings": [
+        999
+      ],
+      "reason": "Duke Ai's question about love of learning and the reply on Hui's anger, faults and premature death agree. Legge prints 回 for 囘."
+    },
+    {
+      "passageId": "analects.06.06",
+      "chineseHeadings": [
+        1015
+      ],
+      "englishHeadings": [
+        1025
+      ],
+      "reason": "The red and horned calf of a brindled animal illustrates Chung-kung's worth and the judgment of the spirits."
+    },
+    {
+      "passageId": "analects.06.07",
+      "chineseHeadings": [
+        1016
+      ],
+      "englishHeadings": [
+        1029
+      ],
+      "reason": "Hui maintains humanity over three months, while others attain it only intermittently. Legge prints 回 for 囘."
+    },
+    {
+      "passageId": "analects.06.08",
+      "chineseHeadings": [
+        1034
+      ],
+      "englishHeadings": [
+        1039
+      ],
+      "reason": "Ji Kang's three candidates for office are answered in order by decisiveness, intelligence and varied ability. Legge prints 從政 in the second question where the canonical Chinese has 政."
+    },
+    {
+      "passageId": "analects.06.09",
+      "chineseHeadings": [
+        1037
+      ],
+      "englishHeadings": [
+        1048
+      ],
+      "reason": "Min Ziqian declines the Chi family's offer and says a repeat invitation would drive him beyond the Wan."
+    },
+    {
+      "passageId": "analects.06.10",
+      "chineseHeadings": [
+        1054
+      ],
+      "englishHeadings": [
+        1059
+      ],
+      "reason": "The visit to the ill Boniu includes the hand through the window, fate, and the twice-repeated lament. Both repeated clauses in Legge's Chinese include 而 where canonical Chinese omits it."
+    },
+    {
+      "passageId": "analects.06.11",
+      "chineseHeadings": [
+        1056
+      ],
+      "englishHeadings": [
+        1064
+      ],
+      "reason": "The praise of Hui frames a description of plain food and drink, a poor lane and undiminished joy. Legge prints 回 and 飲 for 囘 and 飮."
+    },
+    {
+      "passageId": "analects.06.12",
+      "chineseHeadings": [
+        1058
+      ],
+      "englishHeadings": [
+        1070
+      ],
+      "reason": "Ran Qiu pleads insufficient strength. The Master contrasts stopping halfway with placing a limit on oneself beforehand."
+    },
+    {
+      "passageId": "analects.06.13",
+      "chineseHeadings": [
+        1076
+      ],
+      "englishHeadings": [
+        1081
+      ],
+      "reason": "Zixia is told to be a scholar of the exemplary person rather than of the petty person."
+    },
+    {
+      "passageId": "analects.06.14",
+      "chineseHeadings": [
+        1077
+      ],
+      "englishHeadings": [
+        1084
+      ],
+      "reason": "Ziyou names Tantai Mieming, who takes no shortcut and visits only for public business. Legge prints 耳 where the canonical text has 爾."
+    },
+    {
+      "passageId": "analects.06.15",
+      "chineseHeadings": [
+        1079
+      ],
+      "englishHeadings": [
+        1089
+      ],
+      "reason": "Meng Zhifan covers the retreat and attributes his delay to his horse instead of claiming merit."
+    },
+    {
+      "passageId": "analects.06.16",
+      "chineseHeadings": [
+        1095
+      ],
+      "englishHeadings": [
+        1099
+      ],
+      "reason": "The two named examples of speech and beauty and the conclusion about surviving the age agree. Legge prints 佞 for 侫."
+    },
+    {
+      "passageId": "analects.06.17",
+      "chineseHeadings": [
+        1096
+      ],
+      "englishHeadings": [
+        1102
+      ],
+      "reason": "The rhetorical question about going out by the door leads to following the Way."
+    },
+    {
+      "passageId": "analects.06.18",
+      "chineseHeadings": [
+        1097
+      ],
+      "englishHeadings": [
+        1105
+      ],
+      "reason": "The three clauses describe excess of substance, excess of refinement, and their combination in an exemplary person."
+    },
+    {
+      "passageId": "analects.06.19",
+      "chineseHeadings": [
+        1098
+      ],
+      "englishHeadings": [
+        1110
+      ],
+      "reason": "The saying connects uprightness with life and survival without it with good fortune."
+    },
+    {
+      "passageId": "analects.06.20",
+      "chineseHeadings": [
+        1114
+      ],
+      "englishHeadings": [
+        1118
+      ],
+      "reason": "Three successive attitudes are distinguished by knowing, loving and delighting."
+    },
+    {
+      "passageId": "analects.06.21",
+      "chineseHeadings": [
+        1115
+      ],
+      "englishHeadings": [
+        1121
+      ],
+      "reason": "Both halves relate whether higher subjects can be taught to a person's abilities."
+    },
+    {
+      "passageId": "analects.06.22",
+      "chineseHeadings": [
+        1116
+      ],
+      "englishHeadings": [
+        1125
+      ],
+      "reason": "Fan Chi's questions elicit two answers, first about duties and distance from spirits, then about facing difficulty before seeking reward."
+    },
+    {
+      "passageId": "analects.06.23",
+      "chineseHeadings": [
+        1134
+      ],
+      "englishHeadings": [
+        1138
+      ],
+      "reason": "The three balanced contrasts concern water and hills, activity and tranquility, and joy and longevity."
+    },
+    {
+      "passageId": "analects.06.24",
+      "chineseHeadings": [
+        1135
+      ],
+      "englishHeadings": [
+        1142
+      ],
+      "reason": "The comparison moves from Qi to Lu by one change and from Lu to the Way by another."
+    },
+    {
+      "passageId": "analects.06.25",
+      "chineseHeadings": [
+        1136
+      ],
+      "englishHeadings": [
+        1145
+      ],
+      "reason": "The drinking vessel without its characteristic form and the repeated exclamation match."
+    },
+    {
+      "passageId": "analects.06.26",
+      "chineseHeadings": [
+        1137
+      ],
+      "englishHeadings": [
+        1148
+      ],
+      "reason": "Zai Wo's question about a person in the well leads to the distinction between inducing someone to approach and trapping them. Legge prints 告 for 吿."
+    },
+    {
+      "passageId": "analects.06.27",
+      "chineseHeadings": [
+        1154
+      ],
+      "englishHeadings": [
+        1161
+      ],
+      "reason": "The exemplary person combines broad learning with the restraints of ritual in both versions."
+    },
+    {
+      "passageId": "analects.06.28",
+      "chineseHeadings": [
+        1155
+      ],
+      "englishHeadings": [
+        1165
+      ],
+      "reason": "The visit to Nanzi prompts Zilu's displeasure and the Master's twice-repeated appeal to Heaven."
+    },
+    {
+      "passageId": "analects.06.29",
+      "chineseHeadings": [
+        1157
+      ],
+      "englishHeadings": [
+        1169
+      ],
+      "reason": "Both texts praise the virtue of the Constant Mean and remark on how long it has been rare."
+    },
+    {
+      "passageId": "analects.06.30",
+      "chineseHeadings": [
+        1172
+      ],
+      "englishHeadings": [
+        1177
+      ],
+      "reason": "The three sections move from benefiting all the people to aiding others in establishing themselves, then to taking oneself as an analogy. Legge prints 眾 for 衆."
+    },
+    {
+      "passageId": "analects.07.01",
+      "chineseHeadings": [
+        1192
+      ],
+      "englishHeadings": [
+        1195
+      ],
+      "reason": "Confucius describes transmitting the ancients' teachings and compares himself with old Peng."
+    },
+    {
+      "passageId": "analects.07.02",
+      "chineseHeadings": [
+        1193
+      ],
+      "englishHeadings": [
+        1198
+      ],
+      "reason": "The same three abilities appear in order: silently treasuring knowledge, tireless study, and patient teaching."
+    },
+    {
+      "passageId": "analects.07.03",
+      "chineseHeadings": [
+        1194
+      ],
+      "englishHeadings": [
+        1202
+      ],
+      "reason": "Cultivating virtue, discussing learning, following known righteousness, and changing what is wrong match all four concerns. Legge prints 脩 for 修."
+    },
+    {
+      "passageId": "analects.07.04",
+      "chineseHeadings": [
+        1209
+      ],
+      "englishHeadings": [
+        1213
+      ],
+      "reason": "The brief description pairs the Master's easy manner and pleased appearance when at leisure."
+    },
+    {
+      "passageId": "analects.07.05",
+      "chineseHeadings": [
+        1210
+      ],
+      "englishHeadings": [
+        1215
+      ],
+      "reason": "The Master speaks of his decline and of no longer dreaming of the Duke of Zhou."
+    },
+    {
+      "passageId": "analects.07.06",
+      "chineseHeadings": [
+        1211
+      ],
+      "englishHeadings": [
+        1218
+      ],
+      "reason": "All four numbered parts align on the Way, virtue, benevolence, and the arts."
+    },
+    {
+      "passageId": "analects.07.07",
+      "chineseHeadings": [
+        1226
+      ],
+      "englishHeadings": [
+        1231
+      ],
+      "reason": "The bundle of dried meat identifies the saying about refusing no earnest pupil."
+    },
+    {
+      "passageId": "analects.07.08",
+      "chineseHeadings": [
+        1227
+      ],
+      "englishHeadings": [
+        1234
+      ],
+      "reason": "The character forms 啟 and 舉 correspond to 啓 and 擧. Both texts move from readiness for instruction to inferring three corners from one."
+    },
+    {
+      "passageId": "analects.07.09",
+      "chineseHeadings": [
+        1228
+      ],
+      "englishHeadings": [
+        1239
+      ],
+      "reason": "The canonical Chinese ends with eating beside a mourner. The first numbered section in each stream covers that scene. The second concerns weeping and singing and has no separate canonical ID.",
+      "chineseSlices": [
+        {
+          "headingLine": 1228,
+          "start": 0,
+          "end": 18
+        }
+      ],
+      "englishSlices": [
+        {
+          "headingLine": 1239,
+          "start": 0,
+          "end": 81
+        }
+      ]
+    },
+    {
+      "passageId": "analects.07.11",
+      "chineseHeadings": [
+        1230
+      ],
+      "englishHeadings": [
+        1243
+      ],
+      "reason": "Legge VII.X opens with Yan Hui on taking office or retiring, then Zi Lu asks about a military companion. The conclusion rejects rash bravery in favor of careful planning. The opening of the English is separate from the subsequent raw lines."
+    },
+    {
+      "passageId": "analects.07.12",
+      "chineseHeadings": [
+        1249
+      ],
+      "englishHeadings": [
+        1259
+      ],
+      "reason": "The two branches about seeking riches, taking the whip, and following one's preferences identify Legge XI. The snapshot has 雖 where the canonical text prints 誰."
+    },
+    {
+      "passageId": "analects.07.13",
+      "chineseHeadings": [
+        1251
+      ],
+      "englishHeadings": [
+        1263
+      ],
+      "reason": "The two forms 慎 and 愼 occur in the same three-item saying about caution concerning fasting, war, and sickness."
+    },
+    {
+      "passageId": "analects.07.14",
+      "chineseHeadings": [
+        1267
+      ],
+      "englishHeadings": [
+        1271
+      ],
+      "reason": "Hearing the Shao music in Qi and going three months without tasting meat identify this saying."
+    },
+    {
+      "passageId": "analects.07.15",
+      "chineseHeadings": [
+        1268
+      ],
+      "englishHeadings": [
+        1275
+      ],
+      "reason": "Both numbered sections follow Ran You and Zigong from the question about Wei's ruler through the example of Bo Yi and Shu Qi to Zigong's reply."
+    },
+    {
+      "passageId": "analects.07.16",
+      "chineseHeadings": [
+        1284
+      ],
+      "englishHeadings": [
+        1288
+      ],
+      "reason": "The 飲/飮 forms are a spelling difference. The same coarse rice, water, bent arm, and comparison with a floating cloud identify the whole passage."
+    },
+    {
+      "passageId": "analects.07.17",
+      "chineseHeadings": [
+        1286
+      ],
+      "englishHeadings": [
+        1292
+      ],
+      "reason": "The same wish for added years links the study of the Changes to avoiding serious faults."
+    },
+    {
+      "passageId": "analects.07.18",
+      "chineseHeadings": [
+        1287
+      ],
+      "englishHeadings": [
+        1295
+      ],
+      "reason": "The Odes, History, and rules of ritual identify the pairing. English XVII is printed without a final period in its heading."
+    },
+    {
+      "passageId": "analects.07.19",
+      "chineseHeadings": [
+        1299
+      ],
+      "englishHeadings": [
+        1303
+      ],
+      "reason": "The Duke of She's unanswered question is followed by the Master's advice to describe his delight in learning and forgetfulness of food, sorrow, and age."
+    },
+    {
+      "passageId": "analects.07.20",
+      "chineseHeadings": [
+        1301
+      ],
+      "englishHeadings": [
+        1309
+      ],
+      "reason": "The Master links seeking knowledge to his love of antiquity and describes the effort it takes."
+    },
+    {
+      "passageId": "analects.07.21",
+      "chineseHeadings": [
+        1302
+      ],
+      "englishHeadings": [
+        1312
+      ],
+      "reason": "Both texts list the four subjects the Master did not discuss: extraordinary things, feats of strength, disorder, and spirits."
+    },
+    {
+      "passageId": "analects.07.22",
+      "chineseHeadings": [
+        1316
+      ],
+      "englishHeadings": [
+        1321
+      ],
+      "reason": "Walking with two others leads to the lesson about following good qualities and correcting or avoiding bad ones."
+    },
+    {
+      "passageId": "analects.07.23",
+      "chineseHeadings": [
+        1317
+      ],
+      "englishHeadings": [
+        1325
+      ],
+      "reason": "The same appeal to Heaven's gift of virtue precedes the challenge about Huan Tui."
+    },
+    {
+      "passageId": "analects.07.24",
+      "chineseHeadings": [
+        1318
+      ],
+      "englishHeadings": [
+        1327
+      ],
+      "reason": "The Master addresses his disciples and says he conceals none of his conduct from them."
+    },
+    {
+      "passageId": "analects.07.25",
+      "chineseHeadings": [
+        1320
+      ],
+      "englishHeadings": [
+        1331
+      ],
+      "reason": "The same four objects of instruction appear in order: letters, conduct, devotion, and truthfulness."
+    },
+    {
+      "passageId": "analects.07.26",
+      "chineseHeadings": [
+        1334
+      ],
+      "englishHeadings": [
+        1339
+      ],
+      "reason": "All three sections match: the sage or superior man, the good or constant man, and the contrasts that make constancy hard."
+    },
+    {
+      "passageId": "analects.07.27",
+      "chineseHeadings": [
+        1337
+      ],
+      "englishHeadings": [
+        1348
+      ],
+      "reason": "Both brief illustrations pair angling without a net and shooting without aiming at perching birds."
+    },
+    {
+      "passageId": "analects.07.28",
+      "chineseHeadings": [
+        1338
+      ],
+      "englishHeadings": [
+        1350
+      ],
+      "reason": "The Master disclaims action without knowledge, then contrasts learning by listening and selecting with observing and remembering."
+    },
+    {
+      "passageId": "analects.07.29",
+      "chineseHeadings": [
+        1356
+      ],
+      "englishHeadings": [
+        1361
+      ],
+      "reason": "The visit from the Huxiang boy and the reply about judging his approach occupy the first two subsections of the combined Chinese unit. English XXVIII gives both subsections separately from the following saying.",
+      "chineseSlices": [
+        {
+          "headingLine": 1356,
+          "start": 0,
+          "end": 58
+        }
+      ]
+    },
+    {
+      "passageId": "analects.07.30",
+      "chineseHeadings": [
+        1356
+      ],
+      "englishHeadings": [
+        1370
+      ],
+      "reason": "The saying about virtue being close at hand is the final line of the Chinese unit headed XXVIII, without its own Chinese heading. English XXIX gives this saying as a separate chapter.",
+      "chineseSlices": [
+        {
+          "headingLine": 1356,
+          "start": 59,
+          "end": 76
+        }
+      ]
+    },
+    {
+      "passageId": "analects.07.31",
+      "chineseHeadings": [
+        1359
+      ],
+      "englishHeadings": [
+        1372
+      ],
+      "reason": "The justice minister's question about Duke Zhao, the same-surname marriage in Wu, and the Master's final reply identify all three English paragraphs. The Chinese marker for the middle section is absent and 吳 differs from 呉."
+    },
+    {
+      "passageId": "analects.07.32",
+      "chineseHeadings": [
+        1381
+      ],
+      "englishHeadings": [
+        1391
+      ],
+      "reason": "The Master has a good singer repeat a song and then joins in."
+    },
+    {
+      "passageId": "analects.07.33",
+      "chineseHeadings": [
+        1382
+      ],
+      "englishHeadings": [
+        1394
+      ],
+      "reason": "The Master compares his literary standing with his difficulty living up to the conduct of the superior man."
+    },
+    {
+      "passageId": "analects.07.34",
+      "chineseHeadings": [
+        1400
+      ],
+      "englishHeadings": [
+        1405
+      ],
+      "reason": "The Master's remarks about sagehood and tireless practice and teaching are followed by Gongxi Hua's acknowledgment."
+    },
+    {
+      "passageId": "analects.07.35",
+      "chineseHeadings": [
+        1402
+      ],
+      "englishHeadings": [
+        1410
+      ],
+      "reason": "Zi Lu requests permission to pray during the Master's illness, cites the Eulogies, and receives the reply that the Master has long been praying."
+    },
+    {
+      "passageId": "analects.07.36",
+      "chineseHeadings": [
+        1417
+      ],
+      "englishHeadings": [
+        1420
+      ],
+      "reason": "Both contrast the excesses of luxury and frugality and close by choosing frugality's fault."
+    },
+    {
+      "passageId": "analects.07.37",
+      "chineseHeadings": [
+        1418
+      ],
+      "englishHeadings": [
+        1423
+      ],
+      "reason": "The contrast is between the superior man's composure and the lesser man's continual distress."
+    },
+    {
+      "passageId": "analects.07.38",
+      "chineseHeadings": [
+        1419
+      ],
+      "englishHeadings": [
+        1426
+      ],
+      "reason": "The 溫/温 forms differ. Both passages close the book with the same three paired qualities in his demeanor."
+    },
+    {
+      "passageId": "analects.08.01",
+      "chineseHeadings": [
+        1432
+      ],
+      "englishHeadings": [
+        1433
+      ],
+      "reason": "太伯 and 泰伯 identify Tai Bo, who declined the kingdom three times without public recognition."
+    },
+    {
+      "passageId": "analects.08.02",
+      "chineseHeadings": [
+        1438
+      ],
+      "englishHeadings": [
+        1441
+      ],
+      "reason": "The 慎/愼 and 偷/偸 forms differ. The four ways that conduct loses its proper character without ritual precede the consequences of honoring relatives and old friends."
+    },
+    {
+      "passageId": "analects.08.03",
+      "chineseHeadings": [
+        1440
+      ],
+      "englishHeadings": [
+        1451
+      ],
+      "reason": "啟 corresponds to 啓. The sick Zengzi asks that his feet and hands be uncovered, quotes the Odes on the abyss and thin ice, and speaks of reaching safety."
+    },
+    {
+      "passageId": "analects.08.04",
+      "chineseHeadings": [
+        1461
+      ],
+      "englishHeadings": [
+        1464
+      ],
+      "reason": "The illness visit, the dying bird and man, and Zengzi's three priorities all match. Legge numbers the opening exchange as two English paragraphs, where the Chinese jumps from the first marker to the third."
+    },
+    {
+      "passageId": "analects.08.05",
+      "chineseHeadings": [
+        1477
+      ],
+      "englishHeadings": [
+        1483
+      ],
+      "reason": "Zengzi describes the friend who asked those with less ability or knowledge, appeared empty despite his attainments, and declined to retaliate."
+    },
+    {
+      "passageId": "analects.08.06",
+      "chineseHeadings": [
+        1479
+      ],
+      "englishHeadings": [
+        1489
+      ],
+      "reason": "Zengzi's examples of an orphan prince and a hundred li precede the test of holding one's principles in an emergency."
+    },
+    {
+      "passageId": "analects.08.07",
+      "chineseHeadings": [
+        1481
+      ],
+      "englishHeadings": [
+        1495
+      ],
+      "reason": "The officer's heavy burden and long course lead to carrying benevolence as a responsibility until death. Keep both numbered parts across the interleaving."
+    },
+    {
+      "passageId": "analects.08.08",
+      "chineseHeadings": [
+        1500
+      ],
+      "englishHeadings": [
+        1506
+      ],
+      "reason": "The three stages name the Odes, rules of propriety, and music in the same order."
+    },
+    {
+      "passageId": "analects.08.09",
+      "chineseHeadings": [
+        1501
+      ],
+      "englishHeadings": [
+        1511
+      ],
+      "reason": "The short saying contrasts the people following a path with their understanding of it."
+    },
+    {
+      "passageId": "analects.08.10",
+      "chineseHeadings": [
+        1502
+      ],
+      "englishHeadings": [
+        1514
+      ],
+      "reason": "The first saying under Chinese X relates the love of daring and resentment of poverty to disorder. English X pairs it with the second cause of disorder within the same saying.",
+      "chineseSlices": [
+        {
+          "headingLine": 1502,
+          "start": 0,
+          "end": 24
+        }
+      ]
+    },
+    {
+      "passageId": "analects.08.11",
+      "chineseHeadings": [
+        1502
+      ],
+      "englishHeadings": [
+        1524
+      ],
+      "reason": "The Duke of Zhou analogy about talent, pride, and stinginess begins on a later raw line with no Chinese XI heading. English XI supplies precisely that second saying.",
+      "chineseSlices": [
+        {
+          "headingLine": 1502,
+          "start": 25,
+          "end": 50
+        }
+      ]
+    },
+    {
+      "passageId": "analects.08.12",
+      "chineseHeadings": [
+        1520
+      ],
+      "englishHeadings": [
+        1528
+      ],
+      "reason": "The Chinese skips the marker XI and resumes at XII. The three years of study and the difficulty of finding such a student identify this independent English chapter."
+    },
+    {
+      "passageId": "analects.08.13",
+      "chineseHeadings": [
+        1521
+      ],
+      "englishHeadings": [
+        1530
+      ],
+      "reason": "The snapshot reads 入 where the canonical text prints 人. All three sections follow love of learning, conduct in states in peril or disorder, and shame about poverty or riches depending on how a state is governed."
+    },
+    {
+      "passageId": "analects.08.14",
+      "chineseHeadings": [
+        1541
+      ],
+      "englishHeadings": [
+        1546
+      ],
+      "reason": "The saying concerns the limits of making policy for an office one does not hold."
+    },
+    {
+      "passageId": "analects.08.15",
+      "chineseHeadings": [
+        1542
+      ],
+      "englishHeadings": [
+        1549
+      ],
+      "reason": "The character in the Ode title differs (關睢/關雎), but music master Zhi, the finale, and the music filling the ears identify both versions."
+    },
+    {
+      "passageId": "analects.08.16",
+      "chineseHeadings": [
+        1543
+      ],
+      "englishHeadings": [
+        1552
+      ],
+      "reason": "All three contrasts match the sequence about ardor, lack of attentiveness, and lack of sincerity."
+    },
+    {
+      "passageId": "analects.08.17",
+      "chineseHeadings": [
+        1544
+      ],
+      "englishHeadings": [
+        1555
+      ],
+      "reason": "The saying pairs studying as if one has not caught up with fearing the loss of what one has gained."
+    },
+    {
+      "passageId": "analects.08.18",
+      "chineseHeadings": [
+        1545
+      ],
+      "englishHeadings": [
+        1558
+      ],
+      "reason": "The same tribute praises Shun and Yu for ruling as if the empire were of no personal concern."
+    },
+    {
+      "passageId": "analects.08.19",
+      "chineseHeadings": [
+        1563
+      ],
+      "englishHeadings": [
+        1567
+      ],
+      "reason": "The snapshot has 君 where the canonical text has 軍. Yao's likeness to Heaven, the people's inability to describe him, and the praise of his institutions establish both sections."
+    },
+    {
+      "passageId": "analects.08.20",
+      "chineseHeadings": [
+        1565
+      ],
+      "englishHeadings": [
+        1574
+      ],
+      "reason": "All four sections align, from Shun's five ministers and King Wu's ten through the count excluding a woman and Zhou's service to Yin. The English ending follows the later Chinese interruption."
+    },
+    {
+      "passageId": "analects.08.21",
+      "chineseHeadings": [
+        1585
+      ],
+      "englishHeadings": [
+        1591
+      ],
+      "reason": "In the same appraisal of Yu, humble food, clothing, and lodging contrast with care for the spirits, ceremonial dress, and watercourses. 飲 and 飮 are alternate forms in the food and drink clause."
+    },
+    {
+      "passageId": "analects.09.01",
+      "chineseHeadings": [
+        1602
+      ],
+      "englishHeadings": [
+        1605
+      ],
+      "reason": "The same three subjects appear in the opening saying: profit, Heaven's appointments, and perfect virtue."
+    },
+    {
+      "passageId": "analects.09.02",
+      "chineseHeadings": [
+        1603
+      ],
+      "englishHeadings": [
+        1608
+      ],
+      "reason": "The text has 搏 for 博. The admirer from Daxiang praises the Master's learning, and the Master responds by choosing charioteering over archery."
+    },
+    {
+      "passageId": "analects.09.03",
+      "chineseHeadings": [
+        1616
+      ],
+      "englishHeadings": [
+        1621
+      ],
+      "reason": "The 眾/衆 forms differ, but the Master follows the common practice for the cap and retains the traditional bow below the hall."
+    },
+    {
+      "passageId": "analects.09.04",
+      "chineseHeadings": [
+        1618
+      ],
+      "englishHeadings": [
+        1628
+      ],
+      "reason": "Both list four traits the Master avoided, closing with obstinacy and egotism."
+    },
+    {
+      "passageId": "analects.09.05",
+      "chineseHeadings": [
+        1619
+      ],
+      "englishHeadings": [
+        1631
+      ],
+      "reason": "The scene in Kuang, King Wen's legacy, and Heaven's decision about its survival identify the three sections despite 既/旣 and 將/章 differences."
+    },
+    {
+      "passageId": "analects.09.06",
+      "chineseHeadings": [
+        1636
+      ],
+      "englishHeadings": [
+        1644
+      ],
+      "reason": "The high officer's question, Zigong's answer, and the Master's explanation of his skills occupy the first three subsections in both streams. Lao begins a separate canonical passage.",
+      "chineseSlices": [
+        {
+          "headingLine": 1636,
+          "start": 0,
+          "end": 84
+        }
+      ],
+      "englishSlices": [
+        {
+          "headingLine": 1644,
+          "start": 0,
+          "end": 533
+        }
+      ]
+    },
+    {
+      "passageId": "analects.09.07",
+      "chineseHeadings": [
+        1636
+      ],
+      "englishHeadings": [
+        1644
+      ],
+      "reason": "The fourth section in each stream contains Lao's attribution of the Master's varied skills to lack of official employment. The preceding exchange maps to 9.6.",
+      "chineseSlices": [
+        {
+          "headingLine": 1636,
+          "start": 84,
+          "end": 102
+        }
+      ],
+      "englishSlices": [
+        {
+          "headingLine": 1644,
+          "start": 534,
+          "end": 620
+        }
+      ]
+    },
+    {
+      "passageId": "analects.09.08",
+      "chineseHeadings": [
+        1658
+      ],
+      "englishHeadings": [
+        1662
+      ],
+      "reason": "The Master disclaims knowledge, then explains that he takes a simple question to both extremes to exhaust it."
+    },
+    {
+      "passageId": "analects.09.09",
+      "chineseHeadings": [
+        1660
+      ],
+      "englishHeadings": [
+        1666
+      ],
+      "reason": "The absent phoenix and the river's failure to send a chart precede the same despondent conclusion."
+    },
+    {
+      "passageId": "analects.09.10",
+      "chineseHeadings": [
+        1661
+      ],
+      "englishHeadings": [
+        1668
+      ],
+      "reason": "The same three people elicit deference: a mourner, a person in full ceremonial dress, and a blind person. The Master rises or passes quickly."
+    },
+    {
+      "passageId": "analects.09.11",
+      "chineseHeadings": [
+        1674
+      ],
+      "englishHeadings": [
+        1679
+      ],
+      "reason": "Yan Hui describes the difficulty of grasping the Master's teaching, the Master's guidance through learning and ritual, and his desire to follow. English numbers three parts even though the Chinese second marker is missing."
+    },
+    {
+      "passageId": "analects.09.12",
+      "chineseHeadings": [
+        1677
+      ],
+      "englishHeadings": [
+        1691
+      ],
+      "reason": "The illness scene and the pretended ministers lead to the charge of deceiving Heaven and the Master's preference to die with his disciples. The Chinese prints 無寧 where the canonical text records a damaged glyph, and the English resumes after an intervening Chinese range."
+    },
+    {
+      "passageId": "analects.09.13",
+      "chineseHeadings": [
+        1700
+      ],
+      "englishHeadings": [
+        1709
+      ],
+      "reason": "The Chinese contains an inline surrogate explanation for the storage-case glyph. Zigong's gem, choice of storing or selling it, and the Master's wish to wait for a buyer are all present."
+    },
+    {
+      "passageId": "analects.09.14",
+      "chineseHeadings": [
+        1702
+      ],
+      "englishHeadings": [
+        1713
+      ],
+      "reason": "The Master wishes to live among the nine eastern tribes and answers an objection about their rudeness."
+    },
+    {
+      "passageId": "analects.09.15",
+      "chineseHeadings": [
+        1704
+      ],
+      "englishHeadings": [
+        1718
+      ],
+      "reason": "The return from Wei to Lu is followed by the restoration of the two categories of songs to their proper places."
+    },
+    {
+      "passageId": "analects.09.16",
+      "chineseHeadings": [
+        1723
+      ],
+      "englishHeadings": [
+        1728
+      ],
+      "reason": "Service to ministers outside and family at home is followed by care at funerals and avoiding drunkenness."
+    },
+    {
+      "passageId": "analects.09.17",
+      "chineseHeadings": [
+        1725
+      ],
+      "englishHeadings": [
+        1733
+      ],
+      "reason": "The stream prompts the observation that what passes goes on without ceasing day or night."
+    },
+    {
+      "passageId": "analects.09.18",
+      "chineseHeadings": [
+        1726
+      ],
+      "englishHeadings": [
+        1735
+      ],
+      "reason": "Both texts compare the love of virtue with the love of beauty."
+    },
+    {
+      "passageId": "analects.09.19",
+      "chineseHeadings": [
+        1727
+      ],
+      "englishHeadings": [
+        1737
+      ],
+      "reason": "Both halves of the earthwork analogy are present: stopping with the mound one basket short and advancing with the first basket on level ground."
+    },
+    {
+      "passageId": "analects.09.20",
+      "chineseHeadings": [
+        1743
+      ],
+      "englishHeadings": [
+        1752
+      ],
+      "reason": "Legge's 回 and the canonical 囘 refer to Hui, whom the Master praises for never flagging during instruction."
+    },
+    {
+      "passageId": "analects.09.21",
+      "chineseHeadings": [
+        1744
+      ],
+      "englishHeadings": [
+        1754
+      ],
+      "reason": "The same brief tribute to Yan Hui praises his continual progress. The Chinese snapshot omits the second 吾."
+    },
+    {
+      "passageId": "analects.09.22",
+      "chineseHeadings": [
+        1745
+      ],
+      "englishHeadings": [
+        1756
+      ],
+      "reason": "The paired images of a plant that fails to flower and a flower that yields no fruit match."
+    },
+    {
+      "passageId": "analects.09.23",
+      "chineseHeadings": [
+        1746
+      ],
+      "englishHeadings": [
+        1759
+      ],
+      "reason": "Respect for the younger generation is followed by the qualification about someone of forty or fifty whose reputation has never emerged."
+    },
+    {
+      "passageId": "analects.09.24",
+      "chineseHeadings": [
+        1765
+      ],
+      "englishHeadings": [
+        1769
+      ],
+      "reason": "The first printed English XXV follows XXII and translates the saying on heeding advice, reforming conduct, and reflecting on pleasing words. Its text and position identify it with Chinese XXIII."
+    },
+    {
+      "passageId": "analects.09.25",
+      "chineseHeadings": [
+        1767
+      ],
+      "englishHeadings": [
+        1776
+      ],
+      "reason": "The intervening English XXIV matches Chinese XXIV on faithfulness, equal friends, and correcting errors, between the two separately printed XXVs."
+    },
+    {
+      "passageId": "analects.09.26",
+      "chineseHeadings": [
+        1768
+      ],
+      "englishHeadings": [
+        1779
+      ],
+      "reason": "The second printed English XXV matches Chinese XXV on taking a commander while failing to take even a common man's will."
+    },
+    {
+      "passageId": "analects.09.27",
+      "chineseHeadings": [
+        1783
+      ],
+      "englishHeadings": [
+        1789
+      ],
+      "reason": "All three sections match the account of Zi Lu's worn robe among furs, his repeated Ode, and the Master's qualification."
+    },
+    {
+      "passageId": "analects.09.28",
+      "chineseHeadings": [
+        1786
+      ],
+      "englishHeadings": [
+        1798
+      ],
+      "reason": "The cold season reveals the particular endurance of pine and cypress."
+    },
+    {
+      "passageId": "analects.09.29",
+      "chineseHeadings": [
+        1787
+      ],
+      "englishHeadings": [
+        1801
+      ],
+      "reason": "The same three qualities free the wise from perplexity, the virtuous from anxiety, and the bold from fear."
+    },
+    {
+      "passageId": "analects.09.30",
+      "chineseHeadings": [
+        1788
+      ],
+      "englishHeadings": [
+        1803
+      ],
+      "reason": "The saying moves from studying together to sharing principles, standing together, and judging how to adapt."
+    },
+    {
+      "passageId": "analects.09.31",
+      "chineseHeadings": [
+        1808
+      ],
+      "englishHeadings": [
+        1815
+      ],
+      "reason": "The aspen-plum verse and the Master's response about thinking of someone and distance close the book in both streams."
+    },
+    {
+      "passageId": "analects.10.01",
+      "chineseHeadings": [
+        1823,
+        1825
+      ],
+      "englishHeadings": [
+        1827,
+        1831
+      ],
+      "reason": "The single canonical passage combines Legge I and II: behavior in the village and temple, speech with the two ranks of officers, and demeanor before the ruler."
+    },
+    {
+      "passageId": "analects.10.02",
+      "chineseHeadings": [
+        1838
+      ],
+      "englishHeadings": [
+        1842
+      ],
+      "reason": "The four stages of receiving a guest correspond from the ruler's summons, bows and approach to reporting the visitor's departure."
+    },
+    {
+      "passageId": "analects.10.03",
+      "chineseHeadings": [
+        1841
+      ],
+      "englishHeadings": [
+        1853
+      ],
+      "reason": "The 屏/屛 forms differ. All five sections follow the route from the gate and threshold past the ruler's place to ascending the hall and returning after audience."
+    },
+    {
+      "passageId": "analects.10.04",
+      "chineseHeadings": [
+        1860
+      ],
+      "englishHeadings": [
+        1877
+      ],
+      "reason": "The three sections match carrying the ruler's scepter, presenting gifts, and demeanor at the private audience."
+    },
+    {
+      "passageId": "analects.10.05",
+      "chineseHeadings": [
+        1884,
+        1922
+      ],
+      "englishHeadings": [
+        1893,
+        1927
+      ],
+      "reason": "The canonical passage combines every clothing rule in Legge VI with the two fasting rules in VII about linen clothing and changing food and seat."
+    },
+    {
+      "passageId": "analects.10.06",
+      "chineseHeadings": [
+        1923
+      ],
+      "englishHeadings": [
+        1932
+      ],
+      "reason": "The ten sections on food and manners follow the canonical order, including the two English ranges on either side of intervening Chinese. The wine clause has 惟 where the canonical Chinese reads 唯, and both texts include the final offering."
+    },
+    {
+      "passageId": "analects.10.07",
+      "chineseHeadings": [
+        1950
+      ],
+      "englishHeadings": [
+        1964
+      ],
+      "reason": "The short rule about refusing to sit on a crooked mat is Legge IX."
+    },
+    {
+      "passageId": "analects.10.08",
+      "chineseHeadings": [
+        1951
+      ],
+      "englishHeadings": [
+        1965
+      ],
+      "reason": "The 飲/飮 forms differ. Both sections describe leaving after the village elders and standing in court dress at the exorcism ceremony."
+    },
+    {
+      "passageId": "analects.10.09",
+      "chineseHeadings": [
+        1972
+      ],
+      "englishHeadings": [
+        1977
+      ],
+      "reason": "The first section in each stream covers bowing twice while sending an inquiry to another state. The following medicine section belongs to 10.10.",
+      "chineseSlices": [
+        {
+          "headingLine": 1972,
+          "start": 0,
+          "end": 16
+        }
+      ],
+      "englishSlices": [
+        {
+          "headingLine": 1977,
+          "start": 0,
+          "end": 125
+        }
+      ]
+    },
+    {
+      "passageId": "analects.10.10",
+      "chineseHeadings": [
+        1972
+      ],
+      "englishHeadings": [
+        1977
+      ],
+      "reason": "The second section in each stream contains Kangzi's medicine gift and the Master's refusal to try an unfamiliar remedy.",
+      "chineseSlices": [
+        {
+          "headingLine": 1972,
+          "start": 16,
+          "end": 41
+        }
+      ],
+      "englishSlices": [
+        {
+          "headingLine": 1977,
+          "start": 126,
+          "end": 250
+        }
+      ]
+    },
+    {
+      "passageId": "analects.10.11",
+      "chineseHeadings": [
+        1974
+      ],
+      "englishHeadings": [
+        1983
+      ],
+      "reason": "The 廄/廐 forms differ. The same stable fire prompts the Master to ask about injuries rather than the horses."
+    },
+    {
+      "passageId": "analects.10.12",
+      "chineseHeadings": [
+        1975
+      ],
+      "englishHeadings": [
+        1986
+      ],
+      "reason": "The first two sections of Legge XIII combine the ruler's gifts of food, meat, and an animal with the protocol of dining in his company.",
+      "chineseSlices": [
+        {
+          "headingLine": 1975,
+          "start": 0,
+          "end": 51
+        }
+      ],
+      "englishSlices": [
+        {
+          "headingLine": 1986,
+          "start": 0,
+          "end": 455
+        }
+      ]
+    },
+    {
+      "passageId": "analects.10.13",
+      "chineseHeadings": [
+        1975
+      ],
+      "englishHeadings": [
+        1986
+      ],
+      "reason": "The third section of Legge XIII describes the sick Master with head to the east, court clothes, and sash when his ruler visits.",
+      "chineseSlices": [
+        {
+          "headingLine": 1975,
+          "start": 51,
+          "end": 70
+        }
+      ],
+      "englishSlices": [
+        {
+          "headingLine": 1986,
+          "start": 456,
+          "end": 611
+        }
+      ]
+    },
+    {
+      "passageId": "analects.10.14",
+      "chineseHeadings": [
+        1975
+      ],
+      "englishHeadings": [
+        1986
+      ],
+      "reason": "The fourth section of Legge XIII describes going immediately at the ruler's summons, before the carriage is yoked.",
+      "chineseSlices": [
+        {
+          "headingLine": 1975,
+          "start": 70,
+          "end": 85
+        }
+      ],
+      "englishSlices": [
+        {
+          "headingLine": 1986,
+          "start": 612,
+          "end": 713
+        }
+      ]
+    },
+    {
+      "passageId": "analects.10.15",
+      "chineseHeadings": [
+        1998
+      ],
+      "englishHeadings": [
+        2008
+      ],
+      "reason": "The single saying about asking about everything in the great temple is Legge X.XIV. This book location distinguishes a parallel in Book III."
+    },
+    {
+      "passageId": "analects.10.16",
+      "chineseHeadings": [
+        1999
+      ],
+      "englishHeadings": [
+        2010
+      ],
+      "reason": "The two Chinese sections and three English paragraphs match the funeral of an unattended friend and the rules for bowing in acknowledgment of a friend's gift."
+    },
+    {
+      "passageId": "analects.10.17",
+      "chineseHeadings": [
+        2001
+      ],
+      "englishHeadings": [
+        2017
+      ],
+      "reason": "The first section of Legge XVI in each language concerns posture during sleep and deportment at home.",
+      "chineseSlices": [
+        {
+          "headingLine": 2001,
+          "start": 0,
+          "end": 12
+        }
+      ],
+      "englishSlices": [
+        {
+          "headingLine": 2017,
+          "start": 0,
+          "end": 90
+        }
+      ]
+    },
+    {
+      "passageId": "analects.10.18",
+      "chineseHeadings": [
+        2001
+      ],
+      "englishHeadings": [
+        2017
+      ],
+      "reason": "The remaining four sections of Legge XVI match deference to mourners and others, the bow from the carriage, rising at the display of food, and the reaction to thunder or wind.",
+      "chineseSlices": [
+        {
+          "headingLine": 2001,
+          "start": 12,
+          "end": 85
+        }
+      ],
+      "englishSlices": [
+        {
+          "headingLine": 2017,
+          "start": 91,
+          "end": 714
+        }
+      ]
+    },
+    {
+      "passageId": "analects.10.19",
+      "chineseHeadings": [
+        2027
+      ],
+      "englishHeadings": [
+        2039
+      ],
+      "reason": "Both numbered parts pair mounting the carriage upright while holding the cord with the three cautions while riding."
+    },
+    {
+      "passageId": "analects.10.20",
+      "chineseHeadings": [
+        2029
+      ],
+      "englishHeadings": [
+        2044
+      ],
+      "reason": "The 舉/擧 forms differ. Both sections follow the flight and settling of the bird, the expression about the hen pheasant, and Zi Lu's action before it rises."
+    },
+    {
+      "passageId": "analects.11.01",
+      "chineseHeadings": [
+        2053
+      ],
+      "englishHeadings": [
+        2057
+      ],
+      "reason": "Both sections contrast earlier and later practitioners of ritual and music and locate the Master's preference with the former."
+    },
+    {
+      "passageId": "analects.11.02",
+      "chineseHeadings": [
+        2055
+      ],
+      "englishHeadings": [
+        2063
+      ],
+      "reason": "The first numbered part in each stream mentions the Master's companions in Chen and Cai and their absence from his door.",
+      "chineseSlices": [
+        {
+          "headingLine": 2055,
+          "start": 0,
+          "end": 20
+        }
+      ],
+      "englishSlices": [
+        {
+          "headingLine": 2063,
+          "start": 0,
+          "end": 112
+        }
+      ]
+    },
+    {
+      "passageId": "analects.11.03",
+      "chineseHeadings": [
+        2055
+      ],
+      "englishHeadings": [
+        2063
+      ],
+      "reason": "The second numbered part in each stream lists the same disciples under virtue, speech, administration, and literary learning. The printed 李路 differs from canonical 季路 and the English continues after intervening Chinese.",
+      "chineseSlices": [
+        {
+          "headingLine": 2055,
+          "start": 20,
+          "end": 70
+        }
+      ],
+      "englishSlices": [
+        {
+          "headingLine": 2063,
+          "start": 113,
+          "end": 403
+        }
+      ]
+    },
+    {
+      "passageId": "analects.11.04",
+      "chineseHeadings": [
+        2071
+      ],
+      "englishHeadings": [
+        2076
+      ],
+      "reason": "Legge's 回 and the canonical 囘 name the same Hui, who is described as being pleased with everything the Master says."
+    },
+    {
+      "passageId": "analects.11.05",
+      "chineseHeadings": [
+        2072
+      ],
+      "englishHeadings": [
+        2078
+      ],
+      "reason": "The snapshot prints 昆弟 where the canonical text prints 皆弟. The saying praises the filial Min Ziqian and consistency with what his family says of him."
+    },
+    {
+      "passageId": "analects.11.06",
+      "chineseHeadings": [
+        2073
+      ],
+      "englishHeadings": [
+        2081
+      ],
+      "reason": "Nan Rong's repetition of the white jade verse and his marriage to the Master's niece establish both clauses."
+    },
+    {
+      "passageId": "analects.11.07",
+      "chineseHeadings": [
+        2085
+      ],
+      "englishHeadings": [
+        2092
+      ],
+      "reason": "The snapshot has 李康子 and 回 for canonical 季康子 and 囘. The question about love of learning and the reply about Yan Hui's untimely death align."
+    },
+    {
+      "passageId": "analects.11.08",
+      "chineseHeadings": [
+        2087
+      ],
+      "englishHeadings": [
+        2096
+      ],
+      "reason": "The Chinese includes explanations of the outer-coffin glyph. The request to sell the carriage for an outer coffin and the Master's comparison with his own son's burial establish both sections."
+    },
+    {
+      "passageId": "analects.11.09",
+      "chineseHeadings": [
+        2091
+      ],
+      "englishHeadings": [
+        2105
+      ],
+      "reason": "Yan Yuan's death prompts the same repeated lament that Heaven is destroying the Master."
+    },
+    {
+      "passageId": "analects.11.10",
+      "chineseHeadings": [
+        2108
+      ],
+      "englishHeadings": [
+        2114
+      ],
+      "reason": "The Master grieves for Yan Yuan, is reproached for excess, and asks for whom he should grieve if not Yan Yuan."
+    },
+    {
+      "passageId": "analects.11.11",
+      "chineseHeadings": [
+        2110
+      ],
+      "englishHeadings": [
+        2120
+      ],
+      "reason": "The snapshot uses 回 where the canonical text prints 囘. In both texts, the disciples proceed with Yan Hui's lavish funeral and the Master concludes that he could not treat Hui as a son."
+    },
+    {
+      "passageId": "analects.11.12",
+      "chineseHeadings": [
+        2113
+      ],
+      "englishHeadings": [
+        2127
+      ],
+      "reason": "The snapshot has 李路 where canonical has 季路. The two questions about serving spirits and knowing death receive the same replies about serving people and knowing life."
+    },
+    {
+      "passageId": "analects.11.13",
+      "chineseHeadings": [
+        2133
+      ],
+      "englishHeadings": [
+        2139
+      ],
+      "reason": "Both sections describe the same four disciples' deportment and close with the warning about Zi Lu's likely death."
+    },
+    {
+      "passageId": "analects.11.14",
+      "chineseHeadings": [
+        2135
+      ],
+      "englishHeadings": [
+        2144
+      ],
+      "reason": "The proposed rebuilding of the treasury, Min Ziqian's challenge, and the Master's praise of his precise speech match all three sections."
+    },
+    {
+      "passageId": "analects.11.15",
+      "chineseHeadings": [
+        2151
+      ],
+      "englishHeadings": [
+        2156
+      ],
+      "reason": "Both accounts connect Zi Lu's playing of the lute and the disciples' disrespect to the distinction between entering the hall and the inner chamber."
+    },
+    {
+      "passageId": "analects.11.16",
+      "chineseHeadings": [
+        2153
+      ],
+      "englishHeadings": [
+        2161
+      ],
+      "reason": "Zigong asks which disciple is better, and the answer about Shi and Shang leads to the saying that going too far is like falling short."
+    },
+    {
+      "passageId": "analects.11.17",
+      "chineseHeadings": [
+        2155
+      ],
+      "englishHeadings": [
+        2168
+      ],
+      "reason": "Despite 李氏/季氏, the unusually wealthy family, Qiu's collections, and the call to beat the drum identify both sections across the interleaving."
+    },
+    {
+      "passageId": "analects.11.18",
+      "chineseHeadings": [
+        2173,
+        2175
+      ],
+      "englishHeadings": [
+        2180,
+        2184
+      ],
+      "reason": "The canonical passage combines Legge XVII's four judgments about disciples with XVIII's contrast between Hui's poverty and Si's commercial success."
+    },
+    {
+      "passageId": "analects.11.19",
+      "chineseHeadings": [
+        2177,
+        2193
+      ],
+      "englishHeadings": [
+        2189,
+        2200
+      ],
+      "reason": "The canonical passage joins Legge XIX's question about the good man's path and entry to the inner chamber with XX's question about judging a man's serious speech. The source expands the footsteps glyph inline."
+    },
+    {
+      "passageId": "analects.11.20",
+      "chineseHeadings": [
+        2194
+      ],
+      "englishHeadings": [
+        2203
+      ],
+      "reason": "Zi Lu and Ran You receive different instructions about acting immediately, and the Master explains their temperaments in reply to Gongxi Hua."
+    },
+    {
+      "passageId": "analects.11.21",
+      "chineseHeadings": [
+        2220
+      ],
+      "englishHeadings": [
+        2226
+      ],
+      "reason": "With 回/囘 variation, the danger in Kuang and Hui's response that he would not dare die while the Master lived give the same short dialogue."
+    },
+    {
+      "passageId": "analects.11.22",
+      "chineseHeadings": [
+        2221
+      ],
+      "englishHeadings": [
+        2230
+      ],
+      "reason": "Despite 李/季 in the questioner's name, all six sections cover the same two disciples, the standard for great ministers, and their refusal to join in parricide or regicide."
+    },
+    {
+      "passageId": "analects.11.23",
+      "chineseHeadings": [
+        2240
+      ],
+      "englishHeadings": [
+        2251
+      ],
+      "reason": "The 佞/侫 forms differ. Zi Lu's appointment of Zigao at Bi, the response about harming another's son, and the argument about learning without study match all four parts."
+    },
+    {
+      "passageId": "analects.11.24",
+      "chineseHeadings": [
+        2243
+      ],
+      "englishHeadings": [
+        2260
+      ],
+      "reason": "All twelve sections follow the same four disciples' aspirations and the Master's replies, ending with the question about a major ceremonial assistant. The source annotates the glyph for Zeng Xi. Legge's English renders Zi Lu's state as ten thousand chariots where both Chinese texts have one thousand."
+    },
+    {
+      "passageId": "analects.12.01",
+      "chineseHeadings": [
+        2339
+      ],
+      "englishHeadings": [
+        2342
+      ],
+      "reason": "Despite 回/囘, Yan Yuan's question, the four injunctions about propriety, and the promise to practice them identify both complete English sections."
+    },
+    {
+      "passageId": "analects.12.02",
+      "chineseHeadings": [
+        2356
+      ],
+      "englishHeadings": [
+        2359
+      ],
+      "reason": "Zhonggong's inquiry leads to the rules about guests, sacrifice, reciprocity, and resentment in state or family, followed by his promise to practice."
+    },
+    {
+      "passageId": "analects.12.03",
+      "chineseHeadings": [
+        2358
+      ],
+      "englishHeadings": [
+        2367
+      ],
+      "reason": "All three parts concern Sima Niu's question about benevolence, slowness of speech, and the difficulty of putting words into action. The follow-up wording differs slightly."
+    },
+    {
+      "passageId": "analects.12.04",
+      "chineseHeadings": [
+        2373
+      ],
+      "englishHeadings": [
+        2380
+      ],
+      "reason": "Sima Niu asks about the superior man, and the discussion ends with how an examination of conscience removes fear and anxiety."
+    },
+    {
+      "passageId": "analects.12.05",
+      "chineseHeadings": [
+        2375
+      ],
+      "englishHeadings": [
+        2388
+      ],
+      "reason": "The four parts treat Sima Niu's lack of brothers, Zixia's reply about fate and Heaven, and the claim that all within the four seas are brothers."
+    },
+    {
+      "passageId": "analects.12.06",
+      "chineseHeadings": [
+        2395
+      ],
+      "englishHeadings": [
+        2404
+      ],
+      "reason": "The two parallel clauses concern being unaffected by insinuating slander and startling accusations, demonstrating intelligence and farsightedness."
+    },
+    {
+      "passageId": "analects.12.07",
+      "chineseHeadings": [
+        2411
+      ],
+      "englishHeadings": [
+        2415
+      ],
+      "reason": "Zigong's question identifies food, defense, and trust, then removes defense and food in turn, ending with the essential role of trust."
+    },
+    {
+      "passageId": "analects.12.08",
+      "chineseHeadings": [
+        2414
+      ],
+      "englishHeadings": [
+        2427
+      ],
+      "reason": "Legge prints glyph explanations for 鞹 in the Chinese. All three sections agree on substance and ornament, the image of outrunning speech, and the comparison of stripped animal hides."
+    },
+    {
+      "passageId": "analects.12.09",
+      "chineseHeadings": [
+        2433
+      ],
+      "englishHeadings": [
+        2441
+      ],
+      "reason": "Duke Ai and You Ruo discuss the levy in a year of scarcity. The four parts culminate in the ruler's sufficiency depending on his people, with a Chinese wording difference in the first rhetorical question."
+    },
+    {
+      "passageId": "analects.12.10",
+      "chineseHeadings": [
+        2452
+      ],
+      "englishHeadings": [
+        2458
+      ],
+      "reason": "The inquiry about exalting virtue and distinguishing delusion leads to opposite wishes about someone's life and ends with the verse in parentheses in the canonical Chinese. Legge prints that verse as a third English section."
+    },
+    {
+      "passageId": "analects.12.11",
+      "chineseHeadings": [
+        2455
+      ],
+      "englishHeadings": [
+        2468
+      ],
+      "reason": "All three sections match Duke Jing of Qi's inquiry, the four role formulas, and the Duke's conclusion about using his grain or revenues."
+    },
+    {
+      "passageId": "analects.12.12",
+      "chineseHeadings": [
+        2477
+      ],
+      "englishHeadings": [
+        2482
+      ],
+      "reason": "The two clauses identify Zi Lu by his ability to settle disputes with few words and his prompt fulfillment of promises."
+    },
+    {
+      "passageId": "analects.12.13",
+      "chineseHeadings": [
+        2479
+      ],
+      "englishHeadings": [
+        2485
+      ],
+      "reason": "The brief saying contrasts hearing lawsuits like anyone else with bringing about a society without lawsuits."
+    },
+    {
+      "passageId": "analects.12.14",
+      "chineseHeadings": [
+        2480
+      ],
+      "englishHeadings": [
+        2488
+      ],
+      "reason": "Zizhang's question about government receives the same paired instructions about diligence in office and faithful execution."
+    },
+    {
+      "passageId": "analects.12.15",
+      "chineseHeadings": [
+        2481
+      ],
+      "englishHeadings": [
+        2492
+      ],
+      "reason": "Broad study and restraint through the rules of propriety are the conditions for remaining on the right course."
+    },
+    {
+      "passageId": "analects.12.16",
+      "chineseHeadings": [
+        2496
+      ],
+      "englishHeadings": [
+        2500
+      ],
+      "reason": "The superior man brings out other people's admirable qualities, with the lesser man doing the opposite."
+    },
+    {
+      "passageId": "analects.12.17",
+      "chineseHeadings": [
+        2497
+      ],
+      "englishHeadings": [
+        2504
+      ],
+      "reason": "The first saying under printed Chinese XVII equates governing with rectifying. It matches English XVII despite 李康子/季康子. The theft inquiry that follows has its own English chapter.",
+      "chineseSlices": [
+        {
+          "headingLine": 2497,
+          "start": 0,
+          "end": 29
+        }
+      ]
+    },
+    {
+      "passageId": "analects.12.18",
+      "chineseHeadings": [
+        2497
+      ],
+      "englishHeadings": [
+        2507
+      ],
+      "reason": "With no separate Chinese XVIII heading, the second saying under XVII concerns theft and the ruler's covetousness. English XVIII matches it independently despite 李康子/季康子.",
+      "chineseSlices": [
+        {
+          "headingLine": 2497,
+          "start": 30,
+          "end": 58
+        }
+      ]
+    },
+    {
+      "passageId": "analects.12.19",
+      "chineseHeadings": [
+        2499
+      ],
+      "englishHeadings": [
+        2511
+      ],
+      "reason": "The Chinese resumes at XIX with 李 for 季. The question about killing the unprincipled and the response comparing exemplary rule to wind bending grass identify English XIX."
+    },
+    {
+      "passageId": "analects.12.20",
+      "chineseHeadings": [
+        2520
+      ],
+      "englishHeadings": [
+        2527
+      ],
+      "reason": "The six-part dialogue distinguishes genuine attainment from reputation. It closes by describing someone whose conduct fails to match his appearance."
+    },
+    {
+      "passageId": "analects.12.21",
+      "chineseHeadings": [
+        2543
+      ],
+      "englishHeadings": [
+        2550
+      ],
+      "reason": "The 修/脩 forms differ, and Legge marks Chinese sections one and three. The rain altar scene and all three questions about virtue, faults, and delusion align with the English."
+    },
+    {
+      "passageId": "analects.12.22",
+      "chineseHeadings": [
+        2546
+      ],
+      "englishHeadings": [
+        2561
+      ],
+      "reason": "The 舉/擧 forms differ. All six sections match Fan Chi's questions, the maxim about raising the upright, and Zixia's examples from the reigns of Shun and Tang. The snapshot’s 舉皋陶 and Legge’s Kao-yao correspond to the canonical corrupt forms in the Shun example."
+    },
+    {
+      "passageId": "analects.12.23",
+      "chineseHeadings": [
+        2570
+      ],
+      "englishHeadings": [
+        2588
+      ],
+      "reason": "The book's first closing saying concerns Zigong's question on how to advise friends and when to stop, with 告/吿 variation."
+    },
+    {
+      "passageId": "analects.12.24",
+      "chineseHeadings": [
+        2594
+      ],
+      "englishHeadings": [
+        2595
+      ],
+      "reason": "Zengzi's concluding saying concerns making friends through culture and using friendship to help cultivate virtue."
+    },
+    {
+      "passageId": "analects.13.01",
+      "chineseHeadings": [
+        2602
+      ],
+      "englishHeadings": [
+        2605
+      ],
+      "reason": "Tsze-lu's question on government leads to setting an example, laboring for the people, and persisting without weariness."
+    },
+    {
+      "passageId": "analects.13.02",
+      "chineseHeadings": [
+        2604
+      ],
+      "englishHeadings": [
+        2610
+      ],
+      "reason": "Chung-kung asks about governing for the Chi family, including appointing capable people. Legge's Chinese and English explicitly say to appoint those one knows before asking whether others will overlook those one does not know. The canonical wording compresses this contrast."
+    },
+    {
+      "passageId": "analects.13.03",
+      "chineseHeadings": [
+        2616
+      ],
+      "englishHeadings": [
+        2625
+      ],
+      "reason": "Tsze-lu asks about serving Wei. The exchange leads from rectifying names through speech, affairs, rites, and penalties to the Master's conclusion about care in speaking. Legge has 言不順 where the canonical text has 言不訓."
+    },
+    {
+      "passageId": "analects.13.04",
+      "chineseHeadings": [
+        2641
+      ],
+      "englishHeadings": [
+        2654
+      ],
+      "reason": "Fan Ch'ih asks to learn farming and gardening. The Master answers both requests and explains afterward why a ruler's conduct matters more."
+    },
+    {
+      "passageId": "analects.13.05",
+      "chineseHeadings": [
+        2661
+      ],
+      "englishHeadings": [
+        2674
+      ],
+      "reason": "The saying asks what use reciting three hundred Odes has if a person cannot administer affairs or answer independently on a mission."
+    },
+    {
+      "passageId": "analects.13.06",
+      "chineseHeadings": [
+        2681
+      ],
+      "englishHeadings": [
+        2687
+      ],
+      "reason": "Both halves contrast a ruler whose correct conduct makes orders unnecessary with one whose incorrect conduct makes orders ineffective."
+    },
+    {
+      "passageId": "analects.13.07",
+      "chineseHeadings": [
+        2682
+      ],
+      "englishHeadings": [
+        2691
+      ],
+      "reason": "The short comparison calls the governments of Lu and Wei brothers."
+    },
+    {
+      "passageId": "analects.13.08",
+      "chineseHeadings": [
+        2683
+      ],
+      "englishHeadings": [
+        2693
+      ],
+      "reason": "The Master praises Ching of Wei for managing his household. Both versions give his three reactions as his means increase. Legge's Chinese has 居室 where the canonical text has 居屋."
+    },
+    {
+      "passageId": "analects.13.09",
+      "chineseHeadings": [
+        2685
+      ],
+      "englishHeadings": [
+        2699
+      ],
+      "reason": "Zan Yu drives the Master through Wei. The chapter moves from the size of the population to enriching and educating it. Legge repeats 富 in the final question where the canonical Chinese repeats 庶."
+    },
+    {
+      "passageId": "analects.13.10",
+      "chineseHeadings": [
+        2706
+      ],
+      "englishHeadings": [
+        2711
+      ],
+      "reason": "The first saying under the Chinese heading gives twelve months for initial results and three years for completion. English X ends there, before the separate saying about good rulers.",
+      "chineseSlices": [
+        {
+          "headingLine": 2706,
+          "start": 0,
+          "end": 31
+        }
+      ]
+    },
+    {
+      "passageId": "analects.13.11",
+      "chineseHeadings": [
+        2706
+      ],
+      "englishHeadings": [
+        2715
+      ],
+      "reason": "The second saying under Chinese X concerns a century of good rulers and concludes by affirming the saying. English XI translates this second saying on its own, despite the missing Chinese XI heading.",
+      "chineseSlices": [
+        {
+          "headingLine": 2706,
+          "start": 32,
+          "end": 57
+        }
+      ]
+    },
+    {
+      "passageId": "analects.13.12",
+      "chineseHeadings": [
+        2708
+      ],
+      "englishHeadings": [
+        2719
+      ],
+      "reason": "The Chinese numbering skips XI because that saying sits under X. The distinct Chinese and English XII units both describe the generation needed for virtue to prevail under a true king."
+    },
+    {
+      "passageId": "analects.13.13",
+      "chineseHeadings": [
+        2723
+      ],
+      "englishHeadings": [
+        2729
+      ],
+      "reason": "The saying links a person's ability to govern and correct others with first correcting his own conduct."
+    },
+    {
+      "passageId": "analects.13.14",
+      "chineseHeadings": [
+        2724
+      ],
+      "englishHeadings": [
+        2733
+      ],
+      "reason": "Zan returns late from court, and the Master distinguishes the business discussed there from genuine affairs of state."
+    },
+    {
+      "passageId": "analects.13.15",
+      "chineseHeadings": [
+        2727
+      ],
+      "englishHeadings": [
+        2738
+      ],
+      "reason": "Duke Ting asks whether one saying can prosper or ruin a state. The chapter develops both questions with a corresponding example."
+    },
+    {
+      "passageId": "analects.13.16",
+      "chineseHeadings": [
+        2747
+      ],
+      "englishHeadings": [
+        2763
+      ],
+      "reason": "The Duke of Sheh asks about governing, and the answer pairs making nearby people happy with drawing people from afar."
+    },
+    {
+      "passageId": "analects.13.17",
+      "chineseHeadings": [
+        2769
+      ],
+      "englishHeadings": [
+        2773
+      ],
+      "reason": "Tsze-hsia asks about governing Chu-fu. The answer cautions against haste and small gains and explains the consequence of each."
+    },
+    {
+      "passageId": "analects.13.18",
+      "chineseHeadings": [
+        2771
+      ],
+      "englishHeadings": [
+        2779
+      ],
+      "reason": "The Duke of Sheh offers the example of a son who testified against his father over a sheep. The Master locates uprightness in mutual concealment between parent and child."
+    },
+    {
+      "passageId": "analects.13.19",
+      "chineseHeadings": [
+        2788
+      ],
+      "englishHeadings": [
+        2793
+      ],
+      "reason": "Fan Ch'ih asks about benevolence. The answer identifies conduct in private, in work, and with others, then applies the same qualities abroad."
+    },
+    {
+      "passageId": "analects.13.20",
+      "chineseHeadings": [
+        2790
+      ],
+      "englishHeadings": [
+        2799
+      ],
+      "reason": "All four answers are present, from the highest sort of officer through the final dismissal of current officials. The English snapshot prints 3 twice, but the first 3 gives the family and neighborhood answer found in Chinese section two."
+    },
+    {
+      "passageId": "analects.13.21",
+      "chineseHeadings": [
+        2816
+      ],
+      "englishHeadings": [
+        2824
+      ],
+      "reason": "The Master contrasts the ambitious who press forward with the cautious who hold back from wrongdoing when men of the middle course are unavailable."
+    },
+    {
+      "passageId": "analects.13.22",
+      "chineseHeadings": [
+        2818
+      ],
+      "englishHeadings": [
+        2829
+      ],
+      "reason": "The chapter gives the southern saying about constancy, the warning about shame, and the Master's final remark on divination."
+    },
+    {
+      "passageId": "analects.13.23",
+      "chineseHeadings": [
+        2836
+      ],
+      "englishHeadings": [
+        2842
+      ],
+      "reason": "The saying contrasts the superior and lesser person through their different ways of getting along with others."
+    },
+    {
+      "passageId": "analects.13.24",
+      "chineseHeadings": [
+        2837
+      ],
+      "englishHeadings": [
+        2845
+      ],
+      "reason": "Tsze-kung asks about universal approval and then universal dislike. The Master instead compares how the good and bad people of the neighborhood respond. Legge matches both questions and the closing criterion."
+    },
+    {
+      "passageId": "analects.13.25",
+      "chineseHeadings": [
+        2839
+      ],
+      "englishHeadings": [
+        2853
+      ],
+      "reason": "The contrasting accounts of superior and lesser people each cover ease of service, ease of pleasing them, and how they assign work."
+    },
+    {
+      "passageId": "analects.13.26",
+      "chineseHeadings": [
+        2860
+      ],
+      "englishHeadings": [
+        2869
+      ],
+      "reason": "The two lines reverse composure and pride between the superior and lesser person."
+    },
+    {
+      "passageId": "analects.13.27",
+      "chineseHeadings": [
+        2861
+      ],
+      "englishHeadings": [
+        2872
+      ],
+      "reason": "The single saying lists firmness, endurance, plainness and reserve as qualities close to benevolence."
+    },
+    {
+      "passageId": "analects.13.28",
+      "chineseHeadings": [
+        2862
+      ],
+      "englishHeadings": [
+        2874
+      ],
+      "reason": "Tsze-lu asks about the qualities of a scholar. The answer differentiates conduct toward friends and brothers."
+    },
+    {
+      "passageId": "analects.13.29",
+      "chineseHeadings": [
+        2879,
+        2880
+      ],
+      "englishHeadings": [
+        2881,
+        2884
+      ],
+      "reason": "The canonical passage joins two sayings in order. XXIX gives seven years of instruction before employing people in war, and XXX calls sending untrained people into battle throwing them away."
+    },
+    {
+      "passageId": "analects.14.01",
+      "chineseHeadings": [
+        2890,
+        2896
+      ],
+      "englishHeadings": [
+        2891,
+        2902
+      ],
+      "reason": "Legge I gives Hsien's question about shame and the answer about taking a salary. Legge II continues with the four impulses and the Master's distinction between difficulty and virtue. The canonical original joins both."
+    },
+    {
+      "passageId": "analects.14.02",
+      "chineseHeadings": [
+        2898
+      ],
+      "englishHeadings": [
+        2908
+      ],
+      "reason": "The saying links attachment to comfort with being unfit to count as a scholar."
+    },
+    {
+      "passageId": "analects.14.03",
+      "chineseHeadings": [
+        2899
+      ],
+      "englishHeadings": [
+        2910
+      ],
+      "reason": "The saying pairs bold speech and conduct during good government, and bold conduct with reserved speech during bad government."
+    },
+    {
+      "passageId": "analects.14.04",
+      "chineseHeadings": [
+        2900
+      ],
+      "englishHeadings": [
+        2914
+      ],
+      "reason": "The chapter gives two paired claims about virtue and speech, then benevolence and courage."
+    },
+    {
+      "passageId": "analects.14.05",
+      "chineseHeadings": [
+        2919
+      ],
+      "englishHeadings": [
+        2922
+      ],
+      "reason": "The question contrasts archery and boat handling with Yu and Chi's farming, and both versions end with the Master's praise for Nan-kung Kwo. The English snapshot reads 'I was skillful' where the Chinese names the archer 羿."
+    },
+    {
+      "passageId": "analects.14.07",
+      "chineseHeadings": [
+        2921
+      ],
+      "englishHeadings": [
+        2930
+      ],
+      "reason": "The saying allows for superior people without benevolence while denying that a lesser person has shown it."
+    },
+    {
+      "passageId": "analects.14.08",
+      "chineseHeadings": [
+        2934
+      ],
+      "englishHeadings": [
+        2939
+      ],
+      "reason": "The two questions link love with demanding effort and loyalty with instruction."
+    },
+    {
+      "passageId": "analects.14.11",
+      "chineseHeadings": [
+        2959
+      ],
+      "englishHeadings": [
+        2964
+      ],
+      "reason": "The short saying contrasts the difficulty of poverty without complaint with the comparative ease of wealth without arrogance."
+    },
+    {
+      "passageId": "analects.14.12",
+      "chineseHeadings": [
+        2961
+      ],
+      "englishHeadings": [
+        2969
+      ],
+      "reason": "The chapter gives Tsze-lu two answers about a complete person, from the exemplary talents shaped by rites and music to the later criteria of justice, danger, and keeping one's word."
+    },
+    {
+      "passageId": "analects.14.13",
+      "chineseHeadings": [
+        2981
+      ],
+      "englishHeadings": [
+        2988
+      ],
+      "reason": "Kung-ming Chia corrects the account of Kung-shu Wan with three tests for speaking, laughing, and taking. The Master's closing question is also present."
+    },
+    {
+      "passageId": "analects.14.15",
+      "chineseHeadings": [
+        3000
+      ],
+      "englishHeadings": [
+        3006
+      ],
+      "reason": "The chapter contrasts the Duke of Tsin's craftiness and lack of uprightness with the Duke of Ch'i's opposite qualities."
+    },
+    {
+      "passageId": "analects.14.16",
+      "chineseHeadings": [
+        3001
+      ],
+      "englishHeadings": [
+        3009
+      ],
+      "reason": "Tsze-lu asks why Kwan Chung did not die after Chiu was killed. The Master answers by citing his role in uniting the princes without war chariots."
+    },
+    {
+      "passageId": "analects.14.17",
+      "chineseHeadings": [
+        3016
+      ],
+      "englishHeadings": [
+        3024
+      ],
+      "reason": "Tsze-kung raises Kwan Chung's failure to die for Chiu and his subsequent service. The Master credits his political achievements and distinguishes them from a private act of fidelity."
+    },
+    {
+      "passageId": "analects.14.18",
+      "chineseHeadings": [
+        3038
+      ],
+      "englishHeadings": [
+        3044
+      ],
+      "reason": "Hsien joins his former master Kung-shu Wan at court, and the Master's judgment follows. The Chinese snapshot omits 文 in the final line, while its English retains the honorific WAN."
+    },
+    {
+      "passageId": "analects.14.19",
+      "chineseHeadings": [
+        3040
+      ],
+      "englishHeadings": [
+        3049
+      ],
+      "reason": "The Master names three capable officers and their duties to explain why the Duke Ling of Wei has kept his state."
+    },
+    {
+      "passageId": "analects.14.20",
+      "chineseHeadings": [
+        3058
+      ],
+      "englishHeadings": [
+        3065
+      ],
+      "reason": "The single saying explains why speaking without restraint makes it difficult to live up to one's words."
+    },
+    {
+      "passageId": "analects.14.21",
+      "chineseHeadings": [
+        3059
+      ],
+      "englishHeadings": [
+        3067
+      ],
+      "reason": "The chapter follows the murder, the request to Duke Ai, referral to the three families, and their refusal. The English prints five numbered sections. The Chinese uses its fourth marker twice and has character differences in the closing repeated statement."
+    },
+    {
+      "passageId": "analects.14.22",
+      "chineseHeadings": [
+        3081
+      ],
+      "englishHeadings": [
+        3089
+      ],
+      "reason": "Tsze-lu asks how to serve a ruler, and the answer combines honesty with confronting him directly."
+    },
+    {
+      "passageId": "analects.14.23",
+      "chineseHeadings": [
+        3082
+      ],
+      "englishHeadings": [
+        3092
+      ],
+      "reason": "The saying contrasts the superior person's progress upward with the lesser person's progress downward."
+    },
+    {
+      "passageId": "analects.14.24",
+      "chineseHeadings": [
+        3083
+      ],
+      "englishHeadings": [
+        3095
+      ],
+      "reason": "The comparison distinguishes learning for one's own improvement from learning for recognition from others."
+    },
+    {
+      "passageId": "analects.14.25",
+      "chineseHeadings": [
+        3084
+      ],
+      "englishHeadings": [
+        3098
+      ],
+      "reason": "Chu Po-yu's messenger describes his master's efforts to reduce his faults, and the chapter ends with Confucius praising the messenger."
+    },
+    {
+      "passageId": "analects.14.26",
+      "chineseHeadings": [
+        3105,
+        3106
+      ],
+      "englishHeadings": [
+        3113,
+        3116
+      ],
+      "reason": "The canonical passage joins the Master's saying about office and Tsang's saying about thought. Legge prints them in XXVII and XXVIII in the same order."
+    },
+    {
+      "passageId": "analects.14.27",
+      "chineseHeadings": [
+        3107
+      ],
+      "englishHeadings": [
+        3118
+      ],
+      "reason": "The short saying relates the superior person's words to the actions that should meet or exceed them."
+    },
+    {
+      "passageId": "analects.14.28",
+      "chineseHeadings": [
+        3108
+      ],
+      "englishHeadings": [
+        3120
+      ],
+      "reason": "Chapter XXX covers the three qualities of the superior man and ends with Tsze-kung's reply, matching the full original."
+    },
+    {
+      "passageId": "analects.14.29",
+      "chineseHeadings": [
+        3126
+      ],
+      "englishHeadings": [
+        3131
+      ],
+      "reason": "Tsze-kung compares people, and the Master questions how he finds the time for it."
+    },
+    {
+      "passageId": "analects.14.30",
+      "chineseHeadings": [
+        3127
+      ],
+      "englishHeadings": [
+        3134
+      ],
+      "reason": "The saying directs concern away from being unrecognized and toward one's own lack of ability."
+    },
+    {
+      "passageId": "analects.14.31",
+      "chineseHeadings": [
+        3128
+      ],
+      "englishHeadings": [
+        3137
+      ],
+      "reason": "The saying distinguishes anticipating deceit and distrust from discerning them when they arise."
+    },
+    {
+      "passageId": "analects.14.32",
+      "chineseHeadings": [
+        3129
+      ],
+      "englishHeadings": [
+        3141
+      ],
+      "reason": "Wei-shang Mau challenges the Master's restless activity and apparent glibness. The reply rejects that motive and explains his dislike of obstinacy. Legge uses 佞 where the canonical text has 侫."
+    },
+    {
+      "passageId": "analects.14.33",
+      "chineseHeadings": [
+        3147
+      ],
+      "englishHeadings": [
+        3152
+      ],
+      "reason": "The fine horse is esteemed for its qualities rather than strength alone."
+    },
+    {
+      "passageId": "analects.14.34",
+      "chineseHeadings": [
+        3148
+      ],
+      "englishHeadings": [
+        3154
+      ],
+      "reason": "The answer distinguishes repaying a wrong with justice from repaying kindness with kindness."
+    },
+    {
+      "passageId": "analects.14.35",
+      "chineseHeadings": [
+        3150
+      ],
+      "englishHeadings": [
+        3161
+      ],
+      "reason": "Tsze-kung asks who understands the Master. The speech ends by identifying Heaven as the one that knows him."
+    },
+    {
+      "passageId": "analects.14.36",
+      "chineseHeadings": [
+        3168
+      ],
+      "englishHeadings": [
+        3174
+      ],
+      "reason": "Kung-po Liao slanders Tsze-lu, Tsze-fu Ching-po offers to act, and the Master appeals to what is ordained. The Chinese snapshot spells the family name 李孫 where the canonical text reads 季孫."
+    },
+    {
+      "passageId": "analects.14.38",
+      "chineseHeadings": [
+        3184,
+        3186
+      ],
+      "englishHeadings": [
+        3190,
+        3195
+      ],
+      "reason": "Both canonical IDs 14.37 and 14.38 contain the same two Chinese sayings. The existing 14.38 translation covers both the four retreats and the seven men, matching Legge XXXIX and XL in order. The existing 14.37 translation covers the four retreats only."
+    },
+    {
+      "passageId": "analects.14.39",
+      "chineseHeadings": [
+        3187
+      ],
+      "englishHeadings": [
+        3197
+      ],
+      "reason": "Tsze-lu's exchange with the Stone Gate keeper ends with the keeper recognizing the Master as one who perseveres in seemingly impossible times."
+    },
+    {
+      "passageId": "analects.14.40",
+      "chineseHeadings": [
+        3189
+      ],
+      "englishHeadings": [
+        3202
+      ],
+      "reason": "The basket carrier hears the musical stone, criticizes the player, and quotes the advice on crossing water. The Master's reply closes the episode."
+    },
+    {
+      "passageId": "analects.14.41",
+      "chineseHeadings": [
+        3208
+      ],
+      "englishHeadings": [
+        3220
+      ],
+      "reason": "Tsze-chang asks about Kao-tsung's three years of silence. The reply explains the general mourning practice and delegation to the chief minister. Legge has 冢宰 where the canonical text has 僴宰."
+    },
+    {
+      "passageId": "analects.14.42",
+      "chineseHeadings": [
+        3228
+      ],
+      "englishHeadings": [
+        3232
+      ],
+      "reason": "The single saying links rulers' observance of ritual with the people's readiness to serve."
+    },
+    {
+      "passageId": "analects.14.43",
+      "chineseHeadings": [
+        3229
+      ],
+      "englishHeadings": [
+        3235
+      ],
+      "reason": "Tsze-lu asks about the superior person, and the successive answers extend self-cultivation from reverence to bringing ease to others and the whole people. Yao and Shun close the chapter."
+    },
+    {
+      "passageId": "analects.14.44",
+      "chineseHeadings": [
+        3231
+      ],
+      "englishHeadings": [
+        3243
+      ],
+      "reason": "The first English XLVI occurrence describes Yuan Rang squatting, the Master's rebuke about youth, adulthood and old age, and the blow with his staff. This matches Chinese XLVI."
+    },
+    {
+      "passageId": "analects.14.45",
+      "chineseHeadings": [
+        3246
+      ],
+      "englishHeadings": [
+        3252
+      ],
+      "reason": "The second English XLVI occurrence matches Chinese XLVII by the messenger boy and the Master's answer about seeking adulthood quickly. The snapshot repeats the English chapter label."
+    },
+    {
+      "passageId": "analects.15.01",
+      "chineseHeadings": [
+        3264
+      ],
+      "englishHeadings": [
+        3267
+      ],
+      "reason": "The first slice ends with the answer to Duke Ling about the rites and military affairs. The day-after departure sentence follows within Legge I but belongs to canonical 15.02.",
+      "chineseSlices": [
+        {
+          "headingLine": 3264,
+          "start": 0,
+          "end": 40
+        }
+      ],
+      "englishSlices": [
+        {
+          "headingLine": 3267,
+          "start": 0,
+          "end": 160
+        }
+      ]
+    },
+    {
+      "passageId": "analects.15.02",
+      "chineseHeadings": [
+        3264
+      ],
+      "englishHeadings": [
+        3267
+      ],
+      "reason": "The slice begins with the next-day departure sentence inside Legge I's first numbered paragraph, then includes the shortage at Chan and the whole exchange about enduring hardship.",
+      "chineseSlices": [
+        {
+          "headingLine": 3264,
+          "start": 40,
+          "end": 95
+        }
+      ],
+      "englishSlices": [
+        {
+          "headingLine": 3267,
+          "start": 161,
+          "end": 566
+        }
+      ]
+    },
+    {
+      "passageId": "analects.15.03",
+      "chineseHeadings": [
+        3278
+      ],
+      "englishHeadings": [
+        3284
+      ],
+      "reason": "The Master asks Tsze-kung whether his learning consists in collecting and remembering many things. His answer points to one principle connecting them."
+    },
+    {
+      "passageId": "analects.15.04",
+      "chineseHeadings": [
+        3280
+      ],
+      "englishHeadings": [
+        3289
+      ],
+      "reason": "The single saying addresses Yu and observes how few understand virtue."
+    },
+    {
+      "passageId": "analects.15.05",
+      "chineseHeadings": [
+        3281
+      ],
+      "englishHeadings": [
+        3291
+      ],
+      "reason": "Shun exemplifies rule without exertion, expressed through his reverent bearing on the royal seat."
+    },
+    {
+      "passageId": "analects.15.06",
+      "chineseHeadings": [
+        3282
+      ],
+      "englishHeadings": [
+        3295
+      ],
+      "reason": "Tsze-chang asks about effective conduct. The answer covers sincerity and reverence, holding them constantly in view, and writing the advice on his sash."
+    },
+    {
+      "passageId": "analects.15.07",
+      "chineseHeadings": [
+        3304
+      ],
+      "englishHeadings": [
+        3314
+      ],
+      "reason": "Both examples appear in order, the upright historiographer Yu and Chu Po-yu's conduct under different governments. Both Chinese texts repeat 邦有道 for Yu, while both English translations read the second condition as government without the Way."
+    },
+    {
+      "passageId": "analects.15.08",
+      "chineseHeadings": [
+        3323
+      ],
+      "englishHeadings": [
+        3329
+      ],
+      "reason": "The chapter contrasts the cost of withholding speech from the right person with wasting words on the wrong person."
+    },
+    {
+      "passageId": "analects.15.09",
+      "chineseHeadings": [
+        3325
+      ],
+      "englishHeadings": [
+        3334
+      ],
+      "reason": "The saying contrasts preserving life at virtue's expense with sacrificing life to complete virtue."
+    },
+    {
+      "passageId": "analects.15.10",
+      "chineseHeadings": [
+        3326
+      ],
+      "englishHeadings": [
+        3338
+      ],
+      "reason": "Tsze-kung asks how to practice benevolence. The analogy of a worker sharpening his tools leads to advice on officers and friends."
+    },
+    {
+      "passageId": "analects.15.11",
+      "chineseHeadings": [
+        3328
+      ],
+      "englishHeadings": [
+        3344
+      ],
+      "reason": "Yen Yuan asks about government. The calendar, carriage, cap, music, and the final cautions all match. Legge's Chinese uses 佞 where the canonical text has 侫."
+    },
+    {
+      "passageId": "analects.15.12",
+      "chineseHeadings": [
+        3350
+      ],
+      "englishHeadings": [
+        3359
+      ],
+      "reason": "The single saying links failure to plan for the distant future to sorrow close at hand."
+    },
+    {
+      "passageId": "analects.15.13",
+      "chineseHeadings": [
+        3351
+      ],
+      "englishHeadings": [
+        3361
+      ],
+      "reason": "The Master laments that he has yet to see virtue loved as beauty is loved."
+    },
+    {
+      "passageId": "analects.15.14",
+      "chineseHeadings": [
+        3352
+      ],
+      "englishHeadings": [
+        3363
+      ],
+      "reason": "The Master accuses Tsang Wan of holding office improperly because he knew another man's worth yet failed to bring him into court."
+    },
+    {
+      "passageId": "analects.15.16",
+      "chineseHeadings": [
+        3369
+      ],
+      "englishHeadings": [
+        3377
+      ],
+      "reason": "The single saying asks what can be done with someone who never asks himself what he should do."
+    },
+    {
+      "passageId": "analects.15.17",
+      "chineseHeadings": [
+        3370
+      ],
+      "englishHeadings": [
+        3380
+      ],
+      "reason": "The saying treats an entire day's talk without righteousness, accompanied by petty cleverness, as a difficult case."
+    },
+    {
+      "passageId": "analects.15.18",
+      "chineseHeadings": [
+        3371
+      ],
+      "englishHeadings": [
+        3385
+      ],
+      "reason": "The superior person takes righteousness as the substance, acts through propriety, expresses it modestly, and completes it sincerely."
+    },
+    {
+      "passageId": "analects.15.19",
+      "chineseHeadings": [
+        3392
+      ],
+      "englishHeadings": [
+        3397
+      ],
+      "reason": "The saying directs the superior person's concern toward lack of ability rather than lack of recognition."
+    },
+    {
+      "passageId": "analects.15.20",
+      "chineseHeadings": [
+        3393
+      ],
+      "englishHeadings": [
+        3400
+      ],
+      "reason": "The superior person fears that his name will go unmentioned after death."
+    },
+    {
+      "passageId": "analects.15.21",
+      "chineseHeadings": [
+        3394
+      ],
+      "englishHeadings": [
+        3402
+      ],
+      "reason": "The chapter contrasts seeking within oneself with looking to other people."
+    },
+    {
+      "passageId": "analects.15.22",
+      "chineseHeadings": [
+        3395
+      ],
+      "englishHeadings": [
+        3404
+      ],
+      "reason": "The chapter pairs dignity with avoidance of wrangling, and sociability with avoidance of faction. Legge's Chinese uses 群 where the canonical text has 羣."
+    },
+    {
+      "passageId": "analects.15.23",
+      "chineseHeadings": [
+        3396
+      ],
+      "englishHeadings": [
+        3407
+      ],
+      "reason": "The two clauses distinguish judging a person by his words and dismissing words because of the speaker. Legge's Chinese uses 舉 where the canonical text has 擧."
+    },
+    {
+      "passageId": "analects.15.24",
+      "chineseHeadings": [
+        3412
+      ],
+      "englishHeadings": [
+        3418
+      ],
+      "reason": "Tsze-kung asks for one rule for a lifetime, and the Master gives reciprocity and the instruction against doing to others what one would reject for oneself."
+    },
+    {
+      "passageId": "analects.15.25",
+      "chineseHeadings": [
+        3415
+      ],
+      "englishHeadings": [
+        3422
+      ],
+      "reason": "The Master discusses praise and blame, then relates his practice to the straightforward conduct of the three dynasties."
+    },
+    {
+      "passageId": "analects.15.26",
+      "chineseHeadings": [
+        3417
+      ],
+      "englishHeadings": [
+        3429
+      ],
+      "reason": "The Master remembers historians leaving a gap and horse owners lending others a ride. His final lament appears in both texts."
+    },
+    {
+      "passageId": "analects.15.27",
+      "chineseHeadings": [
+        3434
+      ],
+      "englishHeadings": [
+        3439
+      ],
+      "reason": "The two sayings within the chapter pair specious speech with damage to virtue and impatience with damage to large plans."
+    },
+    {
+      "passageId": "analects.15.28",
+      "chineseHeadings": [
+        3435
+      ],
+      "englishHeadings": [
+        3442
+      ],
+      "reason": "The two parallel clauses urge independent examination of the crowd's dislike and approval. Legge's Chinese uses 眾 where the canonical text has 衆."
+    },
+    {
+      "passageId": "analects.15.29",
+      "chineseHeadings": [
+        3436
+      ],
+      "englishHeadings": [
+        3445
+      ],
+      "reason": "The saying states that people can enlarge the Way through what they do."
+    },
+    {
+      "passageId": "analects.15.30",
+      "chineseHeadings": [
+        3437
+      ],
+      "englishHeadings": [
+        3448
+      ],
+      "reason": "The single saying defines persisting in an uncorrected fault as a fault."
+    },
+    {
+      "passageId": "analects.15.31",
+      "chineseHeadings": [
+        3438
+      ],
+      "englishHeadings": [
+        3451
+      ],
+      "reason": "The Master reports fasting and staying awake to think, then concludes that the time would have been better spent learning."
+    },
+    {
+      "passageId": "analects.15.32",
+      "chineseHeadings": [
+        3454
+      ],
+      "englishHeadings": [
+        3462
+      ],
+      "reason": "The chapter distinguishes the Way from food and poverty through the examples of farming and learning."
+    },
+    {
+      "passageId": "analects.15.33",
+      "chineseHeadings": [
+        3456
+      ],
+      "englishHeadings": [
+        3468
+      ],
+      "reason": "The three stages progress from attaining and keeping through governing with dignity to acting through rites. Legge's Chinese uses 蒞 where the canonical text has 涖."
+    },
+    {
+      "passageId": "analects.15.34",
+      "chineseHeadings": [
+        3480
+      ],
+      "englishHeadings": [
+        3484
+      ],
+      "reason": "The chapter contrasts the scale of responsibilities and the kind of knowledge appropriate to superior and lesser people."
+    },
+    {
+      "passageId": "analects.15.35",
+      "chineseHeadings": [
+        3481
+      ],
+      "englishHeadings": [
+        3488
+      ],
+      "reason": "The chapter compares benevolence with water and fire through the consequences of treading each path."
+    },
+    {
+      "passageId": "analects.15.36",
+      "chineseHeadings": [
+        3483
+      ],
+      "englishHeadings": [
+        3492
+      ],
+      "reason": "The short saying allows a student to take the lead in practicing benevolence even in the presence of a teacher."
+    },
+    {
+      "passageId": "analects.15.37",
+      "chineseHeadings": [
+        3496
+      ],
+      "englishHeadings": [
+        3502
+      ],
+      "reason": "The saying contrasts principled firmness with mere fidelity or rigidity."
+    },
+    {
+      "passageId": "analects.15.38",
+      "chineseHeadings": [
+        3497
+      ],
+      "englishHeadings": [
+        3504
+      ],
+      "reason": "The saying gives a minister's careful service priority over the pay he receives for it."
+    },
+    {
+      "passageId": "analects.15.39",
+      "chineseHeadings": [
+        3498
+      ],
+      "englishHeadings": [
+        3507
+      ],
+      "reason": "The single saying rejects class distinctions in teaching."
+    },
+    {
+      "passageId": "analects.15.40",
+      "chineseHeadings": [
+        3499
+      ],
+      "englishHeadings": [
+        3509
+      ],
+      "reason": "The saying explains why people following different ways cannot plan together."
+    },
+    {
+      "passageId": "analects.15.41",
+      "chineseHeadings": [
+        3500
+      ],
+      "englishHeadings": [
+        3511
+      ],
+      "reason": "The single saying limits what is required of language to conveying meaning."
+    },
+    {
+      "passageId": "analects.16.01",
+      "chineseHeadings": [
+        3531
+      ],
+      "englishHeadings": [
+        3533
+      ],
+      "reason": "The full chapter follows the proposed Chwan-yu attack, the ministers' replies, the Master's arguments on responsibility and government, and the final warning about danger inside the family. The Chinese snapshot repeatedly writes 李 where the canonical text has 季."
+    },
+    {
+      "passageId": "analects.16.02",
+      "chineseHeadings": [
+        3601
+      ],
+      "englishHeadings": [
+        3605
+      ],
+      "reason": "The three sections trace authority over rites, music, and campaigns from the sovereign to weaker holders of power and end with a sign of effective government."
+    },
+    {
+      "passageId": "analects.16.03",
+      "chineseHeadings": [
+        3623
+      ],
+      "englishHeadings": [
+        3628
+      ],
+      "reason": "The text recounts the transfer of revenue and administration away from the ducal house, then explains the decline of the three Hwan descendants."
+    },
+    {
+      "passageId": "analects.16.04",
+      "chineseHeadings": [
+        3625
+      ],
+      "englishHeadings": [
+        3633
+      ],
+      "reason": "The chapter gives three advantageous and three damaging friendships in the same order. Legge's Chinese uses 佞 where the canonical text has 侫."
+    },
+    {
+      "passageId": "analects.16.05",
+      "chineseHeadings": [
+        3627
+      ],
+      "englishHeadings": [
+        3640
+      ],
+      "reason": "The passage names three constructive pleasures and three damaging pleasures, ending with indulgence in feasting."
+    },
+    {
+      "passageId": "analects.16.06",
+      "chineseHeadings": [
+        3647
+      ],
+      "englishHeadings": [
+        3655
+      ],
+      "reason": "The saying lists three errors when speaking before a superior: speaking prematurely, withholding timely speech, and ignoring the superior's expression."
+    },
+    {
+      "passageId": "analects.16.07",
+      "chineseHeadings": [
+        3649
+      ],
+      "englishHeadings": [
+        3662
+      ],
+      "reason": "The three stages caution against lust, quarrelsomeness, and covetousness. The English translates the struggle named by Legge's 鬥 at the point where the canonical text reads 岗."
+    },
+    {
+      "passageId": "analects.16.08",
+      "chineseHeadings": [
+        3667
+      ],
+      "englishHeadings": [
+        3674
+      ],
+      "reason": "The passage gives the three objects of awe and the lesser person's contrary reactions in the same sequence."
+    },
+    {
+      "passageId": "analects.16.09",
+      "chineseHeadings": [
+        3669
+      ],
+      "englishHeadings": [
+        3682
+      ],
+      "reason": "The four ranks move from people born knowing through those forced to learn by difficulty to those who do not learn even then."
+    },
+    {
+      "passageId": "analects.16.10",
+      "chineseHeadings": [
+        3688
+      ],
+      "englishHeadings": [
+        3696
+      ],
+      "reason": "The nine matters for reflection begin with seeing and hearing and end with weighing righteousness when gain is possible."
+    },
+    {
+      "passageId": "analects.16.11",
+      "chineseHeadings": [
+        3690
+      ],
+      "englishHeadings": [
+        3708
+      ],
+      "reason": "The first section contrasts pursuing good with recoiling from evil. The second concerns retiring to pursue one's aims and acting in righteousness, and it ends with the Master saying he has never seen this ideal."
+    },
+    {
+      "passageId": "analects.16.12",
+      "chineseHeadings": [
+        3717
+      ],
+      "englishHeadings": [
+        3723
+      ],
+      "reason": "Duke Ching's horses and lack of posthumous praise contrast with the lasting esteem for Po-i and Shu-ch'i. The final question also matches. Legge's Chinese writes 于 rather than 於."
+    },
+    {
+      "passageId": "analects.16.13",
+      "chineseHeadings": [
+        3719
+      ],
+      "englishHeadings": [
+        3729
+      ],
+      "reason": "Ch'an K'ang asks Po-yu about private instruction, hears about learning the Odes and rites, and leaves with three conclusions including the father's reserve with his son."
+    },
+    {
+      "passageId": "analects.17.01",
+      "chineseHeadings": [
+        3769
+      ],
+      "englishHeadings": [
+        3772
+      ],
+      "reason": "Yang Ho sends the pig and confronts Confucius about service."
+    },
+    {
+      "passageId": "analects.17.02",
+      "chineseHeadings": [
+        3783,
+        3784
+      ],
+      "englishHeadings": [
+        3791,
+        3793
+      ],
+      "reason": "Two complete sayings, on similar nature and divergent practice and on the two extremes that do not change, form one canonical passage."
+    },
+    {
+      "passageId": "analects.17.03",
+      "chineseHeadings": [
+        3797
+      ],
+      "englishHeadings": [
+        3802
+      ],
+      "reason": "In Wu-ch'ang Confucius jokes about the ox knife and acknowledges Tsze-yu's account of learning."
+    },
+    {
+      "passageId": "analects.17.04",
+      "chineseHeadings": [
+        3800
+      ],
+      "englishHeadings": [
+        3812
+      ],
+      "reason": "Kung-shan's invitation, Tsze-lu's objection and the prospect of restoring the eastern Chau occur in order."
+    },
+    {
+      "passageId": "analects.17.05",
+      "chineseHeadings": [
+        3820
+      ],
+      "englishHeadings": [
+        3826
+      ],
+      "reason": "Tsze-chang asks about virtue and receives all five practices and their consequences."
+    },
+    {
+      "passageId": "analects.17.06",
+      "chineseHeadings": [
+        3856
+      ],
+      "englishHeadings": [
+        3860
+      ],
+      "reason": "Chapter VIII addresses Yu and lists the six qualities and their pitfalls. Legge places it after the Pi Hsi account, while the canonical corpus places it before."
+    },
+    {
+      "passageId": "analects.17.07",
+      "chineseHeadings": [
+        3837
+      ],
+      "englishHeadings": [
+        3841
+      ],
+      "reason": "Chapter VII opens with Pi Hsi's invitation and ends with the bitter gourd, matching the canonical passage across the change in order."
+    },
+    {
+      "passageId": "analects.17.08",
+      "chineseHeadings": [
+        3877
+      ],
+      "englishHeadings": [
+        3882
+      ],
+      "reason": "The Book of Poetry teaches observation and social life as well as duties and the names of plants and animals."
+    },
+    {
+      "passageId": "analects.17.09",
+      "chineseHeadings": [
+        3880
+      ],
+      "englishHeadings": [
+        3893
+      ],
+      "reason": "Po-yu is asked about the Chau-nan and Shao-nan, ending with the image of facing a wall."
+    },
+    {
+      "passageId": "analects.17.10",
+      "chineseHeadings": [
+        3898
+      ],
+      "englishHeadings": [
+        3902
+      ],
+      "reason": "The paired questions contrast ritual with jade and silk and music with bells and drums."
+    },
+    {
+      "passageId": "analects.17.11",
+      "chineseHeadings": [
+        3899
+      ],
+      "englishHeadings": [
+        3907
+      ],
+      "reason": "Outward severity and inward weakness are compared to a thief breaking through a wall."
+    },
+    {
+      "passageId": "analects.17.12",
+      "chineseHeadings": [
+        3900
+      ],
+      "englishHeadings": [
+        3911
+      ],
+      "reason": "The single saying calls the seemingly respectable people of the villages thieves of virtue."
+    },
+    {
+      "passageId": "analects.17.13",
+      "chineseHeadings": [
+        3901
+      ],
+      "englishHeadings": [
+        3913
+      ],
+      "reason": "The saying links repeating roadside hearsay to throwing away virtue."
+    },
+    {
+      "passageId": "analects.17.14",
+      "chineseHeadings": [
+        3916
+      ],
+      "englishHeadings": [
+        3921
+      ],
+      "reason": "The speaker traces a petty official's conduct through fear of obtaining and then losing office."
+    },
+    {
+      "passageId": "analects.17.15",
+      "chineseHeadings": [
+        3918
+      ],
+      "englishHeadings": [
+        3929
+      ],
+      "reason": "Both sections contrast the three ancient faults with their present forms."
+    },
+    {
+      "passageId": "analects.17.16",
+      "chineseHeadings": [
+        3939
+      ],
+      "englishHeadings": [
+        3943
+      ],
+      "reason": "Fine words and ingratiating appearance are paired with a scarcity of virtue."
+    },
+    {
+      "passageId": "analects.17.17",
+      "chineseHeadings": [
+        3940
+      ],
+      "englishHeadings": [
+        3945
+      ],
+      "reason": "The speaker's three objections concern purple, the music of Cheng, and clever talk that ruins governments."
+    },
+    {
+      "passageId": "analects.17.18",
+      "chineseHeadings": [
+        3941
+      ],
+      "englishHeadings": [
+        3950
+      ],
+      "reason": "Tsze-kung asks what to pass on if Confucius is silent, and the Master points to silent Heaven and the seasons."
+    },
+    {
+      "passageId": "analects.17.19",
+      "chineseHeadings": [
+        3958
+      ],
+      "englishHeadings": [
+        3962
+      ],
+      "reason": "Zu Pei is turned away on grounds of illness and hears the Master sing and play."
+    },
+    {
+      "passageId": "analects.17.20",
+      "chineseHeadings": [
+        3959
+      ],
+      "englishHeadings": [
+        3966
+      ],
+      "reason": "All six sections of the dispute with Tsai Wo about mourning match, including the two separated English ranges."
+    },
+    {
+      "passageId": "analects.17.21",
+      "chineseHeadings": [
+        3996
+      ],
+      "englishHeadings": [
+        4002
+      ],
+      "reason": "The saying contrasts idle eating with even the limited occupation of board games."
+    },
+    {
+      "passageId": "analects.17.22",
+      "chineseHeadings": [
+        3998
+      ],
+      "englishHeadings": [
+        4007
+      ],
+      "reason": "Tsze-lu's question about courage leads to the contrast between courage with righteousness and courage without it."
+    },
+    {
+      "passageId": "analects.17.23",
+      "chineseHeadings": [
+        4000
+      ],
+      "englishHeadings": [
+        4013
+      ],
+      "reason": "Confucius and Tsze-kung each list what they detest."
+    },
+    {
+      "passageId": "analects.17.24",
+      "chineseHeadings": [
+        4019
+      ],
+      "englishHeadings": [
+        4031
+      ],
+      "reason": "The saying describes the response to familiarity and distance. Legge renders 小人 as servants in this passage."
+    },
+    {
+      "passageId": "analects.17.25",
+      "chineseHeadings": [
+        4020
+      ],
+      "englishHeadings": [
+        4035
+      ],
+      "reason": "The last unit concerns a person already disliked at forty."
+    },
+    {
+      "passageId": "analects.18.01",
+      "chineseHeadings": [
+        4041
+      ],
+      "englishHeadings": [
+        4045
+      ],
+      "reason": "The three Yin figures depart, become enslaved, and die remonstrating respectively."
+    },
+    {
+      "passageId": "analects.18.02",
+      "chineseHeadings": [
+        4043
+      ],
+      "englishHeadings": [
+        4050
+      ],
+      "reason": "Hui of Liu-hsia explains why repeated dismissal does not justify leaving his country."
+    },
+    {
+      "passageId": "analects.18.03",
+      "chineseHeadings": [
+        4057
+      ],
+      "englishHeadings": [
+        4063
+      ],
+      "reason": "Duke Ching compares how he might treat Confucius with his treatment of the Chi and Mang families."
+    },
+    {
+      "passageId": "analects.18.04",
+      "chineseHeadings": [
+        4059
+      ],
+      "englishHeadings": [
+        4069
+      ],
+      "reason": "Female musicians are sent to Lu and the suspension of court precedes Confucius's departure."
+    },
+    {
+      "passageId": "analects.18.05",
+      "chineseHeadings": [
+        4060
+      ],
+      "englishHeadings": [
+        4072
+      ],
+      "reason": "The recluse Chieh-yu sings as he passes Confucius and evades further conversation."
+    },
+    {
+      "passageId": "analects.18.06",
+      "chineseHeadings": [
+        4077
+      ],
+      "englishHeadings": [
+        4087
+      ],
+      "reason": "The two ploughmen discuss the ford and withdrawal from society, followed by Confucius's reply."
+    },
+    {
+      "passageId": "analects.18.07",
+      "chineseHeadings": [
+        4117
+      ],
+      "englishHeadings": [
+        4122
+      ],
+      "reason": "Tsze-lu meets the elderly cultivator, stays overnight, and reflects on the duties of public service."
+    },
+    {
+      "passageId": "analects.18.08",
+      "chineseHeadings": [
+        4142
+      ],
+      "englishHeadings": [
+        4152
+      ],
+      "reason": "The named recluses and Confucius's assessments occur in the same sequence."
+    },
+    {
+      "passageId": "analects.18.09",
+      "chineseHeadings": [
+        4164
+      ],
+      "englishHeadings": [
+        4177
+      ],
+      "reason": "The music officials and destinations match across the interleaved lines. Legge's fourth paragraph corresponds to the hand-drum player despite the absent Chinese subsection marker."
+    },
+    {
+      "passageId": "analects.18.10",
+      "chineseHeadings": [
+        4186
+      ],
+      "englishHeadings": [
+        4193
+      ],
+      "reason": "The Duke of Chau counsels the Duke of Lu about relatives, officials, old associates, and expectations of individuals."
+    },
+    {
+      "passageId": "analects.18.11",
+      "chineseHeadings": [
+        4188
+      ],
+      "englishHeadings": [
+        4199
+      ],
+      "reason": "Both units list the eight Chau officers in the same position and sequence, with transcription and name variants."
+    },
+    {
+      "passageId": "analects.19.01",
+      "chineseHeadings": [
+        4206
+      ],
+      "englishHeadings": [
+        4208
+      ],
+      "reason": "Tsze-chang presents the scholar's duties around danger, gain, sacrifice, and mourning."
+    },
+    {
+      "passageId": "analects.19.02",
+      "chineseHeadings": [
+        4207
+      ],
+      "englishHeadings": [
+        4214
+      ],
+      "reason": "The saying questions a narrow grasp of virtue and an unsteady belief in the Way."
+    },
+    {
+      "passageId": "analects.19.03",
+      "chineseHeadings": [
+        4219
+      ],
+      "englishHeadings": [
+        4224
+      ],
+      "reason": "Tsze-hsia's disciples ask Tsze-chang about association, and the answer contrasts exclusion with welcoming others."
+    },
+    {
+      "passageId": "analects.19.04",
+      "chineseHeadings": [
+        4223
+      ],
+      "englishHeadings": [
+        4236
+      ],
+      "reason": "The saying considers what minor arts can offer and why they cannot carry a person far."
+    },
+    {
+      "passageId": "analects.19.05",
+      "chineseHeadings": [
+        4241
+      ],
+      "englishHeadings": [
+        4247
+      ],
+      "reason": "Daily learning and monthly retention characterize love of learning."
+    },
+    {
+      "passageId": "analects.19.06",
+      "chineseHeadings": [
+        4242
+      ],
+      "englishHeadings": [
+        4251
+      ],
+      "reason": "Extensive learning, firm purpose, inquiry, and reflection are connected with benevolence."
+    },
+    {
+      "passageId": "analects.19.07",
+      "chineseHeadings": [
+        4243
+      ],
+      "englishHeadings": [
+        4255
+      ],
+      "reason": "The analogy compares artisans in their shops with a superior person who learns to attain the Way."
+    },
+    {
+      "passageId": "analects.19.08",
+      "chineseHeadings": [
+        4259
+      ],
+      "englishHeadings": [
+        4264
+      ],
+      "reason": "The single saying concerns a petty person disguising a fault."
+    },
+    {
+      "passageId": "analects.19.09",
+      "chineseHeadings": [
+        4260
+      ],
+      "englishHeadings": [
+        4266
+      ],
+      "reason": "The same three impressions occur at a distance, nearby, and while hearing the person speak."
+    },
+    {
+      "passageId": "analects.19.10",
+      "chineseHeadings": [
+        4261
+      ],
+      "englishHeadings": [
+        4270
+      ],
+      "reason": "Trust precedes imposing labor and remonstrating, with the cost of each when trust is absent."
+    },
+    {
+      "passageId": "analects.19.11",
+      "chineseHeadings": [
+        4263
+      ],
+      "englishHeadings": [
+        4277
+      ],
+      "reason": "The saying contrasts boundaries in greater and lesser virtues."
+    },
+    {
+      "passageId": "analects.19.12",
+      "chineseHeadings": [
+        4282
+      ],
+      "englishHeadings": [
+        4286
+      ],
+      "reason": "Tsze-yu criticizes instruction in minor duties and Tsze-hsia answers with the plant analogy and a defense of the sequence."
+    },
+    {
+      "passageId": "analects.19.13",
+      "chineseHeadings": [
+        4303
+      ],
+      "englishHeadings": [
+        4308
+      ],
+      "reason": "The two clauses pair public office with study and study with public office."
+    },
+    {
+      "passageId": "analects.19.14",
+      "chineseHeadings": [
+        4304
+      ],
+      "englishHeadings": [
+        4312
+      ],
+      "reason": "The mourning instruction matches the single source saying. Legge's English credits Tsze-hsia while both Chinese texts name Tsze-yu. The translation retains the printed attribution."
+    },
+    {
+      "passageId": "analects.19.15",
+      "chineseHeadings": [
+        4305
+      ],
+      "englishHeadings": [
+        4314
+      ],
+      "reason": "The saying about Chang's difficult accomplishments and lack of full virtue matches. Legge's English credits Tsze-hsia while both Chinese texts name Tsze-yu."
+    },
+    {
+      "passageId": "analects.19.16",
+      "chineseHeadings": [
+        4306
+      ],
+      "englishHeadings": [
+        4316
+      ],
+      "reason": "Tsang describes Chang's imposing manner and the difficulty of practicing virtue with him."
+    },
+    {
+      "passageId": "analects.19.17",
+      "chineseHeadings": [
+        4307
+      ],
+      "englishHeadings": [
+        4319
+      ],
+      "reason": "Tsang recalls the Master's observation about mourning for parents as the occasion that brings out one's full feeling."
+    },
+    {
+      "passageId": "analects.19.18",
+      "chineseHeadings": [
+        4324
+      ],
+      "englishHeadings": [
+        4329
+      ],
+      "reason": "Tsang recalls the difficulty of preserving a father's officials and government in the case of Mang Chwang."
+    },
+    {
+      "passageId": "analects.19.19",
+      "chineseHeadings": [
+        4326
+      ],
+      "englishHeadings": [
+        4334
+      ],
+      "reason": "Yang Fu is appointed judge and Tsang counsels pity rather than satisfaction when discovering the facts."
+    },
+    {
+      "passageId": "analects.19.20",
+      "chineseHeadings": [
+        4328
+      ],
+      "englishHeadings": [
+        4341
+      ],
+      "reason": "Tsze-kung compares Chau's reputation with the way all evils collect in a low position."
+    },
+    {
+      "passageId": "analects.19.21",
+      "chineseHeadings": [
+        4346
+      ],
+      "englishHeadings": [
+        4353
+      ],
+      "reason": "The faults of the superior person are compared with visible eclipses and public correction."
+    },
+    {
+      "passageId": "analects.19.22",
+      "chineseHeadings": [
+        4348
+      ],
+      "englishHeadings": [
+        4357
+      ],
+      "reason": "Asked where the Master learned, Tsze-kung points to the surviving Way of Wen and Wu among the people."
+    },
+    {
+      "passageId": "analects.19.23",
+      "chineseHeadings": [
+        4368
+      ],
+      "englishHeadings": [
+        4372
+      ],
+      "reason": "The exchange about Tsze-kung's alleged superiority uses the walls and gate of the Master's compound as its analogy."
+    },
+    {
+      "passageId": "analects.19.24",
+      "chineseHeadings": [
+        4386
+      ],
+      "englishHeadings": [
+        4391
+      ],
+      "reason": "Tsze-kung answers criticism with the image of Confucius as the unreachable sun and moon."
+    },
+    {
+      "passageId": "analects.19.25",
+      "chineseHeadings": [
+        4389
+      ],
+      "englishHeadings": [
+        4399
+      ],
+      "reason": "The reply to Ch'an Tsze-ch'in uses Heaven without steps and describes the effects of the Master's government and death."
+    },
+    {
+      "passageId": "analects.20.01",
+      "chineseHeadings": [
+        4424
+      ],
+      "englishHeadings": [
+        4428
+      ],
+      "reason": "All nine sections cover the succession, proclamations, and measures of government in the same sequence, across both English line ranges."
+    },
+    {
+      "passageId": "analects.20.02",
+      "chineseHeadings": [
+        4466
+      ],
+      "englishHeadings": [
+        4470
+      ],
+      "reason": "Tsze-chang's questions, the five excellences and the four faults agree across all three separated English ranges."
+    },
+    {
+      "passageId": "analects.20.03",
+      "chineseHeadings": [
+        4511
+      ],
+      "englishHeadings": [
+        4515
+      ],
+      "reason": "All three final sayings correspond: knowing Heaven's ordinances, propriety, and the force of words."
+    }
+  ],
+  "unresolved": [
+    {
+      "passageId": "analects.14.37",
+      "reason": "The current Chinese repeats both sayings found in 14.38. Its existing English translation covers only Legge XXXIX, the four retreats, while 14.38 covers XXXIX and XL, including the seven men. A partial mapping would omit the second saying in the current Chinese and reuse the first saying already mapped to 14.38. Confirm the intended Chinese boundary before staging this passage."
+    }
+  ]
+}

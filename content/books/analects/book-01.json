@@ -1,0 +1,859 @@
+{
+  "schemaVersion": 1,
+  "book": {
+    "id": "analects.book.01",
+    "number": 1,
+    "title": {
+      "chinese": "學而",
+      "pinyin": "Xué ér"
+    }
+  },
+  "passages": [
+    {
+      "id": "analects.01.01",
+      "number": 1,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。學而時習之、不亦說乎。 有朋自遠方來、不亦樂乎。人不知而不慍、不亦君子乎。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 1, passage 1",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        },
+        "variants": {
+          "simplified": "子曰。学而时习之、不亦说乎。有朋自远方来、不亦乐乎。人不知而不愠、不亦君子乎",
+          "pinyin": "zǐ yuē, xué ér shí xí zhī, bù yì yuè hū? yǒu péng zì yuǎn fāng lái, bù yì lè hū? rén bù zhī ér bù yùn, bù yì jūn zǐ hū?"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.01.01.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. The Master said, 'Is it not pleasant to learn with a constant perseverance and application?\n\n2. 'Is it not delightful to have friends coming from distant quarters?'\n\n3. 'Is he not a man of complete virtue, who feels no discomposure though men may take no note of him?'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book I, Chapter I (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [
+        {
+          "id": "analects.01.01.explanation.en.generated",
+          "kind": "project_explanation",
+          "language": "en",
+          "text": "One reading is that learning takes root through practice, while friendship brings its own joy. The final line shifts attention from public recognition toward a person's steadiness.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.01.01.explanation.zh-hant.generated",
+          "kind": "project_explanation",
+          "language": "zh-Hant",
+          "text": "一種讀法是，學習透過反覆實踐逐漸扎根，而朋友遠道而來也自有其樂。末句則把焦點從他人的認可，轉向一個人能否保持內心安定。",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.01.01.application.en.generated",
+          "kind": "modern_application",
+          "language": "en",
+          "text": "Choose one idea you are learning and put it into practice this week. If your effort goes unnoticed, ask whether it still reflects the person you want to become.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.01.01.application.zh-hant.generated",
+          "kind": "modern_application",
+          "language": "zh-Hant",
+          "text": "這週選一個正在學的想法，試著付諸實踐。若努力沒有被看見，可以想想：它是否仍符合你希望成為的那種人？",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.01.01.muller.comment.01",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "“Noble man” is an English translation for the Chinese term junzi 君子, which originally meant “son of a prince”—thus, someone from the nobility. In the Analects, Confucius imbues the term with a special meaning. Though sometimes used strictly in its original sense, it also refers to a person who has made significant progress in the Way (dao) of self-cultivation, by developing a sense of justice 義, by loving treatment of parents 孝, respect for elders 弟, honesty with friends 信, etc. Though the junzi is a highly advanced human being, he is still distinguished from the category of sage (shengren 聖人), who is, in the Analects more of a “divine being,” usually a model from great antiquity.",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 1, passage 1, inline comment 1",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "themes": [
+        "learning",
+        "practice"
+      ]
+    },
+    {
+      "id": "analects.01.02",
+      "number": 2,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "有子曰。其爲人也孝弟、而好犯上者、鮮矣。不好犯上、而好作亂者、未之有也。君子務本、本立而道生。孝弟也者、其爲仁之本與。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 1, passage 2",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.01.02.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. The philosopher Yu said, 'They are few who, being filial and fraternal, are fond of offending against their superiors. There have been none, who, not liking to offend against their superiors, have been fond of stirring up confusion.\n\n2. 'The superior man bends his attention to what is radical. That being established, all practical courses naturally grow up. Filial piety and fraternal submission!-- are they not the root of all benevolent actions?'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book I, Chapter II (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [
+        {
+          "id": "analects.01.02.explanation.en.generated",
+          "kind": "project_explanation",
+          "language": "en",
+          "text": "One reading is that You Zi presents family relationships as a starting point for wider ethical life. The passage connects self-cultivation and respect for elders with benevolence; this describes the text's argument without treating every inherited hierarchy as unquestionable.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.01.02.explanation.zh-hant.generated",
+          "kind": "project_explanation",
+          "language": "zh-Hant",
+          "text": "有一種讀法是，有子把家庭中的孝悌視為更廣泛倫理生活的起點。篇章將修身與敬長連結到仁的實踐；這是在呈現文本的論述，並非要把所有傳統階序視為理所當然。",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.01.02.application.en.generated",
+          "kind": "modern_application",
+          "language": "en",
+          "text": "When facing a conflict, begin by examining the habits and responsibilities closest to home. In applying this idea today, respect should coexist with safety, equality, and the right to set boundaries.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.01.02.application.zh-hant.generated",
+          "kind": "modern_application",
+          "language": "zh-Hant",
+          "text": "遇到衝突時，可以先檢視日常生活中最親近的習慣與責任。把這個想法用於今天，也要讓尊重與安全、平等及設定界線的權利並存。",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.01.02.muller.comment.01",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "The word ren 仁 is perhaps the most fundamental concept in Confucian thought. It has been translated into English as “benevolence,” “altruism,” “goodness”, “humaneness” etc. It is a difficult concept to translate because it doesn't really refer to any specific type of virtue or positive endowment, but refers to an inner capacity possessed by all human beings to do good, as human beings should. It is the quality that makes humans human, and not animals. In earlier iterations of this translation I have gone through various transitions: at first I attempted to use a unified English rendering throughout the text. I then pursued a strategy of leaving untranslated, as ren. Now I am presently leaning in the direction of translating the term variously, according to the context, but at present, remnants of all three strategies remain in the text. I intend to eventually sort this out.",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 1, passage 2, inline comment 1",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "themes": [
+        "filial-piety",
+        "benevolence",
+        "self-cultivation"
+      ]
+    },
+    {
+      "id": "analects.01.03",
+      "number": 3,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。巧言令色、鮮矣仁。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 1, passage 3",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.01.03.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'Fine words and an insinuating appearance are seldom associated with true virtue.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book I, Chapter III (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.01.04",
+      "number": 4,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "曾子曰。吾日三省吾身、爲人謀而不忠乎。與朋友交而不信乎。傳不習乎。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 1, passage 4",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.01.04.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The philosopher Tsang said, 'I daily examine myself on three points:-- whether, in transacting business for others, I may have been not faithful;-- whether, in intercourse with friends, I may have been not sincere;-- whether I may have not mastered and practised the instructions of my teacher.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book I, Chapter IV (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.01.05",
+      "number": 5,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。道千乘之國、敬事而信、節用而愛人。使民以時。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 1, passage 5",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.01.05.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, To rule a country of a thousand chariots, there must be reverent attention to business, and sincerity; economy in expenditure, and love for men; and the employment of the people at the proper seasons.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book I, Chapter V (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [
+        {
+          "id": "analects.01.05.muller.comment.01",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "“Usage of the people according to the seasons” is extremely important in an agriculture-based society, where planting, cultivating, or harvesting a certain crop during a certain few-day period can be critical. During the Spring and Autumn and Warring States periods in China, selfish and aggressive warlords frequently pulled farmers off their land at important farming times, to use them for public works projects, or have them fight in the ruler's personal wars.",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 1, passage 5, inline comment 1",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "themes": []
+    },
+    {
+      "id": "analects.01.06",
+      "number": 6,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。弟子、入則孝、出則弟、謹而信、凡愛衆、而親仁。行有餘力、則以學文。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 1, passage 6",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.01.06.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'A youth, when at home, should be filial, and, abroad, respectful to his elders. He should be earnest and truthful. He should overflow in love to all, and cultivate the friendship of the good. When he has time and opportunity, after the performance of these things, he should employ them in polite studies.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book I, Chapter VI (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [
+        {
+          "id": "analects.01.06.muller.comment.01",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "In the above-mentioned essence-function view, the development of one's proper relationship with one's parents and others around her/him is fundamental in life. Only after these things are taken care of is it proper to go off and play at whatever one likes— even if this “play” involves the serious study of some art form.",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 1, passage 6, inline comment 1",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "themes": []
+    },
+    {
+      "id": "analects.01.07",
+      "number": 7,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子夏曰。賢賢易色、事父母、能竭其力、事君、能致其身、與朋友交、言而有信。雖曰未學、吾必謂之學矣。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 1, passage 7",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.01.07.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "Tsze-hsia said, 'If a man withdraws his mind from the love of beauty, and applies it as sincerely to the love of the virtuous; if, in serving his parents, he can exert his utmost strength; if, in serving his prince, he can devote his life; if, in his intercourse with his friends, his words are sincere:-- although men say that he has not learned, I will certainly say that he has.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book I, Chapter VII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [
+        {
+          "id": "analects.01.07.muller.comment.01",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "In the Confucian tradition, learning (xue) is more than intellectual, academic study, or the accumulation of facts (although this aspect is included). It is the process of manifesting one's ren by developing oneself in self-reflection through the various types of human relationships.",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 1, passage 7, inline comment 1",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "themes": []
+    },
+    {
+      "id": "analects.01.08",
+      "number": 8,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。君子不重、則不威。學則不固。主忠信。無友不如己者。過、則勿憚改。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 1, passage 8",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.01.08.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. The Master said, 'If the scholar be not grave, he will not call forth any veneration, and his learning will not be solid.\n\n2. 'Hold faithfulness and sincerity as first principles.\n\n3. 'Have no friends not equal to yourself.\n\n4. 'When you have faults, do not fear to abandon them.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book I, Chapter VIII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [
+        {
+          "id": "analects.01.08.muller.comment.01",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "The noble man still makes mistakes. The difference between him and other people is that he rectifies his errors as soon as he becomes aware of them.",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 1, passage 8, inline comment 1",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "themes": []
+    },
+    {
+      "id": "analects.01.09",
+      "number": 9,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "曾子曰。愼終、追遠、民德歸厚矣。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 1, passage 9",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.01.09.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The philosopher Tsang said, 'Let there be a careful attention to perform the funeral rites to parents, and let them be followed when long gone with the ceremonies of sacrifice;-- then the virtue of the people will resume its proper excellence.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book I, Chapter IX (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.01.10",
+      "number": 10,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子禽問於子貢曰。夫子至於是邦也、必聞其政、求之與 抑與之與 。子貢曰。夫子溫、良、恭、儉、讓以得之。夫子之求之也、其諸異乎人之求之與",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 1, passage 10",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.01.10.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. Tsze-ch'in asked Tsze-kung, saying, 'When our master comes to any country, he does not fail to learn all about its government. Does he ask his information? or is it given to him?'\n\n2. Tsze-kung said, 'Our master is benign, upright, courteous, temperate, and complaisant, and thus he gets his information. The master's mode of asking information!-- is it not different from that of other men?'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book I, Chapter X (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [
+        {
+          "id": "analects.01.10.muller.comment.01",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "Confucian didn't need to dig around, or press people for information. People naturally opened up to him due to his warmth and honesty.",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 1, passage 10, inline comment 1",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "themes": []
+    },
+    {
+      "id": "analects.01.11",
+      "number": 11,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。父在、觀其志。父沒、觀其行。三年無改於父之道、可謂孝矣。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 1, passage 11",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.01.11.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'While a man's father is alive, look at the bent of his will; when his father is dead, look at his conduct. If for three years he does not alter from the way of his father, he may be called filial.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book I, Chapter XI (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [
+        {
+          "id": "analects.01.11.muller.comment.01",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "In terms of the development of the character of the human being, the most fundamental practice is that of “filial piety,” the English translation of the Chinese xiao, which means to love, respect and take care of one's parents. Confucius believed that if people cultivated this innate tendency well, all other natural forms of human goodness would be positively affected by it.",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 1, passage 11, inline comment 1",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "themes": []
+    },
+    {
+      "id": "analects.01.12",
+      "number": 12,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "有子曰。禮之用、和爲貴。先王之道、斯爲美、小大由之。有所不行。知和而和、不以禮節之、亦不可行也。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 1, passage 12",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.01.12.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. The philosopher Yu said, 'In practising the rules of propriety, a natural ease is to be prized. In the ways prescribed by the ancient kings, this is the excellent quality, and in things small and great we follow them.\n\n2. 'Yet it is not to be observed in all cases. If one, knowing how such ease should be prized, manifests it, without regulating it by the rules of propriety, this likewise is not to be done.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book I, Chapter XII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [
+        {
+          "id": "analects.01.12.muller.comment.01",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "Propriety is the English rendition of the Chinese li 禮. This is a word that also has a wide range of meaning in Classical Chinese thought, and is difficult to translate in a single word. Its most basic meaning is that of “ritual” or “ceremony,” referring to all sorts of rituals that permeated early East Asian society. The most significant of course, would be wedding ceremonies and funerals. But there were also various agricultural rituals, coming-of-age rituals, coronations, etc. Confucius was an expert on the proper handling of all sorts of rituals.",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 1, passage 12, inline comment 1",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "themes": []
+    },
+    {
+      "id": "analects.01.13",
+      "number": 13,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "有子曰。信近於義、言可復也。恭近於禮、遠恥辱也。因不失其親、亦可宗也。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 1, passage 13",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.01.13.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The philosopher Yu said, 'When agreements are made according to what is right, what is spoken can be made good. When respect is shown according to what is proper, one keeps far from shame and disgrace. When the parties upon whom a man leans are proper persons to be intimate with, he can make them his guides and masters.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book I, Chapter XIII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [
+        {
+          "id": "analects.01.13.muller.comment.01",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "Fairness is one way of rendering of the Chinese yi 義, which we also translate in this text as Justice, according to the context. Although not quite as essential a concept as ren 仁, it is a strongly internalized human capacity. Being attuned to fairness allows people to do the proper thing in the proper situation, to give each person, place and thing its proper due. In the Analects and other Confucian texts, 義 has the specific connotations of fairness, or justice delivered in a situation when a person is in a position of power or authority. Thus, one of the greatest qualities to be possessed by teacher, a supervisor, a judge, a company owner, or the leader of any social circle is that of fairness, or justice, in treating those over whom he or she has power or influence.",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 1, passage 13, inline comment 1",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "themes": []
+    },
+    {
+      "id": "analects.01.14",
+      "number": 14,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。君子食無求飽、居無求安、敏於事而愼於言、就有道而正焉、可謂好學也已。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 1, passage 14",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.01.14.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'He who aims to be a man of complete virtue in his food does not seek to gratify his appetite, nor in his dwelling place does he seek the appliances of ease; he is earnest in what he is doing, and careful in his speech; he frequents the company of men of principle that he may be rectified:-- such a person may be said indeed to love to learn.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book I, Chapter XIV (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    },
+    {
+      "id": "analects.01.15",
+      "number": 15,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子貢曰。貧而無諂、富而無驕、何如 。 子曰。可也。未若貧而樂、富而好禮者也。子貢曰。詩云。如切如磋、如琢如磨』、其斯之謂與 子曰。賜也、始可與言詩已矣、吿諸往而知來者。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 1, passage 15",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.01.15.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. Tsze-kung said, 'What do you pronounce concerning the poor man who yet does not flatter, and the rich man who is not proud?' The Master replied, 'They will do; but they are not equal to him, who, though poor, is yet cheerful, and to him, who, though rich, loves the rules of propriety.'\n\n2. Tsze-kung replied, 'It is said in the Book of Poetry, \"As you cut and then file, as you carve and then polish.\"-- The meaning is the same, I apprehend, as that which you have just expressed.'\n\n3. The Master said, 'With one like Ts'ze, I can begin to talk about the odes. I told him one point, and he knew its proper sequence.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book I, Chapter XV (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [
+        {
+          "id": "analects.01.15.muller.note.01",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "Shijing. The Book of Odes. One of the five Chinese classics 五經; also commonly referred to in Chinese as the Mao shi 毛詩. Also translated as the Book of Poetry, or Book of Songs. It is a collection of poems, written during the 500 years between the beginning of the Zhou dynasty and the middle of the Spring and Autumn period. It is believed that Confucius selected 305 from more than 3,000 pieces and edited them into a book to be used for education. Of the 305 poems, each is usually known by its title, which are drawn from phrases found in its opening passage.",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 1, passage 15, footnote note-1-1",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        },
+        {
+          "id": "analects.01.15.muller.note.02",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "This simile for the process of self-perfection is found often in Confucian texts.",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 1, passage 15, footnote note-1-2",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        },
+        {
+          "id": "analects.01.15.muller.note.03",
+          "kind": "scholarly_interpretation",
+          "language": "en",
+          "text": "In other words: “I give him a hint and he gets the whole point.”",
+          "author": "A. Charles Muller",
+          "source": {
+            "title": "The Analects",
+            "citation": "Book 1, passage 15, footnote note-1-3",
+            "url": "https://www.acmuller.net/con-dao/analects.html"
+          },
+          "rights": {
+            "reuseStatus": "licensed",
+            "license": "User-authorized reuse with attribution required"
+          }
+        }
+      ],
+      "themes": []
+    },
+    {
+      "id": "analects.01.16",
+      "number": 16,
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰。不患人之不己知、患不知人也。",
+        "source": {
+          "title": "The Analects",
+          "citation": "Book 1, passage 16",
+          "url": "https://www.acmuller.net/con-dao/analects.html"
+        }
+      },
+      "translations": [
+        {
+          "id": "analects.01.16.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'I will not be afflicted at men's not knowing me; I will be afflicted that I do not know men.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book I, Chapter XVI (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": []
+    }
+  ]
+}
