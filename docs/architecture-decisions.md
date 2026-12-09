@@ -59,7 +59,7 @@ Use snake_case Python and SQL identifiers, kebab-case frontend files and camelCa
 - [Data model and ingestion](data-model.md) and [API and streaming](api-reference.md)
 - [Retrieval and evaluation](retrieval.md) and [AI workflows](ai-system.md)
 - [Local inference](deployment.md#local-inference-and-benchmarking) and [deployment and security](deployment.md)
-- [Implementation milestones](implementation-roadmap.md) and [learning roadmap](learning-roadmap.md)
+- [Implementation milestones](implementation-roadmap.md)
 
 ## Verification by layer
 
@@ -99,7 +99,7 @@ Build the first static release in GitHub Actions and use the verified artifact f
 
 **Status:** UTC daily selection and browser TF-IDF implemented. Evidence-level hybrid ranking proposed.
 
-**Context and options:** Browser ranking is viable on the small corpus and keeps queries local. Runtime-only ranking creates an availability dependency. Separate optional BM25, dense retrieval and reranking support a measurable learning path and more complex queries at additional latency.
+**Context and options:** Browser ranking is viable on the small corpus and keeps queries local. Runtime-only ranking creates an availability dependency. Separate optional BM25, dense retrieval and reranking support more complex queries at additional latency. Evaluate each stage against the lexical baseline.
 
 **Decision and consequences:** Preserve current UTC behavior, source attribution and basic search. Evaluate each ranker independently. Fuse at document identity, then group by passage while preserving distinct citations. Start exact cosine at current scale. Revisit HNSW after measuring recall, storage and latency. [Retrieval](retrieval.md)
 

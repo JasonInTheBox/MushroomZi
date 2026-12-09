@@ -1,6 +1,6 @@
 # Deployment, security and development setup
 
-**Status:** The repository has a validated local static export. Hosted environments, private connectivity and account setup are pending their milestones.
+**Status:** The public static reader passed verification on Vercel. Private connectivity and application account setup are pending their milestones. [Live reader](https://mushroom-zi.vercel.app)
 
 | Environment | Components and path | Degradation |
 |---|---|---|
@@ -63,13 +63,15 @@ Use Docker Compose to group API, local observability/test services if necessary,
 | When | Where and steps | Expected result and blocker |
 |---|---|---|
 | Before public preview | Verify the aligned Legge extraction and check preview assets for excluded raw or historical material. [Release scope](corpus-source-migration.md#release-scope) | Reviewed public corpus. Extraction and local tests can proceed independently. |
-| Phase 1 | Create and link an empty Hobby project. Use the `mushroom-zi-static-site` artifact from a successful CI run. The first Vercel deployment uses the production environment. Stage it from the CLI with `--prod --skip-domain` and check the generated URL before promoting it manually. [Vercel staged deployment](https://vercel.com/docs/cli/deploying-from-cli#deploying-a-staged-production-build) | Verify HTTPS, `/search-index.json`, direct English and Chinese passage routes, search, and prefetch requests. Confirm the expected access restrictions before sharing the deployment URL. |
+| Phase 1 · Verified | Stage the `mushroom-zi-static-site` artifact from a successful CI run with `--prod --skip-domain`, then promote the checked deployment. [Vercel staged deployment](https://vercel.com/docs/cli/deploying-from-cli#deploying-a-staged-production-build) | Verify HTTPS, `/search-index.json`, direct English and Chinese passage routes, search, prefetch requests, and public access without authentication. |
 | Phase 2 | In Supabase dashboard, create separate free project(s) or approve local CLI/Docker dev, set Auth providers and exact redirects, configure signing keys, and apply reviewed migrations in development first. Verify two-user isolation and database readiness. | Environment reference and successful RLS tests. Gates hosted Auth. Keep credentials in the ignored environment or secret store. |
 | Phases 6 and 12 | Follow [hardware and Ollama checks](#hardware-and-setup-gate). Install Tailscale on host and test device, sign in, approve HTTPS/Serve and explicit access policy, then test from permitted and excluded devices. If using containers, install Docker Desktop/WSL only if required and verify with `docker version` and `docker compose version`. Check sleep/restart behavior. | Private hostname and reachability results. Gates private beta and remote benchmarks. |
 | Phase 9, optional | In LangSmith create a Developer project, review redaction/retention and add key to a local ignored env. Verify one synthetic test trace and its displayed fields. If approving Gemini, review project billing/quota and terms first, then run one synthetic benchmark. | Trace and experiment status. The local test suite can run without these. |
 | Phase 12 | In GitHub configure deployment environment, scoped secrets and branch protection if appropriate. Verify required checks, a preview and rollback procedure before production. | Verified promotion steps. Gates automated releases. |
 
 Download `mushroom-zi-static-site` from the successful run for the release commit. Extract `mushroom-zi-vercel.tgz` in an empty staging directory and link that directory to the Vercel project. The archive contains `.vercel/output/static` and `.vercel/output/config.json`. From the linked directory, `vercel deploy --prebuilt --prod --skip-domain --archive=tgz` stages those exact files. Verify the generated URL before using `vercel promote`. [Build Output API](https://vercel.com/docs/build-output-api) · [Vercel CLI](https://vercel.com/docs/cli/deploy)
+
+On December 9, 2026, the Hobby project `junjie-liu/mushroom-zi` staged and promoted the checksum-verified Linux archive for `4832921`. Chromium verified the public domain without signing in. Search ranked 14.28 first for its Legge phrase, both language routes opened, and 14.37 credited Muller. The index served 1,073 records, the prefetch asset returned HTTP 200, and a missing passage and the raw source path returned HTTP 404. The generated deployment URL still redirects anonymous visitors to sign in. [CI artifact](https://github.com/JasonInTheBox/MushroomZi/actions/runs/47970222463) · [Vercel deployment](https://vercel.com/junjie-liu/mushroom-zi/3BirYAaSCneCJKg7z1gTfSwc6f1m)
 
 ## Local inference and benchmarking
 

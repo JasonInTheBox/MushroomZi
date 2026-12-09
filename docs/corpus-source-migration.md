@@ -94,14 +94,14 @@ Use Pydantic for parsed units and canonical records, and dataset-level checks fo
 
 ## Implementation chunks after review
 
-| Chunk | Files and deliverable | Learning and verification checkpoint |
+| Chunk | Files and deliverable | Verification |
 |---|---|---|
 | 1 · Compatibility schema, implemented | `scripts/corpus_models.py` defines typed v1 records and edition/locator models. The validator CLI and historical writer share checks. | Tests cover source-only 14.28, typed round-trip, duplicate IDs and invalid provenance. |
 | 2 · Read-only extraction, implemented | `scripts/parse_legge.py` emits source units, raw line ranges and uncertainty diagnostics. | Tests cover I.II interleaving, heading variants, repeated labels, line coverage, UTF-8 errors and read-only CLI behavior. |
 | 3 · Alignment and staged JSON, 20 books reviewed | The review file records 488 accepted mappings and one unresolved duplicate-scope case. The validated preview retains source offsets and unassigned English ranges. | IDs, originals and source provenance were checked. The preview retains the existing Muller translation for 14.37. |
 | 4 · Reader, index and promotion, local cutover verified | The validated preview is active, including 488 Legge translations and one retained Muller translation. The local export and search fixture now use the active books. | Prior bilingual routes remain available, 14.28 adds its English route, and the active corpus matches the reproducible preview. Hosted release remains separate. |
 
-Use a staging directory for generated candidates, keeping source snapshots outside the deployed asset directory. Document any errors with path and raw lines so editorial corrections are reviewable. Database ingestion, embedding generation and RAG remain in their existing later phases. The ingestion lesson begins here with reproducible identity and idempotence: the same input digest, reviewed mapping and parser version must yield the same candidate. Later PostgreSQL uses those keys and a transaction to publish the validated release.
+Use a staging directory for generated candidates, keeping source snapshots outside the deployed asset directory. Document any errors with path and raw lines so editorial corrections are reviewable. The same input digest, reviewed mapping and parser version must yield the same candidate. Database ingestion, embedding generation and RAG remain in later phases.
 
 ## Release scope
 

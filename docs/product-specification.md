@@ -1,15 +1,12 @@
 # Mushroom Zi — Product Specification
 
-**Status:** The local static reader has bilingual routes, navigation, a UTC daily card and client-side search. It uses 488 James Legge translations and retains the attributed Muller translation for 14.37. The Chinese originals of all 489 passages are preserved. [Corpus migration](corpus-source-migration.md)
+**Status:** The public static reader has bilingual routes, navigation, a UTC daily card and client-side search. It uses 488 James Legge translations and retains the attributed Muller translation for 14.37. The Chinese originals of all 489 passages are preserved. [Live reader](https://mushroom-zi.vercel.app) · [Corpus migration](corpus-source-migration.md)
 
 ## Product overview
 
 Mushroom Zi (蘑菇子) is a public, bilingual, interactive web application dedicated to the *Analects* (《论语》). Its name is a playful reference to 君子 (*junzi*), the exemplary person in Confucian thought, combined with a mushroom identity.
 
-The product has two goals:
-
-1. Help people understand the *Analects* and consider how its ideas apply to everyday life.
-2. Give the developer a structured, long-term path for learning full-stack engineering, NLP, machine learning, LLM engineering, retrieval, and eventually AI agents through building the project.
+The product helps people understand the *Analects* and consider how its ideas apply to everyday life.
 
 ## Audiences and principles
 

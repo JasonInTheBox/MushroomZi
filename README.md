@@ -1,6 +1,8 @@
 # Mushroom Zi 蘑菇子
 
-A bilingual *Analects* reader and applied AI engineering learning project. The existing app includes static reading, a daily passage and browser search. For the planned Legge import see the [source migration](docs/corpus-source-migration.md), [architecture and decisions](docs/architecture-decisions.md), [implementation roadmap](docs/implementation-roadmap.md) and [learning roadmap](docs/learning-roadmap.md).
+A bilingual *Analects* reader and applied AI engineering learning project. The public app includes static reading, a daily passage and browser search. [Open Mushroom Zi](https://mushroom-zi.vercel.app)
+
+For project context, see the [source migration](docs/corpus-source-migration.md), [architecture and decisions](docs/architecture-decisions.md), and [implementation roadmap](docs/implementation-roadmap.md).
 
 | Path | Contents |
 |---|---|

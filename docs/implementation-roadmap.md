@@ -1,11 +1,11 @@
 # Implementation roadmap
 
-Phase 0 architecture is documented. The Phase 1 [Legge source migration](corpus-source-migration.md) has been inspected and planned. Statuses track implementation separately from [learning](learning-roadmap.md). Provider setup and local inference experiments are in the [deployment guide](deployment.md).
+Phase 0 architecture is documented. The Phase 1 [Legge source migration](corpus-source-migration.md) is live. Provider setup and local inference experiments are in the [deployment guide](deployment.md).
 
 | Phase and status | Dependencies and deliverable | Exit criteria and external gate |
 |---|---|---|
 | **0 · Audited and documented; review pending** | Current reader, corpus and search inspected. Target stack, structure, data, API, retrieval, AI and operations defined. | Verify baseline and docs, present decisions for review. |
-| **1 · Foundation and source migration, local Legge cutover complete** | All 20 books passed review. The local export and search fixture use Legge, with Muller's attributed 14.37 retained. Playwright checks the production export in CI. Add Vitest alongside the reader checks and expand evaluation fixtures. | Preserve all IDs and Chinese text. Review release eligibility, test keyboard and failure paths, and verify a Vercel preview after approval. |
+| **1 · Foundation and source migration, public reader verified** | All 20 books passed review. The export and search fixture use Legge, with Muller's attributed 14.37 retained. Playwright checks the production export in CI. The public Vercel release passed the hosted reader checks. | Passage IDs and Chinese text are preserved. Expanded evaluation fixtures and keyboard and failure-path coverage remain open. |
 | **2 · Supabase and Auth, planned** | 1 → SQL corpus and account migrations, versioned projection/checksums, narrow FastAPI surface as needed, bookmarks, notes and reading progress via Supabase. | Replay sync verifies idempotency, deletion and rollback. RLS tested with two users and anon. Isolated DB/auth redirects configured. |
 | **3 · Lexical expansion, baseline tested** | 1 → preserve Python/browser parity, benchmark BM25 against TF-IDF using curated bilingual data and known misses. Can run locally while 2 environment is pending. | Both algorithms reproducible under the same corpus/filter settings. Print held-out ranking and cost differences. |
 | **4 · Dense embeddings, planned** | 2 and 3 → install compatible PyTorch/Sentence Transformers, pin BGE-M3, derive vectors from eligible evidence and query pgvector exact cosine. | Model dimension, revision, ingest reuse and filtered exact result checks pass. Cross-language results measured and exact/HNSW compared if needed. |
@@ -21,4 +21,4 @@ Phase 0 architecture is documented. The Phase 1 [Legge source migration](corpus-
 
 ## Next implementation chunk
 
-Prepare the hosted preview by reviewing release eligibility and checking the export for excluded source material. The Chromium tests cover the 14.28 search, English and Chinese routes, and Muller attribution for 14.37. Repeat those checks against the approved hosted preview to verify the host's routing and assets. [Deployment gate](deployment.md#external-gates)
+The public release checkpoint is complete. Phase 2 covers the SQL corpus projection and account features. The Phase 1 browser and retrieval coverage items remain open. [Deployment record](deployment.md#external-gates)

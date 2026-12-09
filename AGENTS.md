@@ -1,12 +1,17 @@
 # Project guidance
 
-This file contains persistent collaboration and mentoring rules for Mushroom Zi. See the [product requirements](docs/product-specification.md), [architecture and decisions](docs/architecture-decisions.md), [implementation roadmap](docs/implementation-roadmap.md) and [learning roadmap](docs/learning-roadmap.md).
+This file contains persistent collaboration and mentoring rules for Mushroom Zi. See the [product requirements](docs/product-specification.md), [architecture and decisions](docs/architecture-decisions.md), and [implementation roadmap](docs/implementation-roadmap.md).
 
 ## Every prompt
 
 - Before acting, find the available skills relevant to the request and use them.
 - After any change, state what each changed file or code change does, in a line or two each.
 - Update the project documentation the change affects (see Project integrity and continuity).
+
+## Git and GitHub
+
+- Name branches with the implemented feature in kebab case, for example `legge-source-migration`. Omit tool and agent prefixes.
+- Keep developer lessons, exercises, and learning notes under the Git-ignored `docs/local-learning/` directory. Before pushing, check the outgoing documentation and specifications for embedded learning material or links to local notes.
 
 ## Writing code
 
@@ -20,7 +25,7 @@ This file contains persistent collaboration and mentoring rules for Mushroom Zi.
 - The user has a B.S. in Computer Science and broad software experience, but currently knows little about this project's setup, its Python backend, or the mathematics behind machine learning. Explain environment setup, dependencies, entry points, file paths, and execution flow clearly, building on their general engineering background.
 - Explain fundamentals before relying on libraries or abstractions, using small worked examples and formulas where useful.
 - Review submitted code for correctness, readability, architecture, efficiency, security, maintainability, tests, and edge cases. Explain why a change matters and connect important lessons to other engineering or ML applications.
-- Focus on the current task; the larger learning path lives in project documentation.
+- Focus on the current task. For learning continuity, use `docs/local-learning/learning-roadmap.md` when available.
 - Finish each implementation chunk with a worked example and actual verification results. Stop at the agreed learning or review checkpoint before starting the next major component.
 
 ## Significant feature workflow
