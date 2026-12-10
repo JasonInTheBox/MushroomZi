@@ -69,3 +69,18 @@ python scripts/project_corpus.py
 ```
 
 For the PostgreSQL integration tests, set `MUSHROOM_ZI_TEST_DATABASE_URL` to a separate empty, disposable database and run `python -m pytest scripts/test_project_corpus.py`. The database tests skip when the test URL is absent. [Projection contract](docs/data-model.md#local-postgresql-projection)
+
+### Local Supabase bookmarks
+
+With Docker running, use `npx supabase init` once per checkout and then `npx supabase start`. Use the loopback database URL from `npx supabase status` as `MUSHROOM_ZI_DATABASE_URL`. Apply the corpus migration and run the importer as shown above if this database is new. Then apply the bookmarks migration once and run the access checks.
+
+```powershell
+psql --dbname $env:MUSHROOM_ZI_DATABASE_URL --set ON_ERROR_STOP=1 --single-transaction --file db/migrations/0002_private_bookmarks.sql
+psql --dbname $env:MUSHROOM_ZI_DATABASE_URL --set ON_ERROR_STOP=1 --file db/tests/private_bookmarks.sql
+```
+
+The test uses two synthetic accounts and rolls back its fixtures on success. It prints `Private bookmark checks passed`.
+
+For the local reader, set `NEXT_PUBLIC_SUPABASE_URL` to the loopback API URL and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to the publishable key from `npx supabase status` in the ignored `web/.env.local` file. Start the frontend with `npm --prefix web run dev -- --hostname 127.0.0.1`. Open [Reader account](http://127.0.0.1:3000/#account), create a test account, and save or remove a bookmark on an [example passage](http://127.0.0.1:3000/en/passage/analects.14.28). The local stack has email confirmation disabled.
+
+Production builds omit account controls when the two public variables are absent. The Playwright bookmark check uses two disposable accounts and requires `MUSHROOM_ZI_TEST_SUPABASE_ADMIN_KEY` in the test process with a loopback API URL and a Supabase-enabled build. Keep the admin key out of `web/.env.local` and frontend configuration.

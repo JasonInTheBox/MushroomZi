@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllPassages } from "@/lib/content";
+import PassageBookmark from "@/components/passage-bookmark";
 
 export const dynamicParams = false;
 
@@ -81,6 +82,8 @@ export default async function PassagePage({
                     ? ` — ${passage.book.title.english}`
                     : ""}
             </h1>
+
+            <PassageBookmark passageId={passage.id} lang={lang} />
 
             <section className="mb-8">
                 <h2 className="mb-3 text-lg font-medium">{labels.original}</h2>
