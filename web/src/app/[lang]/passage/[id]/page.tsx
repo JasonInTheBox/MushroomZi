@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getAllPassages } from "@/lib/content";
 import PassageBookmark from "@/components/passage-bookmark";
 import PassageNote from "@/components/passage-note";
+import { ReadingVisit } from "@/components/reading-progress";
 
 export const dynamicParams = false;
 
@@ -85,6 +86,7 @@ export default async function PassagePage({
             </h1>
 
             <PassageBookmark passageId={passage.id} lang={lang} />
+            <ReadingVisit passageId={passage.id} lang={lang} />
 
             <section className="mb-8">
                 <h2 className="mb-3 text-lg font-medium">{labels.original}</h2>

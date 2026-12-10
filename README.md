@@ -97,3 +97,14 @@ psql --dbname $env:MUSHROOM_ZI_DATABASE_URL --set ON_ERROR_STOP=1 --file db/test
 ```
 
 Sign in to the local reader and open an [example passage](http://127.0.0.1:3000/en/passage/analects.14.28). In **Private note**, enter and save a note. Switch to the Chinese view to reopen it. Each account has one plain-text note per passage. Use **Delete note** to remove it.
+
+### Local reading progress
+
+After importing the corpus into local Supabase, apply the progress migration once and run its access checks.
+
+```powershell
+psql --dbname $env:MUSHROOM_ZI_DATABASE_URL --set ON_ERROR_STOP=1 --single-transaction --file db/migrations/0004_reading_progress.sql
+psql --dbname $env:MUSHROOM_ZI_DATABASE_URL --set ON_ERROR_STOP=1 --file db/tests/reading_progress.sql
+```
+
+While signed in, open a passage and wait for **Reading position saved**. Return to [Reader account](http://127.0.0.1:3000/#account) and use **Continue reading** to reopen the most recent passage in the language you last viewed. Signed-out reading does not save progress.

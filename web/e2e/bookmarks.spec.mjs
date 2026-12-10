@@ -8,8 +8,9 @@ const password = "Local-test-bookmarks-42";
 
 test.skip(!adminKey, "Local Supabase fixture credentials are required");
 
-test("bookmarks and notes persist across languages and belong to one reader", async ({ page }) => {
+test("private reader data persists across languages and stays isolated", async ({ page }) => {
     const saved = page.getByRole("region", { name: "Saved bookmarks" });
+    const resume = page.getByRole("region", { name: "Continue reading" });
     const url = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL);
     if (url.hostname !== "127.0.0.1" && url.hostname !== "localhost") {
         throw new Error("Bookmark fixtures require a local Supabase instance.");
@@ -50,7 +51,9 @@ test("bookmarks and notes persist across languages and belong to one reader", as
         userIds.push(user?.id ?? id);
         await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
         await expect(saved.getByText("No saved bookmarks yet.")).toBeVisible();
+        await expect(resume.getByText("Open a passage to start tracking your reading.")).toBeVisible();
         await page.goto(passage);
+        await expect(page.getByText("Reading position saved.", { exact: true })).toBeVisible();
         await page.getByRole("textbox", { name: "Your note" }).fill("My first note on 14.28.");
         await page.getByRole("button", { name: "Save note" }).click();
         await expect(page.getByText("Note saved.", { exact: true })).toBeVisible();
@@ -83,15 +86,25 @@ test("bookmarks and notes persist across languages and belong to one reader", as
         await page.goto("/en/passage/analects.14.29");
         await page.getByRole("button", { name: "Save bookmark" }).click();
         await expect(page.getByRole("button", { name: "Remove bookmark" })).toBeVisible();
+        await page.getByRole("link", { name: "中文", exact: true }).click();
+        await expect(page.getByText("已儲存閱讀進度。", { exact: true })).toBeVisible();
 
         await page.goto("/#account");
         await expect(saved.getByRole("listitem")).toHaveText([/Analects 14\.29/, /Analects 14\.28/]);
+        const resumeLink = resume.getByRole("link", { name: "Analects 14.29" });
+        await expect(resumeLink).toHaveAttribute("href", "/zh/passage/analects.14.29");
+        await page.reload();
+        await resumeLink.click();
+        await expect(page).toHaveURL(/\/zh\/passage\/analects\.14\.29$/);
+        await page.goto("/#account");
         await page.getByRole("button", { name: "Sign out" }).click();
         await expect(saved).toHaveCount(0);
+        await expect(resume).toHaveCount(0);
         await fillAccount(second);
         await page.getByRole("button", { name: "Sign in", exact: true }).click();
         await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
         await expect(saved.getByText("No saved bookmarks yet.")).toBeVisible();
+        await expect(resume.getByText("Open a passage to start tracking your reading.")).toBeVisible();
         await page.goto(passage);
         await expect(page.getByRole("button", { name: "Save bookmark" })).toBeVisible();
         const note = page.getByRole("textbox", { name: "Your note" });
