@@ -9,6 +9,7 @@ const password = "Local-test-bookmarks-42";
 test.skip(!adminKey, "Local Supabase fixture credentials are required");
 
 test("bookmarks persist across languages and belong to one reader", async ({ page }) => {
+    const saved = page.getByRole("region", { name: "Saved bookmarks" });
     const url = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL);
     if (url.hostname !== "127.0.0.1" && url.hostname !== "localhost") {
         throw new Error("Bookmark fixtures require a local Supabase instance.");
@@ -47,22 +48,40 @@ test("bookmarks persist across languages and belong to one reader", async ({ pag
         const { user, id } = await response.json();
         userIds.push(user?.id ?? id);
         await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
+        await expect(saved.getByText("No saved bookmarks yet.")).toBeVisible();
         await page.goto(passage);
         await page.getByRole("button", { name: "Save bookmark" }).click();
+        await expect(page.getByRole("button", { name: "Remove bookmark" })).toBeVisible();
+        await page.getByRole("link", { name: "Mushroom Zi 蘑菇子" }).click();
+        const savedPassage = saved.getByRole("link", { name: "Analects 14.28 in English" });
+        await expect(savedPassage).toBeVisible();
+        await expect(saved.getByRole("link", { name: "論語 14.28（中文）" })).toBeVisible();
+        await savedPassage.click();
+        await expect(page).toHaveURL(new RegExp(`${passage}$`));
         await expect(page.getByRole("button", { name: "Remove bookmark" })).toBeVisible();
         await page.getByRole("link", { name: "中文", exact: true }).click();
         await expect(page.getByRole("button", { name: "移除書籤" })).toBeVisible();
         await page.reload();
         await page.getByRole("button", { name: "移除書籤" }).click();
         await expect(page.getByRole("button", { name: "儲存書籤" })).toBeVisible();
+        await page.getByRole("link", { name: "Mushroom Zi 蘑菇子" }).click();
+        await expect(saved.getByText("No saved bookmarks yet.")).toBeVisible();
+        await expect(savedPassage).toHaveCount(0);
+        await page.goto("/zh/passage/analects.14.28");
         await page.getByRole("button", { name: "儲存書籤" }).click();
         await expect(page.getByRole("button", { name: "移除書籤" })).toBeVisible();
+        await page.goto("/en/passage/analects.14.29");
+        await page.getByRole("button", { name: "Save bookmark" }).click();
+        await expect(page.getByRole("button", { name: "Remove bookmark" })).toBeVisible();
 
         await page.goto("/#account");
+        await expect(saved.getByRole("listitem")).toHaveText([/Analects 14\.29/, /Analects 14\.28/]);
         await page.getByRole("button", { name: "Sign out" }).click();
+        await expect(saved).toHaveCount(0);
         await fillAccount(second);
         await page.getByRole("button", { name: "Sign in", exact: true }).click();
         await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
+        await expect(saved.getByText("No saved bookmarks yet.")).toBeVisible();
         await page.goto(passage);
         await expect(page.getByRole("button", { name: "Save bookmark" })).toBeVisible();
     } finally {

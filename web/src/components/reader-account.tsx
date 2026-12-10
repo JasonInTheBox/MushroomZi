@@ -1,16 +1,13 @@
 "use client";
 
 import { type FormEvent, useState } from "react";
-import { getReaderClient, readerAccountsEnabled, useReaderSession } from "@/lib/reader-session";
+import SavedBookmarks, { type BookmarkPassages } from "@/components/saved-bookmarks";
+import { getReaderClient, useReaderSession } from "@/lib/reader-session";
 
 const button = "min-h-10 rounded border border-foreground/30 px-3 hover:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60";
 const input = "mt-1 min-h-10 w-full rounded border border-foreground/30 bg-background px-2 focus-visible:outline-2 focus-visible:outline-offset-2";
 
-export default function ReaderAccount() {
-    return readerAccountsEnabled ? <AccountPanel /> : null;
-}
-
-function AccountPanel() {
+export default function ReaderAccount({ passages }: { passages: BookmarkPassages }) {
     const session = useReaderSession();
     const [busy, setBusy] = useState(false);
     const [message, setMessage] = useState("");
@@ -51,13 +48,16 @@ function AccountPanel() {
         <section id="account" aria-labelledby="account-heading" className="mb-10 scroll-mt-6 border-y border-foreground/20 py-5">
             <h2 id="account-heading" className="mb-3 text-lg font-medium">Reader account</h2>
             {session === undefined ? <p role="status" className="text-sm">Checking sign-in…</p> : session ? (
-                <div className="flex flex-wrap items-center gap-3 text-sm">
-                    <p className="min-w-0 break-all">Signed in as {session.user.email}</p>
-                    <button className={button} disabled={busy} onClick={() => void run(async () => {
-                        const { error } = await getReaderClient().auth.signOut({ scope: "local" });
-                        return error?.message ?? "";
-                    })}>Sign out</button>
-                </div>
+                <>
+                    <div className="flex flex-wrap items-center gap-3 text-sm">
+                        <p className="min-w-0 break-all">Signed in as {session.user.email}</p>
+                        <button className={button} disabled={busy} onClick={() => void run(async () => {
+                            const { error } = await getReaderClient().auth.signOut({ scope: "local" });
+                            return error?.message ?? "";
+                        })}>Sign out</button>
+                    </div>
+                    <SavedBookmarks key={session.user.id} userId={session.user.id} passages={passages} />
+                </>
             ) : (
                 <form onSubmit={submit} className="space-y-3 text-sm">
                     <div className="grid gap-3 sm:max-w-lg sm:grid-cols-2">

@@ -22,6 +22,8 @@ The local projection contains 20 books, 20 chapters, 489 passages, and 1,081 con
 
 The static reader uses a browser Supabase session and the publishable key to check and change bookmark state. The client scopes queries to the signed-in user and passage, and PostgreSQL independently enforces ownership. English and Chinese pages share the same passage ID and bookmark row. Builds without Supabase configuration hide the account and bookmark controls.
 
+The homepage reads the signed-in reader's bookmark IDs in descending creation order and matches them to passage references and available language links from the static corpus. A bookmark whose passage is absent from the published reader appears as unavailable. The list uses the existing policies and shares the same table as the passage controls.
+
 ## Canonical editorial contract
 
 | Record | Required core fields and constraints |
