@@ -30,6 +30,11 @@ Language = Literal["en", "zh-Hans", "zh-Hant"]
 ReuseStatus = Literal["unverified", "public_domain", "licensed", "permission_required"]
 
 
+def is_publishable(item: dict) -> bool:
+    rights = item.get("rights")
+    return isinstance(rights, dict) and rights.get("reuseStatus") in {"public_domain", "licensed"}
+
+
 class CorpusModel(BaseModel):
     model_config = ConfigDict(
         strict=True, extra="forbid", alias_generator=to_camel, serialize_by_alias=True

@@ -58,3 +58,14 @@ The home page searches original Chinese, simplified variants, tone-marked pinyin
 Development includes local draft translations and scholarly notes for review. Production includes translations and scholarly notes only when their rights status is `public_domain` or `licensed`; originals and their variants remain searchable. The generated file `web/public/search-index.json` is ignored by Git and recreated by the npm lifecycle scripts.
 
 Try `constant perseverance and application` for 1.1 or `the way of the superior man is threefold` for 14.28. The [retrieval design](docs/retrieval.md) records the current and historical fixtures. The [deployment guide](docs/deployment.md) covers release checks.
+
+## Local PostgreSQL projection
+
+Use these PowerShell commands from the repository root with the Python virtual environment active and `psql` on `PATH`. On Windows, `psql.exe` is also available in the PostgreSQL installation's `bin` directory. Set `MUSHROOM_ZI_DATABASE_URL` to the connection string for an empty local database. Use a PostgreSQL password file to keep the password out of the command line and Git. Apply the migration once, then run the importer for each corpus revision.
+
+```powershell
+psql --dbname $env:MUSHROOM_ZI_DATABASE_URL --set ON_ERROR_STOP=1 --single-transaction --file db/migrations/0001_corpus_projection.sql
+python scripts/project_corpus.py
+```
+
+For the PostgreSQL integration tests, set `MUSHROOM_ZI_TEST_DATABASE_URL` to a separate empty, disposable database and run `python -m pytest scripts/test_project_corpus.py`. The database tests skip when the test URL is absent. [Projection contract](docs/data-model.md#local-postgresql-projection)
