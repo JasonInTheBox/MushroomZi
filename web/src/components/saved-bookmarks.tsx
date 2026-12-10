@@ -2,13 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import type { ReaderPassageLinks } from "@/lib/content";
 import { getReaderClient } from "@/lib/reader-session";
-
-export type BookmarkPassages = Record<string, { reference: string; hasEnglish: boolean }>;
 
 export default function SavedBookmarks({ userId, passages }: {
     userId: string;
-    passages: BookmarkPassages;
+    passages: ReaderPassageLinks;
 }) {
     const [ids, setIds] = useState<string[] | null>();
 

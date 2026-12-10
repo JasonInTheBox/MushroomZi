@@ -1,13 +1,15 @@
 "use client";
 
 import { type FormEvent, useState } from "react";
-import SavedBookmarks, { type BookmarkPassages } from "@/components/saved-bookmarks";
+import SavedBookmarks from "@/components/saved-bookmarks";
+import { ContinueReading } from "@/components/reading-progress";
+import type { ReaderPassageLinks } from "@/lib/content";
 import { getReaderClient, useReaderSession } from "@/lib/reader-session";
 
 const button = "min-h-10 rounded border border-foreground/30 px-3 hover:bg-foreground/5 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60";
 const input = "mt-1 min-h-10 w-full rounded border border-foreground/30 bg-background px-2 focus-visible:outline-2 focus-visible:outline-offset-2";
 
-export default function ReaderAccount({ passages }: { passages: BookmarkPassages }) {
+export default function ReaderAccount({ passages }: { passages: ReaderPassageLinks }) {
     const session = useReaderSession();
     const [busy, setBusy] = useState(false);
     const [message, setMessage] = useState("");
@@ -56,6 +58,7 @@ export default function ReaderAccount({ passages }: { passages: BookmarkPassages
                             return error?.message ?? "";
                         })}>Sign out</button>
                     </div>
+                    <ContinueReading key={`progress:${session.user.id}`} userId={session.user.id} passages={passages} />
                     <SavedBookmarks key={session.user.id} userId={session.user.id} passages={passages} />
                 </>
             ) : (

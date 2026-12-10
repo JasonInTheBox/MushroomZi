@@ -55,6 +55,8 @@ export type ReaderPassage = PassageData & {
   book: BookInfo;
 };
 
+export type ReaderPassageLinks = Record<string, { reference: string; hasEnglish: boolean }>;
+
 // Production builds publish only translations whose reuse rights are cleared;
 // `next dev` shows drafts so unverified text can still be reviewed locally.
 function isPublishable(translation: PassageData["translations"][number]) {
