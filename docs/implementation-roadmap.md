@@ -21,4 +21,4 @@ Phase 0 architecture is documented. The Phase 1 [Legge source migration](corpus-
 
 ## Next implementation chunk
 
-The local browser walkthrough for reader bookmarks passed. The Phase 1 browser and retrieval coverage items remain open. [Local walkthrough](../README.md#local-supabase-bookmarks) · [Deployment record](deployment.md#external-gates)
+The local browser walkthrough for reader bookmarks passed. The reader now provides a signed-in homepage list for reopening saved passages. The Phase 1 browser and retrieval coverage items remain open. [Local walkthrough](../README.md#local-supabase-bookmarks) · [Deployment record](deployment.md#external-gates)

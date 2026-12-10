@@ -55,7 +55,12 @@ export default function HomePage() {
         <span lang="zh-Hant">閱讀《論語》</span>
       </p>
 
-      <ReaderAccount />
+      {process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY && (
+        <ReaderAccount passages={Object.fromEntries(passages.map((passage) => [passage.id, {
+          reference: `${passage.book.number}.${passage.number}`,
+          hasEnglish: passage.translations.some((translation) => translation.language === "en"),
+        }]))} />
+      )}
       <DailyPassage passages={dailyPassages} initialTimestamp={buildTimestamp} />
       <PassageSearch />
 

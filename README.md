@@ -83,4 +83,6 @@ The test uses two synthetic accounts and rolls back its fixtures on success. It 
 
 For the local reader, set `NEXT_PUBLIC_SUPABASE_URL` to the loopback API URL and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to the publishable key from `npx supabase status` in the ignored `web/.env.local` file. Start the frontend with `npm --prefix web run dev -- --hostname 127.0.0.1`. Open [Reader account](http://127.0.0.1:3000/#account), create a test account, and save or remove a bookmark on an [example passage](http://127.0.0.1:3000/en/passage/analects.14.28). The local stack has email confirmation disabled.
 
+Return to **Reader account** to reopen passages from **Saved bookmarks**. The newest bookmark appears first. Remove a bookmark on its passage page and return to the list to see the updated state.
+
 Production builds omit account controls when the two public variables are absent. The Playwright bookmark check uses two disposable accounts and requires `MUSHROOM_ZI_TEST_SUPABASE_ADMIN_KEY` in the test process with a loopback API URL and a Supabase-enabled build. Keep the admin key out of `web/.env.local` and frontend configuration.
