@@ -85,4 +85,15 @@ For the local reader, set `NEXT_PUBLIC_SUPABASE_URL` to the loopback API URL and
 
 Return to **Reader account** to reopen passages from **Saved bookmarks**. The newest bookmark appears first. Remove a bookmark on its passage page and return to the list to see the updated state.
 
-Production builds omit account controls when the two public variables are absent. The Playwright bookmark check uses two disposable accounts and requires `MUSHROOM_ZI_TEST_SUPABASE_ADMIN_KEY` in the test process with a loopback API URL and a Supabase-enabled build. Keep the admin key out of `web/.env.local` and frontend configuration.
+Production builds omit account controls when the two public variables are absent. The Playwright account check uses two disposable accounts and requires `MUSHROOM_ZI_TEST_SUPABASE_ADMIN_KEY` in the test process with a loopback API URL and a Supabase-enabled build. Keep the admin key out of `web/.env.local` and frontend configuration.
+
+### Local private passage notes
+
+After importing the corpus into the local Supabase database, apply the notes migration once and run its access checks.
+
+```powershell
+psql --dbname $env:MUSHROOM_ZI_DATABASE_URL --set ON_ERROR_STOP=1 --single-transaction --file db/migrations/0003_private_passage_notes.sql
+psql --dbname $env:MUSHROOM_ZI_DATABASE_URL --set ON_ERROR_STOP=1 --file db/tests/private_passage_notes.sql
+```
+
+Sign in to the local reader and open an [example passage](http://127.0.0.1:3000/en/passage/analects.14.28). In **Private note**, enter and save a note. Switch to the Chinese view to reopen it. Each account has one plain-text note per passage. Use **Delete note** to remove it.
