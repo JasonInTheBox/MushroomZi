@@ -1,10 +1,18 @@
 # Corpus, runtime schema and ingestion
 
-**Status:** v1 JSON exists. The v2 editorial shape and SQL contracts below are proposed. Keep current readers and source mappings working through an adapter until the v2 content migration is reviewed.
+**Status:** The v1 JSON projects into a local PostgreSQL `corpus` schema. The v2 editorial shape and the hosted runtime contracts below remain proposed.
 
 The validator CLI and legacy writer first check the version 1 JSON Schema, then validate the typed Python records in `scripts/corpus_models.py`. The JSON Schema preserves the existing file contract. The Python layer checks meaningful attribution and HTTP(S) links, and the corpus pass checks duplicate IDs and file relationships. The new `SourceEdition` and `SourceRef` models validate source metadata for future imports. A reference can record multiple ascending, non-overlapping line ranges with 1-based inclusive endpoints.
 
 Local and CI compatibility tests use the v1 projection. The [Legge cutover](corpus-source-migration.md) preserves all passage IDs, with 488 distinct Legge translation IDs and the existing Muller ID for 14.37. Historical notes keep their own eligibility. Preserve the UTC selection rule for eligible passages. If the public eligibility pool is empty, show the reader and catalog without the daily card.
+
+## Local PostgreSQL projection
+
+- [`db/migrations/0001_corpus_projection.sql`](../db/migrations/0001_corpus_projection.sql) creates the books, chapters, passages, passage content, and release tables in the private `corpus` schema. V1 source citations, rights, and commentary context are preserved in JSONB fields. The separate source catalog belongs to the v2 contract.
+- [`scripts/project_corpus.py`](../scripts/project_corpus.py) validates all 20 JSON files before connecting. It derives the release ID from a SHA-256 of the canonical JSON and a pipeline version, then acquires a transaction-scoped lock before applying the snapshot. It preserves editorial IDs, retires absent rows, and switches the active release in the same transaction. Replaying the active snapshot returns the same ID with no data writes. Release rows identify imported snapshots. The content tables hold the current projection and withdrawn rows.
+- The content table stores exact text and a SHA-256 of its UTF-8 bytes. Publication flags follow the existing browser policy. Generated commentary stays in the private schema with publication disabled.
+
+The local projection contains 20 books, 20 chapters, 489 passages, and 1,081 content rows. PostgreSQL integration checks cover repeat imports, withdrawal, restoration, and rollback after a write fails. [Local commands](../README.md#local-postgresql-projection)
 
 ## Canonical editorial contract
 
@@ -22,7 +30,7 @@ An editorial ID identifies the item and survives corrections; an evidence hash i
 
 ### Example mapping
 
-This abbreviated original-only projection uses the known 1.1 locator and a proposed source ID. It omits the translation and commentary for illustration and shows an excerpt of the original. Use the actual 14.28 record to test a genuinely untranslated passage.
+This abbreviated original-only example uses the known 1.1 locator and a proposed source ID. It shows an excerpt of the original and omits the other content rows.
 
 ```json
 {
@@ -108,4 +116,4 @@ flowchart LR
 
 Normalize search strings separately. Hash a canonical serialization of the exact embedding input and preprocessing version. Vector reuse keys also include model revision and dimension. Hash source text separately for quotation validation. Dry-run reports add/edit/withdraw and permission deltas. Stage validated rows/documents/vectors outside serving tables. In one transaction take the publication lock, verify the expected prior release, upsert shared rows by ID, retire withdrawn rows, copy staged documents and vectors, and activate the pointer. The API reads the active release and dependent rows in one snapshot and checks the revision before a citation is finalized. Canceling or failing leaves the prior release active. Retry by deterministic release identity or discard failed staging after inspection. Reuse compatible vector encodings only when hashes match.
 
-Ordinary removals retire content and preserve links or tombstones. Rights withdrawals immediately suppress access to affected evidence across active and prior releases, with no stale-index fallback for that evidence. Regenerate static artifacts and invalidate previous deploys as applicable. Historical response text may itself contain quoted material, so apply the deletion/redaction policy to impacted answer content as well as citation fields. Backups and restore procedures must respect deletions and rights revocation. The first DB migration covers corpus/account tables, subsequent gated migrations add vectors and state. [pgvector reference](https://github.com/pgvector/pgvector)
+Ordinary removals retire content and preserve links or tombstones. Rights withdrawals immediately suppress access to affected evidence across active and prior releases, with no stale-index fallback for that evidence. Regenerate static artifacts and invalidate previous deploys as applicable. Historical response text may itself contain quoted material, so apply the deletion/redaction policy to impacted answer content as well as citation fields. Backups and restore procedures must respect deletions and rights revocation. The first migration covers the corpus projection. Later migrations add accounts, vectors, and state. [pgvector reference](https://github.com/pgvector/pgvector)

@@ -8,6 +8,7 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
+from corpus_models import is_publishable
 from validate_corpus import BOOKS_DIR, load_json
 
 
@@ -93,14 +94,6 @@ def _unit_vector(counts: Counter, idf: dict[str, float]) -> dict[str, float]:
     return {term: weight / norm for term, weight in weights.items()}
 
 
-def _is_publishable(item: dict) -> bool:
-    rights = item.get("rights")
-    return isinstance(rights, dict) and rights.get("reuseStatus") in {
-        "public_domain",
-        "licensed",
-    }
-
-
 def build_records(books_dir: Path, publishable_only: bool = False) -> tuple[TextRecord, ...]:
     records = []
     book_paths = sorted(books_dir.glob("book-*.json"))
@@ -154,7 +147,7 @@ def build_records(books_dir: Path, publishable_only: bool = False) -> tuple[Text
                 )
 
             for translation in passage.get("translations", []):
-                if publishable_only and not _is_publishable(translation):
+                if publishable_only and not is_publishable(translation):
                     continue
                 source = translation.get("source", {})
                 add(
@@ -170,7 +163,7 @@ def build_records(books_dir: Path, publishable_only: bool = False) -> tuple[Text
             for item in passage.get("commentary", []):
                 if item.get("kind") != "scholarly_interpretation":
                     continue
-                if publishable_only and not _is_publishable(item):
+                if publishable_only and not is_publishable(item):
                     continue
                 source = item.get("source", {})
                 text = "\n".join(value for value in (item.get("text", ""), item.get("context", "")) if value)

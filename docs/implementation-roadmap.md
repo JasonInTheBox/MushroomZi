@@ -6,7 +6,7 @@ Phase 0 architecture is documented. The Phase 1 [Legge source migration](corpus-
 |---|---|---|
 | **0 · Audited and documented; review pending** | Current reader, corpus and search inspected. Target stack, structure, data, API, retrieval, AI and operations defined. | Verify baseline and docs, present decisions for review. |
 | **1 · Foundation and source migration, public reader verified** | All 20 books passed review. The export and search fixture use Legge, with Muller's attributed 14.37 retained. Playwright checks the production export in CI. The public Vercel release passed the hosted reader checks. | Passage IDs and Chinese text are preserved. Expanded evaluation fixtures and keyboard and failure-path coverage remain open. |
-| **2 · Supabase and Auth, planned** | 1 → SQL corpus and account migrations, versioned projection/checksums, narrow FastAPI surface as needed, bookmarks, notes and reading progress via Supabase. | Replay sync verifies idempotency, deletion and rollback. RLS tested with two users and anon. Isolated DB/auth redirects configured. |
+| **2 · Supabase and Auth, local corpus projection verified** | PostgreSQL projects the v1 JSON into a private schema with a versioned release. Account migrations, bookmarks, notes, and reading progress are planned. | Local replay, withdrawal, restoration, and rollback passed. Account work needs two-user and anonymous RLS checks and isolated DB/auth redirects. |
 | **3 · Lexical expansion, baseline tested** | 1 → preserve Python/browser parity, benchmark BM25 against TF-IDF using curated bilingual data and known misses. Can run locally while 2 environment is pending. | Both algorithms reproducible under the same corpus/filter settings. Print held-out ranking and cost differences. |
 | **4 · Dense embeddings, planned** | 2 and 3 → install compatible PyTorch/Sentence Transformers, pin BGE-M3, derive vectors from eligible evidence and query pgvector exact cosine. | Model dimension, revision, ingest reuse and filtered exact result checks pass. Cross-language results measured and exact/HNSW compared if needed. |
 | **5 · Hybrid retrieval, planned** | 3 and 4 → fuse independent evidence IDs, metadata-filter, evaluate multilingual reranking. | Ablations and held-out metrics recorded with latency and citation-group regression checks. |
@@ -21,4 +21,4 @@ Phase 0 architecture is documented. The Phase 1 [Legge source migration](corpus-
 
 ## Next implementation chunk
 
-The public release checkpoint is complete. Phase 2 covers the SQL corpus projection and account features. The Phase 1 browser and retrieval coverage items remain open. [Deployment record](deployment.md#external-gates)
+The local SQL corpus projection is ready for review before the account migrations. The Phase 1 browser and retrieval coverage items remain open. [Projection contract](data-model.md#local-postgresql-projection) · [Deployment record](deployment.md#external-gates)
