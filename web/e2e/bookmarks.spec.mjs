@@ -1,0 +1,74 @@
+import { randomUUID } from "node:crypto";
+import { expect, test } from "@playwright/test";
+import { createClient } from "@supabase/supabase-js";
+
+const adminKey = process.env.MUSHROOM_ZI_TEST_SUPABASE_ADMIN_KEY;
+const passage = "/en/passage/analects.14.28";
+const password = "Local-test-bookmarks-42";
+
+test.skip(!adminKey, "Local Supabase fixture credentials are required");
+
+test("bookmarks persist across languages and belong to one reader", async ({ page }) => {
+    const url = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL);
+    if (url.hostname !== "127.0.0.1" && url.hostname !== "localhost") {
+        throw new Error("Bookmark fixtures require a local Supabase instance.");
+    }
+    const admin = createClient(url.origin, adminKey, {
+        auth: { persistSession: false, autoRefreshToken: false },
+    });
+    const userIds = [];
+    async function createReader() {
+        const email = `bookmark-${randomUUID()}@example.com`;
+        const { data, error } = await admin.auth.admin.createUser({
+            email, password, email_confirm: true,
+        });
+        if (error) throw error;
+        userIds.push(data.user.id);
+        return email;
+    }
+    async function fillAccount(email) {
+        await page.goto("/#account");
+        await page.getByLabel("Email", { exact: true }).fill(email);
+        await page.getByLabel("Password", { exact: true }).fill(password);
+    }
+
+    try {
+        const first = `bookmark-${randomUUID()}@example.com`;
+        const second = await createReader();
+        await page.goto(passage);
+        await expect(page.getByRole("link", { name: "Sign in to bookmark" })).toBeVisible();
+        await fillAccount(first);
+        const signup = page.waitForResponse((response) =>
+            new URL(response.url()).pathname === "/auth/v1/signup" && response.request().method() === "POST",
+        );
+        await page.getByRole("button", { name: "Create account" }).click();
+        const response = await signup;
+        expect(response.ok()).toBe(true);
+        const { user, id } = await response.json();
+        userIds.push(user?.id ?? id);
+        await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
+        await page.goto(passage);
+        await page.getByRole("button", { name: "Save bookmark" }).click();
+        await expect(page.getByRole("button", { name: "Remove bookmark" })).toBeVisible();
+        await page.getByRole("link", { name: "中文", exact: true }).click();
+        await expect(page.getByRole("button", { name: "移除書籤" })).toBeVisible();
+        await page.reload();
+        await page.getByRole("button", { name: "移除書籤" }).click();
+        await expect(page.getByRole("button", { name: "儲存書籤" })).toBeVisible();
+        await page.getByRole("button", { name: "儲存書籤" }).click();
+        await expect(page.getByRole("button", { name: "移除書籤" })).toBeVisible();
+
+        await page.goto("/#account");
+        await page.getByRole("button", { name: "Sign out" }).click();
+        await fillAccount(second);
+        await page.getByRole("button", { name: "Sign in", exact: true }).click();
+        await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
+        await page.goto(passage);
+        await expect(page.getByRole("button", { name: "Save bookmark" })).toBeVisible();
+    } finally {
+        await Promise.all(userIds.map(async (id) => {
+            const { error } = await admin.auth.admin.deleteUser(id);
+            if (error) throw error;
+        }));
+    }
+});

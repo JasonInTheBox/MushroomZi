@@ -1,6 +1,6 @@
 # Corpus, runtime schema and ingestion
 
-**Status:** The v1 JSON projects into a local PostgreSQL `corpus` schema. The v2 editorial shape and the hosted runtime contracts below remain proposed.
+**Status:** The v1 JSON projects into a local PostgreSQL `corpus` schema. The private bookmark migration and access checks passed on local Supabase. The v2 editorial shape and the remaining hosted runtime contracts are proposed.
 
 The validator CLI and legacy writer first check the version 1 JSON Schema, then validate the typed Python records in `scripts/corpus_models.py`. The JSON Schema preserves the existing file contract. The Python layer checks meaningful attribution and HTTP(S) links, and the corpus pass checks duplicate IDs and file relationships. The new `SourceEdition` and `SourceRef` models validate source metadata for future imports. A reference can record multiple ascending, non-overlapping line ranges with 1-based inclusive endpoints.
 
@@ -13,6 +13,14 @@ Local and CI compatibility tests use the v1 projection. The [Legge cutover](corp
 - The content table stores exact text and a SHA-256 of its UTF-8 bytes. Publication flags follow the existing browser policy. Generated commentary stays in the private schema with publication disabled.
 
 The local projection contains 20 books, 20 chapters, 489 passages, and 1,081 content rows. PostgreSQL integration checks cover repeat imports, withdrawal, restoration, and rollback after a write fails. [Local commands](../README.md#local-postgresql-projection)
+
+## Private bookmarks
+
+[`0002_private_bookmarks.sql`](../db/migrations/0002_private_bookmarks.sql) creates `public.bookmarks` for use through the Supabase Data API. The corpus remains in its private schema. A signed-in client can insert just `passage_id`, and `auth.uid()` supplies the owner. The composite key permits one bookmark per account and passage. Row-level policies limit reads, inserts, and deletes to the owner. The client has no update privilege. Account deletion cascades to its bookmarks, and corpus passage retirement preserves bookmark links.
+
+[`private_bookmarks.sql`](../db/tests/private_bookmarks.sql) tests owner access and denial for a second account and the anonymous role. It also checks duplicate and missing-passage handling, account deletion, and the private corpus boundary. Run it against the local Supabase database as its migration owner. [Local commands](../README.md#local-supabase-bookmarks)
+
+The static reader uses a browser Supabase session and the publishable key to check and change bookmark state. The client scopes queries to the signed-in user and passage, and PostgreSQL independently enforces ownership. English and Chinese pages share the same passage ID and bookmark row. Builds without Supabase configuration hide the account and bookmark controls.
 
 ## Canonical editorial contract
 
@@ -116,4 +124,4 @@ flowchart LR
 
 Normalize search strings separately. Hash a canonical serialization of the exact embedding input and preprocessing version. Vector reuse keys also include model revision and dimension. Hash source text separately for quotation validation. Dry-run reports add/edit/withdraw and permission deltas. Stage validated rows/documents/vectors outside serving tables. In one transaction take the publication lock, verify the expected prior release, upsert shared rows by ID, retire withdrawn rows, copy staged documents and vectors, and activate the pointer. The API reads the active release and dependent rows in one snapshot and checks the revision before a citation is finalized. Canceling or failing leaves the prior release active. Retry by deterministic release identity or discard failed staging after inspection. Reuse compatible vector encodings only when hashes match.
 
-Ordinary removals retire content and preserve links or tombstones. Rights withdrawals immediately suppress access to affected evidence across active and prior releases, with no stale-index fallback for that evidence. Regenerate static artifacts and invalidate previous deploys as applicable. Historical response text may itself contain quoted material, so apply the deletion/redaction policy to impacted answer content as well as citation fields. Backups and restore procedures must respect deletions and rights revocation. The first migration covers the corpus projection. Later migrations add accounts, vectors, and state. [pgvector reference](https://github.com/pgvector/pgvector)
+Ordinary removals retire content and preserve links or tombstones. Rights withdrawals immediately suppress access to affected evidence across active and prior releases, with no stale-index fallback for that evidence. Regenerate static artifacts and invalidate previous deploys as applicable. Historical response text may itself contain quoted material, so apply the deletion/redaction policy to impacted answer content as well as citation fields. Backups and restore procedures must respect deletions and rights revocation. The first migration covers the corpus projection, and the second adds private bookmarks. Later migrations add the remaining account features, vectors, and state. [pgvector reference](https://github.com/pgvector/pgvector)

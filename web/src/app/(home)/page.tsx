@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getAllPassages } from "@/lib/content";
 import DailyPassage from "@/components/daily-passage";
 import PassageSearch from "@/components/passage-search";
+import ReaderAccount from "@/components/reader-account";
 
 // The static first render uses this timestamp; the client refreshes it on mount.
 const buildTimestamp = Date.now();
@@ -54,6 +55,7 @@ export default function HomePage() {
         <span lang="zh-Hant">閱讀《論語》</span>
       </p>
 
+      <ReaderAccount />
       <DailyPassage passages={dailyPassages} initialTimestamp={buildTimestamp} />
       <PassageSearch />
 
