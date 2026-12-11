@@ -1,0 +1,48 @@
+{
+  "dev": [
+    {"query": "I daily examine myself on three points", "language": "en", "relevant_passage_ids": ["analects.01.04"]},
+    {"query": "learning at fifteen standing firm at thirty", "language": "en", "relevant_passage_ids": ["analects.02.04"]},
+    {"query": "practise shame through virtue instead of punishment", "language": "en", "relevant_passage_ids": ["analects.02.03"]},
+    {"query": "what you do not want done to yourself", "language": "en", "relevant_passage_ids": ["analects.12.02", "analects.15.24"]},
+    {"query": "a ruler who leads by personal conduct without orders", "language": "en", "relevant_passage_ids": ["analects.13.06"]},
+    {"query": "貧而無諂富而無驕", "language": "zh-Hant", "relevant_passage_ids": ["analects.01.15"]},
+    {"query": "朝聞道夕死", "language": "zh-Hant", "relevant_passage_ids": ["analects.04.08"]},
+    {"query": "兼顧文采與質樸", "language": "zh-Hant", "relevant_passage_ids": ["analects.06.18"]},
+    {"query": "民無信不立", "language": "zh-Hant", "relevant_passage_ids": ["analects.12.07"]},
+    {"query": "和而不同", "language": "zh-Hant", "relevant_passage_ids": ["analects.13.23"]}
+  ],
+  "held_out": [
+    {"query": "study and practice", "language": "en", "relevant_passage_ids": ["analects.01.01"]},
+    {"query": "a youth should be filial at home", "language": "en", "relevant_passage_ids": ["analects.01.06"]},
+    {"query": "learn from the past and discover the new", "language": "en", "relevant_passage_ids": ["analects.02.11"]},
+    {"query": "admit when you do not know something", "language": "en", "relevant_passage_ids": ["analects.02.17"]},
+    {"query": "righteousness or personal gain", "language": "en", "relevant_passage_ids": ["analects.04.16"]},
+    {"query": "one point and knows all about a subject", "language": "en", "relevant_passage_ids": ["analects.05.09"]},
+    {"query": "loving learning is less than taking delight in it", "language": "en", "relevant_passage_ids": ["analects.06.20"]},
+    {"query": "transmitter and not a maker", "language": "en", "relevant_passage_ids": ["analects.07.01"]},
+    {"query": "unjust wealth is like a passing cloud", "language": "en", "relevant_passage_ids": ["analects.07.16"]},
+    {"query": "how can you know death if you do not know life", "language": "en", "relevant_passage_ids": ["analects.11.12"]},
+    {"query": "upright sincere and observant friends", "language": "en", "relevant_passage_ids": ["analects.16.04"]},
+    {"query": "people are alike by nature and differ through habit", "language": "en", "relevant_passage_ids": ["analects.17.02"]},
+    {"query": "過則勿憚改", "language": "zh-Hant", "relevant_passage_ids": ["analects.01.08"]},
+    {"query": "禮樂沒有仁德", "language": "zh-Hant", "relevant_passage_ids": ["analects.03.03"]},
+    {"query": "見賢思齊", "language": "zh-Hant", "relevant_passage_ids": ["analects.04.17"]},
+    {"query": "己欲立而立人", "language": "zh-Hant", "relevant_passage_ids": ["analects.06.30"]},
+    {"query": "送束脩求教", "language": "zh-Hant", "relevant_passage_ids": ["analects.07.07"]},
+    {"query": "三个人同行必有我的老师", "language": "zh-Hans", "relevant_passage_ids": ["analects.07.22"]},
+    {"query": "任重而道遠", "language": "zh-Hant", "relevant_passage_ids": ["analects.08.07"]},
+    {"query": "河水日夜流逝", "language": "zh-Hant", "relevant_passage_ids": ["analects.09.17"]},
+    {"query": "克制自己恢复礼制", "language": "zh-Hans", "relevant_passage_ids": ["analects.12.01"]},
+    {"query": "君君臣臣父父子子", "language": "zh-Hant", "relevant_passage_ids": ["analects.12.11"]},
+    {"query": "有錯不改才是真錯", "language": "zh-Hant", "relevant_passage_ids": ["analects.15.30"]},
+    {"query": "博学而笃志", "language": "zh-Hans", "relevant_passage_ids": ["analects.19.06"]}
+  ],
+  "coverage_diagnostics": [
+    {"query": "xué ér shí xí zhī", "language": "zh-Latn-pinyin", "relevant_passage_ids": ["analects.01.01"]},
+    {"query": "yǒu péng zì yuǎn fāng lái", "language": "zh-Latn-pinyin", "relevant_passage_ids": ["analects.01.01"]},
+    {"query": "wēn gù ér zhī xīn", "language": "zh-Latn-pinyin", "relevant_passage_ids": ["analects.02.11"]},
+    {"query": "sān rén xíng bì yǒu wǒ shī", "language": "zh-Latn-pinyin", "relevant_passage_ids": ["analects.07.22"]},
+    {"query": "xue er shi xi zhi", "language": "pinyin-unmarked", "relevant_passage_ids": ["analects.01.01"]},
+    {"query": "学而时习之", "language": "zh-Hans", "relevant_passage_ids": ["analects.01.01"]}
+  ]
+}
