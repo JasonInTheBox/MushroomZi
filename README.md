@@ -38,6 +38,7 @@ The reader uses system font stacks, so the production build does not need to fet
 | root | `python scripts/stage_legge.py --output artifacts/legge-stage-all-books` | Generate or verify the 20-book Legge preview and its review manifest. |
 | root | `python scripts/search_analects.py --query "學而時習" --limit 5` | Search locally and show matching evidence with its citation |
 | root | `python scripts/search_analects.py --evaluate` | Measure Hit@5 and mean reciprocal rank on the reviewed query set |
+| root | `python scripts/benchmark_search.py --rounds 100` | Compare TF-IDF and BM25 on the publishable corpus and report held-out ranks and latency |
 | `web/` | `npm run dev` | Generate a local search index, then serve http://localhost:3000, including draft translations and notes |
 | `web/` | `npm run build` | Validate, generate rights-filtered search data, and export the static site to `web/out/` |
 | `web/` | `npm run lint` | ESLint |

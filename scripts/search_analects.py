@@ -206,7 +206,10 @@ def export_records(books_dir: Path, output_path: Path, publishable_only: bool = 
 
 
 def build_index(books_dir: Path) -> SearchIndex:
-    records = build_records(books_dir)
+    return build_tfidf_index(build_records(books_dir))
+
+
+def build_tfidf_index(records: tuple[TextRecord, ...]) -> SearchIndex:
     token_counts = [Counter(tokenize(record.text)) for record in records]
     document_frequency = Counter(
         term for counts in token_counts for term in counts
@@ -221,15 +224,24 @@ def build_index(books_dir: Path) -> SearchIndex:
 
 
 def search(index: SearchIndex, query: str, limit: int = 5) -> list[SearchResult]:
+    query_vector = _unit_vector(Counter(tokenize(query)), index.idf)
+    return rank_passages(index.records, index.vectors, query_vector, limit)
+
+
+def rank_passages(
+    records: tuple[TextRecord, ...],
+    weights: tuple[dict[str, float], ...],
+    query_vector: dict[str, float],
+    limit: int,
+) -> list[SearchResult]:
     if limit < 1:
         raise ValueError("limit must be positive")
 
-    query_vector = _unit_vector(Counter(tokenize(query)), index.idf)
     if not query_vector:
         return []
 
     best_by_passage = {}
-    for record, vector in zip(index.records, index.vectors):
+    for record, vector in zip(records, weights, strict=True):
         score = sum(query_weight * vector.get(term, 0) for term, query_weight in query_vector.items())
         if score <= 0:
             continue

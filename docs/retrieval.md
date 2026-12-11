@@ -12,6 +12,29 @@ The same revision passed 58 Python and 16 Node tests, lint and the production bu
 
 The ten-query fixture uses five English phrases from Legge and keeps the five Traditional Chinese anchors. Python and browser TF-IDF agree on rank 1 for every case, with Hit@5 **1.0** and MRR **1.0**. These are smoke-test results on revised queries. A broader comparison of relevance across editions needs a shared evaluation set. The local export has 1,073 search records, including Legge's English for 14.28 and Muller's retained record for 14.37.
 
+## Phase 3 bilingual benchmark
+
+Run `python scripts/benchmark_search.py --rounds 100` from the repository root. Both rankers use the same 1,073 publishable evidence records across 489 passages, with the same tokenizer, best evidence per passage, and passage-ID tie break. The runner fingerprints the evidence and emits every ranked target and top-five result set. The [benchmark fixture](../scripts/fixtures/bilingual-search-benchmark.json) has 10 tuning queries, 24 held-out queries with disjoint target passages, and six separate coverage diagnostics. The labels were assembled for this benchmark and measure whether each query retrieves its intended passage.
+
+The tuning grid evaluated 12 BM25 settings. It selected `k1 = 1.2`, `b = 0.25` by mean reciprocal rank (MRR), breaking ties with Hit@5 and then grid order. BM25 reached 1.000 MRR on tuning queries and TF-IDF reached 0.950. The held-out comparison favored TF-IDF on both Hit@5 and MRR.
+
+| Held-out metric | TF-IDF | BM25 |
+| --- | ---: | ---: |
+| Target ranked first | 17/24 | 17/24 |
+| Target in top five | 23/24 | 20/24 |
+| MRR | 0.806 | 0.784 |
+| English top five | 11/12 | 9/12 |
+| Traditional Chinese top five | 9/9 | 8/9 |
+| Simplified Chinese top five | 3/3 | 3/3 |
+| Warm Python top-five latency, p50 / p95 | 1.29 / 2.32 ms | 1.27 / 2.29 ms |
+| Python index build, p50 | 81.4 ms | 76.6 ms |
+
+Timing used 2,400 warm query runs per ranker on the local Windows machine. Index timing used seven builds per ranker and excludes corpus loading. The browser TF-IDF module matched Python on the top five and first relevant rank for all 30 held-out and coverage queries.
+
+For “learn from the past and discover the new” (2.11), the target fell from rank 3 with TF-IDF to 18 with BM25. For “upright sincere and observant friends” (16.4), BM25 improved the target from 4 to 2. “Study and practice” (1.1) missed the top five with both. The two tone-marked queries for 1.1 ranked first with both, while the two queries for passages without pinyin records missed. The tone-free query for 1.1 also missed.
+
+Keep TF-IDF in the reader on this evidence. The small fixture supports a local comparison. A broader independently reviewed set and expanded pinyin coverage are still open. [BM25 reference](https://www.emerald.com/ftinr/article-abstract/4/1-2/1/1326508/The-Probabilistic-Relevance-Framework-BM25-and?redirectedFrom=fulltext)
+
 ```mermaid
 flowchart LR
   Q[Query] --> N[Normalize and apply eligibility/metadata filters]
