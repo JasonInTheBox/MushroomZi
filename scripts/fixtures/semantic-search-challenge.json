@@ -1,0 +1,14 @@
+[
+  {"query": "decorations are added only after preparing a plain surface", "language": "en", "relevant_passage_ids": ["analects.03.08"]},
+  {"query": "notice your own mistakes and hold yourself accountable", "language": "en", "relevant_passage_ids": ["analects.05.27"]},
+  {"query": "being poor in an alley did not take away Yan Hui's happiness", "language": "en", "relevant_passage_ids": ["analects.06.11"]},
+  {"query": "infer the remaining three corners from a single example", "language": "en", "relevant_passage_ids": ["analects.07.08"]},
+  {"query": "giving up on a hill just one load of soil before finishing", "language": "en", "relevant_passage_ids": ["analects.09.19"]},
+  {"query": "overshooting the mark is no better than missing it", "language": "en", "relevant_passage_ids": ["analects.11.16"]},
+  {"query": "用詞失準就會妨礙事情辦成", "language": "zh-Hant", "relevant_passage_ids": ["analects.13.03"]},
+  {"query": "讀書是為了長進還是博取別人稱讚", "language": "zh-Hant", "relevant_passage_ids": ["analects.14.24"]},
+  {"query": "是人發揚原則，不是原則使人偉大", "language": "zh-Hant", "relevant_passage_ids": ["analects.15.29"]},
+  {"query": "唱歌的人警告孔子从政有危险", "language": "zh-Hans", "relevant_passage_ids": ["analects.18.05"]},
+  {"query": "工匠在作坊完成工作，读书人通过学习实现理想", "language": "zh-Hans", "relevant_passage_ids": ["analects.19.07"]},
+  {"query": "听懂别人的话才能了解这个人", "language": "zh-Hans", "relevant_passage_ids": ["analects.20.03"]}
+]
