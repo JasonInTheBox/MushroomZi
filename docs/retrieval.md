@@ -35,6 +35,34 @@ For “learn from the past and discover the new” (2.11), the target fell from 
 
 Keep TF-IDF in the reader on this evidence. The small fixture supports a local comparison. A broader independently reviewed set and expanded pinyin coverage are still open. [BM25 reference](https://www.emerald.com/ftinr/article-abstract/4/1-2/1/1326508/The-Probabilistic-Relevance-Framework-BM25-and?redirectedFrom=fulltext)
 
+## Phase 4 local semantic benchmark
+
+Use a separate Python 3.12 environment for the CPU benchmark. Download the dense model files once into the ignored local directory. The runner loads the snapshot from disk and checks the official weights digest before inference. [Pinned BGE-M3 snapshot](https://huggingface.co/BAAI/bge-m3/tree/5617a9f61b028005a4858fdac845db406aefb181)
+
+```powershell
+uv venv --python 3.12 .venv/semantic
+uv pip install --python .venv/semantic/Scripts/python.exe --index-url https://download.pytorch.org/whl/cpu "torch==2.9.1"
+uv pip install --python .venv/semantic/Scripts/python.exe -r requirements.txt "sentence-transformers==5.1.2" "transformers==4.57.3"
+.venv/semantic/Scripts/hf.exe download BAAI/bge-m3 --revision 5617a9f61b028005a4858fdac845db406aefb181 --local-dir .venv/semantic-assets/model config.json config_sentence_transformers.json modules.json sentence_bert_config.json 1_Pooling/config.json tokenizer.json tokenizer_config.json special_tokens_map.json sentencepiece.bpe.model pytorch_model.bin
+.venv/semantic/Scripts/python.exe scripts/benchmark_semantic_search.py --model-dir .venv/semantic-assets/model --threads 8 --batch-size 8 --rounds 3
+```
+
+To check exact cosine in PostgreSQL as well, set `MUSHROOM_ZI_SEMANTIC_DATABASE_URL` to the local Supabase database URL before running the script. This check builds a temporary table and rolls back the transaction. The runner emits the first relevant rank and top five for each query with separate timing for query encoding and vector ranking.
+
+Both rankers use the same 1,073 publishable evidence records and the same passage deduplication rule. The evaluation keeps the 24 held-out Phase 3 queries and reports 12 new paraphrases on disjoint target passages separately. The new targets were checked against the corpus and have yet to receive independent relevance review. Pinyin and Simplified Chinese coverage diagnostics form a separate slice. [Paraphrase fixture](../scripts/fixtures/semantic-search-challenge.json)
+
+| Query set | TF-IDF Hit@5 | BGE-M3 Hit@5 | TF-IDF MRR | BGE-M3 MRR |
+| --- | ---: | ---: | ---: | ---: |
+| Phase 3 held-out | 23/24 | 20/24 | 0.806 | 0.734 |
+| Paraphrase challenge | 3/12 | 7/12 | 0.170 | 0.555 |
+| Coverage diagnostics | 3/6 | 4/6 | 0.500 | 0.670 |
+
+The curated paraphrases favored BGE-M3 in English (3/6 top-five hits versus 1/6) and Traditional Chinese (3/3 versus 0/3). TF-IDF led on Simplified Chinese paraphrases (2/3 versus 1/3). BGE-M3 raised the “one load of soil” paraphrase for 9.19 from rank 27 to 1. “Study and practice” for 1.1 improved from rank 262 to 15 and remained below the top five. For the exact classical phrase “己欲立而立人” (6.30), TF-IDF ranked the target first and BGE-M3 ranked it 24th.
+
+On the local Intel i5-13600K with eight PyTorch CPU threads, the 1,024-dimensional float32 document vectors took 137.5 seconds to encode and occupied 4.19 MiB as a raw matrix. Across 108 single-query runs per ranker, warm TF-IDF took 1.81 ms median and 3.27 ms p95. BGE-M3 took 79.62 ms median and 134.08 ms p95 end to end. Median query encoding was 78.03 ms and median in-memory cosine plus passage grouping was 1.37 ms.
+
+pgvector 0.8.2 matched the in-memory top five on all 42 queries. Its median 48.54 ms includes the local round trip, fetching scores for all 1,073 evidence rows, and grouping passages in Python. The benchmark uses exact cosine and a temporary table. The next retrieval experiment is hybrid fusion with TF-IDF retained as the reader's lexical ranker.
+
 ```mermaid
 flowchart LR
   Q[Query] --> N[Normalize and apply eligibility/metadata filters]
