@@ -24,6 +24,8 @@ class TextRecord:
     source_title: str
     source_url: str
     citation: str
+    themes: tuple[str, ...] = ()
+    language: str = ""
 
 
 @dataclass(frozen=True)
@@ -100,24 +102,25 @@ def build_records(books_dir: Path, publishable_only: bool = False) -> tuple[Text
     if not book_paths:
         raise FileNotFoundError(f"No book JSON files found in {books_dir}")
 
-    def add(passage_id, field, text, author, source_title, source_url, citation):
+    def add(passage, field, text, author, source_title, source_url, citation, language):
         if text and text.strip() and tokenize(text):
             records.append(
                 TextRecord(
-                    passage_id,
+                    passage["id"],
                     field,
                     text,
                     author,
                     source_title,
                     source_url,
                     citation,
+                    tuple(passage.get("themes", ())),
+                    language,
                 )
             )
 
     for path in book_paths:
         book = load_json(path)
         for passage in book.get("passages", []):
-            passage_id = passage["id"]
             original = passage.get("original", {})
             original_source = original.get("source", {})
             source_title = original_source.get("title", "")
@@ -125,25 +128,27 @@ def build_records(books_dir: Path, publishable_only: bool = False) -> tuple[Text
             source_author = original_source.get("author", source_title or "The Analects")
             source_citation = original_source.get("citation", "")
             add(
-                passage_id,
+                passage,
                 "classical_chinese_original",
                 original.get("text", ""),
                 source_author,
                 source_title,
                 source_url,
                 source_citation,
+                original.get("language", "zh"),
             )
 
             variants = original.get("variants", {})
             for variant in ("simplified", "pinyin"):
                 add(
-                    passage_id,
+                    passage,
                     f"original_variant.{variant}",
                     variants.get(variant, ""),
                     source_author,
                     source_title,
                     source_url,
                     source_citation,
+                    "zh-Hans" if variant == "simplified" else "zh-Latn-pinyin",
                 )
 
             for translation in passage.get("translations", []):
@@ -151,13 +156,14 @@ def build_records(books_dir: Path, publishable_only: bool = False) -> tuple[Text
                     continue
                 source = translation.get("source", {})
                 add(
-                    passage_id,
+                    passage,
                     f"translation.{translation.get('language', '')}",
                     translation.get("text", ""),
                     translation.get("translator", ""),
                     source.get("title", ""),
                     source.get("url", ""),
                     source.get("citation", ""),
+                    translation.get("language", ""),
                 )
 
             for item in passage.get("commentary", []):
@@ -168,13 +174,14 @@ def build_records(books_dir: Path, publishable_only: bool = False) -> tuple[Text
                 source = item.get("source", {})
                 text = "\n".join(value for value in (item.get("text", ""), item.get("context", "")) if value)
                 add(
-                    passage_id,
+                    passage,
                     f"scholarly_interpretation.{item.get('language', '')}",
                     text,
                     item.get("author", ""),
                     source.get("title", ""),
                     source.get("url", ""),
                     source.get("citation", ""),
+                    item.get("language", ""),
                 )
 
     return tuple(records)
@@ -223,9 +230,17 @@ def build_tfidf_index(records: tuple[TextRecord, ...]) -> SearchIndex:
     return SearchIndex(tuple(records), idf, vectors)
 
 
+def tfidf_query(index: SearchIndex, query: str) -> dict[str, float]:
+    return _unit_vector(Counter(tokenize(query)), index.idf)
+
+
 def search(index: SearchIndex, query: str, limit: int = 5) -> list[SearchResult]:
-    query_vector = _unit_vector(Counter(tokenize(query)), index.idf)
-    return rank_passages(index.records, index.vectors, query_vector, limit)
+    return rank_passages(index.records, index.vectors, tfidf_query(index, query), limit)
+
+
+def evidence_scores(weights, query_vector):
+    for vector in weights:
+        yield sum(query_weight * vector.get(term, 0) for term, query_weight in query_vector.items())
 
 
 def rank_passages(
@@ -241,8 +256,7 @@ def rank_passages(
         return []
 
     best_by_passage = {}
-    for record, vector in zip(records, weights, strict=True):
-        score = sum(query_weight * vector.get(term, 0) for term, query_weight in query_vector.items())
+    for record, score in zip(records, evidence_scores(weights, query_vector), strict=True):
         if score <= 0:
             continue
         current = best_by_passage.get(record.passage_id)
