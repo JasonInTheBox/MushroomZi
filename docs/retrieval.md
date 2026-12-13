@@ -61,7 +61,67 @@ The curated paraphrases favored BGE-M3 in English (3/6 top-five hits versus 1/6)
 
 On the local Intel i5-13600K with eight PyTorch CPU threads, the 1,024-dimensional float32 document vectors took 137.5 seconds to encode and occupied 4.19 MiB as a raw matrix. Across 108 single-query runs per ranker, warm TF-IDF took 1.81 ms median and 3.27 ms p95. BGE-M3 took 79.62 ms median and 134.08 ms p95 end to end. Median query encoding was 78.03 ms and median in-memory cosine plus passage grouping was 1.37 ms.
 
-pgvector 0.8.2 matched the in-memory top five on all 42 queries. Its median 48.54 ms includes the local round trip, fetching scores for all 1,073 evidence rows, and grouping passages in Python. The benchmark uses exact cosine and a temporary table. The next retrieval experiment is hybrid fusion with TF-IDF retained as the reader's lexical ranker.
+pgvector 0.8.2 matched the in-memory top five on all 42 queries. Its median 48.54 ms includes the local round trip, fetching scores for all 1,073 evidence rows, and grouping passages in Python. The benchmark uses exact cosine and a temporary table.
+
+## Phase 5 local hybrid benchmark
+
+After the Phase 4 setup, run the following command twice to populate and verify the local SQLite cache.
+
+```powershell
+.venv/semantic/Scripts/python.exe scripts/benchmark_semantic_search.py --model-dir .venv/semantic-assets/model --cache .venv/semantic-assets/documents.sqlite --rounds 3
+```
+
+The cache keys normalized document vectors by exact text and encoder fingerprint. Each run selects the current publishable records before looking up vectors. Preparing 1,073 records took 135.19 s on the first run and 0.088 s with all vectors reused. Dense rankings matched across all 42 queries. Model loading and query encoding remain separate costs. The cache stays under the ignored virtual environment and is independent of pgvector.
+
+Each ranker contributes up to 30 evidence records to equal-weight reciprocal rank fusion with k=60. BM25 uses k1=1.2 and b=0.25. Only identical evidence records accumulate contributions. The best record determines the passage score. Results count queries with a relevant passage in the first five.
+
+| Ranker | Held out / 24 | Paraphrases / 12 | Diagnostics / 6 | Median ms | p95 ms |
+|---|---:|---:|---:|---:|---:|
+| TF-IDF | 23 | 3 | 3 | 1.53 | 2.64 |
+| BM25 | 20 | 3 | 3 | 1.50 | 2.61 |
+| BGE-M3 | 20 | 7 | 4 | 61.13 | 89.13 |
+| TF-IDF + BM25 | 22 | 4 | 3 | 2.62 | 4.78 |
+| TF-IDF + BGE-M3 | 22 | 8 | 4 | 62.53 | 90.36 |
+| BM25 + BGE-M3 | 23 | 8 | 4 | 62.77 | 90.27 |
+| All three | 23 | 6 | 4 | 64.16 | 90.87 |
+
+Warm CPU timings cover three rounds of the 36 non-diagnostic queries. Dense fusion estimates include the same measured single-query encoding time added to each combination's retrieval and fusion time. BM25 + BGE-M3 matched TF-IDF's held-out coverage and gained five paraphrases. Keep TF-IDF in the reader pending broader independent evaluation and latency review.
+
+### Metadata filters and shortlist diagnostics
+
+Append `--book 1 --language en --kind translation` to the hybrid benchmark command to restrict the search to the 16 English translations in Book 1. Repeat a flag to accept any of its values. Different flags must all match. Books range from 1 to 20. Evidence languages are `zh`, `zh-Hans`, `zh-Latn-pinyin` and `en`. Kinds are `original`, `original_variant`, `translation` and `scholarly_interpretation`. Use `--theme learning` for exact passage tags. Few passages are tagged.
+
+The benchmark filters publishable records before fitting lexical indexes or selecting vectors. Lexical statistics therefore reflect the selected subset. Empty selections return `no_matching_evidence`. Metrics retain all fixture queries, including excluded targets. Check `shortlist_diagnostics` for eligible counts and excluded targets before comparing runs.
+
+On the unfiltered corpus, four of the 36 main queries lacked a relevant passage in the first 20 fused evidence records. Ranks below refer to the first relevant evidence record before passage grouping.
+
+| Target | Query | BM25 rank | BGE-M3 rank | Fused rank |
+|---|---|---:|---:|---:|
+| 1.1 | study and practice | 312 | 19 | 36 |
+| 5.27 | notice your own mistakes and hold yourself accountable | 237 | 24 | 45 |
+| 7.8 | infer the remaining three corners from a single example | 17 | 74 | 33 |
+| 20.3 | 听懂别人的话才能了解这个人 | 135 | 57 | Outside both top 30 lists |
+
+The first three targets received a contribution from only one ranker. Increasing the reranking budget to 45 would include them, at additional CPU cost. Passage 20.3 requires a change to first-stage retrieval. The two pinyin diagnostic misses are reported separately.
+
+### Local cross-encoder benchmark
+
+Use the Phase 4 environment and cached corpus. Download the pinned [BGE reranker](https://huggingface.co/BAAI/bge-reranker-v2-m3/tree/953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e) once. The runner verifies the SHA-256 of the weights and loads both models locally on CPU.
+
+```powershell
+.venv/semantic/Scripts/hf.exe download BAAI/bge-reranker-v2-m3 --revision 953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e --local-dir .venv/semantic-assets/reranker config.json model.safetensors sentencepiece.bpe.model special_tokens_map.json tokenizer.json tokenizer_config.json
+.venv/semantic/Scripts/python.exe scripts/benchmark_semantic_search.py --model-dir .venv/semantic-assets/model --cache .venv/semantic-assets/documents.sqlite --reranker-dir .venv/semantic-assets/reranker --rounds 3
+```
+
+The optional reranking pass compares the same 20 BM25 + BGE-M3 evidence records in fusion order (`fusion_top20`) and cross-encoder order (`reranked`). Both group records by passage after scoring. Ranks outside the shortlist count as misses. The runner measures one warm pass over the 36 held-out and paraphrase queries, separate from the three baseline timing rounds. End-to-end latency includes query encoding, retrieval, fusion, reranking and passage grouping.
+
+| Query set | Fusion first | Reranked first | Top five, both | Fusion MRR | Reranked MRR |
+|---|---:|---:|---:|---:|---:|
+| Held out | 18/24 | 20/24 | 23/24 | 0.824 | 0.889 |
+| Paraphrases | 5/12 | 8/12 | 8/12 | 0.520 | 0.679 |
+| Diagnostics | 3/6 | 4/6 | 4/6 | 0.542 | 0.667 |
+
+With eight CPU threads and batches of eight, median end-to-end latency was 6.38 s (p95 17.22 s), including 6.32 s median for reranking and grouping. The same run estimated 68.33 ms median for full BM25 + BGE-M3 fusion alone (p95 88.87 ms). Four of the 36 main queries lacked the target in the shortlist. Reranking improved first-place accuracy without increasing top-five coverage. Keep it opt-in for local evaluation.
 
 ```mermaid
 flowchart LR

@@ -48,9 +48,12 @@ def build_bm25_index(records: tuple[TextRecord, ...], *, k1: float, b: float) ->
     return BM25Index(records, tuple(weights), frozenset(idf))
 
 
+def bm25_query(index: BM25Index, query: str):
+    return dict.fromkeys((term for term in tokenize(query) if term in index.vocabulary), 1.0)
+
+
 def search_bm25(index: BM25Index, query: str, limit: int = 5):
-    terms = dict.fromkeys((term for term in tokenize(query) if term in index.vocabulary), 1.0)
-    return rank_passages(index.records, index.weights, terms, limit)
+    return rank_passages(index.records, index.weights, bm25_query(index, query), limit)
 
 
 def measure_queries(cases, rank, limit):
