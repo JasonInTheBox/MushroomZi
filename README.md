@@ -41,6 +41,7 @@ The reader uses system font stacks, so the production build does not need to fet
 | root | `python scripts/benchmark_search.py --rounds 100` | Compare TF-IDF and BM25 on the publishable corpus and report held-out ranks and latency |
 | root | [Local semantic benchmark](docs/retrieval.md#phase-4-local-semantic-benchmark) | Compare BGE-M3 and TF-IDF on the same bilingual queries and check local pgvector |
 | root | [Local hybrid benchmark](docs/retrieval.md#phase-5-local-hybrid-benchmark) | Reuse document vectors and compare seven ranking strategies |
+| root | [Bilingual inference benchmark](docs/deployment.md#bilingual-inference-benchmark) | Compare local models on supplied Analects evidence, abstention and response time |
 | `web/` | `npm run dev` | Generate a local search index, then serve http://localhost:3000, including draft translations and notes |
 | `web/` | `npm run build` | Validate, generate rights-filtered search data, and export the static site to `web/out/` |
 | `web/` | `npm run lint` | ESLint |
