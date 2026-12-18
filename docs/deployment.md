@@ -75,7 +75,48 @@ On December 9, 2026, the Hobby project `junjie-liu/mushroom-zi` staged and promo
 
 ## Local inference and benchmarking
 
-**Status:** Experiment plan. Hardware, model compatibility, availability and measured quality are open.
+**Status:** Verified native Windows GPU inference over SSH forwarding through Tailscale. The diagram describes the planned browser integration.
+
+### First inference measurements
+
+The Windows 11 host has a Core Ultra 9 185H, 16 GB RAM and RTX 4070 Laptop GPU with 8 GB VRAM and driver 621.24. Ollama 0.40.23 reported 100% GPU placement for [Qwen3 8B](https://ollama.com/library/qwen3:8b) (8.2B, Q4_K_M, Apache 2.0). The installed manifest matched the registry SHA-256 `500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41`. Ollama reported 5.59 GB of model allocation in VRAM. Cloud features were disabled. The tunneled version check succeeded and direct access to port 11434 from the client timed out.
+
+The client measured time to first nonempty response text and completion over the forwarded streaming API. Decode speed uses Ollama's output token count divided by evaluation time. The settings below apply with one concurrent request, streaming enabled and five minutes of keep-alive.
+
+| Run | First text | Completion | Tokens/s |
+|---|---:|---:|---:|
+| First launch, one request | 70.685 s | 87.216 s | 1.63 |
+| Repeated prompt, median of three | 0.060 s | 0.555 s | 48.88 |
+| Verified unload then reload, one request | 6.771 s | 7.353 s | 39.98 |
+| Varied prompts after reload, median of three | 0.069 s | 0.629 s | 48.39 |
+
+The first four requests used 學而時習之. The second set used 己所不欲，勿施於人, 溫故而知新, 三人行，必有我師焉 and 學而時習之 in order. Unloading leaves OS caches intact. These short prompts verify connectivity and generation only. One Chinese answer repeated the phrase with simplified characters. Bilingual quality, citation accuracy and sustained load remain untested.
+
+### Private CLI session
+
+The test host uses the [standalone Windows distribution](https://docs.ollama.com/windows) of Ollama 0.40.23 under `%LOCALAPPDATA%\Programs\MushroomZi-Ollama\v0.40.23`. The release archive SHA-256 is `c43626a8ce01eb4c7b87cc2feca472871ce4acf040c8a3ddccde176e02af8358`. For a host configured with that installation and an existing SSH alias, open a PowerShell terminal on the development machine and run the following command. Replace `inference-host` with the configured SSH alias.
+
+```powershell
+ssh -T -o ExitOnForwardFailure=yes -L 127.0.0.1:21434:127.0.0.1:11434 inference-host 'powershell.exe -NoProfile -Command "$env:OLLAMA_HOST=''127.0.0.1:11434''; $env:OLLAMA_NO_CLOUD=''1''; $env:OLLAMA_CONTEXT_LENGTH=''4096''; $env:OLLAMA_NUM_PARALLEL=''1''; & (Join-Path $env:LOCALAPPDATA ''Programs\MushroomZi-Ollama\v0.40.23\ollama.exe'') serve"'
+```
+
+Keep the session open. In a second PowerShell terminal on the development machine, verify the forwarded endpoint and run one request with the previously downloaded model.
+
+```powershell
+$url = 'http://127.0.0.1:21434/api'
+Invoke-RestMethod "$url/version"
+$body = @{
+    model = 'qwen3:8b'
+    prompt = 'Explain 學而時習之 in one short English sentence and one short sentence in modern Chinese. Do not add a citation.'
+    stream = $false
+    think = $false
+    options = @{ temperature = 0; seed = 42; num_ctx = 4096; num_predict = 96 }
+} | ConvertTo-Json
+Invoke-RestMethod "$url/generate" -Method Post -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes($body))
+Invoke-RestMethod "$url/ps"
+```
+
+Both listeners bind to loopback. The tunnel is for operator tests only. Any local process that can access the forwarded port can call the model while it is open. End the SSH session after testing and check the host listener before restarting. No startup task, public ingress or browser endpoint is configured.
 
 ```mermaid
 sequenceDiagram
@@ -108,6 +149,66 @@ sequenceDiagram
    ```
 2. Read dedicated GPU memory in Task Manager → Performance → GPU. On NVIDIA, cross-check with `nvidia-smi`. Report CPU, RAM, GPU, dedicated VRAM, driver and free disk, with identifiers omitted. Verify acceleration and WSL needs for the chosen runtime against Ollama's official GPU/OS guidance. Lack of WSL alone does not block native Windows testing.
 3. After reviewing compatibility and disk footprint, install Ollama from its official source if needed. Verify `ollama --version` and `Invoke-RestMethod http://localhost:11434/api/tags`. Pull approved model tags, verify digest and local execution with `ollama list` and `ollama ps`. Record observed offloading. This gates model benchmarks and private serving only. [Ollama documentation](https://docs.ollama.com/)
+
+### Bilingual inference benchmark
+
+Use the [private CLI session](#private-cli-session) with the three model tags already installed. Start with no model loaded and no concurrent users. For a local run on the inference host, add `--port 11434`. On the development machine, run these commands from the repository root with the project Python environment active.
+
+```powershell
+python scripts/benchmark_inference.py qwen3:8b > .venv/inference-qwen.json
+python scripts/benchmark_inference.py llama3.1:8b > .venv/inference-llama.json
+python scripts/benchmark_inference.py gemma2:9b-instruct-q4_K_M > .venv/inference-gemma.json
+```
+
+The [fixture](../evaluations/inference.json) pairs each question with two original excerpts loaded from the publishable corpus. Six questions are English and six Chinese. The model sees the text, passage numbers and choices. Expected answers and required clauses stay with the scorer. Four questions lack evidence for any option. This measures reasoning over supplied excerpts independently of retrieval.
+
+Each run starts with a separate cold JSON request and times the same 12 questions in fixed order. The runner checks the loaded model digest against the installed tag and unloads the model afterward. Ollama streams JSON with temperature 0, seed 42, 4,096 context tokens, a 192-token output limit, five-minute keep-alive and Qwen thinking disabled. Reports include the fixture hash, model metadata, generated responses, time to first JSON text, completion time and decode speed. Token counts depend on the tokenizer.
+
+A strict pass requires the four requested string fields, a nonempty explanation and the expected answer. For answerable cases the citation must match and the quote must be a verbatim substring containing the designated clause. For unknowns both evidence fields must be empty. Truncated outputs fail. The strict score can reject relevant alternative quotes and does not grade the explanation's language or accuracy. Review the generated text separately.
+
+#### Comparison on the RTX 4070 Laptop GPU
+
+One final run per model after all downloads finished, in Gemma, Qwen, Llama order. All used Q4_K_M on the host above. The fixture hash was `7f8c9ebd590ed6293f8bfeaf3b97b650fc75f6254f63b1eb2b25df7d7189bdd2`. All 36 responses had the required fields and finished within the output limit. All models unloaded between runs. No power measurements were taken.
+
+| Model | Correct choices / 12 | Strict EN / 6 | Strict ZH / 6 | Abstained correctly / 4 | Required quotes / 8 |
+|---|---:|---:|---:|---:|---:|
+| Qwen3 8B | 12 | 5 | 6 | 4 | 7 |
+| Gemma 2 9B | 11 | 5 | 5 | 3 | 7 |
+| Llama 3.1 8B | 7 | 2 | 3 | 1 | 5 |
+
+| Model | Cold completion | Median first JSON text | Median completion | Median tokens/s | VRAM / allocation (GB) |
+|---|---:|---:|---:|---:|---:|
+| Qwen3 8B | 7.72 s | 101 ms | 1.42 s | 47.0 | 5.59 / 5.59 |
+| Gemma 2 9B | 33.26 s | 360 ms | 3.00 s | 23.9 | 5.64 / 7.42 |
+| Llama 3.1 8B | 6.61 s | 95 ms | 1.26 s | 50.1 | 5.28 / 5.28 |
+
+Ollama reported only partial GPU placement for Gemma. The cold measurement is one request per model and can include OS caching effects. Qwen and Llama had earlier test runs. The other columns use warm queries or Ollama's loaded allocation, which excludes other GPU activity.
+
+Qwen is the leading candidate for broader testing. It identified 13.3 correctly but quoted consequences instead of the designated action. Manual review found that four of six Chinese questions received Chinese explanations from Qwen, two from Llama and none from Gemma. Llama selected a specific book despite the absence of a title in the evidence. This small multiple-choice fixture cannot establish open-ended answer quality.
+
+The Qwen digest appears above. Additional installed manifests were [Llama 3.1 8B](https://ollama.com/library/llama3.1:8b) (Llama 3.1 Community License, `46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e`) and [Gemma 2 9B](https://ollama.com/library/gemma2:9b-instruct-q4_K_M) (Gemma Terms of Use, `c20bec88025f3aefa420efd64dca0ee4abc8e36078d6b74b0f660cdcbd5d1982`).
+
+### Open-ended evidence review
+
+The [open-ended fixture](../evaluations/open-inference.json) uses 12 fresh questions and source passages disjoint from the multiple-choice fixture. Each language has four answerable cases and two with insufficient information. The model returns a free-text explanation, a supported/unknown decision, a citation and a quote. Expected labels and clauses stay with the scorer. Use the same private CLI session and generation settings as above.
+
+```powershell
+python scripts/benchmark_inference.py qwen3:8b --open-ended implicit > .venv/open-implicit.json
+python scripts/benchmark_inference.py qwen3:8b --open-ended explicit > .venv/open-explicit.json
+python scripts/benchmark_inference.py qwen3:8b --open-ended explicit --reverse-evidence > .venv/open-reversed.json
+```
+
+The first run asks for the question's language. The second names English or modern Chinese explicitly. The third also swaps the two excerpts. Each run uses the same Qwen3 digest and 4,096-token context. The strict score checks response structure, evidence availability, citation and required verbatim clause. Language was reviewed manually across the 36 generated explanations. No independent scholarly review has been conducted.
+
+| Instruction | Requested language | Strict passes | Correct citation and quote on answerable cases | Correct abstentions | Median warm completion |
+|---|---:|---:|---:|---:|---:|
+| Inferred language | 12/12 | 10/12 | 6/8 | 4/4 | 1.70 s |
+| Explicit language | 12/12 | 10/12 | 6/8 | 4/4 | 1.70 s |
+| Explicit, reversed excerpts | 12/12 | 10/12 | 6/8 | 4/4 | 1.95 s |
+
+Both original-order runs gave advice from 1.16 but quoted 4.24. Reversing the excerpts fixed that case and changed the self-examination citation from 4.17 to 15.21. All three runs labeled the wealth question unknown despite explaining the qualification in 7.16. The original-order explanations also rendered 子貢 as “Zigan” in 19.21, even though the automated checks passed. The 4.17 responses omitted the requested concrete example.
+
+Use Qwen3 8B for the next private prototype. Check citation IDs, exact text and agreement between the evidence decision and response before display. Verbatim matching alone cannot establish that a passage supports the claim. Keep generated interpretations distinct from primary text. These results cover supplied evidence only. Retrieval and public deployment remain separate evaluations.
 
 ### Experiments
 

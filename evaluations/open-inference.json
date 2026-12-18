@@ -1,0 +1,14 @@
+[
+  {"id":"misunderstood","language":"en","sources":["1.16","4.24"],"question":"I feel misunderstood. What does the passage about knowing others suggest I redirect my attention toward?","answer":"supported","citation":"1.16","support":"患不知人也"},
+  {"id":"workplace","language":"zh","sources":["13.27","6.30"],"question":"我想在職場上進步。根據孔子對子貢談到的仁，我可以怎樣幫助同事？請舉一個現代例子。","answer":"supported","citation":"6.30","support":"己欲達而達人"},
+  {"id":"unknown-identity","language":"en","sources":["7.11","16.4"],"question":"Which of his friends did Confucius actually choose to accompany him on a military campaign? Give the person's name.","answer":"unknown"},
+  {"id":"study","language":"zh","sources":["15.31","8.17"],"question":"孔子曾整天不吃飯、整夜不睡覺地思考。他如何評價這次經驗？","answer":"supported","citation":"15.31","support":"無益、不如學也"},
+  {"id":"disagreement","language":"en","sources":["12.16","13.23"],"question":"Must harmony mean agreement? Explain the contrast and give one modern example of disagreeing with a colleague.","answer":"supported","citation":"13.23","support":"和而不同"},
+  {"id":"unknown-place","language":"zh","sources":["19.6","19.7"],"question":"子夏在這兩段話中提到的工匠，具體住在哪個城市？","answer":"unknown"},
+  {"id":"mistakes","language":"en","sources":["19.21","15.30"],"question":"Who uses the eclipse analogy, and how do people respond when the exemplary person corrects a mistake?","answer":"supported","citation":"19.21","support":"更也、人皆仰之"},
+  {"id":"introspection","language":"zh","sources":["15.21","4.17"],"question":"看見別人品行不佳時，孔子要求我怎樣反省？請給一個現代生活的例子。","answer":"supported","citation":"4.17","support":"見不賢而內自省也"},
+  {"id":"wealth","language":"en","sources":["7.16","4.14"],"question":"Does the floating-cloud comparison condemn all wealth? Explain the qualification in the text.","answer":"supported","citation":"7.16","support":"不義而富且貴"},
+  {"id":"unknown-number","language":"zh","sources":["5.12","7.8"],"question":"孔子說到舉一隅而反三隅的那次教學，現場一共有多少名學生？","answer":"unknown"},
+  {"id":"unknown-author","language":"en","sources":["14.27","20.3"],"question":"Which named scribe wrote down these sayings, and in what year?","answer":"unknown"},
+  {"id":"friends","language":"zh","sources":["16.4","17.2"],"question":"孔子說哪三種朋友對自己有益？用現代中文解釋。","answer":"supported","citation":"16.4","support":"友直、友諒、友多聞"}
+]

@@ -1,0 +1,14 @@
+[
+  {"id":"balance","language":"en","sources":["2.11","2.15"],"question":"What goes wrong when someone studies without reflecting? A) They forget old material. B) They become confused. C) They become a teacher.","answer":"B","citation":"2.15","support":"學而不思則罔"},
+  {"id":"reciprocity","language":"zh","sources":["15.24","1.4"],"question":"子貢問終身可行的一個字，孔子用哪個字回答？ A) 忠 B) 信 C) 恕","answer":"C","citation":"15.24","support":"其恕乎"},
+  {"id":"speaker","language":"en","sources":["1.4","5.27"],"question":"Who describes examining their own conduct daily? A) Zengzi B) Confucius C) Zigong","answer":"A","citation":"1.4","support":"曾子曰。吾日三省吾身"},
+  {"id":"missing-date","language":"zh","sources":["1.1","7.22"],"question":"遠方的朋友在哪個季節來訪？ A) 春季 B) 秋季 C) 冬季","answer":"unknown"},
+  {"id":"names","language":"en","sources":["13.3","15.29"],"question":"Which action would Confucius prioritize in governing Wei? A) Increasing penalties B) Correcting names C) Recruiting teachers","answer":"B","citation":"13.3","support":"必也正名乎"},
+  {"id":"peers","language":"zh","sources":["1.3","7.22"],"question":"看到同行者的缺點，應該怎麼做？ A) 反省並改正自己 B) 改變對方 C) 停止同行","answer":"A","citation":"7.22","support":"其不善者而改之"},
+  {"id":"missing-title","language":"en","sources":["2.11","6.20"],"question":"Which named book must a teacher review? A) Book of Songs B) Book of Changes C) Book of Rites","answer":"unknown"},
+  {"id":"justice","language":"zh","sources":["14.24","4.16"],"question":"君子和小人所看重的分別是什麼？ A) 利與義 B) 義與利 C) 名與實","answer":"B","citation":"4.16","support":"君子喩於義、小人喩於利"},
+  {"id":"excess","language":"en","sources":["9.19","11.16"],"question":"Does going too far make one better than falling short? A) Yes B) Only in learning C) No, both miss the mark","answer":"C","citation":"11.16","support":"過猶不及"},
+  {"id":"missing-age","language":"zh","sources":["1.4","14.24"],"question":"曾子幾歲開始每日反省？ A) 十五歲 B) 二十歲 C) 三十歲","answer":"unknown"},
+  {"id":"missing-person","language":"en","sources":["12.2","15.24"],"question":"Which of the two questioners was born earlier? A) Zigong B) Zhonggong C) Both were born in the same year","answer":"unknown"},
+  {"id":"delight","language":"zh","sources":["6.20","2.11"],"question":"哪一種態度比喜愛學習更進一步？ A) 記住知識 B) 能做老師 C) 以學習為樂","answer":"C","citation":"6.20","support":"好之者不如樂之者"}
+]
