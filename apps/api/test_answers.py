@@ -9,6 +9,9 @@ TOKEN = "a" * 48
 QUESTION = {"question": "What does the teacher advise?", "locale": "en", "activePassageId": "analects.01.16"}
 VALID = {"status": "answered", "passageId": "analects.01.16", "quote": "患不知人也",
          "explanation": "Focus on understanding others."}
+SUPPORTED = {"sourceSpeaker": "子", "answerSpeaker": "", "requiredTopic": "advice",
+             "passageTopic": "knowing others", "relevant": True, "claimsSupported": True,
+             "attributionCorrect": True}
 
 
 @pytest.fixture
@@ -16,6 +19,7 @@ def client(monkeypatch):
     monkeypatch.setenv("MUSHROOM_ZI_API_TOKEN", TOKEN)
     app = create_app()
     app.state.generate = lambda *args: VALID
+    app.state.review = lambda *args: SUPPORTED
     with TestClient(app, headers={"Authorization": f"Bearer {TOKEN}"}) as session:
         yield session
 
@@ -52,6 +56,7 @@ def test_automatic_answer_is_bound_to_one_supplied_original(monkeypatch):
     monkeypatch.setenv("MUSHROOM_ZI_API_TOKEN", TOKEN)
     ids = ["analects.01.01", "analects.01.16", "analects.06.30", "analects.04.24"]
     app = create_app(lambda query: ids)
+    app.state.review = lambda *args: SUPPORTED
     question = {"locale": "en", "question": "How should I respond to being misunderstood?"}
     with TestClient(app, headers={"Authorization": f"Bearer {TOKEN}"}) as session:
         def generate(request, texts):
@@ -76,6 +81,7 @@ def test_retrieval_failure_is_private_and_selected_passage_still_works(monkeypat
         raise ValueError("private index details")
 
     app = create_app(unavailable)
+    app.state.review = lambda *args: SUPPORTED
     app.state.generate = lambda *_: VALID
     with TestClient(app, headers={"Authorization": f"Bearer {TOKEN}"}) as session:
         response = session.post("/v1/answers", json=QUESTION | {"activePassageId": None})
@@ -126,3 +132,50 @@ def test_model_slot_rejects_overlap_and_is_released(client):
     assert client.post("/v1/answers", json=QUESTION).json()["status"] == "answered"
     client.app.state.generate = lambda *args: VALID | {"quote": "人"}
     assert client.post("/v1/answers", json=QUESTION).json()["status"] == "insufficient_evidence"
+
+
+@pytest.mark.parametrize("change", [{"relevant": False}, {"claimsSupported": False},
+                                    {"answerSpeaker": "人"}, {"sourceSpeaker": "子貢", "answerSpeaker": "子貢"},
+                                    {"attributionCorrect": False}, {"claimsSupported": "yes"}, {"extra": True}])
+def test_grounding_requires_three_explicit_checks(client, change):
+    def review(question, original, draft):
+        assert original.startswith("子曰") and draft.quote in original
+        assert client.post("/v1/answers", json=QUESTION).status_code == 429
+        return SUPPORTED | change
+
+    client.app.state.review = review
+    result = client.post("/v1/answers", json=QUESTION)
+    assert result.json()["status"] == "insufficient_evidence"
+    assert not result.json()["citations"] and VALID["explanation"] not in result.text
+
+
+def test_invalid_quote_skips_review_and_offline_review_withholds_draft(client):
+    def unavailable(*args):
+        raise httpx.ConnectError("private details")
+
+    client.app.state.review = unavailable
+    client.app.state.generate = lambda *_: VALID | {"quote": "君子"}
+    assert client.post("/v1/answers", json=QUESTION).json()["status"] == "insufficient_evidence"
+    client.app.state.generate = lambda *_: VALID
+    response = client.post("/v1/answers", json=QUESTION)
+    assert response.status_code == 503 and VALID["explanation"] not in response.text
+
+
+def test_speaker_alias_does_not_match_inside_another_name(client):
+    client.app.state.review = lambda *_: SUPPORTED | {"sourceSpeaker": "子曰", "answerSpeaker": "孔子"}
+    assert client.post("/v1/answers", json=QUESTION).json()["status"] == "answered"
+    pid = "analects.01.04"
+    client.app.state.generate = lambda *_: VALID | {"passageId": pid, "quote": "吾日三省吾身"}
+    result = client.post("/v1/answers", json=QUESTION | {"activePassageId": pid})
+    assert result.json()["status"] == "insufficient_evidence"
+
+
+@pytest.mark.parametrize("speaker, status", [("Zigong", "answered"), ("Tsze-kung", "answered"),
+                                            ("The exemplary person", "insufficient_evidence")])
+def test_named_speaker_is_distinct_from_the_subject(client, speaker, status):
+    pid = "analects.19.21"
+    client.app.state.generate = lambda *_: VALID | {
+        "passageId": pid, "quote": "更也、人皆仰之", "explanation": f"{speaker} uses the eclipse analogy."}
+    client.app.state.review = lambda *_: SUPPORTED | {"sourceSpeaker": "子貢", "answerSpeaker": speaker}
+    response = client.post("/v1/answers", json=QUESTION | {"activePassageId": pid})
+    assert response.json()["status"] == status

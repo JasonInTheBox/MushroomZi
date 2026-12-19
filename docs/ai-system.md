@@ -1,6 +1,25 @@
 # AI workflows, validation and observability
 
-**Status:** Proposed. Introduce deterministic two-step RAG before multi-turn graphs or tools. Keep the [API contract](api-reference.md) and [retrieval eligibility rules](retrieval.md) shared across entry points.
+The private [answer route](api-reference.md#private-passage-prototype) implements single-turn retrieval, generation and review. The graph below describes the broader planned workflow, including account authorization, repair and conversation storage.
+
+### Checking a generated explanation
+
+The API first checks passage membership and exact quote text. Only a draft that passes reaches a fresh model call. The reviewer receives the original, question, quote and explanation without other candidates or a transcript. It identifies the requested topic, the passage topic and the two speaker labels before judging relevance, factual support and attribution. Missing or invalid reviews withhold the draft. The same model performs both calls, so agreement does not establish correctness.
+
+With the [retrieval worker environment](api-reference.md#optional-retrieval-worker) and the private Ollama tunnel active, run the following from the repository root.
+
+```powershell
+$env:MUSHROOM_ZI_OLLAMA_PORT = '21434'
+.venv/semantic/Scripts/python.exe -X utf8 scripts/benchmark_grounding.py
+```
+
+The runner creates an in-process client with an ephemeral token. It prints fixture answers and review timings for inspection. The twelve automatic cases score expected citation and clause or abstention. Two selected controls supply the passages missed by retrieval. Three injected drafts use real quotes with a wrong speaker, a different teaching or a reversed conclusion. Review the explanations manually as well as the scores.
+
+### Grounding evaluation on the 502-passage corpus
+
+The three-candidate run passed 10/12 automatic citation and abstention checks. It declined all four unsupported questions. Neither 1.16 nor 19.21 reached the shortlist for the corresponding question. The median review call took 1.78 seconds across the fixture and controls, excluding generation and retrieval.
+
+The last live run accepted selected 1.16 and rejected selected 19.21 because the reviewer wrote Zigong for 子貢. An earlier run returned the Chinese name. After adding explicit aliases, replaying the recorded verdicts accepted both selected controls. The review rejected the wrong speaker and the reversed conclusion but accepted the advice from 7.22 for a question targeting 1.16. A stricter topic classification rejected all three bad drafts but reduced automatic passes to 8/12. Retain the three-passage limit and evaluate fresh questions before beta use. These are development cases used to tune prompts.
 
 ```mermaid
 flowchart LR
