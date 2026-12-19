@@ -1,6 +1,39 @@
 # HTTP API, Pydantic and TypeScript contracts
 
-**Status:** Proposed. Existing static passage URLs and browser keyword search continue to work independently. Publish a versioned FastAPI OpenAPI snapshot and generate TypeScript request/response models in CI. Use Pydantic v2 typed request/response models with field bounds, unknown input-field rejection and discriminated output unions. SQL and semantic eligibility checks remain at the relevant trust boundary.
+**Status:** The private prototype implements health, readiness and single-passage answers. The broader contract is planned. Existing static passage URLs and browser keyword search continue to work independently.
+
+## Private passage prototype
+
+The installable [FastAPI package](../apps/api/) runs from the repository root on the inference host. Use Python 3.12 and an existing local Ollama server with `qwen3:8b` installed, cloud features disabled and the model port bound to loopback. Install the package in the isolated API environment. Reinstall after edits.
+
+```powershell
+uv venv .venv/api --python 3.12  # first setup only
+uv pip install --python .venv/api/Scripts/python.exe -r requirements.txt ./apps/api
+.venv/api/Scripts/python.exe -m pytest apps/api -q
+```
+
+Set `MUSHROOM_ZI_API_TOKEN` to the same randomly generated secret on the operator client and API host using private environment settings. Use at least 32 non-whitespace ASCII characters. Keep this operator secret out of Git, browser code and logs. Run a single worker on the host.
+
+```powershell
+.venv/api/Scripts/python.exe -m uvicorn mushroom_api:create_app --factory --host 127.0.0.1 --port 18000
+```
+
+On the client forward only the API with `ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:28000:127.0.0.1:18000 inference-host`, replacing the alias with your configured host. In a separate client terminal with the operator secret set, run the following.
+
+```powershell
+$url = 'http://127.0.0.1:28000'
+$headers = @{ Authorization = "Bearer $env:MUSHROOM_ZI_API_TOKEN" }
+Invoke-RestMethod "$url/healthz"
+Invoke-RestMethod "$url/readyz" -Headers $headers
+$body = @{ question = 'What should I focus on when misunderstood?'; locale = 'en'; activePassageId = 'analects.01.16' } | ConvertTo-Json
+Invoke-RestMethod "$url/v1/answers" -Headers $headers -Method Post -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes($body))
+```
+
+Health is unauthenticated. Readiness checks whether Ollama lists the configured tag. Readiness and answers require the operator token. Questions require 1–500 trimmed characters, `en` or `zh`, and an existing passage ID. One generation runs per worker. Overlap returns 429 and model unavailability returns 503. This is an operator-only prototype. Account authentication and beta access policies remain pending.
+
+The server loads original Chinese passages at startup, hashes the original projection for `corpusRevision` and sends only the selected text to Qwen through ChatOllama. It checks the returned ID, a nonempty explanation and an exact quote with at least two Han characters. It builds citation links, source metadata and hashes from the corpus. Invalid or unsupported drafts return a fixed localized notice and no citations. Only the structured quote is checked. A real quote can still be unrelated to the generated interpretation. The current response is JSON only.
+
+## Planned beta contract
 
 | Operation | Input and response | Authorization and behavior |
 |---|---|---|
