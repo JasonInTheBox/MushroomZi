@@ -1,4 +1,7 @@
 __pycache__/
+.pytest_cache/
+/apps/api/build/
+/apps/api/*.egg-info/
 *.pyc
 .venv/
 .worktrees/
