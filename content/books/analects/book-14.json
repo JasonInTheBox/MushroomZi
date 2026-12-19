@@ -272,6 +272,78 @@
       "themes": []
     },
     {
+      "id": "analects.14.09",
+      "number": 9,
+      "translations": [
+        {
+          "id": "analects.14.09.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'In preparing the governmental notifications, P'i Shan first made the rough draught; Shi-shu examined and discussed its contents; Tsze-yu, the manager of Foreign intercourse, then polished the style; and, finally, Tsze-ch'an of Tung-li gave it the proper elegance and finish.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter IX (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": [],
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰、為命、裨諶草創之、世叔討論之、行人子羽修飾之、東里子產潤色之。",
+        "source": {
+          "title": "The Chinese Classics — Volume 1: Confucian Analects",
+          "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+          "edition": "Project Gutenberg #4094, updated December 27, 2020",
+          "citation": "Book XIV, Chapter 第九章 (occurrence 1)"
+        }
+      }
+    },
+    {
+      "id": "analects.14.10",
+      "number": 10,
+      "translations": [
+        {
+          "id": "analects.14.10.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. Some one asked about Tsze-ch'an. The Master said, 'He was a kind man.'\n\n2. He asked about Tsze-hsi. The Master said, 'That man! That man!'\n\n3. He asked about Kwan Chung. 'For him,' said the Master, 'the city of Pien, with three hundred families, was taken from the chief of the Po family, who did not utter a murmuring word, though, to the end of his life, he had only coarse rice to eat.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter X (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": [],
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "或問子產。子曰、惠人也。問子西。曰、彼哉彼哉。問管仲。曰、人也、奪伯氏駢邑三百、飯疏食、沒齒、無怨言。",
+        "source": {
+          "title": "The Chinese Classics — Volume 1: Confucian Analects",
+          "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+          "edition": "Project Gutenberg #4094, updated December 27, 2020",
+          "citation": "Book XIV, Chapter 第十章 (occurrence 1)"
+        }
+      }
+    },
+    {
       "id": "analects.14.11",
       "number": 11,
       "original": {
@@ -305,6 +377,42 @@
       ],
       "commentary": [],
       "themes": []
+    },
+    {
+      "id": "analects.14.46",
+      "number": 46,
+      "translations": [
+        {
+          "id": "analects.14.46.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'Mang Kung-ch'o is more than fit to be chief officer in the families of Chao and Wei, but he is not fit to be great officer to either of the States Tang or Hsieh.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": [],
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰、孟公綽、為趙魏老則優、不可以為滕薛大夫。",
+        "source": {
+          "title": "The Chinese Classics — Volume 1: Confucian Analects",
+          "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+          "edition": "Project Gutenberg #4094, updated December 27, 2020",
+          "citation": "Book XIV, Chapter 十二章 (occurrence 1)"
+        }
+      }
     },
     {
       "id": "analects.14.12",
@@ -392,6 +500,42 @@
       ],
       "commentary": [],
       "themes": []
+    },
+    {
+      "id": "analects.14.14",
+      "number": 14,
+      "translations": [
+        {
+          "id": "analects.14.14.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'Tsang Wu-chung, keeping possession of Fang, asked of the duke of Lu to appoint a successor to him in his family. Although it may be said that he was not using force with his sovereign, I believe he was.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XV (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": [],
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰、臧武仲、以防求為後於魯、雖曰不要君、吾不信也。",
+        "source": {
+          "title": "The Chinese Classics — Volume 1: Confucian Analects",
+          "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+          "edition": "Project Gutenberg #4094, updated December 27, 2020",
+          "citation": "Book XIV, Chapter 十五章 (occurrence 1)"
+        }
+      }
     },
     {
       "id": "analects.14.15",
@@ -1303,27 +1447,29 @@
         "language": "zh",
         "script": "Hant",
         "textType": "classical_chinese",
-        "text": "子曰。賢者辟世、其次辟地、其次辟色、其次辟言。子曰。作者七人矣。。",
+        "text": "子曰、賢者辟世。其次辟地。其次辟色。其次辟言。",
         "source": {
-          "title": "The Analects",
-          "citation": "Book 14, passage 37",
-          "url": "https://www.acmuller.net/con-dao/analects.html"
+          "title": "The Chinese Classics — Volume 1: Confucian Analects",
+          "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+          "edition": "Project Gutenberg #4094, updated December 27, 2020",
+          "citation": "Book XIV, Chapter 卅九章 (occurrence 1)"
         }
       },
       "translations": [
         {
-          "id": "analects.14.37.en.muller",
+          "id": "analects.14.37.en.legge-gutenberg-4094",
           "language": "en",
-          "text": "The Master said: “A worthy becomes free of the world, then he becomes free of his land; then he becomes free from lust; then he becomes free from language.”",
-          "translator": "A. Charles Muller",
+          "text": "1. The Master said, 'Some men of worth retire from the world.\n\n2. Some retire from particular states.\n\n3. Some retire because of disrespectful looks.\n\n4. Some retire because of contradictory language.'",
+          "translator": "James Legge",
           "source": {
-            "title": "The Analects",
-            "citation": "Book 14, passage 37",
-            "url": "https://www.acmuller.net/con-dao/analects.html"
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XIV, Chapter XXXIX (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
           },
           "rights": {
-            "reuseStatus": "licensed",
-            "license": "User-authorized reuse with attribution required"
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
           }
         }
       ],
@@ -1337,22 +1483,23 @@
         "language": "zh",
         "script": "Hant",
         "textType": "classical_chinese",
-        "text": "子曰。賢者辟世、其次辟地、其次辟色、其次辟言。子曰。作者七人矣。。",
+        "text": "子曰、作者七人矣。",
         "source": {
-          "title": "The Analects",
-          "citation": "Book 14, printed label 14-37 (mapped to passage 38)",
-          "url": "https://www.acmuller.net/con-dao/analects.html"
+          "title": "The Chinese Classics — Volume 1: Confucian Analects",
+          "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+          "edition": "Project Gutenberg #4094, updated December 27, 2020",
+          "citation": "Book XIV, Chapter 四十章 (occurrence 1)"
         }
       },
       "translations": [
         {
           "id": "analects.14.38.en.legge-gutenberg-4094",
           "language": "en",
-          "text": "1. The Master said, 'Some men of worth retire from the world.\n\n2. Some retire from particular states.\n\n3. Some retire because of disrespectful looks.\n\n4. Some retire because of contradictory language.'\n\nThe Master said, 'Those who have done this are seven men.'",
+          "text": "The Master said, 'Those who have done this are seven men.'",
           "translator": "James Legge",
           "source": {
             "title": "The Chinese Classics — Volume 1: Confucian Analects",
-            "citation": "Book XIV, Chapter XXXIX (occurrence 1) / Book XIV, Chapter XL (occurrence 1)",
+            "citation": "Book XIV, Chapter XL (occurrence 1)",
             "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
             "edition": "Project Gutenberg #4094, updated December 27, 2020"
           },

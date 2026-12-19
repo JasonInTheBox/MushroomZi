@@ -12,7 +12,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field
 
-from align_legge import build_alignment, load_alignment_books
+from align_legge import SECTION_MARKER, build_alignment, load_alignment_books
 from corpus_models import BookRecord, CorpusModel, LineRange, NonBlank, PositiveNumber, SourceEdition, SourceRef, Translation
 from parse_legge import SOURCE_PATH, Extraction, Language, SourceUnit, add_line, parse_legge
 from validate_corpus import PROJECT_ROOT, book_errors, build_book_validator, load_json
@@ -32,7 +32,9 @@ class ReviewedSlice(CorpusModel):
 
 
 class ReviewedMapping(CorpusModel):
-    passage_id: NonBlank
+    passage_id: Annotated[str, Field(pattern=r"^analects\.[0-9]{2}\.[0-9]{2}$")]
+    insert_after: PositiveNumber | None = None
+    replace_original: bool = False
     chinese_headings: Headings
     english_headings: Headings
     chinese_slices: list[ReviewedSlice] = Field(default_factory=list)
@@ -120,13 +122,13 @@ def source_ref(source: SourceEdition, book_label: str, excerpt: ReviewedExcerpt)
     return reference
 
 
-def unassigned_english(
+def unassigned_ranges(
     extraction: Extraction, source: SourceEdition, used: dict[int, list[tuple[int, int]]],
-    book_labels: dict[int, str],
+    book_labels: dict[int, str], language: Language,
 ) -> list[dict]:
     result = []
     for unit in extraction.units:
-        if unit.language != "en":
+        if unit.language != language:
             continue
         cursor = 0
         occupied = sorted(used.get(unit.heading_line, []))
@@ -161,6 +163,15 @@ def stage_corpus(extraction: Extraction, books: list[BookRecord], review: Review
     mappings = []
     for decision in sorted(review.mappings, key=lambda decision: decision.passage_id):
         passage_id = decision.passage_id
+        if decision.insert_after is not None:
+            _, book, number = passage_id.split(".")
+            anchor = passages.get(f"analects.{book}.{decision.insert_after:02}")
+            if not anchor or passage_id in passages or decision.replace_original:
+                raise ValueError(f"{passage_id}: invalid insertion")
+            rows = staged_books[anchor[0] - 1]["passages"]
+            row = {"id": passage_id, "number": int(number), "translations": [], "commentary": [], "themes": []}
+            rows.insert(rows.index(anchor[1]) + 1, row)
+            passages[passage_id] = (anchor[0], row)
         if passage_id in reviewed or passage_id not in passages:
             raise ValueError(f"unknown or duplicate reviewed passage ID: {passage_id}")
         reviewed.add(passage_id)
@@ -168,6 +179,15 @@ def stage_corpus(extraction: Extraction, books: list[BookRecord], review: Review
         chinese = reviewed_units(decision, units, used, book, "zh-Hant")
         english = reviewed_units(decision, units, used, book, "en")
         english_refs = [source_ref(source, book_labels[book], unit) for unit in english]
+        if decision.insert_after is not None or decision.replace_original:
+            passage["original"] = {
+                "language": "zh", "script": "Hant", "textType": "classical_chinese",
+                "text": "".join(SECTION_MARKER.sub("", part.text).replace("\n", "") for part in chinese),
+                "source": {
+                    "title": source.title, "url": source.url, "edition": source.edition,
+                    "citation": " / ".join(source_ref(source, book_labels[book], part)["locator"] for part in chinese),
+                },
+            }
         translation = Translation(
             id=f"{passage_id}.en.{source.id.removeprefix('analects-')}", language="en",
             text="\n\n".join(
@@ -215,7 +235,8 @@ def stage_corpus(extraction: Extraction, books: list[BookRecord], review: Review
         "reviewedCount": len(reviewed),
         "mappings": mappings,
         "unresolved": [entry.model_dump() for entry in sorted(review.unresolved, key=lambda entry: entry.passage_id)],
-        "unassignedEnglish": unassigned_english(extraction, source, used, book_labels),
+        "unassignedEnglish": unassigned_ranges(extraction, source, used, book_labels, "en"),
+        "unassignedChinese": unassigned_ranges(extraction, source, used, book_labels, "zh-Hant"),
         "pendingGroups": [
             {"status": status, "reason": reason, "passageIds": ids}
             for (status, reason), ids in sorted(pending.items())

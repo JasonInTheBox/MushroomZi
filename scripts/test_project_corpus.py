@@ -29,10 +29,10 @@ def test_full_projection_preserves_attribution_and_replays_without_writes(db):
     assert changed
     assert db.execute("SELECT count(*) FROM corpus.books").fetchone() == (20,)
     assert db.execute("SELECT count(*) FROM corpus.chapters").fetchone() == (20,)
-    assert db.execute("SELECT count(*) FROM corpus.passages").fetchone() == (489,)
-    assert counts(db) == {"original": 489, "translation": 489, "original_variant": 2,
+    assert db.execute("SELECT count(*) FROM corpus.passages").fetchone() == (502,)
+    assert counts(db) == {"original": 502, "translation": 502, "original_variant": 2,
                           "scholarly_interpretation": 93, "project_explanation": 4, "modern_application": 4}
-    assert db.execute("SELECT count(*) FROM corpus.passage_content WHERE is_publishable").fetchone() == (1073,)
+    assert db.execute("SELECT count(*) FROM corpus.passage_content WHERE is_publishable").fetchone() == (1099,)
     assert db.execute("""
         SELECT kind, language, contributor, source->>'citation'
         FROM corpus.passage_content WHERE passage_id = 'analects.14.28' ORDER BY kind
@@ -43,7 +43,7 @@ def test_full_projection_preserves_attribution_and_replays_without_writes(db):
     assert db.execute("""
         SELECT contributor FROM corpus.passage_content
         WHERE passage_id = 'analects.14.37' AND kind = 'translation'
-    """).fetchone() == ("A. Charles Muller",)
+    """).fetchone() == ("James Legge",)
     assert project_corpus(db, books) == (release, False)
     assert db.execute("SELECT id, active FROM corpus.corpus_release").fetchall() == [(release, True)]
 

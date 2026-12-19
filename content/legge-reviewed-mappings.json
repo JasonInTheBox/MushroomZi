@@ -499,6 +499,17 @@
       "reason": "The same exchange links the quoted verse, plain ground for paint, the place of ritual and the Master's readiness to discuss the Odes. Legge has 後 in both responses and an additional 已 near the close."
     },
     {
+      "passageId": "analects.03.09",
+      "chineseHeadings": [
+        473
+      ],
+      "englishHeadings": [
+        477
+      ],
+      "reason": "The rites of Xia and Yin and the evidence in Qi and Song precede the discussion of the di sacrifice.",
+      "insertAfter": 8
+    },
+    {
       "passageId": "analects.03.10",
       "chineseHeadings": [
         475
@@ -661,6 +672,17 @@
         592
       ],
       "reason": "The border warden at Yi sees the Master and comforts the disciples using the image of Heaven's wooden-tongued bell. English XXIV follows the misprinted XXXII."
+    },
+    {
+      "passageId": "analects.03.25",
+      "chineseHeadings": [
+        590
+      ],
+      "englishHeadings": [
+        601
+      ],
+      "reason": "Both texts contrast the beauty and goodness of Shao and Wu.",
+      "insertAfter": 24
     },
     {
       "passageId": "analects.03.26",
@@ -1131,6 +1153,17 @@
       "reason": "Yan Ping Zhong maintains respect even in longstanding friendships."
     },
     {
+      "passageId": "analects.05.18",
+      "chineseHeadings": [
+        883
+      ],
+      "englishHeadings": [
+        889
+      ],
+      "reason": "The tortoise and decorated pillars follow the saying about Yan Pingzhong. The snapshot spells the surname 藏 rather than 臧.",
+      "insertAfter": 17
+    },
+    {
       "passageId": "analects.05.19",
       "chineseHeadings": [
         884
@@ -1301,6 +1334,56 @@
         999
       ],
       "reason": "Duke Ai's question about love of learning and the reply on Hui's anger, faults and premature death agree. Legge prints 回 for 囘."
+    },
+    {
+      "passageId": "analects.06.04",
+      "chineseHeadings": [
+        996
+      ],
+      "englishHeadings": [
+        1005
+      ],
+      "reason": "Sections 1 and 2 concern grain for Zihua’s mother.",
+      "insertAfter": 3,
+      "chineseSlices": [
+        {
+          "headingLine": 996,
+          "start": 0,
+          "end": 80
+        }
+      ],
+      "englishSlices": [
+        {
+          "headingLine": 1005,
+          "start": 0,
+          "end": 422
+        }
+      ]
+    },
+    {
+      "passageId": "analects.06.05",
+      "chineseHeadings": [
+        996
+      ],
+      "englishHeadings": [
+        1005
+      ],
+      "reason": "Sections 3 and 4 concern Yuan Si declining grain and the suggestion to share it.",
+      "insertAfter": 4,
+      "chineseSlices": [
+        {
+          "headingLine": 996,
+          "start": 80,
+          "end": 117
+        }
+      ],
+      "englishSlices": [
+        {
+          "headingLine": 1005,
+          "start": 423,
+          "end": 671
+        }
+      ]
     },
     {
       "passageId": "analects.06.06",
@@ -1640,7 +1723,7 @@
       "englishHeadings": [
         1239
       ],
-      "reason": "The canonical Chinese ends with eating beside a mourner. The first numbered section in each stream covers that scene. The second concerns weeping and singing and has no separate canonical ID.",
+      "reason": "Section 1 concerns eating beside a mourner. Section 2 belongs to 7.10.",
       "chineseSlices": [
         {
           "headingLine": 1228,
@@ -1653,6 +1736,31 @@
           "headingLine": 1239,
           "start": 0,
           "end": 81
+        }
+      ]
+    },
+    {
+      "passageId": "analects.07.10",
+      "chineseHeadings": [
+        1228
+      ],
+      "englishHeadings": [
+        1239
+      ],
+      "reason": "Section 2 concerns refraining from song on a day of weeping.",
+      "insertAfter": 9,
+      "chineseSlices": [
+        {
+          "headingLine": 1228,
+          "start": 18,
+          "end": 33
+        }
+      ],
+      "englishSlices": [
+        {
+          "headingLine": 1239,
+          "start": 82,
+          "end": 146
         }
       ]
     },
@@ -3719,6 +3827,28 @@
       "reason": "The two questions link love with demanding effort and loyalty with instruction."
     },
     {
+      "passageId": "analects.14.09",
+      "chineseHeadings": [
+        2935
+      ],
+      "englishHeadings": [
+        2942
+      ],
+      "reason": "Four officials prepare and refine state documents.",
+      "insertAfter": 8
+    },
+    {
+      "passageId": "analects.14.10",
+      "chineseHeadings": [
+        2937
+      ],
+      "englishHeadings": [
+        2948
+      ],
+      "reason": "Three questions address Zichan, Zixi and Guan Zhong.",
+      "insertAfter": 9
+    },
+    {
       "passageId": "analects.14.11",
       "chineseHeadings": [
         2959
@@ -3747,6 +3877,17 @@
         2988
       ],
       "reason": "Kung-ming Chia corrects the account of Kung-shu Wan with three tests for speaking, laughing, and taking. The Master's closing question is also present."
+    },
+    {
+      "passageId": "analects.14.14",
+      "chineseHeadings": [
+        2999
+      ],
+      "englishHeadings": [
+        3002
+      ],
+      "reason": "Zang Wuzhong holds Fang while requesting a successor.",
+      "insertAfter": 13
     },
     {
       "passageId": "analects.14.15",
@@ -3971,16 +4112,26 @@
       "reason": "Kung-po Liao slanders Tsze-lu, Tsze-fu Ching-po offers to act, and the Master appeals to what is ordained. The Chinese snapshot spells the family name 李孫 where the canonical text reads 季孫."
     },
     {
+      "passageId": "analects.14.37",
+      "chineseHeadings": [
+        3184
+      ],
+      "englishHeadings": [
+        3190
+      ],
+      "reason": "The four retreats match the earlier English scope. End before the second saying, following Legge XXXIX.",
+      "replaceOriginal": true
+    },
+    {
       "passageId": "analects.14.38",
       "chineseHeadings": [
-        3184,
         3186
       ],
       "englishHeadings": [
-        3190,
         3195
       ],
-      "reason": "Both canonical IDs 14.37 and 14.38 contain the same two Chinese sayings. The existing 14.38 translation covers both the four retreats and the seven men, matching Legge XXXIX and XL in order. The existing 14.37 translation covers the four retreats only."
+      "reason": "Keep the seven men as the distinct saying in Legge XL. Its former first saying is retained at 14.37.",
+      "replaceOriginal": true
     },
     {
       "passageId": "analects.14.39",
@@ -4051,6 +4202,17 @@
         3252
       ],
       "reason": "The second English XLVI occurrence matches Chinese XLVII by the messenger boy and the Master's answer about seeking adulthood quickly. The snapshot repeats the English chapter label."
+    },
+    {
+      "passageId": "analects.14.46",
+      "chineseHeadings": [
+        2960
+      ],
+      "englishHeadings": [
+        2966
+      ],
+      "reason": "Meng Gongchuo’s suitability for office precedes Zilu’s question. ID 14.12 already identifies that question, so use a supplemental ID after 14.11.",
+      "insertAfter": 11
     },
     {
       "passageId": "analects.15.01",
@@ -4219,6 +4381,17 @@
         3363
       ],
       "reason": "The Master accuses Tsang Wan of holding office improperly because he knew another man's worth yet failed to bring him into court."
+    },
+    {
+      "passageId": "analects.15.15",
+      "chineseHeadings": [
+        3368
+      ],
+      "englishHeadings": [
+        3374
+      ],
+      "reason": "Demanding more of oneself and less of others prevents resentment.",
+      "insertAfter": 14
     },
     {
       "passageId": "analects.15.16",
@@ -4481,6 +4654,17 @@
       "reason": "The single saying limits what is required of language to conveying meaning."
     },
     {
+      "passageId": "analects.15.42",
+      "chineseHeadings": [
+        3501
+      ],
+      "englishHeadings": [
+        3513
+      ],
+      "reason": "The music master Mian is guided past the steps and seat and introduced to those present.",
+      "insertAfter": 41
+    },
+    {
       "passageId": "analects.16.01",
       "chineseHeadings": [
         3531
@@ -4609,6 +4793,17 @@
         3729
       ],
       "reason": "Ch'an K'ang asks Po-yu about private instruction, hears about learning the Odes and rites, and leaves with three conclusions including the father's reserve with his son."
+    },
+    {
+      "passageId": "analects.16.14",
+      "chineseHeadings": [
+        3741
+      ],
+      "englishHeadings": [
+        3755
+      ],
+      "reason": "Forms of address for the ruler’s wife close the book. Preserve the snapshot reading 邦君子之妻 despite the variant 邦君之妻.",
+      "insertAfter": 13
     },
     {
       "passageId": "analects.17.01",
@@ -5253,10 +5448,5 @@
       "reason": "All three final sayings correspond: knowing Heaven's ordinances, propriety, and the force of words."
     }
   ],
-  "unresolved": [
-    {
-      "passageId": "analects.14.37",
-      "reason": "The current Chinese repeats both sayings found in 14.38. Its existing English translation covers only Legge XXXIX, the four retreats, while 14.38 covers XXXIX and XL, including the seven men. A partial mapping would omit the second saying in the current Chinese and reuse the first saying already mapped to 14.38. Confirm the intended Chinese boundary before staging this passage."
-    }
-  ]
+  "unresolved": []
 }

@@ -188,18 +188,24 @@ def verify_pgvector(dsn, records, matrix, queries, expected):
             "cosine_round_trip_and_grouping": timing(samples)}
 
 
-def benchmark_reranking(args, model, candidates, slices, limit, warm_text, scores):
+def load_reranker(directory, batch_size):
     import torch
     from sentence_transformers import CrossEncoder
 
-    with (args.reranker_dir / "model.safetensors").open("rb") as weights:
+    with (directory / "model.safetensors").open("rb") as weights:
         if hashlib.file_digest(weights, "sha256").hexdigest() != RERANK_SHA256:
             raise ValueError("Unexpected BGE reranker weights")
-    cross = CrossEncoder(str(args.reranker_dir.resolve()), device="cpu", local_files_only=True,
+    cross = CrossEncoder(str(directory.resolve()), device="cpu", local_files_only=True,
                          trust_remote_code=False, activation_fn=torch.nn.Identity())
 
     def predict(pairs):
-        return cross.predict(pairs, batch_size=args.batch_size, show_progress_bar=False)
+        return cross.predict(pairs, batch_size=batch_size, show_progress_bar=False)
+
+    return predict
+
+
+def benchmark_reranking(args, model, candidates, slices, limit, warm_text, scores):
+    predict = load_reranker(args.reranker_dir, args.batch_size)
 
     predict([(slices["held_out"][0]["query"], warm_text)])
     shortlist, reordered = {}, {}
@@ -228,6 +234,23 @@ def benchmark_reranking(args, model, candidates, slices, limit, warm_text, score
     }
 
 
+def verify_weights(model_dir):
+    with (model_dir / "pytorch_model.bin").open("rb") as weights:
+        if hashlib.file_digest(weights, "sha256").hexdigest() != WEIGHTS_SHA256:
+            raise ValueError("BGE-M3 weights do not match the pinned official SHA-256")
+
+
+def load_encoder(model_dir):
+    from sentence_transformers import SentenceTransformer
+
+    model = SentenceTransformer(
+        str(model_dir.resolve()), device="cpu", local_files_only=True, trust_remote_code=False
+    )
+    if model.get_sentence_embedding_dimension() != DIMENSION:
+        raise ValueError("BGE-M3 must produce 1,024-dimensional embeddings")
+    return model
+
+
 def benchmark(args):
     filters = dict(books=args.book, languages=args.language, kinds=args.kind, themes=args.theme)
     records = filter_records(build_records(BOOKS_DIR, publishable_only=True), **filters)
@@ -236,11 +259,9 @@ def benchmark(args):
 
     import numpy as np
     import torch
-    from sentence_transformers import SentenceTransformer, __version__ as sentence_transformers_version
+    from sentence_transformers import __version__ as sentence_transformers_version
 
-    with (args.model_dir / "pytorch_model.bin").open("rb") as weights:
-        if hashlib.file_digest(weights, "sha256").hexdigest() != WEIGHTS_SHA256:
-            raise ValueError("BGE-M3 weights do not match the pinned official SHA-256")
+    verify_weights(args.model_dir)
     torch.set_num_threads(args.threads)
     evidence = json.dumps([(r.passage_id, r.field, r.text) for r in records], ensure_ascii=False, separators=(",", ":"))
     evidence_digest = hashlib.sha256(evidence.encode("utf-8")).hexdigest()
@@ -259,12 +280,8 @@ def benchmark(args):
     bm25 = build_bm25_index(records, k1=1.2, b=0.25)
     print("Loading pinned BGE-M3 on CPU", file=sys.stderr, flush=True)
     start = perf_counter()
-    model = SentenceTransformer(
-        str(args.model_dir.resolve()), device="cpu", local_files_only=True, trust_remote_code=False
-    )
+    model = load_encoder(args.model_dir)
     model_load = perf_counter() - start
-    if model.get_sentence_embedding_dimension() != DIMENSION:
-        raise ValueError("BGE-M3 must produce 1,024-dimensional embeddings")
     texts = [record.text for record in records]
     embeddings = dict(batch_size=args.batch_size, normalize_embeddings=True, convert_to_numpy=True)
 

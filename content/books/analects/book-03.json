@@ -375,6 +375,42 @@
       "themes": []
     },
     {
+      "id": "analects.03.09",
+      "number": 9,
+      "translations": [
+        {
+          "id": "analects.03.09.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'I could describe the ceremonies of the Hsia dynasty, but Chi cannot sufficiently attest my words. I could describe the ceremonies of the Yin dynasty, but Sung cannot sufficiently attest my words. (They cannot do so) because of the insufficiency of their records and wise men. If those were sufficient, I could adduce them in support of my words.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book III, Chapter IX (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": [],
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰、夏禮吾能言之、杞不足徵也、殷禮吾能言之、宋不足徵也、文獻不足故也、足、則吾能徵之矣。",
+        "source": {
+          "title": "The Chinese Classics — Volume 1: Confucian Analects",
+          "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+          "edition": "Project Gutenberg #4094, updated December 27, 2020",
+          "citation": "Book III, Chapter 第九章 (occurrence 1)"
+        }
+      }
+    },
+    {
       "id": "analects.03.10",
       "number": 10,
       "original": {
@@ -932,6 +968,42 @@
       ],
       "commentary": [],
       "themes": []
+    },
+    {
+      "id": "analects.03.25",
+      "number": 25,
+      "translations": [
+        {
+          "id": "analects.03.25.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said of the Shao that it was perfectly beautiful and also perfectly good. He said of the Wu that it was perfectly beautiful but not perfectly good.",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book III, Chapter XXV (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": [],
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子謂韶、盡美矣、又盡善也、謂武、盡美矣、未盡善也。",
+        "source": {
+          "title": "The Chinese Classics — Volume 1: Confucian Analects",
+          "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+          "edition": "Project Gutenberg #4094, updated December 27, 2020",
+          "citation": "Book III, Chapter 廿五章 (occurrence 1)"
+        }
+      }
     },
     {
       "id": "analects.03.26",

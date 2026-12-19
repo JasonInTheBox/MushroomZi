@@ -10,11 +10,24 @@ The same revision passed 58 Python and 16 Node tests, lint and the production bu
 
 ## Active Legge fixture
 
-The ten-query fixture uses five English phrases from Legge and keeps the five Traditional Chinese anchors. Python and browser TF-IDF agree on rank 1 for every case, with Hit@5 **1.0** and MRR **1.0**. These are smoke-test results on revised queries. A broader comparison of relevance across editions needs a shared evaluation set. The local export has 1,073 search records, including Legge's English for 14.28 and Muller's retained record for 14.37.
+The ten-query fixture uses five English phrases from Legge and keeps the five Traditional Chinese anchors. Python and browser TF-IDF agree on rank 1 for every case, with Hit@5 **1.0** and MRR **1.0**. These are smoke-test results on revised queries. A broader comparison of relevance across editions needs a shared evaluation set. The reconciled export has 1,099 records across 502 passages.
+
+## Reconciled corpus check
+
+All 502 passages have a Chinese original and an English Legge translation. The other records are two variants and 93 scholarly notes. The CPU run reused 1,069 cached vectors and encoded 30 new texts. The earlier benchmark tables below describe the 489-passage release.
+
+| Method | Held-out Hit@5 | Paraphrase Hit@5 |
+| --- | ---: | ---: |
+| TF-IDF | 23/24 | 3/12 |
+| BM25 | 20/24 | 3/12 |
+| BGE-M3 | 20/24 | 7/12 |
+| BM25 + BGE-M3 | 23/24 | 8/12 |
+
+On the eight answerable questions, fusion recovered six targets at three passages and seven at five or ten. Reranking recovered seven at each cutoff. The missed 1.16 was still 34th. These checks cover retrieval only.
 
 ## Phase 3 bilingual benchmark
 
-Run `python scripts/benchmark_search.py --rounds 100` from the repository root. Both rankers use the same 1,073 publishable evidence records across 489 passages, with the same tokenizer, best evidence per passage, and passage-ID tie break. The runner fingerprints the evidence and emits every ranked target and top-five result set. The [benchmark fixture](../scripts/fixtures/bilingual-search-benchmark.json) has 10 tuning queries, 24 held-out queries with disjoint target passages, and six separate coverage diagnostics. The labels were assembled for this benchmark and measure whether each query retrieves its intended passage.
+Run `python scripts/benchmark_search.py --rounds 100` from the repository root. The initial run used 1,073 publishable evidence records across 489 passages, with the same tokenizer, best evidence per passage, and passage-ID tie break. The runner fingerprints the evidence and emits every ranked target and top-five result set. The [benchmark fixture](../scripts/fixtures/bilingual-search-benchmark.json) has 10 tuning queries, 24 held-out queries with disjoint target passages, and six separate coverage diagnostics. The labels were assembled for this benchmark and measure whether each query retrieves its intended passage.
 
 The tuning grid evaluated 12 BM25 settings. It selected `k1 = 1.2`, `b = 0.25` by mean reciprocal rank (MRR), breaking ties with Hit@5 and then grid order. BM25 reached 1.000 MRR on tuning queries and TF-IDF reached 0.950. The held-out comparison favored TF-IDF on both Hit@5 and MRR.
 
@@ -34,6 +47,34 @@ Timing used 2,400 warm query runs per ranker on the local Windows machine. Index
 For “learn from the past and discover the new” (2.11), the target fell from rank 3 with TF-IDF to 18 with BM25. For “upright sincere and observant friends” (16.4), BM25 improved the target from 4 to 2. “Study and practice” (1.1) missed the top five with both. The two tone-marked queries for 1.1 ranked first with both, while the two queries for passages without pinyin records missed. The tone-free query for 1.1 also missed.
 
 Keep TF-IDF in the reader on this evidence. The small fixture supports a local comparison. A broader independently reviewed set and expanded pinyin coverage are still open. [BM25 reference](https://www.emerald.com/ftinr/article-abstract/4/1-2/1/1326508/The-Probabilistic-Relevance-Framework-BM25-and?redirectedFrom=fulltext)
+
+## Private answer check
+
+The [optional retrieval worker](api-reference.md#optional-retrieval-worker) ran each [open-ended question](../evaluations/open-inference.json) with its language and no passage ID. FastAPI ran in process with the CPU index on the operator machine. Qwen3 8B ran over SSH on the inference host. No expected citations or supporting clauses entered the prompt.
+
+| Check | Result |
+| --- | --- |
+| Expected passage among three candidates | 6/8 answerable questions |
+| Expected citation and supporting substring when retrieved | 6/6 |
+| Abstention on unsupported questions | 4/4 |
+| Selected controls for 1.16 and 6.30 | 2/2 |
+
+The model abstained on both retrieval misses. For 1.16 the candidates were 7.28, 12.21 and 1.4. For 19.21 they were 4.7, 20.1 and 14.42. A separate short-form probe, “Must harmony mean agreement?”, returned insufficient evidence even though the longer fixture question yielded 13.23. These checks measure evidence selection and quoting. Explanations still need human review.
+
+Ollama reported all 5,586,592,726 model bytes in VRAM. A loaded GPU sample showed 2,460 MiB free. This run did not measure peak usage or GPU co-location with BGE-M3.
+
+### Candidate depth and answer quality
+
+Run `.venv/semantic/Scripts/python.exe scripts/benchmark_answer_retrieval.py` from the repository root with both pinned models available. Only the eight questions with a reference passage enter this retrieval comparison. Reranking scores the first 20 fused evidence records before grouping. Times cover retrieval on CPU and exclude model loading and answer generation. The same ordering supplies all three cutoffs.
+
+| Method | Hit@3 | Hit@5 | Hit@10 | Median retrieval |
+| --- | ---: | ---: | ---: | ---: |
+| BM25 + BGE-M3 | 6/8 | 7/8 | 7/8 | 0.117 s |
+| With reranking | 7/8 | 7/8 | 7/8 | 9.31 s |
+
+Passage 19.21 moved from fourth to first with reranking. Passage 1.16 ranked 34th after grouping and fell outside the reranker input. These are eight diagnostic cases from one run.
+
+In a separate five-passage Qwen run without reranking, seven answers cited the expected passage and included the expected clause. All four unsupported questions received abstentions. However, the model cited 7.22 for the question targeting 1.16 where the three-passage run had abstained. It also attributed the eclipse analogy to the exemplary person despite 19.21 naming Zigong as speaker. Keep three passages by default pending review of claim support and speaker attribution.
 
 ## Phase 4 local semantic benchmark
 
