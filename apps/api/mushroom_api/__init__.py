@@ -1,6 +1,7 @@
 """Private passage questions for a single local operator."""
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 from threading import Lock
@@ -11,6 +12,7 @@ import anyio
 import httpx
 from fastapi import Depends, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 from ollama import ResponseError
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
@@ -176,6 +178,18 @@ def create_app(retrieve=None, fetch_jwks=None):
     authenticate = auth.build_authenticator(fetch_jwks=fetch_jwks)
     originals, revision = load_originals()
     app = FastAPI(title="Mushroom Zi private inference", version="0.1.0", docs_url=None, redoc_url=None)
+    cors_origins = [
+        origin.strip()
+        for origin in os.getenv("MUSHROOM_ZI_CORS_ORIGINS", "").split(",")
+        if origin.strip()
+    ]
+    if cors_origins:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=cors_origins,
+            allow_methods=["GET", "POST", "OPTIONS"],
+            allow_headers=["Authorization", "Content-Type", "Accept"],
+        )
     app.state.generate = inference.generate
     app.state.review = inference.review
     busy = Lock()

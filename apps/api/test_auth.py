@@ -146,3 +146,27 @@ def test_operator_token_and_beta_jwt_can_coexist(monkeypatch):
         assert client.post("/v1/answers", json=QUESTION, headers={"Authorization": f"Bearer {op_token}"}).status_code == 200
         beta_jwt = mint_jwt(priv, "kid-1")
         assert client.post("/v1/answers", json=QUESTION, headers={"Authorization": f"Bearer {beta_jwt}"}).status_code == 200
+
+
+def test_cors_is_denied_by_default_and_limited_to_configured_origins(monkeypatch):
+    _priv, pub_jwk = make_ec_keypair("kid-1")
+    monkeypatch.delenv("MUSHROOM_ZI_CORS_ORIGINS", raising=False)
+    with build_beta_client(monkeypatch, lambda _url: {"keys": [pub_jwk]}) as client:
+        resp = client.options(
+            "/v1/answers",
+            headers={"Origin": "http://127.0.0.1:3000", "Access-Control-Request-Method": "POST"},
+        )
+        assert "access-control-allow-origin" not in resp.headers
+
+    monkeypatch.setenv("MUSHROOM_ZI_CORS_ORIGINS", "http://127.0.0.1:3000")
+    with build_beta_client(monkeypatch, lambda _url: {"keys": [pub_jwk]}) as client:
+        allowed = client.options(
+            "/v1/answers",
+            headers={"Origin": "http://127.0.0.1:3000", "Access-Control-Request-Method": "POST"},
+        )
+        assert allowed.headers.get("access-control-allow-origin") == "http://127.0.0.1:3000"
+        blocked = client.options(
+            "/v1/answers",
+            headers={"Origin": "https://evil.example", "Access-Control-Request-Method": "POST"},
+        )
+        assert "access-control-allow-origin" not in blocked.headers
