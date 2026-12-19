@@ -27,15 +27,24 @@ def dense_scorer(texts):
     return lambda query: np.einsum("ij,j->i", matrix, encode([query])[0])
 
 
-def build_retriever(make_dense=dense_scorer):
+def build_candidates(make_dense=dense_scorer):
     records = build_records(BOOKS_DIR, publishable_only=True)
     bm25 = build_bm25_index(records, k1=1.2, b=0.25)
     dense = make_dense([record.text for record in records])
 
-    def retrieve(query):
+    def candidates(query):
         lexical = evidence_scores(bm25.weights, bm25_query(bm25, query))
         rankings = [top_evidence(lexical, lexical=True), top_evidence(dense(query))]
-        hits = group_candidates(fused_candidates(records, rankings), 3)
+        return fused_candidates(records, rankings)
+
+    return candidates
+
+
+def build_retriever(make_dense=dense_scorer):
+    candidates = build_candidates(make_dense)
+
+    def retrieve(query):
+        hits = group_candidates(candidates(query), 3)
         return [hit.passage_id for hit in hits]
 
     return retrieve

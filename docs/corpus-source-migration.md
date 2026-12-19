@@ -2,6 +2,14 @@
 
 **Status:** The Legge corpus has been promoted locally. All 488 reviewed translations are active. Passage 14.37 retains its attributed Muller translation while the duplicate Chinese scope remains unresolved. Hosted deployment is separate.
 
+## Reader parity audit
+
+The local production export has 489 English pages and 489 Chinese pages across 20 books. Both sets of IDs match the canonical JSON. Every page contains its expected Chinese original and every English page contains its eligible translation after HTML decoding and whitespace normalization. The English set contains 488 Legge translations and one by Muller. This checks text presence, not translation accuracy.
+
+The snapshot parser counts one more English unit than Chinese in each of Books III (26/25), V (27/26), VII (37/36), VIII (21/20), XII (24/23) and XIII (30/29). Those provisional boundaries are separate from the 12 unassigned English ranges in the staging manifest.
+
+The sole repeated Chinese pair after stripping punctuation and spacing is 14.37 and 14.38. [Legge XIV.XXXIX–XL](https://www.gutenberg.org/cache/epub/4094/pg4094.txt) separates the sayings at local lines 3184–3186 and 3190–3196. The [China Confucius Foundation bilingual edition](https://www.chinakongzi.org/eBook/analects/three/files/basic-html/page286.html) groups them under 14.38. Review a split at the second 子曰 against both locators before editing the corpus. Keep the existing IDs for saved reader state and record any revised ranges in the reviewed mapping.
+
 ## What is in the TXT
 
 - `content/raw/analects/james-legge.txt` is 270,928 bytes, 4,876 CRLF-terminated lines, strict UTF-8 without a BOM or replacement characters. SHA-256 is `e92780d776ce096aac09e8416a70e1d421d3074de9e35c852c0565b456e42d30`. The digitizer describes converting a Big5 transcription and retaining some substituted characters. Strict UTF-8 decoding recovers those recorded characters. It does not reverse earlier substitutions.

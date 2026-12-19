@@ -188,18 +188,24 @@ def verify_pgvector(dsn, records, matrix, queries, expected):
             "cosine_round_trip_and_grouping": timing(samples)}
 
 
-def benchmark_reranking(args, model, candidates, slices, limit, warm_text, scores):
+def load_reranker(directory, batch_size):
     import torch
     from sentence_transformers import CrossEncoder
 
-    with (args.reranker_dir / "model.safetensors").open("rb") as weights:
+    with (directory / "model.safetensors").open("rb") as weights:
         if hashlib.file_digest(weights, "sha256").hexdigest() != RERANK_SHA256:
             raise ValueError("Unexpected BGE reranker weights")
-    cross = CrossEncoder(str(args.reranker_dir.resolve()), device="cpu", local_files_only=True,
+    cross = CrossEncoder(str(directory.resolve()), device="cpu", local_files_only=True,
                          trust_remote_code=False, activation_fn=torch.nn.Identity())
 
     def predict(pairs):
-        return cross.predict(pairs, batch_size=args.batch_size, show_progress_bar=False)
+        return cross.predict(pairs, batch_size=batch_size, show_progress_bar=False)
+
+    return predict
+
+
+def benchmark_reranking(args, model, candidates, slices, limit, warm_text, scores):
+    predict = load_reranker(args.reranker_dir, args.batch_size)
 
     predict([(slices["held_out"][0]["query"], warm_text)])
     shortlist, reordered = {}, {}

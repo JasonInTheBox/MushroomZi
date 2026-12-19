@@ -50,6 +50,19 @@ The model abstained on both retrieval misses. For 1.16 the candidates were 7.28,
 
 Ollama reported all 5,586,592,726 model bytes in VRAM. A loaded GPU sample showed 2,460 MiB free. This run did not measure peak usage or GPU co-location with BGE-M3.
 
+### Candidate depth and answer quality
+
+Run `.venv/semantic/Scripts/python.exe scripts/benchmark_answer_retrieval.py` from the repository root with both pinned models available. Only the eight questions with a reference passage enter this retrieval comparison. Reranking scores the first 20 fused evidence records before grouping. Times cover retrieval on CPU and exclude model loading and answer generation. The same ordering supplies all three cutoffs.
+
+| Method | Hit@3 | Hit@5 | Hit@10 | Median retrieval |
+| --- | ---: | ---: | ---: | ---: |
+| BM25 + BGE-M3 | 6/8 | 7/8 | 7/8 | 0.117 s |
+| With reranking | 7/8 | 7/8 | 7/8 | 9.31 s |
+
+Passage 19.21 moved from fourth to first with reranking. Passage 1.16 ranked 34th after grouping and fell outside the reranker input. These are eight diagnostic cases from one run.
+
+In a separate five-passage Qwen run without reranking, seven answers cited the expected passage and included the expected clause. All four unsupported questions received abstentions. However, the model cited 7.22 for the question targeting 1.16 where the three-passage run had abstained. It also attributed the eclipse analogy to the exemplary person despite 19.21 naming Zigong as speaker. Keep three passages by default pending review of claim support and speaker attribution.
+
 ## Phase 4 local semantic benchmark
 
 Use a separate Python 3.12 environment for the CPU benchmark. Download the dense model files once into the ignored local directory. The runner loads the snapshot from disk and checks the official weights digest before inference. [Pinned BGE-M3 snapshot](https://huggingface.co/BAAI/bge-m3/tree/5617a9f61b028005a4858fdac845db406aefb181)

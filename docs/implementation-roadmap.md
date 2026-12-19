@@ -21,4 +21,4 @@ Phase 0 architecture is documented. The Phase 1 [Legge source migration](corpus-
 
 ## Next implementation chunk
 
-Trace the missed targets 1.16 and 19.21 in the [retrieval run](retrieval.md#private-answer-check). Compare candidate depth and optional reranking before changing the three-passage limit. Review support for generated claims independently of quote matching. Keep TF-IDF in the reader. Independent relevance labels, additional pinyin coverage and Phase 1 keyboard and failure-path checks remain open.
+The [candidate depth comparison](retrieval.md#candidate-depth-and-answer-quality) found 19.21 at rank four and 1.16 at rank 34. Keep three candidates and evaluate claim support, speaker attribution and abstention before expanding context. Review [Book XIV boundaries](corpus-source-migration.md#reader-parity-audit) separately. Keep TF-IDF in the reader. Independent relevance labels, additional pinyin coverage and Phase 1 keyboard and failure-path checks remain open.

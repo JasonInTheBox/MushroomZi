@@ -6,6 +6,18 @@ from benchmark_semantic_search import (
 from search_analects import TextRecord
 
 
+def test_answer_depth_uses_unique_passages_and_skips_unsupported_questions():
+    from benchmark_answer_retrieval import benchmark
+
+    pool = [(TextRecord(f"analects.01.{i:02}", "original", str(i), "", "", "", ""), 10-i)
+            for i in (1, 1, 2, 3, 4, 5, 6)]
+    cases = [{"answer": "unknown"}, {"answer": "supported", "question": "q", "citation": "1.6", "id": "six"}]
+    report = benchmark(lambda _: pool, lambda pairs: [float(text) for _, text in pairs], cases)
+    assert report["fusion"]["hits"] == {3: 0, 5: 0, 10: 1}
+    assert report["reranked"]["hits"] == {3: 1, 5: 1, 10: 1}
+    assert report["cases"][0]["fusion"] == 6
+
+
 def test_retriever_indexes_publishable_text_and_groups_passages(tmp_path, monkeypatch):
     import json
     from retrieval_api import build_retriever
