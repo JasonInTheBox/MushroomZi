@@ -179,3 +179,46 @@ def test_named_speaker_is_distinct_from_the_subject(client, speaker, status):
     client.app.state.review = lambda *_: SUPPORTED | {"sourceSpeaker": "子貢", "answerSpeaker": speaker}
     response = client.post("/v1/answers", json=QUESTION | {"activePassageId": pid})
     assert response.json()["status"] == status
+
+
+def test_timeout_releases_model_slot(client):
+    def slow_fail(*args):
+        raise httpx.ReadTimeout("timed out")
+
+    client.app.state.generate = slow_fail
+    assert client.post("/v1/answers", json=QUESTION).status_code == 503
+    client.app.state.generate = lambda *args: VALID
+    assert client.post("/v1/answers", json=QUESTION).json()["status"] == "answered"
+
+
+@pytest.mark.parametrize("pid, quote, source_speaker, alias", [
+    ("analects.12.24", "君子以文會友", "曾子", "Zengzi"),
+    ("analects.01.13", "信近於義、言可復也", "有子", "Youzi"),
+    ("analects.12.17", "政者、正也", "孔子對曰", "Confucius"),
+])
+def test_additional_disciple_aliases_match_original(client, pid, quote, source_speaker, alias):
+    client.app.state.generate = lambda *_: VALID | {"passageId": pid, "quote": quote}
+    client.app.state.review = lambda *_: SUPPORTED | {"sourceSpeaker": source_speaker, "answerSpeaker": alias}
+    assert client.post("/v1/answers", json=QUESTION | {"activePassageId": pid}).json()["status"] == "answered"
+
+
+@pytest.mark.parametrize("source_speaker, answer_speaker, status", [
+    ("子", "Confucius", "answered"),
+    ("子貢", "Confucius", "answered"),
+    ("子貢", "Zigong", "insufficient_evidence"),
+])
+def test_dialogue_questioner_is_not_treated_as_reply_speaker(client, source_speaker, answer_speaker, status):
+    pid = "analects.15.24"
+    client.app.state.generate = lambda *_: VALID | {"passageId": pid, "quote": "其恕乎。己所不欲、勿施於人"}
+    client.app.state.review = lambda *_: SUPPORTED | {
+        "sourceSpeaker": source_speaker, "answerSpeaker": answer_speaker,
+    }
+    response = client.post("/v1/answers", json=QUESTION | {"activePassageId": pid})
+    assert response.json()["status"] == status
+
+
+def test_earlier_speaker_in_dialogue_cannot_claim_later_quote(client):
+    pid = "analects.04.15"
+    client.app.state.generate = lambda *_: VALID | {"passageId": pid, "quote": "夫子之道、忠恕而已矣"}
+    client.app.state.review = lambda *_: SUPPORTED | {"sourceSpeaker": "子", "answerSpeaker": "Confucius"}
+    assert client.post("/v1/answers", json=QUESTION | {"activePassageId": pid}).json()["status"] == "insufficient_evidence"

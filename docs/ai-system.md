@@ -13,13 +13,15 @@ $env:MUSHROOM_ZI_OLLAMA_PORT = '21434'
 .venv/semantic/Scripts/python.exe -X utf8 scripts/benchmark_grounding.py
 ```
 
-The runner creates an in-process client with an ephemeral token. It prints fixture answers and review timings for inspection. The twelve automatic cases score expected citation and clause or abstention. Two selected controls supply the passages missed by retrieval. Three injected drafts use real quotes with a wrong speaker, a different teaching or a reversed conclusion. Review the explanations manually as well as the scores.
+The runner creates an in-process client with an ephemeral token. It prints fixture answers and review timings for inspection. The twelve automatic cases score expected citation and clause or abstention. Two selected controls supply the passages missed by retrieval. Three injected drafts use real quotes with a wrong speaker, a different teaching or a reversed conclusion. It also evaluates six fresh bilingual pairs in [`evaluations/grounding-pairs.json`](../evaluations/grounding-pairs.json) (disjoint from the development cases, with labeled modern applications) and reports `pairsFalseRejections` and `pairsFalseAcceptances` separately. Use `--pairs-only` to run only the held-out pairs without loading the retrieval index. Review the explanations manually as well as the scores.
 
 ### Grounding evaluation on the 502-passage corpus
 
 The three-candidate run passed 10/12 automatic citation and abstention checks. It declined all four unsupported questions. Neither 1.16 nor 19.21 reached the shortlist for the corresponding question. The median review call took 1.78 seconds across the fixture and controls, excluding generation and retrieval.
 
 The last live run accepted selected 1.16 and rejected selected 19.21 because the reviewer wrote Zigong for 子貢. An earlier run returned the Chinese name. After adding explicit aliases, replaying the recorded verdicts accepted both selected controls. The review rejected the wrong speaker and the reversed conclusion but accepted the advice from 7.22 for a question targeting 1.16. A stricter topic classification rejected all three bad drafts but reduced automatic passes to 8/12. Retain the three-passage limit and evaluate fresh questions before beta use. These are development cases used to tune prompts.
+
+On the six held-out bilingual pairs in [`evaluations/grounding-pairs.json`](../evaluations/grounding-pairs.json) (`--pairs-only`, `qwen3:8b` over the SSH tunnel), the initial reviewer run achieved 5/6 direct accepted (1 false rejection on dialogue `15.24` where the model copied the questioner `子貢` from `子貢問曰` into `sourceSpeaker`) and 5/6 related rejected (1 false acceptance on `04.15`). Extracting the last explicit `X曰` / `X對曰` speaker deterministically before `draft.quote` in `speaker_matches()` eliminated the dialogue false rejection: the follow-up live run reached **6/6 direct accepted** (0 false rejections, including all four labeled modern applications) and **5/6 related rejected** (1 false acceptance on `04.15`, where the reviewer still marked `relevant=true` on shared vocabulary `恕`) at **2.23 s median warm review latency**.
 
 ```mermaid
 flowchart LR

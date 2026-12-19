@@ -1,6 +1,6 @@
 # Mushroom Zi — Product Specification
 
-**Status:** The public static reader has bilingual routes, navigation, a UTC daily card and client-side search. It uses 488 James Legge translations and retains the attributed Muller translation for 14.37. The Chinese originals of all 489 passages are preserved. [Live reader](https://mushroom-zi.vercel.app) · [Corpus migration](corpus-source-migration.md)
+**Status:** The public static reader has bilingual routes, navigation, a UTC daily card and client-side search. The reconciled local corpus contains 502 bilingual passages using reviewed James Legge translations with historical IDs preserved; the public Vercel release is updated separately after preview verification. [Live reader](https://mushroom-zi.vercel.app) · [Corpus migration](corpus-source-migration.md)
 
 ## Product overview
 
