@@ -6,15 +6,16 @@ import re
 import secrets
 from pathlib import Path
 from threading import Lock
-from typing import Literal
+from typing import Annotated, Literal, Union
 from uuid import uuid4
 
+import anyio
 import httpx
 from fastapi import Depends, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from ollama import ResponseError
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 from starlette.exceptions import HTTPException
 
 from . import inference
@@ -50,6 +51,45 @@ class Answer(BaseModel):
     corpusRevision: str
     sections: list[Section]
     citations: list[Citation]
+
+
+class ProgressEvent(BaseModel):
+    event: Literal["progress"] = "progress"
+    stage: Literal["retrieving", "generating", "reviewing"]
+
+
+class FinalEvent(BaseModel):
+    event: Literal["final"] = "final"
+    response: Answer
+
+
+class ErrorEvent(BaseModel):
+    event: Literal["error"] = "error"
+    code: Literal["model_unavailable", "request_failed"]
+    requestId: str
+    retryable: bool
+
+
+AnswerStreamEvent = Annotated[
+    Union[ProgressEvent, FinalEvent, ErrorEvent],
+    Field(discriminator="event"),
+]
+
+
+def format_sse(event: ProgressEvent | FinalEvent | ErrorEvent) -> str:
+    payload = event.model_dump(exclude={"event"})
+    return f"event: {event.event}\ndata: {json.dumps(payload, ensure_ascii=False)}\n\n"
+
+
+def answer_stream_schema() -> dict:
+    return {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "MushroomZiAnswerStreamV1",
+        "x-schema-version": "1.0.0",
+        "question": Question.model_json_schema(),
+        "answer": Answer.model_json_schema(),
+        "streamEvent": TypeAdapter(AnswerStreamEvent).json_schema(),
+    }
 
 
 def load_originals():
@@ -102,12 +142,18 @@ def speaker_matches(verdict, text, quote=""):
     return any(re.search(r"(?<![一-鿿])" + re.escape(name) + r"(?:對)?曰", prefix) for name in forms)
 
 
+def draft_has_quote(evidence, draft):
+    original = evidence.get(draft.passageId) if draft else None
+    return bool(
+        original and draft.status == "answered" and draft.explanation
+        and len(re.findall(r"[一-鿿]", draft.quote)) >= 2 and draft.quote in original["text"]
+    )
+
+
 def checked_answer(question, evidence, draft, revision, review):
-    pid = draft.passageId if draft else None
-    original = evidence.get(pid)
     supported = False
-    if (original and draft.status == "answered" and draft.explanation
-            and len(re.findall(r"[一-鿿]", draft.quote)) >= 2 and draft.quote in original["text"]):
+    original = evidence.get(draft.passageId) if draft else None
+    if draft_has_quote(evidence, draft):
         verdict = inference.Review.model_validate(review(question, original["text"], draft))
         supported = (verdict.relevant and verdict.claimsSupported and verdict.attributionCorrect
                      and speaker_matches(verdict, original["text"], draft.quote))
@@ -117,6 +163,7 @@ def checked_answer(question, evidence, draft, revision, review):
         return Answer(status="insufficient_evidence", corpusRevision=revision, citations=[],
                       sections=[Section(kind="notice", text=notice, generated=False, citationIds=[])])
 
+    pid = draft.passageId
     source = original["source"]
     citation = Citation(documentId=f"{pid}.original#whole", passageId=pid,
                         passagePath=f"/{question.locale}/passage/{pid}", sourceTitle=source["title"],
@@ -164,8 +211,8 @@ def create_app(retrieve=None):
             pass
         raise HTTPException(503)
 
-    @app.post("/v1/answers", dependencies=[Depends(authorize)])
-    def answer(question: Question) -> Answer:
+    @app.post("/v1/answers", dependencies=[Depends(authorize)], response_model=Answer)
+    def answer(question: Question, request: Request):
         pid = question.activePassageId
         if pid and pid not in originals:
             raise HTTPException(404)
@@ -173,18 +220,58 @@ def create_app(retrieve=None):
             raise HTTPException(503)
         if not busy.acquire(blocking=False):
             raise HTTPException(429)
-        try:
-            ids = [pid] if pid else retrieve(question.question)[:3]
-            evidence = {key: originals[key] for key in ids if key in originals}
-            texts = {key: item["text"] for key, item in evidence.items()}
+
+        wants_sse = "text/event-stream" in request.headers.get("accept", "").lower()
+        if not wants_sse:
             try:
-                draft = inference.Draft.model_validate(app.state.generate(question, texts)) if texts else None
-                return checked_answer(question, evidence, draft, revision, app.state.review)
-            except (ValidationError, json.JSONDecodeError):
-                return checked_answer(question, evidence, None, revision, app.state.review)
-        except (httpx.HTTPError, OSError, ResponseError, RuntimeError, ValueError):
-            raise HTTPException(503) from None
-        finally:
-            busy.release()
+                ids = [pid] if pid else retrieve(question.question)[:3]
+                evidence = {key: originals[key] for key in ids if key in originals}
+                texts = {key: item["text"] for key, item in evidence.items()}
+                try:
+                    draft = inference.Draft.model_validate(app.state.generate(question, texts)) if texts else None
+                    return checked_answer(question, evidence, draft, revision, app.state.review)
+                except (ValidationError, json.JSONDecodeError):
+                    return checked_answer(question, evidence, None, revision, app.state.review)
+            except (httpx.HTTPError, OSError, ResponseError, RuntimeError, ValueError):
+                raise HTTPException(503) from None
+            finally:
+                busy.release()
+
+        async def stream():
+            try:
+                if pid:
+                    ids = [pid]
+                else:
+                    yield format_sse(ProgressEvent(stage="retrieving"))
+                    ids = (await anyio.to_thread.run_sync(retrieve, question.question))[:3]
+                evidence = {key: originals[key] for key in ids if key in originals}
+                texts = {key: item["text"] for key, item in evidence.items()}
+                draft = None
+                if texts:
+                    yield format_sse(ProgressEvent(stage="generating"))
+                    try:
+                        raw = await anyio.to_thread.run_sync(app.state.generate, question, texts)
+                        draft = inference.Draft.model_validate(raw)
+                    except (ValidationError, json.JSONDecodeError):
+                        draft = None
+                if draft_has_quote(evidence, draft):
+                    yield format_sse(ProgressEvent(stage="reviewing"))
+                try:
+                    result = await anyio.to_thread.run_sync(
+                        checked_answer, question, evidence, draft, revision, app.state.review
+                    )
+                except (ValidationError, json.JSONDecodeError):
+                    result = checked_answer(question, evidence, None, revision, app.state.review)
+                yield format_sse(FinalEvent(response=result))
+            except (httpx.HTTPError, OSError, ResponseError, RuntimeError, ValueError):
+                yield format_sse(ErrorEvent(code="model_unavailable", requestId=str(uuid4()), retryable=True))
+            finally:
+                busy.release()
+
+        return StreamingResponse(
+            stream(),
+            media_type="text/event-stream",
+            headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+        )
 
     return app
