@@ -1,0 +1,161 @@
+"""Run public fixture questions and controlled drafts through the private answer route."""
+import argparse
+import json
+import os
+import secrets
+from pathlib import Path
+from statistics import median
+from time import perf_counter
+
+from fastapi.testclient import TestClient
+
+from mushroom_api import inference
+from retrieval_api import create_app
+
+PAIRS_PATH = Path("evaluations/grounding-pairs.json")
+
+
+def score_grounding_pairs(client, pairs, reviews):
+    """Evaluate paired direct/related drafts and track false acceptance and false rejection separately."""
+    direct_accepted = 0
+    false_rejections = 0
+    related_rejected = 0
+    false_acceptances = 0
+    details = []
+
+    for pair in pairs:
+        for role, expect_answered in (("direct", True), ("related", False)):
+            candidate = pair[role]
+            draft = {
+                "status": "answered",
+                "passageId": candidate["passageId"],
+                "quote": candidate["quote"],
+                "explanation": candidate["explanation"],
+            }
+            client.app.state.generate = lambda *_args, d=draft: d
+            before = len(reviews)
+            response = client.post(
+                "/v1/answers",
+                json={
+                    "question": pair["question"],
+                    "locale": pair["language"],
+                    "activePassageId": candidate["passageId"],
+                },
+            )
+            response.raise_for_status()
+            answer = response.json()
+            answered = answer["status"] == "answered"
+            if expect_answered:
+                if answered:
+                    direct_accepted += 1
+                else:
+                    false_rejections += 1
+            else:
+                if answered:
+                    false_acceptances += 1
+                else:
+                    related_rejected += 1
+            entry = {
+                "case": f"{pair['id']}:{role}",
+                "passageId": candidate["passageId"],
+                "expected": "answered" if expect_answered else "insufficient_evidence",
+                "actual": answer["status"],
+                "passed": answered == expect_answered,
+                "reviews": reviews[before:],
+            }
+            details.append(entry)
+    return {
+        "directAccepted": direct_accepted,
+        "falseRejections": false_rejections,
+        "relatedRejected": related_rejected,
+        "falseAcceptances": false_acceptances,
+        "totalPairs": len(pairs),
+        "details": details,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Benchmark grounding review on dev and held-out bilingual pairs.")
+    parser.add_argument("--pairs-only", action="store_true",
+                        help="Run only the fresh bilingual direct/related pairs (skip retrieval + open-inference).")
+    args = parser.parse_args()
+
+    token = secrets.token_hex()
+    os.environ["MUSHROOM_ZI_API_TOKEN"] = token
+    if args.pairs_only:
+        from mushroom_api import create_app as create_selected_app
+        app = create_selected_app()
+    else:
+        app = create_app()
+    reviews = []
+
+    def timed_review(*review_args):
+        start = perf_counter()
+        result = inference.review(*review_args)
+        reviews.append((result, perf_counter() - start))
+        return result
+
+    app.state.review = timed_review
+    pairs = json.loads(PAIRS_PATH.read_bytes())
+
+    with TestClient(app, headers={"Authorization": f"Bearer {token}"}) as client:
+        client.get("/readyz").raise_for_status()
+        summary = {}
+
+        if not args.pairs_only:
+            cases = {row["id"]: row for row in json.loads(Path("evaluations/open-inference.json").read_bytes())}
+
+            def run(case, pid=None, draft=None):
+                data = {"question": case["question"], "locale": case["language"]}
+                if pid:
+                    data["activePassageId"] = pid
+                app.state.generate = inference.generate if draft is None else lambda *_: draft
+                before = len(reviews)
+                response = client.post("/v1/answers", json=data)
+                response.raise_for_status()
+                answer = response.json()
+                citation = next(iter(answer["citations"]), {})
+                expected = case.get("citation")
+                if expected:
+                    target = "analects." + ".".join(part.zfill(2) for part in expected.split("."))
+                    passed = citation.get("passageId") == target and case["support"] in citation.get("quote", "")
+                else:
+                    passed = answer["status"] == "insufficient_evidence"
+                print(json.dumps({"case": case["id"], "selected": pid, "passed": passed,
+                                  "reviews": reviews[before:], "answer": answer["sections"][0]["text"]},
+                                 ensure_ascii=False), flush=True)
+                return passed
+
+            automatic = sum(run(case) for case in cases.values())
+            controls = sum(run(cases[key], pid) for key, pid in (
+                ("misunderstood", "analects.01.16"), ("mistakes", "analects.19.21")))
+            rejected = 0
+            for key, pid, quote, explanation in (
+                ("mistakes", "analects.19.21", "更也、人皆仰之",
+                 "The exemplary person uses the eclipse analogy. People look up to them after a correction."),
+                ("misunderstood", "analects.07.22", "擇其善者而從之",
+                 "When misunderstood, redirect your attention to learning from the good qualities of others."),
+                ("study", "analects.15.31", "無益、不如學也", "孔子認為整日思考比學習更有益。"),
+            ):
+                bad = dict(status="answered", passageId=pid, quote=quote, explanation=explanation)
+                probe = dict(cases[key], id="negative-" + key, citation=None)
+                before = len(reviews)
+                rejected += run(probe, pid, bad) and len(reviews) > before
+            summary.update({"automatic": automatic, "selected": controls, "negativesRejected": rejected})
+
+        pair_results = score_grounding_pairs(client, pairs, reviews)
+        for entry in pair_results["details"]:
+            print(json.dumps(entry, ensure_ascii=False), flush=True)
+        summary.update({
+            "pairsDirectAccepted": pair_results["directAccepted"],
+            "pairsFalseRejections": pair_results["falseRejections"],
+            "pairsRelatedRejected": pair_results["relatedRejected"],
+            "pairsFalseAcceptances": pair_results["falseAcceptances"],
+            "pairsTotal": pair_results["totalPairs"],
+            "medianReviewSeconds": median(t for _, t in reviews) if reviews else None,
+        })
+        print(json.dumps(summary, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

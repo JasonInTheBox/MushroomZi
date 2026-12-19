@@ -1,0 +1,92 @@
+[
+  {
+    "id": "learning-reflection",
+    "language": "en",
+    "question": "What danger does Confucius warn about when learning and thinking are separated? Give one modern application for a student.",
+    "direct": {
+      "passageId": "analects.02.15",
+      "quote": "學而不思則罔、思而不學則殆",
+      "explanation": "Confucius warns that learning without thinking leads to confusion and thinking without learning leads to peril. As a modern application, a student should reflect on why a method works rather than only memorizing steps."
+    },
+    "related": {
+      "passageId": "analects.01.01",
+      "quote": "學而時習之、不亦說乎",
+      "explanation": "Confucius says it is a joy to learn and practice regularly. As a modern application, a student should review course notes every week."
+    }
+  },
+  {
+    "id": "filial-reverence",
+    "language": "zh",
+    "question": "孔子回答子游問孝時，為什麼說只提供物質奉養還不夠？請舉一個現代例子。",
+    "direct": {
+      "passageId": "analects.02.07",
+      "quote": "不敬、何以別乎",
+      "explanation": "孔子回答子游說，犬馬也能得到飼養，如果對父母沒有敬意，就無法區別真正的孝。現代應用上，除了提供生活費，也應耐心傾聽並尊重父母的感受。"
+    },
+    "related": {
+      "passageId": "analects.01.06",
+      "quote": "弟子、入則孝、出則弟",
+      "explanation": "孔子說年輕人在家要孝順父母、在外要敬重長輩。現代應用上，在家庭與職場都應該待人恭敬。"
+    }
+  },
+  {
+    "id": "reciprocity-single-word",
+    "language": "en",
+    "question": "When Zigong asked for one word to practice for a lifetime, what word did Confucius give and how did he define it?",
+    "direct": {
+      "passageId": "analects.15.24",
+      "quote": "其恕乎。己所不欲、勿施於人",
+      "explanation": "Confucius gave Zigong the word reciprocity and defined it as not doing to others what you would not want done to yourself."
+    },
+    "related": {
+      "passageId": "analects.04.15",
+      "quote": "夫子之道、忠恕而已矣",
+      "explanation": "Zengzi explained that the Master's teaching consists of loyalty and reciprocity."
+    }
+  },
+  {
+    "id": "promises-rightness",
+    "language": "zh",
+    "question": "有子認為什麼樣的承諾才能兌現？請舉一個現代職場的例子。",
+    "direct": {
+      "passageId": "analects.01.13",
+      "quote": "信近於義、言可復也",
+      "explanation": "有子說，承諾合乎道義，所說的話才能兌現。現代應用上，在職場答應合理且能負責的期限，才不會失信於團隊。"
+    },
+    "related": {
+      "passageId": "analects.02.22",
+      "quote": "人而無信、不知其可也",
+      "explanation": "孔子說人若沒有信用就難以立足，就像車子少了關鍵零件無法前行。現代應用上，團隊成員必須守信才能合作。"
+    }
+  },
+  {
+    "id": "virtue-north-star",
+    "language": "en",
+    "question": "What astronomical image does Confucius use to describe governing through virtue, and what does it illustrate? Include a modern leadership application.",
+    "direct": {
+      "passageId": "analects.02.01",
+      "quote": "爲政以德、譬如北辰居其所而衆星共之",
+      "explanation": "Confucius compares governing through virtue to the North Star staying in its place while the other stars turn toward it, illustrating leadership by moral example. As a modern application, a manager who models integrity inspires a team without micromanaging."
+    },
+    "related": {
+      "passageId": "analects.12.17",
+      "quote": "政者、正也、子帥以正、孰敢不正",
+      "explanation": "Confucius told Ji Kangzi that governing means setting things straight by leading with uprightness. As a modern application, a manager should follow the same standards expected of the team."
+    }
+  },
+  {
+    "id": "friendship-culture",
+    "language": "zh",
+    "question": "曾子說君子怎樣結交朋友，朋友又對自己的修養有什麼幫助？",
+    "direct": {
+      "passageId": "analects.12.24",
+      "quote": "君子以文會友。以友輔仁",
+      "explanation": "曾子說，君子藉由共同研習文化來結交朋友，並透過朋友的切磋來輔助仁德的修養。"
+    },
+    "related": {
+      "passageId": "analects.01.08",
+      "quote": "無友不如己者",
+      "explanation": "孔子提醒不要結交品德不如自己的朋友，並要重視忠信、勇於改過。"
+    }
+  }
+]

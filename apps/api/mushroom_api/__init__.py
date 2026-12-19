@@ -63,11 +63,55 @@ def load_originals():
     return originals, revision
 
 
-def checked_answer(question, evidence, draft, revision):
+SPEAKER_ALIASES = {
+    "子": "孔子", "confucius": "孔子", "the master": "孔子",
+    "zigong": "子貢", "zi gong": "子貢", "tsze-kung": "子貢",
+    "zengzi": "曾子", "tsang": "曾子", "youzi": "有子",
+}
+
+
+def quote_speaker(prefix):
+    # Find the last explicit "X曰" or "X對曰" introducing speech before the quote,
+    # ignoring questioners ("X問曰") and non-speaker clauses ("不曰", "雖曰", "謂X曰").
+    matches = re.findall(r"(?:^|[。、，,\s])([一-鿿]{1,3}?)(?:對)?曰", prefix)
+    for raw in reversed(matches):
+        if raw.endswith("問") or raw in {"不", "雖", "或"} or "謂" in raw:
+            continue
+        return SPEAKER_ALIASES.get(raw.casefold(), raw)
+    return ""
+
+
+def speaker_matches(verdict, text, quote=""):
+    if verdict.answerSpeaker in {"", "无", "無"}:
+        return True
+    # 子 and 孔子 can both denote the Master. Never match 子 inside e.g. 曾子 or questioners in X問曰.
+    def normalize(name):
+        name = name.removesuffix("對曰").removesuffix("曰")
+        return SPEAKER_ALIASES.get(name.casefold(), name)
+
+    speaker = normalize(verdict.answerSpeaker)
+    if not speaker:
+        return False
+    prefix = text[:text.find(quote)] if quote and quote in text else text
+    expected = quote_speaker(prefix)
+    if expected:
+        return speaker == expected
+    if speaker != normalize(verdict.sourceSpeaker):
+        return False
+    forms = ("子", "孔子") if speaker == "孔子" else (speaker,)
+    return any(re.search(r"(?<![一-鿿])" + re.escape(name) + r"(?:對)?曰", prefix) for name in forms)
+
+
+def checked_answer(question, evidence, draft, revision, review):
     pid = draft.passageId if draft else None
     original = evidence.get(pid)
-    if (not original or draft.status != "answered" or not draft.explanation
-            or len(re.findall(r"[一-鿿]", draft.quote)) < 2 or draft.quote not in original["text"]):
+    supported = False
+    if (original and draft.status == "answered" and draft.explanation
+            and len(re.findall(r"[一-鿿]", draft.quote)) >= 2 and draft.quote in original["text"]):
+        verdict = inference.Review.model_validate(review(question, original["text"], draft))
+        supported = (verdict.relevant and verdict.claimsSupported and verdict.attributionCorrect
+                     and speaker_matches(verdict, original["text"], draft.quote))
+    if not supported:
         notice = ("I couldn't verify an answer from the available passages." if question.locale == "en"
                   else "無法根據現有章節核實答案。")
         return Answer(status="insufficient_evidence", corpusRevision=revision, citations=[],
@@ -90,6 +134,7 @@ def create_app(retrieve=None):
     originals, revision = load_originals()
     app = FastAPI(title="Mushroom Zi private inference", version="0.1.0", docs_url=None, redoc_url=None)
     app.state.generate = inference.generate
+    app.state.review = inference.review
     busy = Lock()
 
     def authorize(request: Request):
@@ -131,17 +176,15 @@ def create_app(retrieve=None):
         try:
             ids = [pid] if pid else retrieve(question.question)[:3]
             evidence = {key: originals[key] for key in ids if key in originals}
-            if not evidence:
-                return checked_answer(question, evidence, None, revision)
             texts = {key: item["text"] for key, item in evidence.items()}
             try:
-                draft = inference.Draft.model_validate(app.state.generate(question, texts))
+                draft = inference.Draft.model_validate(app.state.generate(question, texts)) if texts else None
+                return checked_answer(question, evidence, draft, revision, app.state.review)
             except (ValidationError, json.JSONDecodeError):
-                draft = None
+                return checked_answer(question, evidence, None, revision, app.state.review)
         except (httpx.HTTPError, OSError, ResponseError, RuntimeError, ValueError):
             raise HTTPException(503) from None
         finally:
             busy.release()
-        return checked_answer(question, evidence, draft, revision)
 
     return app

@@ -54,7 +54,7 @@ CI is configured to run tests, lint, build, and smoke-test the production export
 
 For local migration tests, save the [Gutenberg UTF-8 download](https://www.gutenberg.org/ebooks/4094.txt.utf-8) unchanged at `content/raw/analects/james-legge.txt`. CI fetches it there and checks its digest against the reviewed mappings. The reader build uses the checked-in book JSON. A successful CI run packages `web/out/` and the static Vercel route configuration in the `mushroom-zi-static-site` release artifact.
 
-The local reader uses 488 James Legge translations and retains A. Charles Muller's attributed translation for 14.37. All 489 Classical Chinese passage records remain intact. See the [source migration](docs/corpus-source-migration.md) for provenance and cutover checks.
+The local reader contains 502 bilingual passages using reviewed James Legge translations across all 20 books, with historical IDs preserved and the Book XIV duplicate at 14.37/14.38 reconciled. See the [source migration](docs/corpus-source-migration.md) for provenance, restored passages, and cutover checks.
 
 ## Browser search
 
