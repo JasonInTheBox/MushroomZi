@@ -6,6 +6,26 @@ from benchmark_semantic_search import (
 from search_analects import TextRecord
 
 
+def test_retriever_indexes_publishable_text_and_groups_passages(tmp_path, monkeypatch):
+    import json
+    from retrieval_api import build_retriever
+    from search_analects import BOOKS_DIR
+
+    book = json.loads(sorted(BOOKS_DIR.glob("book-*.json"))[0].read_bytes())
+    translation = book["passages"][0]["translations"][0]
+    translation.update(text="Withheld wording", rights={"reuseStatus": "unverified"})
+    (tmp_path / "book-01.json").write_text(json.dumps(book), encoding="utf-8")
+    monkeypatch.setattr("retrieval_api.BOOKS_DIR", tmp_path)
+
+    def dense(texts):
+        assert "Withheld wording" not in texts
+        return lambda query: [float("患不知人也" in text) for text in texts]
+
+    ids = build_retriever(dense)("患不知人也")
+    assert ids[0] == "analects.01.16"
+    assert len(ids) == len(set(ids)) == 3
+
+
 def test_metadata_filters_intersect_dimensions_and_allow_multiple_values():
     from benchmark_semantic_search import filter_records
     from search_analects import BOOKS_DIR, build_records

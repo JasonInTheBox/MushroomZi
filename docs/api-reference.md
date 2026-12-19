@@ -1,6 +1,6 @@
 # HTTP API, Pydantic and TypeScript contracts
 
-**Status:** The private prototype implements health, readiness and single-passage answers. The broader contract is planned. Existing static passage URLs and browser keyword search continue to work independently.
+**Status:** The private prototype implements health, readiness and answers with selected or automatically retrieved evidence. The broader contract is planned. Existing static passage URLs and browser keyword search continue to work independently.
 
 ## Private passage prototype
 
@@ -29,9 +29,29 @@ $body = @{ question = 'What should I focus on when misunderstood?'; locale = 'en
 Invoke-RestMethod "$url/v1/answers" -Headers $headers -Method Post -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes($body))
 ```
 
-Health is unauthenticated. Readiness checks whether Ollama lists the configured tag. Readiness and answers require the operator token. Questions require 1–500 trimmed characters, `en` or `zh`, and an existing passage ID. One generation runs per worker. Overlap returns 429 and model unavailability returns 503. This is an operator-only prototype. Account authentication and beta access policies remain pending.
+Health is unauthenticated. Readiness checks whether Ollama lists the configured tag. Readiness and answers require the operator token. Questions require 1–500 trimmed characters and `en` or `zh`. An explicit `activePassageId` bypasses retrieval and returns 404 if missing from the corpus. Omitting it or sending null requires the retrieval worker below. The lightweight worker returns 503 in that case. One request runs per worker. Overlap returns 429 and model unavailability returns 503. Account authentication and beta access policies remain pending.
 
-The server loads original Chinese passages at startup, hashes the original projection for `corpusRevision` and sends only the selected text to Qwen through ChatOllama. It checks the returned ID, a nonempty explanation and an exact quote with at least two Han characters. It builds citation links, source metadata and hashes from the corpus. Invalid or unsupported drafts return a fixed localized notice and no citations. Only the structured quote is checked. A real quote can still be unrelated to the generated interpretation. The current response is JSON only.
+The server hashes the original Chinese projection for `corpusRevision`. Qwen receives only candidate IDs and their Chinese originals alongside the question. The server requires an ID from that set, a nonempty explanation and an exact quote containing at least two Han characters from that specific original. It builds citation links, source metadata and hashes from the corpus. Empty evidence and invalid or unsupported drafts return a fixed localized notice and no citations. A real quote can still be unrelated to the generated interpretation. The current response is JSON only.
+
+### Optional retrieval worker
+
+Prepare the [CPU environment and pinned snapshot](retrieval.md#phase-4-local-semantic-benchmark) on the operator machine. Start the [private Ollama tunnel](deployment.md#private-cli-session), set the operator token locally and run from the repository root. Omit the port override for local Ollama. Keep the model tunnel private because it bypasses API authentication.
+
+```powershell
+uv pip install --python .venv/semantic/Scripts/python.exe -e ./apps/api
+$env:MUSHROOM_ZI_OLLAMA_PORT = '21434'
+.venv/semantic/Scripts/python.exe -m uvicorn retrieval_api:create_app --app-dir scripts --factory --host 127.0.0.1 --port 18000
+```
+
+In another terminal with the same token, try a question without a selected passage.
+
+```powershell
+$headers = @{ Authorization = "Bearer $env:MUSHROOM_ZI_API_TOKEN" }
+$body = @{ question = 'Must harmony mean agreement? Explain the contrast and give one modern example of disagreeing with a colleague.'; locale = 'en' } | ConvertTo-Json
+Invoke-RestMethod http://127.0.0.1:18000/v1/answers -Method Post -Headers $headers -ContentType application/json -Body $body
+```
+
+Startup verifies the model weights and loads or builds the SQLite vector cache. BM25 and BGE-M3 rank publishable records. Reciprocal rank fusion combines the top 30 from each and groups them into up to three distinct passages. Restart after corpus changes.
 
 ## Planned beta contract
 

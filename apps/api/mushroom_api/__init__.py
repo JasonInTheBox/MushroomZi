@@ -24,7 +24,7 @@ class Question(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     question: str = Field(min_length=1, max_length=500)
     locale: Literal["en", "zh"]
-    activePassageId: str = Field(pattern=r"^analects\.[0-9]{2}\.[0-9]{2}$")
+    activePassageId: str | None = Field(default=None, pattern=r"^analects\.[0-9]{2}\.[0-9]{2}$")
 
 
 class Citation(BaseModel):
@@ -63,12 +63,13 @@ def load_originals():
     return originals, revision
 
 
-def checked_answer(question, original, draft, revision):
-    pid = question.activePassageId
-    if (not draft or draft.status != "answered" or draft.passageId != pid or not draft.explanation
+def checked_answer(question, evidence, draft, revision):
+    pid = draft.passageId if draft else None
+    original = evidence.get(pid)
+    if (not original or draft.status != "answered" or not draft.explanation
             or len(re.findall(r"[一-鿿]", draft.quote)) < 2 or draft.quote not in original["text"]):
-        notice = ("I couldn't verify an answer from this passage." if question.locale == "en"
-                  else "無法根據本章核實答案。")
+        notice = ("I couldn't verify an answer from the available passages." if question.locale == "en"
+                  else "無法根據現有章節核實答案。")
         return Answer(status="insufficient_evidence", corpusRevision=revision, citations=[],
                       sections=[Section(kind="notice", text=notice, generated=False, citationIds=[])])
 
@@ -82,7 +83,7 @@ def checked_answer(question, original, draft, revision):
     return Answer(status="answered", corpusRevision=revision, sections=[section], citations=[citation])
 
 
-def create_app():
+def create_app(retrieve=None):
     token = os.getenv("MUSHROOM_ZI_API_TOKEN", "")
     if len(token) < 32 or not token.isascii() or any(c.isspace() for c in token):
         raise RuntimeError("Set a private MUSHROOM_ZI_API_TOKEN of at least 32 ASCII characters")
@@ -120,19 +121,27 @@ def create_app():
 
     @app.post("/v1/answers", dependencies=[Depends(authorize)])
     def answer(question: Question) -> Answer:
-        original = originals.get(question.activePassageId)
-        if not original:
+        pid = question.activePassageId
+        if pid and pid not in originals:
             raise HTTPException(404)
+        if not pid and retrieve is None:
+            raise HTTPException(503)
         if not busy.acquire(blocking=False):
             raise HTTPException(429)
         try:
-            draft = inference.Draft.model_validate(app.state.generate(question, original["text"]))
-        except (ValidationError, json.JSONDecodeError):
-            draft = None
-        except (httpx.HTTPError, ConnectionError, ResponseError, TimeoutError):
+            ids = [pid] if pid else retrieve(question.question)[:3]
+            evidence = {key: originals[key] for key in ids if key in originals}
+            if not evidence:
+                return checked_answer(question, evidence, None, revision)
+            texts = {key: item["text"] for key, item in evidence.items()}
+            try:
+                draft = inference.Draft.model_validate(app.state.generate(question, texts))
+            except (ValidationError, json.JSONDecodeError):
+                draft = None
+        except (httpx.HTTPError, OSError, ResponseError, RuntimeError, ValueError):
             raise HTTPException(503) from None
         finally:
             busy.release()
-        return checked_answer(question, original, draft, revision)
+        return checked_answer(question, evidence, draft, revision)
 
     return app

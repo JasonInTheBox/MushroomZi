@@ -35,6 +35,21 @@ For “learn from the past and discover the new” (2.11), the target fell from 
 
 Keep TF-IDF in the reader on this evidence. The small fixture supports a local comparison. A broader independently reviewed set and expanded pinyin coverage are still open. [BM25 reference](https://www.emerald.com/ftinr/article-abstract/4/1-2/1/1326508/The-Probabilistic-Relevance-Framework-BM25-and?redirectedFrom=fulltext)
 
+## Private answer check
+
+The [optional retrieval worker](api-reference.md#optional-retrieval-worker) ran each [open-ended question](../evaluations/open-inference.json) with its language and no passage ID. FastAPI ran in process with the CPU index on the operator machine. Qwen3 8B ran over SSH on the inference host. No expected citations or supporting clauses entered the prompt.
+
+| Check | Result |
+| --- | --- |
+| Expected passage among three candidates | 6/8 answerable questions |
+| Expected citation and supporting substring when retrieved | 6/6 |
+| Abstention on unsupported questions | 4/4 |
+| Selected controls for 1.16 and 6.30 | 2/2 |
+
+The model abstained on both retrieval misses. For 1.16 the candidates were 7.28, 12.21 and 1.4. For 19.21 they were 4.7, 20.1 and 14.42. A separate short-form probe, “Must harmony mean agreement?”, returned insufficient evidence even though the longer fixture question yielded 13.23. These checks measure evidence selection and quoting. Explanations still need human review.
+
+Ollama reported all 5,586,592,726 model bytes in VRAM. A loaded GPU sample showed 2,460 MiB free. This run did not measure peak usage or GPU co-location with BGE-M3.
+
 ## Phase 4 local semantic benchmark
 
 Use a separate Python 3.12 environment for the CPU benchmark. Download the dense model files once into the ignored local directory. The runner loads the snapshot from disk and checks the official weights digest before inference. [Pinned BGE-M3 snapshot](https://huggingface.co/BAAI/bge-m3/tree/5617a9f61b028005a4858fdac845db406aefb181)
