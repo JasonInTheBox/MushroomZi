@@ -6,19 +6,20 @@ import re
 from pathlib import Path
 from threading import Lock
 from typing import Annotated, Literal, Union
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import anyio
 import httpx
-from fastapi import Depends, FastAPI, Request
+from fastapi import Depends, FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 from ollama import ResponseError
+import psycopg
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 from starlette.exceptions import HTTPException
 
-from . import auth, inference
+from . import auth, conversations, inference
 
 
 class Question(BaseModel):
@@ -51,6 +52,14 @@ class Answer(BaseModel):
     corpusRevision: str
     sections: list[Section]
     citations: list[Citation]
+
+
+class ChatRequest(Question):
+    turnId: UUID
+
+
+class TurnResponse(Answer):
+    turnId: str
 
 
 class ProgressEvent(BaseModel):
@@ -174,9 +183,16 @@ def checked_answer(question, evidence, draft, revision, review):
     return Answer(status="answered", corpusRevision=revision, sections=[section], citations=[citation])
 
 
-def create_app(retrieve=None, fetch_jwks=None):
+def create_app(retrieve=None, fetch_jwks=None, store=None):
     authenticate = auth.build_authenticator(fetch_jwks=fetch_jwks)
     originals, revision = load_originals()
+    database_url = os.getenv("MUSHROOM_ZI_DATABASE_URL", "").strip()
+    if store is not None:
+        conv_store = store
+    elif database_url:
+        conv_store = conversations.PostgresConversationStore(database_url, corpus_revision=revision)
+    else:
+        conv_store = conversations.InMemoryConversationStore()
     app = FastAPI(title="Mushroom Zi private inference", version="0.1.0", docs_url=None, redoc_url=None)
     cors_origins = [
         origin.strip()
@@ -187,7 +203,7 @@ def create_app(retrieve=None, fetch_jwks=None):
         app.add_middleware(
             CORSMiddleware,
             allow_origins=cors_origins,
-            allow_methods=["GET", "POST", "OPTIONS"],
+            allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
             allow_headers=["Authorization", "Content-Type", "Accept"],
         )
     app.state.generate = inference.generate
@@ -201,8 +217,8 @@ def create_app(retrieve=None, fetch_jwks=None):
     @app.exception_handler(HTTPException)
     async def error(request, exc):
         status = exc.status_code if isinstance(exc, HTTPException) else 422
-        code = {401: "unauthorized", 403: "forbidden", 404: "not_found", 422: "invalid_input",
-                429: "busy", 503: "model_unavailable"}.get(status, "request_failed")
+        code = {401: "unauthorized", 403: "forbidden", 404: "not_found", 409: "turn_conflict",
+                422: "invalid_input", 429: "busy", 503: "model_unavailable"}.get(status, "request_failed")
         return JSONResponse({"code": code, "message": code.replace("_", " "), "requestId": str(uuid4())},
                             status_code=status)
 
@@ -281,5 +297,93 @@ def create_app(retrieve=None, fetch_jwks=None):
             media_type="text/event-stream",
             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
         )
+
+    @app.post("/v1/conversations", dependencies=[Depends(authorize)], status_code=201,
+              response_model=conversations.ConversationSummary)
+    def create_conversation(request: Request):
+        return conv_store.create(request.state.caller.subject)
+
+    @app.get("/v1/conversations", dependencies=[Depends(authorize)], response_model=conversations.ConversationList)
+    def list_conversations(request: Request, limit: int = 20):
+        return conv_store.list_for_user(request.state.caller.subject, limit=limit)
+
+    @app.get("/v1/conversations/{conversation_id}", dependencies=[Depends(authorize)],
+             response_model=conversations.ConversationDetail)
+    def get_conversation(conversation_id: UUID, request: Request):
+        try:
+            return conv_store.get(str(conversation_id), request.state.caller.subject)
+        except conversations.ConversationNotFoundError:
+            raise HTTPException(404) from None
+
+    @app.delete("/v1/conversations/{conversation_id}", dependencies=[Depends(authorize)], status_code=204)
+    def delete_conversation(conversation_id: UUID, request: Request):
+        try:
+            conv_store.delete(str(conversation_id), request.state.caller.subject)
+        except conversations.ConversationNotFoundError:
+            raise HTTPException(404) from None
+        return Response(status_code=204)
+
+    @app.get("/v1/conversations/{conversation_id}/turns/{turn_id}", dependencies=[Depends(authorize)],
+             response_model=TurnResponse)
+    def get_turn(conversation_id: UUID, turn_id: UUID, request: Request):
+        try:
+            persisted = conv_store.get_turn(str(conversation_id), request.state.caller.subject, str(turn_id))
+        except conversations.ConversationNotFoundError:
+            raise HTTPException(404) from None
+        if persisted is None:
+            raise HTTPException(404)
+        return persisted
+
+    @app.post("/v1/conversations/{conversation_id}/turns", dependencies=[Depends(authorize)],
+              response_model=TurnResponse)
+    def post_turn(conversation_id: UUID, chat: ChatRequest, request: Request):
+        cid = str(conversation_id)
+        tid = str(chat.turnId)
+        user_id = request.state.caller.subject
+        pid = chat.activePassageId
+        if pid and pid not in originals:
+            raise HTTPException(404)
+        if not pid and retrieve is None:
+            raise HTTPException(503)
+
+        req_hash = conversations.request_hash(chat.question, chat.locale, pid)
+        try:
+            claim = conv_store.claim_turn(cid, user_id, tid, req_hash)
+        except conversations.ConversationNotFoundError:
+            raise HTTPException(404) from None
+        except conversations.TurnConflictError:
+            raise HTTPException(409) from None
+
+        if claim.existing_response is not None:
+            return claim.existing_response
+
+        if not busy.acquire(blocking=False):
+            conv_store.release_turn(cid, user_id, claim.lease_version)
+            raise HTTPException(429)
+
+        committed = False
+        try:
+            query = conversations.build_followup_query(chat.question, claim.history)
+            ids = [pid] if pid else retrieve(query)[:3]
+            evidence = {key: originals[key] for key in ids if key in originals}
+            texts = {key: item["text"] for key, item in evidence.items()}
+            try:
+                draft = inference.Draft.model_validate(app.state.generate(chat, texts)) if texts else None
+                result = checked_answer(chat, evidence, draft, revision, app.state.review)
+            except (ValidationError, json.JSONDecodeError):
+                result = checked_answer(chat, evidence, None, revision, app.state.review)
+            persisted = conv_store.commit_turn(
+                cid, user_id, tid, claim.lease_version, req_hash, chat.question, result.model_dump()
+            )
+            committed = True
+            return persisted
+        except conversations.StaleLeaseError:
+            raise HTTPException(409) from None
+        except (httpx.HTTPError, OSError, ResponseError, RuntimeError, ValueError, psycopg.Error):
+            raise HTTPException(503) from None
+        finally:
+            if not committed:
+                conv_store.release_turn(cid, user_id, claim.lease_version)
+            busy.release()
 
     return app
