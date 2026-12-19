@@ -1,8 +1,13 @@
+import json
+from pathlib import Path
+
+import anyio
 import httpx
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import TypeAdapter
 
-from mushroom_api import create_app
+from mushroom_api import AnswerStreamEvent, answer_stream_schema, create_app
 
 
 TOKEN = "a" * 48
@@ -222,3 +227,104 @@ def test_earlier_speaker_in_dialogue_cannot_claim_later_quote(client):
     client.app.state.generate = lambda *_: VALID | {"passageId": pid, "quote": "夫子之道、忠恕而已矣"}
     client.app.state.review = lambda *_: SUPPORTED | {"sourceSpeaker": "子", "answerSpeaker": "Confucius"}
     assert client.post("/v1/answers", json=QUESTION | {"activePassageId": pid}).json()["status"] == "insufficient_evidence"
+
+
+def parse_sse(text):
+    adapter = TypeAdapter(AnswerStreamEvent)
+    events = []
+    for frame in text.strip().split("\n\n"):
+        if not frame.strip():
+            continue
+        lines = dict(line.split(": ", 1) for line in frame.splitlines() if ": " in line)
+        payload = json.loads(lines["data"])
+        events.append(adapter.validate_python({"event": lines["event"], **payload}))
+    return events
+
+
+def test_sse_stream_selected_passage_emits_typed_progress_and_final(client):
+    response = client.post("/v1/answers", json=QUESTION, headers={"Accept": "text/event-stream"})
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/event-stream")
+    events = parse_sse(response.text)
+    assert [(e.event, getattr(e, "stage", None)) for e in events] == [
+        ("progress", "generating"),
+        ("progress", "reviewing"),
+        ("final", None),
+    ]
+    assert events[-1].response.status == "answered"
+    assert events[-1].response.citations[0].passageId == "analects.01.16"
+
+
+def test_sse_stream_with_retrieval_emits_retrieving_stage(monkeypatch):
+    monkeypatch.setenv("MUSHROOM_ZI_API_TOKEN", TOKEN)
+    app = create_app(lambda query: ["analects.01.16"])
+    app.state.generate = lambda *_: VALID
+    app.state.review = lambda *_: SUPPORTED
+    with TestClient(app, headers={"Authorization": f"Bearer {TOKEN}"}) as session:
+        response = session.post(
+            "/v1/answers",
+            json={"question": "How should I respond when misunderstood?", "locale": "en"},
+            headers={"Accept": "text/event-stream"},
+        )
+    events = parse_sse(response.text)
+    assert [e.stage for e in events if e.event == "progress"] == ["retrieving", "generating", "reviewing"]
+    assert events[-1].event == "final" and events[-1].response.status == "answered"
+
+
+def test_sse_stream_model_error_emits_error_event_and_releases_slot(client):
+    def offline(*args):
+        raise httpx.ConnectError("private host unreachable")
+
+    client.app.state.generate = offline
+    response = client.post("/v1/answers", json=QUESTION, headers={"Accept": "text/event-stream"})
+    assert response.status_code == 200
+    events = parse_sse(response.text)
+    assert events[-1].event == "error"
+    assert events[-1].code == "model_unavailable" and events[-1].retryable is True
+    assert "private host" not in response.text
+
+    client.app.state.generate = lambda *_: VALID
+    assert client.post("/v1/answers", json=QUESTION).json()["status"] == "answered"
+
+
+def test_sse_stream_early_disconnect_releases_model_slot(client):
+    body = json.dumps(QUESTION).encode()
+    chunks = []
+
+    async def disconnect_after_first_chunk():
+        sent_req = False
+        disconnected = anyio.Event()
+
+        async def receive():
+            nonlocal sent_req
+            if not sent_req:
+                sent_req = True
+                return {"type": "http.request", "body": body, "more_body": False}
+            await disconnected.wait()
+            return {"type": "http.disconnect"}
+
+        async def send(message):
+            if message["type"] == "http.response.body" and message.get("body"):
+                chunks.append(message["body"].decode())
+                disconnected.set()
+
+        scope = {
+            "type": "http", "asgi": {"version": "3.0"}, "http_version": "1.1",
+            "method": "POST", "scheme": "http", "path": "/v1/answers", "raw_path": b"/v1/answers",
+            "query_string": b"", "headers": [
+                (b"authorization", f"Bearer {TOKEN}".encode()),
+                (b"accept", b"text/event-stream"),
+                (b"content-type", b"application/json"),
+            ],
+        }
+        await client.app(scope, receive, send)
+
+    anyio.run(disconnect_after_first_chunk)
+    assert chunks and chunks[0].startswith("event: progress\n")
+    assert client.post("/v1/answers", json=QUESTION).json()["status"] == "answered"
+
+
+def test_checked_in_answer_stream_schema_matches_models():
+    schema_file = Path("apps/api/schemas/v1-answer-stream.schema.json")
+    assert schema_file.exists()
+    assert json.loads(schema_file.read_bytes()) == answer_stream_schema()

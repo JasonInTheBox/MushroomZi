@@ -1,0 +1,385 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MushroomZiAnswerStreamV1",
+  "x-schema-version": "1.0.0",
+  "question": {
+    "additionalProperties": false,
+    "properties": {
+      "question": {
+        "maxLength": 500,
+        "minLength": 1,
+        "title": "Question",
+        "type": "string"
+      },
+      "locale": {
+        "enum": [
+          "en",
+          "zh"
+        ],
+        "title": "Locale",
+        "type": "string"
+      },
+      "activePassageId": {
+        "anyOf": [
+          {
+            "pattern": "^analects\\.[0-9]{2}\\.[0-9]{2}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Activepassageid"
+      }
+    },
+    "required": [
+      "question",
+      "locale"
+    ],
+    "title": "Question",
+    "type": "object"
+  },
+  "answer": {
+    "$defs": {
+      "Citation": {
+        "properties": {
+          "documentId": {
+            "title": "Documentid",
+            "type": "string"
+          },
+          "passageId": {
+            "title": "Passageid",
+            "type": "string"
+          },
+          "passagePath": {
+            "title": "Passagepath",
+            "type": "string"
+          },
+          "sourceTitle": {
+            "title": "Sourcetitle",
+            "type": "string"
+          },
+          "sourceUrl": {
+            "title": "Sourceurl",
+            "type": "string"
+          },
+          "locator": {
+            "title": "Locator",
+            "type": "string"
+          },
+          "contentHash": {
+            "title": "Contenthash",
+            "type": "string"
+          },
+          "quote": {
+            "title": "Quote",
+            "type": "string"
+          }
+        },
+        "required": [
+          "documentId",
+          "passageId",
+          "passagePath",
+          "sourceTitle",
+          "sourceUrl",
+          "locator",
+          "contentHash",
+          "quote"
+        ],
+        "title": "Citation",
+        "type": "object"
+      },
+      "Section": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "interpretation",
+              "notice"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "generated": {
+            "title": "Generated",
+            "type": "boolean"
+          },
+          "citationIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Citationids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "text",
+          "generated",
+          "citationIds"
+        ],
+        "title": "Section",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "status": {
+        "enum": [
+          "answered",
+          "insufficient_evidence"
+        ],
+        "title": "Status",
+        "type": "string"
+      },
+      "corpusRevision": {
+        "title": "Corpusrevision",
+        "type": "string"
+      },
+      "sections": {
+        "items": {
+          "$ref": "#/$defs/Section"
+        },
+        "title": "Sections",
+        "type": "array"
+      },
+      "citations": {
+        "items": {
+          "$ref": "#/$defs/Citation"
+        },
+        "title": "Citations",
+        "type": "array"
+      }
+    },
+    "required": [
+      "status",
+      "corpusRevision",
+      "sections",
+      "citations"
+    ],
+    "title": "Answer",
+    "type": "object"
+  },
+  "streamEvent": {
+    "$defs": {
+      "Answer": {
+        "properties": {
+          "status": {
+            "enum": [
+              "answered",
+              "insufficient_evidence"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "corpusRevision": {
+            "title": "Corpusrevision",
+            "type": "string"
+          },
+          "sections": {
+            "items": {
+              "$ref": "#/$defs/Section"
+            },
+            "title": "Sections",
+            "type": "array"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/$defs/Citation"
+            },
+            "title": "Citations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "status",
+          "corpusRevision",
+          "sections",
+          "citations"
+        ],
+        "title": "Answer",
+        "type": "object"
+      },
+      "Citation": {
+        "properties": {
+          "documentId": {
+            "title": "Documentid",
+            "type": "string"
+          },
+          "passageId": {
+            "title": "Passageid",
+            "type": "string"
+          },
+          "passagePath": {
+            "title": "Passagepath",
+            "type": "string"
+          },
+          "sourceTitle": {
+            "title": "Sourcetitle",
+            "type": "string"
+          },
+          "sourceUrl": {
+            "title": "Sourceurl",
+            "type": "string"
+          },
+          "locator": {
+            "title": "Locator",
+            "type": "string"
+          },
+          "contentHash": {
+            "title": "Contenthash",
+            "type": "string"
+          },
+          "quote": {
+            "title": "Quote",
+            "type": "string"
+          }
+        },
+        "required": [
+          "documentId",
+          "passageId",
+          "passagePath",
+          "sourceTitle",
+          "sourceUrl",
+          "locator",
+          "contentHash",
+          "quote"
+        ],
+        "title": "Citation",
+        "type": "object"
+      },
+      "ErrorEvent": {
+        "properties": {
+          "event": {
+            "const": "error",
+            "default": "error",
+            "title": "Event",
+            "type": "string"
+          },
+          "code": {
+            "enum": [
+              "model_unavailable",
+              "request_failed"
+            ],
+            "title": "Code",
+            "type": "string"
+          },
+          "requestId": {
+            "title": "Requestid",
+            "type": "string"
+          },
+          "retryable": {
+            "title": "Retryable",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "requestId",
+          "retryable"
+        ],
+        "title": "ErrorEvent",
+        "type": "object"
+      },
+      "FinalEvent": {
+        "properties": {
+          "event": {
+            "const": "final",
+            "default": "final",
+            "title": "Event",
+            "type": "string"
+          },
+          "response": {
+            "$ref": "#/$defs/Answer"
+          }
+        },
+        "required": [
+          "response"
+        ],
+        "title": "FinalEvent",
+        "type": "object"
+      },
+      "ProgressEvent": {
+        "properties": {
+          "event": {
+            "const": "progress",
+            "default": "progress",
+            "title": "Event",
+            "type": "string"
+          },
+          "stage": {
+            "enum": [
+              "retrieving",
+              "generating",
+              "reviewing"
+            ],
+            "title": "Stage",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stage"
+        ],
+        "title": "ProgressEvent",
+        "type": "object"
+      },
+      "Section": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "interpretation",
+              "notice"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "generated": {
+            "title": "Generated",
+            "type": "boolean"
+          },
+          "citationIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Citationids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "text",
+          "generated",
+          "citationIds"
+        ],
+        "title": "Section",
+        "type": "object"
+      }
+    },
+    "discriminator": {
+      "mapping": {
+        "error": "#/$defs/ErrorEvent",
+        "final": "#/$defs/FinalEvent",
+        "progress": "#/$defs/ProgressEvent"
+      },
+      "propertyName": "event"
+    },
+    "oneOf": [
+      {
+        "$ref": "#/$defs/ProgressEvent"
+      },
+      {
+        "$ref": "#/$defs/FinalEvent"
+      },
+      {
+        "$ref": "#/$defs/ErrorEvent"
+      }
+    ]
+  }
+}
