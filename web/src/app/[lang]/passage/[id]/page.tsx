@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllPassages } from "@/lib/content";
+import PassageAsk from "@/components/passage-ask";
 import PassageBookmark from "@/components/passage-bookmark";
 import PassageNote from "@/components/passage-note";
 import { ReadingVisit } from "@/components/reading-progress";
@@ -154,6 +155,7 @@ export default async function PassagePage({
                 )}
                 </footer>
                 <PassageNote passageId={passage.id} lang={lang} />
+                <PassageAsk passageId={passage.id} lang={lang} />
                 <nav
                     aria-label={lang === "en" ? "Passage navigation" : "章句導覽"}
                     className="mt-12 flex justify-between gap-4 border-t pt-4"
