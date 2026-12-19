@@ -1,9 +1,7 @@
 """Private passage questions for a single local operator."""
 import hashlib
 import json
-import os
 import re
-import secrets
 from pathlib import Path
 from threading import Lock
 from typing import Annotated, Literal, Union
@@ -18,7 +16,7 @@ from ollama import ResponseError
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 from starlette.exceptions import HTTPException
 
-from . import inference
+from . import auth, inference
 
 
 class Question(BaseModel):
@@ -174,10 +172,8 @@ def checked_answer(question, evidence, draft, revision, review):
     return Answer(status="answered", corpusRevision=revision, sections=[section], citations=[citation])
 
 
-def create_app(retrieve=None):
-    token = os.getenv("MUSHROOM_ZI_API_TOKEN", "")
-    if len(token) < 32 or not token.isascii() or any(c.isspace() for c in token):
-        raise RuntimeError("Set a private MUSHROOM_ZI_API_TOKEN of at least 32 ASCII characters")
+def create_app(retrieve=None, fetch_jwks=None):
+    authenticate = auth.build_authenticator(fetch_jwks=fetch_jwks)
     originals, revision = load_originals()
     app = FastAPI(title="Mushroom Zi private inference", version="0.1.0", docs_url=None, redoc_url=None)
     app.state.generate = inference.generate
@@ -185,15 +181,13 @@ def create_app(retrieve=None):
     busy = Lock()
 
     def authorize(request: Request):
-        value = request.headers.get("authorization", "")
-        if not secrets.compare_digest(value.encode(), f"Bearer {token}".encode()):
-            raise HTTPException(401, "unauthorized")
+        request.state.caller = authenticate(request.headers.get("authorization", ""))
 
     @app.exception_handler(RequestValidationError)
     @app.exception_handler(HTTPException)
     async def error(request, exc):
         status = exc.status_code if isinstance(exc, HTTPException) else 422
-        code = {401: "unauthorized", 404: "not_found", 422: "invalid_input",
+        code = {401: "unauthorized", 403: "forbidden", 404: "not_found", 422: "invalid_input",
                 429: "busy", 503: "model_unavailable"}.get(status, "request_failed")
         return JSONResponse({"code": code, "message": code.replace("_", " "), "requestId": str(uuid4())},
                             status_code=status)
