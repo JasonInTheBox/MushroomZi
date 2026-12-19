@@ -10,11 +10,24 @@ The same revision passed 58 Python and 16 Node tests, lint and the production bu
 
 ## Active Legge fixture
 
-The ten-query fixture uses five English phrases from Legge and keeps the five Traditional Chinese anchors. Python and browser TF-IDF agree on rank 1 for every case, with Hit@5 **1.0** and MRR **1.0**. These are smoke-test results on revised queries. A broader comparison of relevance across editions needs a shared evaluation set. The local export has 1,073 search records, including Legge's English for 14.28 and Muller's retained record for 14.37.
+The ten-query fixture uses five English phrases from Legge and keeps the five Traditional Chinese anchors. Python and browser TF-IDF agree on rank 1 for every case, with Hit@5 **1.0** and MRR **1.0**. These are smoke-test results on revised queries. A broader comparison of relevance across editions needs a shared evaluation set. The reconciled export has 1,099 records across 502 passages.
+
+## Reconciled corpus check
+
+All 502 passages have a Chinese original and an English Legge translation. The other records are two variants and 93 scholarly notes. The CPU run reused 1,069 cached vectors and encoded 30 new texts. The earlier benchmark tables below describe the 489-passage release.
+
+| Method | Held-out Hit@5 | Paraphrase Hit@5 |
+| --- | ---: | ---: |
+| TF-IDF | 23/24 | 3/12 |
+| BM25 | 20/24 | 3/12 |
+| BGE-M3 | 20/24 | 7/12 |
+| BM25 + BGE-M3 | 23/24 | 8/12 |
+
+On the eight answerable questions, fusion recovered six targets at three passages and seven at five or ten. Reranking recovered seven at each cutoff. The missed 1.16 was still 34th. These checks cover retrieval only.
 
 ## Phase 3 bilingual benchmark
 
-Run `python scripts/benchmark_search.py --rounds 100` from the repository root. Both rankers use the same 1,073 publishable evidence records across 489 passages, with the same tokenizer, best evidence per passage, and passage-ID tie break. The runner fingerprints the evidence and emits every ranked target and top-five result set. The [benchmark fixture](../scripts/fixtures/bilingual-search-benchmark.json) has 10 tuning queries, 24 held-out queries with disjoint target passages, and six separate coverage diagnostics. The labels were assembled for this benchmark and measure whether each query retrieves its intended passage.
+Run `python scripts/benchmark_search.py --rounds 100` from the repository root. The initial run used 1,073 publishable evidence records across 489 passages, with the same tokenizer, best evidence per passage, and passage-ID tie break. The runner fingerprints the evidence and emits every ranked target and top-five result set. The [benchmark fixture](../scripts/fixtures/bilingual-search-benchmark.json) has 10 tuning queries, 24 held-out queries with disjoint target passages, and six separate coverage diagnostics. The labels were assembled for this benchmark and measure whether each query retrieves its intended passage.
 
 The tuning grid evaluated 12 BM25 settings. It selected `k1 = 1.2`, `b = 0.25` by mean reciprocal rank (MRR), breaking ties with Hit@5 and then grid order. BM25 reached 1.000 MRR on tuning queries and TF-IDF reached 0.950. The held-out comparison favored TF-IDF on both Hit@5 and MRR.
 

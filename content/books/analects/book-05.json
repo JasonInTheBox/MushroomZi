@@ -622,6 +622,42 @@
       "themes": []
     },
     {
+      "id": "analects.05.18",
+      "number": 18,
+      "translations": [
+        {
+          "id": "analects.05.18.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'Tsang Wan kept a large tortoise in a house, on the capitals of the pillars of which he had hills made, and with representations of duckweed on the small pillars above the beams supporting the rafters.-- Of what sort was his wisdom?'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book V, Chapter XVII (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": [],
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰、藏文仲、居蔡、山節藻梲、何如其知也。",
+        "source": {
+          "title": "The Chinese Classics — Volume 1: Confucian Analects",
+          "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+          "edition": "Project Gutenberg #4094, updated December 27, 2020",
+          "citation": "Book V, Chapter 十七章 (occurrence 1)"
+        }
+      }
+    },
+    {
       "id": "analects.05.19",
       "number": 19,
       "original": {

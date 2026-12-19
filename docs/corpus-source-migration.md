@@ -1,14 +1,26 @@
 # Analects source migration
 
-**Status:** The Legge corpus has been promoted locally. All 488 reviewed translations are active. Passage 14.37 retains its attributed Muller translation while the duplicate Chinese scope remains unresolved. Hosted deployment is separate.
+**Status** — The local reader contains 502 bilingual passages from 20 books. The public release is separate.
 
 ## Reader parity audit
 
-The local production export has 489 English pages and 489 Chinese pages across 20 books. Both sets of IDs match the canonical JSON. Every page contains its expected Chinese original and every English page contains its eligible translation after HTML decoding and whitespace normalization. The English set contains 488 Legge translations and one by Muller. This checks text presence, not translation accuracy.
+The reconciled local export has 502 English and 502 Chinese pages with matching IDs. Every page contains the expected original and each English page contains its reviewed Legge translation. After removing punctuation and spaces, all 502 Chinese originals are distinct. This audit checks the recorded edition and rendering. It does not establish a universal chapter count or assess translation quality.
 
-The snapshot parser counts one more English unit than Chinese in each of Books III (26/25), V (27/26), VII (37/36), VIII (21/20), XII (24/23) and XIII (30/29). Those provisional boundaries are separate from the 12 unassigned English ranges in the staging manifest.
+The original 489-ID reader had 12 unassigned English ranges. The paired headings and section offsets in the [review file](../content/legge-reviewed-mappings.json) recover 13 passages. Historical IDs remain stable. Reader order follows the JSON array.
 
-The sole repeated Chinese pair after stripping punctuation and spacing is 14.37 and 14.38. [Legge XIV.XXXIX–XL](https://www.gutenberg.org/cache/epub/4094/pg4094.txt) separates the sayings at local lines 3184–3186 and 3190–3196. The [China Confucius Foundation bilingual edition](https://www.chinakongzi.org/eBook/analects/three/files/basic-html/page286.html) groups them under 14.38. Review a split at the second 子曰 against both locators before editing the corpus. Keep the existing IDs for saved reader state and record any revised ranges in the reviewed mapping.
+| Book | Restored IDs | Legge chapters | Independent comparison |
+| --- | --- | --- | --- |
+| III | 3.09, 3.25 | IX, XXV | [八佾](https://zh.wikisource.org/wiki/論語/八佾第三) |
+| V | 5.18 | XVII | [公冶長](https://zh.wikisource.org/zh/論語/公冶長第五) reads 臧 where the snapshot has 藏. |
+| VI | 6.04, 6.05 | III, sections 1–2 and 3–4 | [雍也](https://zh.wikisource.org/zh/論語/全覽) places the Zihua and Yuan Si episodes together. |
+| VII | 7.10 | IX, section 2 | [述而](https://zh.wikisource.org/zh-hant/論語/述而第七) separates weeping and singing from the adjacent meal. |
+| XIV | 14.09, 14.10, 14.46, 14.14 | IX, X, XII, XV | [論語集説](https://zh.wikisource.org/zh-hant/論語集説_(四庫全書本)/卷07) distinguishes Meng Gongchuo from Zilu’s question. |
+| XV | 15.15, 15.42 | XIV, XLI | [衞靈公](https://zh.wikisource.org/zh-hant/論語/衞靈公第十五) |
+| XVI | 16.14 | XIV | [季氏](https://zh.wikisource.org/zh-hans/論語/季氏第十六) reads 邦君之妻 where the snapshot has 邦君子之妻. |
+
+The new originals retain snapshot readings. Printed section markers and wrapping are removed. The comparison editions supply no imported text. App ID 14.12 already refers to Zilu’s question, so 14.46 is a supplemental ID for Meng Gongchuo between 14.11 and 14.12. The gap at 14.06 does not identify this saying.
+
+Previously 14.37 and 14.38 repeated two Chinese sayings. The [bilingual comparison edition](https://www.chinakongzi.org/eBook/analects/three/files/basic-html/page286.html) groups them. [Legge XIV.XXXIX–XL](https://www.gutenberg.org/cache/epub/4094/pg4094.txt) separates the retreats and the seven men at local lines 3184–3186 and 3190–3196. The reader follows Legge at 14.37 and 14.38 respectively. Both previous links still resolve. Existing notes stay with their IDs even if they discuss the other saying.
 
 ## What is in the TXT
 
@@ -36,7 +48,7 @@ The pre-migration corpus at Git revision `758cc67` contains 489 Chinese passages
 | Python corpus | The validator, search exporter and legacy importer use `content/books/analects/`. The validator and legacy writer share version 1 JSON Schema, Pydantic and corpus-wide ID checks. |
 | Legacy importer | `scripts/import_analects_html.py` and `content/source-import-overrides.json` record the Muller mapping and numbering exceptions. The historical `--report` accepts an archived HTML file. Legacy writes stop when active books contain Legge translations. |
 | Web | `web/src/lib/content.ts` reads the active books. The catalog, passage reader, and daily card use the first eligible English translation. Both reader views preserve paragraph breaks, and generated daily commentary stays labeled. |
-| Search | Python and browser TF-IDF now rank the active English translations. Tests verify attribution for Legge and the retained Muller translation, and both rankers agree on the updated fixture. |
+| Search | Python and browser TF-IDF rank the active English translations. Tests verify Legge attribution and matching original and translation IDs. |
 | Agent and plans | Keep the established stack and nested Next.js guidance. The architecture, roadmaps and this inspection own the current migration. The old source reports stay historical. |
 
 The [historical source mapping review](superpowers/reviews/2026-11-25-analects-source-mapping-review.md) preserves the detailed numbering and edition evidence behind the current IDs. The earlier Muller translations and scholarly notes carry a user-authorized reuse assumption. Its source snapshot contains no clear independent license, so keep that basis distinct from Legge's.
@@ -68,15 +80,11 @@ The second batch checked the remaining 11 direct candidates in Book I against th
 
 The third batch checked the remaining 16 direct candidates in Book II. In II.IV, the Chinese prints the fifth subsection label twice, while the English numbers all six ages separately. In II.X, the Chinese groups the repeated closing question under one subsection and the English numbers each occurrence. Both passages retain the complete English sequence. Book II's six wording or numbering exceptions remain pending at 2.1, 2.5, 2.9, 2.13, 2.19 and 2.20.
 
-The final review checked the remaining direct candidates and worked through the earlier exceptions across all 20 books. The [review file](../content/legge-reviewed-mappings.json) records **488 accepted mappings and one unresolved passage**, accounting for all 489 canonical IDs. The original provisional alignment report remains the starting evidence for those decisions.
+Run `python scripts/stage_legge.py --output artifacts/legge-stage-502` from the repository root. The staging validator checks all 20 books before publishing the preview. A repeat run verifies identical files. The manifest records the pinned digests, per-book checksums, source locators and editorial reasons.
 
-Run `python scripts/stage_legge.py --output artifacts/legge-stage-all-books` to reproduce the full preview. The staging validator checks all 20 books before publishing the preview directory. An identical run verifies the files without rewriting them. The manifest records the pinned digests, per-book checksums, bilingual source locators and editorial reasons.
+The review contains 502 accepted mappings. Staging starts from the historical 489 IDs. Only explicit `insertAfter` decisions add records and only `replaceOriginal` decisions revise existing Chinese text. The manifest reports unassigned ranges separately for both languages. Both lists are empty for the current review.
 
-The preview replaces 487 existing English translations and adds the first English translation for 14.28. It preserves every canonical ID, Chinese original and note. It also preserves the existing Muller translation for 14.37. That passage's Chinese repeats both sayings found in 14.38, but its existing English covers only the first. The 14.38 mapping retains both Legge sayings, and the manifest keeps 14.37 explicitly unresolved until its intended Chinese scope is decided.
-
-Several canonical boundaries fall inside a Legge chapter. For example, the reply about military affairs belongs to 15.01, while the departure later on the same English line begins 15.02. Staging checks non-overlapping half-open character offsets into the parser's unit text, then translates those offsets back to raw line ranges. It preserves source differences such as the speaker names in XIX.XIV and XIX.XV and records them in the review reasons. Numbered paragraphs stay separate, and wrapped words keep their printed hyphens.
-
-The manifest lists **12 unassigned English ranges** whose material has no established destination in the current IDs. One is a subsection of VII.IX and the others are complete printed units. The preview accounts for this material without inventing IDs or attaching it to neighboring passages. The local cutover promoted the same validated preview bytes to `content/books/analects/`. A subsequent build generates 978 passage pages and 1,073 search records.
+Several reader boundaries fall inside a Legge chapter. For example, the reply about military affairs belongs to 15.01, while the departure later on the same line begins 15.02. Staging checks non-overlapping half-open character offsets into parser text and maps them back to raw lines. Numbered paragraphs stay separate and wrapped words keep printed hyphens.
 
 ## Pipeline and schema plan
 
@@ -106,8 +114,8 @@ Use Pydantic for parsed units and canonical records, and dataset-level checks fo
 |---|---|---|
 | 1 · Compatibility schema, implemented | `scripts/corpus_models.py` defines typed v1 records and edition/locator models. The validator CLI and historical writer share checks. | Tests cover source-only 14.28, typed round-trip, duplicate IDs and invalid provenance. |
 | 2 · Read-only extraction, implemented | `scripts/parse_legge.py` emits source units, raw line ranges and uncertainty diagnostics. | Tests cover I.II interleaving, heading variants, repeated labels, line coverage, UTF-8 errors and read-only CLI behavior. |
-| 3 · Alignment and staged JSON, 20 books reviewed | The review file records 488 accepted mappings and one unresolved duplicate-scope case. The validated preview retains source offsets and unassigned English ranges. | IDs, originals and source provenance were checked. The preview retains the existing Muller translation for 14.37. |
-| 4 · Reader, index and promotion, local cutover verified | The validated preview is active, including 488 Legge translations and one retained Muller translation. The local export and search fixture now use the active books. | Prior bilingual routes remain available, 14.28 adds its English route, and the active corpus matches the reproducible preview. Hosted release remains separate. |
+| 3 · Alignment and staging | 502 reviewed mappings. | No unresolved IDs or unassigned ranges in either language. |
+| 4 · Local reader and index | 1,004 passage pages and 1,099 search records. | Both language exports match the reviewed text. |
 
 Use a staging directory for generated candidates, keeping source snapshots outside the deployed asset directory. Document any errors with path and raw lines so editorial corrections are reviewable. The same input digest, reviewed mapping and parser version must yield the same candidate. Database ingestion, embedding generation and RAG remain in later phases.
 

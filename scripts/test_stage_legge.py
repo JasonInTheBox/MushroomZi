@@ -22,7 +22,7 @@ def staged(inputs):
     return stage_corpus(*inputs, ReviewedMappings.model_validate(load_json(REVIEW_PATH)))
 
 
-def test_only_reviewed_translations_change(staged, inputs):
+def test_only_reviewed_passages_change(staged, inputs):
     files = staged
     assert len(files) == 21
     changed = set()
@@ -32,34 +32,53 @@ def test_only_reviewed_translations_change(staged, inputs):
         assert {k: v for k, v in candidate.items() if k != "passages"} == {
             k: v for k, v in current.items() if k != "passages"
         }
-        for original, replacement in zip(current["passages"], candidate["passages"], strict=True):
+        by_id = {p["id"]: p for p in candidate["passages"]}
+        changed.update(by_id.keys() - {p["id"] for p in current["passages"]})
+        for original in current["passages"]:
+            replacement = by_id[original["id"]]
             if original["translations"] != replacement["translations"]:
                 changed.add(original["id"])
-            assert {k: v for k, v in original.items() if k != "translations"} == {
-                k: v for k, v in replacement.items() if k != "translations"
-            }
+            allowed = {"translations"}
+            if original["id"] in ("analects.14.37", "analects.14.38"):
+                allowed.add("original")
+            assert {k: v for k, v in original.items() if k not in allowed} == {
+                k: v for k, v in replacement.items() if k not in allowed}
     expected = {mapping["passageId"] for mapping in load_json(REVIEW_PATH)["mappings"]}
     assert changed == expected
     manifest = json.loads(files["manifest.json"])
     assert manifest["reviewedCount"] == len(expected)
     pending = [passage_id for group in manifest["pendingGroups"] for passage_id in group["passageIds"]]
-    all_ids = {passage.id for book in inputs[1] for passage in book.passages}
+    all_ids = {p["id"] for name, data in files.items() if name.startswith("book-")
+               for p in json.loads(data)["passages"]}
     unresolved = {entry["passageId"] for entry in manifest["unresolved"]}
     assert set(pending) == all_ids - expected - unresolved
     assert len(all_ids) == len(expected) + len(unresolved) + len(pending)
     assert len(pending) == len(set(pending))
 
 
-def test_full_review_accounts_for_every_book_and_keeps_the_duplicate_explicit(staged):
+def test_full_review_covers_both_languages_and_splits_the_duplicate(staged):
     manifest = json.loads(staged["manifest.json"])
-    assert manifest["reviewedCount"] == 488
+    assert manifest["reviewedCount"] == 502
     assert manifest["pendingGroups"] == []
-    assert [row["passageId"] for row in manifest["unresolved"]] == ["analects.14.37"]
+    assert manifest["unresolved"] == []
     assert {int(row["passageId"].split(".")[1]) for row in manifest["mappings"]} == set(range(1, 21))
-    assert len(manifest["unassignedEnglish"]) == 12
+    assert manifest["unassignedEnglish"] == []
+    assert manifest["unassignedChinese"] == []
     passages = {row["id"]: row for row in json.loads(staged["book-14.json"])["passages"]}
-    assert passages["analects.14.37"]["translations"][0]["translator"] == "A. Charles Muller"
-    assert passages["analects.14.38"]["translations"][0]["translator"] == "James Legge"
+    ids = list(passages)
+    i = ids.index("analects.14.46")
+    assert ids[i-1:i+2] == ["analects.14.11", "analects.14.46", "analects.14.12"]
+    assert passages["analects.14.37"]["original"]["text"].endswith("其次辟言。")
+    assert passages["analects.14.38"]["original"]["text"] == "子曰、作者七人矣。"
+    assert "seven men" not in passages["analects.14.37"]["translations"][0]["text"]
+    assert "seven men" in passages["analects.14.38"]["translations"][0]["text"]
+
+
+def test_restored_passages_cannot_overwrite_an_existing_id(inputs):
+    plan = load_json(REVIEW_PATH)
+    plan["mappings"][0]["insertAfter"] = 2
+    with pytest.raises(ValueError, match="invalid insertion"):
+        stage_corpus(*inputs, ReviewedMappings.model_validate(plan))
 
 
 def test_active_books_match_the_reviewed_local_cutover(staged):

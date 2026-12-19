@@ -29,10 +29,26 @@ test("Legge search opens the English passage and its Chinese counterpart", async
     await expect(original).toBeVisible();
 });
 
-test("14.37 opens directly with the retained Muller credit", async ({ page }) => {
+test("supplemental 14.46 follows the manuscript order in both languages", async ({ page }) => {
+    for (const lang of ["en", "zh"]) {
+        const base = `/${lang}/passage/analects.14.`;
+        await page.goto(base + "11");
+        await page.locator(`a[href="${base}46"]`).click();
+        await expect(page).toHaveURL(base + "46");
+        await expect(page.getByText(/孟公綽/).first()).toBeVisible();
+        await page.locator(`a[href="${base}12"]`).click();
+        await expect(page).toHaveURL(base + "12");
+    }
+});
+
+test("14.37 and 14.38 separate the retreats and the seven men", async ({ page }) => {
     expect((await page.goto("/en/passage/analects.14.37"))?.ok()).toBe(true);
     const translation = page.locator("section").filter({
         has: page.getByRole("heading", { name: "English translation" }),
     });
-    await expect(translation).toContainText("A. Charles Muller");
+    await expect(translation).toContainText("James Legge");
+    await expect(translation).toContainText("retire from the world");
+    await expect(translation).not.toContainText("seven men");
+    await page.goto("/en/passage/analects.14.38");
+    await expect(translation).toContainText("seven men");
 });

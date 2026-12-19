@@ -529,6 +529,42 @@
       ],
       "commentary": [],
       "themes": []
+    },
+    {
+      "id": "analects.16.14",
+      "number": 14,
+      "translations": [
+        {
+          "id": "analects.16.14.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The wife of the prince of a state is called by him FU ZAN. She calls herself HSIAO T'UNG. The people of the State call her CHUN FU ZAN, and, to the people of other States, they call her K'WA HSIAO CHUN. The people of other states also call her CHUN FU ZAN.",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XVI, Chapter XIV (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": [],
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "邦君子之妻、君稱之曰夫人、夫人自稱小童、邦人稱之、曰君夫人、稱諸異邦、曰寡小君、異邦人稱之、亦曰君夫人。",
+        "source": {
+          "title": "The Chinese Classics — Volume 1: Confucian Analects",
+          "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+          "edition": "Project Gutenberg #4094, updated December 27, 2020",
+          "citation": "Book XVI, Chapter 十四章 (occurrence 1)"
+        }
+      }
     }
   ]
 }

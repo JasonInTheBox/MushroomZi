@@ -79,11 +79,11 @@ Annual operating cost stays **below $20**, preferably $0. No mandatory paid data
 
 ### A-001, A-007, A-008, A-011 · Corpus and evidence
 
-**Status:** Version-controlled JSON and stable passage IDs retained. The local corpus uses the reviewed Legge translations and retains Muller's attributed 14.37 while its scope is unresolved.
+**Status:** Version-controlled JSON and stable passage IDs retained. The local corpus uses 502 reviewed Legge translations. Repeated originals at 14.37 and 14.38 were split at Legge’s chapter boundary. Stable passage numbers can differ from edition order, so the reader follows the reviewed JSON array.
 
 **Context and options:** JSON per book supports editorial diffs and reproducible imports. Markdown simplifies long notes and complicates record validation. DB-first editing offers concurrent edits and requires a new editorial history and review model.
 
-**Decision and consequences:** JSON remains authoritative and PostgreSQL is a runtime projection. Acquire Legge from the immutable local Gutenberg #4094 TXT. Use CTP as an editorial reference, with neither a website fetch nor an external literature API in the application pipeline. Align using Chinese text and reviewed locators, preserving the established Chinese text and IDs. Retain the older corpus and its source-order mapping as historical evidence, with separate rights review for any continued use of its material. Record attribution and release eligibility explicitly. Revisit source handling when additional editions or concurrent editing warrant it. [Migration plan](corpus-source-migration.md) · [Corpus contract](data-model.md)
+**Decision and consequences:** JSON remains authoritative and PostgreSQL is a runtime projection. Acquire Legge from the immutable local Gutenberg #4094 TXT. Use CTP as an editorial reference, with neither a website fetch nor an external literature API in the application pipeline. Align using Chinese text and reviewed locators, preserving IDs and requiring explicit review for Chinese additions or corrections. Retain the older corpus and its source-order mapping as historical evidence, with separate rights review for any continued use of its material. Record attribution and release eligibility explicitly. Revisit source handling when additional editions or concurrent editing warrant it. [Migration plan](corpus-source-migration.md) · [Corpus contract](data-model.md)
 
 ### A-002, A-003, A-004, A-005 · Static reader and runtime services
 

@@ -500,6 +500,42 @@
       "themes": []
     },
     {
+      "id": "analects.15.15",
+      "number": 15,
+      "translations": [
+        {
+          "id": "analects.15.15.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "The Master said, 'He who requires much from himself and little from others, will keep himself from being the object of resentment.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XV, Chapter XIV (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": [],
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "子曰、躬自厚、而薄責於人、則遠怨矣。",
+        "source": {
+          "title": "The Chinese Classics — Volume 1: Confucian Analects",
+          "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+          "edition": "Project Gutenberg #4094, updated December 27, 2020",
+          "citation": "Book XV, Chapter 十四章 (occurrence 1)"
+        }
+      }
+    },
+    {
       "id": "analects.15.16",
       "number": 16,
       "original": {
@@ -1459,6 +1495,42 @@
       ],
       "commentary": [],
       "themes": []
+    },
+    {
+      "id": "analects.15.42",
+      "number": 42,
+      "translations": [
+        {
+          "id": "analects.15.42.en.legge-gutenberg-4094",
+          "language": "en",
+          "text": "1. The Music-master, Mien, having called upon him, when they came to the steps, the Master said, 'Here are the steps.' When they came to the mat for the guest to sit upon, he said, 'Here is the mat.' When all were seated, the Master informed him, saying, 'So and so is here; so and so is here.'\n\n2. The Music-master, Mien, having gone out, Tsze-chang asked, saying. 'Is it the rule to tell those things to the Music-master?'\n\n3. The Master said, 'Yes. This is certainly the rule for those who lead the blind.'",
+          "translator": "James Legge",
+          "source": {
+            "title": "The Chinese Classics — Volume 1: Confucian Analects",
+            "citation": "Book XV, Chapter XLI (occurrence 1)",
+            "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+            "edition": "Project Gutenberg #4094, updated December 27, 2020"
+          },
+          "rights": {
+            "reuseStatus": "public_domain",
+            "notes": "Project Gutenberg lists the Legge text as public domain in the United States."
+          }
+        }
+      ],
+      "commentary": [],
+      "themes": [],
+      "original": {
+        "language": "zh",
+        "script": "Hant",
+        "textType": "classical_chinese",
+        "text": "師冕見、及階、子曰、階也。及席、子曰、席也。皆坐、子告之曰、某在斯、某在斯。師冕出、子張問曰、與師言之道與。子曰、然、固相師之道也。",
+        "source": {
+          "title": "The Chinese Classics — Volume 1: Confucian Analects",
+          "url": "https://www.gutenberg.org/ebooks/4094.txt.utf-8",
+          "edition": "Project Gutenberg #4094, updated December 27, 2020",
+          "citation": "Book XV, Chapter 四一章 (occurrence 1)"
+        }
+      }
     }
   ]
 }

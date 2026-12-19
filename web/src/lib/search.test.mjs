@@ -46,13 +46,12 @@ test("centers long result excerpts on matching query text", () => {
     assert.match(excerpt, /…$/);
 });
 
-test("exports Legge and the retained Muller translation with distinct attribution", () => {
+test("exports a Legge translation for each Chinese original", () => {
     const translations = records.filter((record) => record.field === "translation.en");
-    assert.equal(translations.filter((record) => record.author === "James Legge").length, 488);
-    assert.deepEqual(
-        translations.filter((record) => record.author === "A. Charles Muller").map((record) => record.passage_id),
-        ["analects.14.37"],
-    );
+    assert.equal(translations.length, 502);
+    assert.ok(translations.every((record) => record.author === "James Legge"));
+    assert.deepEqual(translations.map(r => r.passage_id),
+        records.filter(r => r.field === "classical_chinese_original").map(r => r.passage_id));
     const translation = translations.find((record) => record.passage_id === "analects.14.28");
     assert.equal(translation.source_title, "The Chinese Classics — Volume 1: Confucian Analects");
     assert.equal(translation.source_url, "https://www.gutenberg.org/ebooks/4094.txt.utf-8");
