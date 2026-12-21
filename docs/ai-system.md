@@ -1,6 +1,6 @@
 # AI workflows, validation and observability
 
-The private [answer route](api-reference.md#private-passage-prototype) implements single-turn retrieval, generation and review. The graph below describes the broader planned workflow, including account authorization, repair and conversation storage.
+The private API supports [single-turn answers](api-reference.md#private-passage-prototype) and [conversations](api-reference.md#private-conversations). The diagram also includes planned steps such as repair.
 
 ### Checking a generated explanation
 
@@ -49,8 +49,8 @@ Pydantic checks output shape. The server then resolves handles against that requ
 | Representation | Ownership and lifetime |
 |---|---|
 | Conversations and messages | SQL transcript is the source of truth. A transaction allocates a sequence and claims a unique turn ID. Final messages commit only after validation and rechecking the active claim. Expiry marks an abandoned attempt stale before a new attempt starts. Fence final writes by the attempt's lease version under the same conversation row lock. |
-| Short-term memory | Recent committed turns, active passage and bounded summary. Rebuild using transcript sequence and summary revision after stale/missing checkpoint. |
-| Checkpoint | Restricted LangGraph thread per app conversation, supporting resume around nodes. Store IDs and minimal state. Stage checkpoint writes with turn identity. On restart, reconcile against committed sequence, discard obsolete branches or rebuild state. A retry that observes a final SQL row returns that row. |
+| Short-term memory | Each turn reads the committed transcript. Generation and review receive the last three pairs (400 characters per message) and the last 400 characters of joined older questions as untrusted context. Only selected originals supply evidence. A pinned passage bypasses retrieval. Otherwise recent questions inform the retrieval query. |
+| Checkpoint | LangGraph stores intermediate state in process memory per conversation. Compare the last committed sequence on each invocation and rebuild context from the transcript even for repeated questions. Return completed retries from storage. Deletion purges the checkpoint after any running graph exits. Use a single worker. |
 | Long-term memory | Explicit personal notes or opted-in preferences could later provide durable context. Phase 8 omits automatic durable retrieval of private details. |
 | Context window | Token budget of one invocation. Reserve output and current question first, then system instructions and evidence, recent references, compact history and approved preferences. Compress by selecting spans and descriptions while preserving original quote provenance. |
 

@@ -49,6 +49,46 @@ export interface ErrorEvent {
   retryable: boolean;
 }
 
+export interface ChatRequest {
+  question: string;
+  locale: "en" | "zh";
+  activePassageId?: string | null;
+  turnId: string;
+}
+
+export interface ConversationDetail {
+  id: string;
+  updatedAt: string;
+  messages: MessageRecord[];
+}
+
+export interface ConversationList {
+  conversations: ConversationSummary[];
+}
+
+export interface ConversationSummary {
+  id: string;
+  updatedAt: string;
+}
+
+export interface MessageRecord {
+  id: string;
+  turnId: string;
+  sequence: number;
+  role: "user" | "assistant";
+  status: "committed" | "answered" | "insufficient_evidence" | "failed";
+  text: string;
+  citations: Citation[];
+}
+
+export interface TurnResponse {
+  status: "answered" | "insufficient_evidence";
+  corpusRevision: string;
+  sections: Section[];
+  citations: Citation[];
+  turnId: string;
+}
+
 export type AnswerStreamEvent = ProgressEvent | FinalEvent | ErrorEvent;
 
 export interface ApiError {
