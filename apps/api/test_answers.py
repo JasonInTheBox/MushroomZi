@@ -385,6 +385,14 @@ def test_non_speaker_yue_inside_opening_quote_does_not_reject_speaker(client):
     assert client.post("/v1/answers", json=QUESTION | {"activePassageId": pid}).json()["status"] == "answered"
 
 
+@pytest.mark.parametrize("placeholder", ["", "無", "answer", "None", "N/A"])
+def test_empty_speaker_placeholders_do_not_cause_false_rejection(client, placeholder):
+    pid = "analects.02.03"
+    client.app.state.generate = lambda *_: VALID | {"passageId": pid, "quote": "道之以德、齊之以禮、有恥且格"}
+    client.app.state.review = lambda *_: SUPPORTED | {"sourceSpeaker": "子", "answerSpeaker": placeholder}
+    assert client.post("/v1/answers", json=QUESTION | {"activePassageId": pid}).json()["status"] == "answered"
+
+
 def test_approved_turns_resolve_contextual_and_block_reported_speech(monkeypatch, tmp_path):
     pilot = json.loads(Path("content/annotations/analects-pilot.json").read_bytes())
     for row in pilot["passages"]:

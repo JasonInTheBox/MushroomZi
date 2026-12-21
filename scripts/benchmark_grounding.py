@@ -102,6 +102,12 @@ def main():
                         help="Run only the bilingual direct/related pairs (skip retrieval + open-inference).")
     parser.add_argument("--matched", action="store_true", help="Use matched English and Chinese questions.")
     parser.add_argument("--coverage-check", action="store_true", help="Test the experimental review instructions.")
+    parser.add_argument("--with-legge", action="store_true",
+                        help="Supply the reviewed Legge English translation alongside original for English reviews.")
+    parser.add_argument("--review-reasoning", action="store_true",
+                        help="Enable bounded chain-of-thought reasoning on the reviewer model.")
+    parser.add_argument("--review-model", default=inference.MODEL,
+                        help="Override the Ollama model used for the review pass.")
     parser.add_argument("--annotation-pilot", action="store_true", help="Use offline draft metadata for ranking only.")
     parser.add_argument("--pilot-depth", type=int, choices=(1, 2, 3), help="Passage count for the offline pilot.")
     args = parser.parse_args()
@@ -122,10 +128,27 @@ def main():
     else:
         app = create_app()
     reviews = []
+    legge_by_id = {}
+    if args.with_legge:
+        for book_file in sorted(Path("content/books/analects").glob("book-*.json")):
+            for item in json.loads(book_file.read_bytes())["passages"]:
+                en = next((t["text"] for t in item.get("translations", []) if t.get("language") == "en"), "")
+                if en:
+                    legge_by_id[item["id"]] = en
 
-    def timed_review(*review_args):
+    def timed_review(question, original, draft):
         start = perf_counter()
-        result = inference.review(*review_args, extra_checks=COVERAGE_CHECK if args.coverage_check else "")
+        ref = legge_by_id.get(draft.passageId, "") if (args.with_legge and question.locale == "en") else ""
+        result = inference.review(
+            question,
+            original,
+            draft,
+            extra_checks=COVERAGE_CHECK if args.coverage_check else "",
+            reference_translation=ref,
+            reasoning=args.review_reasoning,
+            model_name=args.review_model,
+            num_predict=1024 if args.review_reasoning else 256,
+        )
         reviews.append((result, perf_counter() - start))
         return result
 
@@ -136,6 +159,9 @@ def main():
         client.get("/readyz").raise_for_status()
         summary = {"annotationPilot": args.annotation_pilot,
                    "reviewer": "coverage" if args.coverage_check else "default",
+                   "reviewModel": args.review_model,
+                   "reviewReasoning": args.review_reasoning,
+                   "withLegge": args.with_legge,
                    "fixture": "matched" if args.matched else "original"}
 
         if args.annotation_pilot:
