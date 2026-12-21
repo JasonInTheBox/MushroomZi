@@ -167,8 +167,11 @@ def approved_turn_speaker(turns: list[dict], alias_map: dict[str, str], text: st
     return next(iter(speakers)) if len(speakers) == 1 else "__ambiguous__"
 
 
+EMPTY_SPEAKER_PLACEHOLDERS = {"", "无", "無", "none", "n/a", "unknown", "answer", "the passage"}
+
+
 def speaker_matches(verdict, text, quote="", approved_turns=None):
-    if verdict.answerSpeaker in {"", "无", "無"}:
+    if verdict.answerSpeaker.strip().casefold() in EMPTY_SPEAKER_PLACEHOLDERS:
         return True
     # 子 and 孔子 can both denote the Master. Never match 子 inside e.g. 曾子 or questioners in X問曰.
     def normalize(name):

@@ -50,7 +50,17 @@ Run `scripts/benchmark_grounding.py --pairs-only --matched` in the environment a
 | Original direct accepted / distractors rejected | 6/6, 5/6 | 6/6, 5/6 |
 | Automatic citation or abstention | 10/12 | 9/12 |
 
-The live matched runs accepted 7/12 direct drafts each initially. Replaying the same Qwen verdicts after the first speaker check recovered both translations of 12.22 (9/12). After updating `speech_markers()` to handle bare contextual `曰` replies (12.07) and post-narration `X曰` quotes (05.10), a fresh live matched run reached **11/12 direct accepted** (**5/6 EN, 6/6 ZH**, 0 false rejections in Chinese, 2.02 s median review time) and **9/12 distractors rejected** (4/6 EN, 5/6 ZH, 0 invalid reviews). The single remaining direct false rejection was `government-en` (`02.03`), where the reviewer emitted the literal placeholder `"answer"` in `answerSpeaker`.
+The live matched runs accepted 7/12 direct drafts each initially. Replaying the same Qwen verdicts after the first speaker check recovered both translations of 12.22 (9/12). After updating `speech_markers()` to handle bare contextual `曰` replies (12.07) and post-narration `X曰` quotes (05.10), a fresh live matched run reached **11/12 direct accepted** (**5/6 EN, 6/6 ZH**, 2.02 s median) and **9/12 distractors rejected** (4/6 EN, 5/6 ZH), with the single direct miss caused by the reviewer writing `"answer"` in `answerSpeaker`.
+
+A follow-up A/B/C experiment on [`evaluations/grounding-matched.json`](../evaluations/grounding-matched.json) measured three reviewer levers:
+
+| Reviewer config (`qwen3:8b`) | Direct accepted (EN / ZH) | Distractors rejected (EN / ZH) | Invalid reviews | Median review time |
+|---|---:|---:|---:|---:|
+| Default + placeholder cleanup | **12/12** (`6/6`, `6/6`) | 9/12 (`4/6`, `5/6`) | 0 | **2.05 s** |
+| `--with-legge` (English reference) | 12/12 (`6/6`, `6/6`) | 9/12 (`4/6`, `5/6`) | 0 | 2.10 s |
+| `--review-reasoning` (`num_predict=1024`) | 10/12 (`5/6`, `5/6`) | **11/12** (`6/6`, `5/6`) | 2 | 12.33 s |
+
+Normalizing generic non-speaker placeholders (`"answer"`, `"none"`, `"n/a"`, etc.) raised direct acceptance to **12/12** (0 false rejections) at **2.05 s**. Adding the Legge English reference did not change scores. Enabling `reasoning=True` cut false acceptances from 3 to **1** (`11/12` distractors rejected, `6/6` EN), but increased median latency 6× (`12.33 s`) and caused 2 `num_predict=1024` truncations (`invalidReviews=2`). Keep `reasoning=False` + placeholder cleanup as the interactive default and reserve reasoning mode for offline high-precision audits.
 
 Keep the default. The stricter prompt rejected the English distractor for Fan Chi but still accepted 7.02 on tireless teaching in place of 2.11 on revisiting old knowledge. It also declined the automatic 13.23 harmony question. Automatic runs regenerate drafts, so the isolated effect of the reviewer is best measured with fixed drafts.
 
