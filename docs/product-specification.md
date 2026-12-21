@@ -54,6 +54,12 @@ Planned capabilities:
 
 Responses should cite specific passages, explain why they are relevant, separate quotations from interpretation and modern application, and acknowledge uncertainty or differing interpretations.
 
+### Structured passage knowledge
+
+Search should recognize alternate names, the topic of a teaching and questions expressed in everyday English or Chinese. A reader asking about the eclipse comparison in 19.21 should be able to distinguish Zigong, who speaks, from the exemplary person he describes.
+
+Keep explicit speaker markers distinct from contextual attributions and reported speech. Attribute interpretations to their sources and allow multiple readings. Generated summaries, example questions and modern scenarios are search aids. They cannot serve as quotations or establish scholarly consensus. [Phase 9A](retrieval.md#phase-9a-structured-passage-pilot) evaluates drafts offline before any reader integration.
+
 ## Public literature release scope
 
 - A rights-reviewed projection of all 20 Analects books.

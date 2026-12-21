@@ -1,0 +1,114 @@
+[
+  {
+    "id": "ind-punishment-shame",
+    "slice": "annotated",
+    "language": "en",
+    "query": "Why do laws and punishments alone fail to cultivate an inner sense of shame?",
+    "relevantPassageIds": ["analects.02.03"]
+  },
+  {
+    "id": "ind-review-old-new",
+    "slice": "annotated",
+    "language": "zh",
+    "query": "溫習舊的學問如何幫助人領悟新的見解並勝任老師？",
+    "relevantPassageIds": ["analects.02.11"]
+  },
+  {
+    "id": "ind-words-vs-deeds",
+    "slice": "annotated",
+    "language": "en",
+    "query": "Why did Confucius shift from trusting people's promises to watching their actual behavior?",
+    "relevantPassageIds": ["analects.05.10"]
+  },
+  {
+    "id": "ind-three-walking",
+    "slice": "annotated",
+    "language": "zh",
+    "query": "和兩位同伴同行時，怎樣從他們的優點和缺點中自我改進？",
+    "relevantPassageIds": ["analects.07.22"]
+  },
+  {
+    "id": "ind-self-restraint-ritual",
+    "slice": "annotated",
+    "language": "en",
+    "query": "How does restraining selfish impulses and returning to ritual propriety bring about humaneness?",
+    "relevantPassageIds": ["analects.12.01"]
+  },
+  {
+    "id": "ind-trust-over-food-arms",
+    "slice": "annotated",
+    "language": "zh",
+    "query": "在糧食、軍備與人民信任三者之間，治國最後絕不能放棄哪一項？",
+    "relevantPassageIds": ["analects.12.07"]
+  },
+  {
+    "id": "ind-lifelong-empathy",
+    "slice": "annotated",
+    "language": "en",
+    "query": "What single principle of empathy can guide how we treat others throughout life?",
+    "relevantPassageIds": ["analects.15.24"]
+  },
+  {
+    "id": "ind-eclipse-correction",
+    "slice": "annotated",
+    "language": "zh",
+    "query": "為什麼君子犯錯並主動改正，反而會讓大家更加敬仰？",
+    "relevantPassageIds": ["analects.19.21"]
+  },
+  {
+    "id": "ctrl-cautious-speech",
+    "slice": "unannotated",
+    "language": "en",
+    "query": "How does setting aside doubts and speaking cautiously reduce blame and regret?",
+    "relevantPassageIds": ["analects.02.18"]
+  },
+  {
+    "id": "ctrl-self-interest-resentment",
+    "slice": "unannotated",
+    "language": "zh",
+    "query": "總是只顧自身私利去行事，為什麼會招致許多怨恨？",
+    "relevantPassageIds": ["analects.04.12"]
+  },
+  {
+    "id": "ctrl-delight-in-learning",
+    "slice": "unannotated",
+    "language": "en",
+    "query": "Why does taking genuine delight in learning go deeper than merely knowing or liking it?",
+    "relevantPassageIds": ["analects.06.20"]
+  },
+  {
+    "id": "ctrl-eager-student",
+    "slice": "unannotated",
+    "language": "zh",
+    "query": "學生還沒苦思求索之前，為什麼老師不應該急著先給答案？",
+    "relevantPassageIds": ["analects.07.08"]
+  },
+  {
+    "id": "ctrl-unshakeable-will",
+    "slice": "unannotated",
+    "language": "en",
+    "query": "Why can an army lose its commander while an ordinary person's resolve cannot be taken away?",
+    "relevantPassageIds": ["analects.09.26"]
+  },
+  {
+    "id": "ctrl-life-before-spirits",
+    "slice": "unannotated",
+    "language": "zh",
+    "query": "還沒學會服事活人與理解生命之前，應該先追問鬼神和死亡嗎？",
+    "relevantPassageIds": ["analects.11.12"]
+  },
+  {
+    "id": "ctrl-repay-injury-uprightly",
+    "slice": "unannotated",
+    "language": "en",
+    "query": "Should you repay injury with kindness, or respond with upright fairness and repay kindness with kindness?",
+    "relevantPassageIds": ["analects.14.34"]
+  },
+  {
+    "id": "ctrl-facing-a-wall",
+    "slice": "unannotated",
+    "language": "zh",
+    "query": "沒有研讀周南與召南這些詩歌，為什麼就像面對牆壁站著一樣寸步難行？",
+    "relevantPassageIds": ["analects.17.09"]
+  }
+]

@@ -43,7 +43,7 @@ flowchart LR
 |---|---|
 | `web/` | Keep the existing frontend, add Vitest and Playwright there. Move to `apps/web/` only when useful. |
 | `apps/api/` | Installable Python package, routes, schemas, corpus, retrieval, RAG, agents and Pytest. Introduce modules when their consumers exist. |
-| `content/` | Editorial books in `books/analects/`, schema and source metadata. Raw Legge TXT lives separately in `raw/analects/`. [Corpus migration](corpus-source-migration.md) records the path and source provenance. |
+| `content/` | Editorial books in `books/analects/`, draft offline pilot annotations in `annotations/`, schema and source metadata. Raw Legge TXT lives separately in `raw/analects/`. [Corpus migration](corpus-source-migration.md) records the path and source provenance. |
 | `supabase/` | Versioned migrations, synthetic seeds and RLS tests. |
 | `scripts/` | Corpus tools, indexing, evaluation and maintenance entry points. |
 | `evaluations/`, `artifacts/` | Reviewed fixtures and reproducible manifests/reports in Git; ignored derived indexes and raw benchmarks. |
@@ -110,5 +110,13 @@ Build the first static release in GitHub Actions and use the verified artifact f
 **Context and options:** Direct public-Vercel browser calls to private FastAPI introduce cross-origin and private network constraints. Bridging a Vercel function to the tailnet requires dedicated networking. A same-origin beta site on the PC requires authorized tailnet access and reduces cross-origin complexity.
 
 **Decision and consequences:** Use a private same-origin beta and an initial two-step LangChain chain. Introduce LangGraph with multi-turn state and use scoped read-only MCP after service contracts stabilize. Local inference is the default. Gemini is an explicit optional experiment. PC availability controls AI availability. Revisit after measurements and review public access separately. [AI workflows](ai-system.md) · [Deployment](deployment.md)
+
+### A-013 · Passage annotations and evidence
+
+**Status** — Offline Phase 9A pilot. No change to production ranking.
+
+The source edition and the editorial interpretation have different revision cycles. Store draft annotations in a [separate JSON file](../content/annotations/analects-pilot.json) keyed by stable passage ID and the SHA-256 digest of the original UTF-8 text. Keep translations, generated search terms, scholarly readings and relevance judgments separate. A source edit invalidates the corresponding annotation until the offsets and wording are checked again.
+
+Use the existing local search stack to measure annotation fields independently. Index draft fields only in the offline benchmark. Pass ranked IDs back to the existing source resolver. The API continues to validate quotations against published originals. This preserves the evidence boundary and avoids adding a graph database, external API or online build dependency. Revisit after [review and retrieval evaluation](retrieval.md#phase-9a-structured-passage-pilot).
 
 The pre-2.0 decision history remains in Git at `758cc67:docs/architecture-decisions.md`. Completed milestone plans and specs are available in the same revision under docs/superpowers/. The corpus mapping review remains linked from the migration plan.

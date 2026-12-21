@@ -8,6 +8,7 @@ from statistics import median
 from time import perf_counter
 
 from fastapi.testclient import TestClient
+from pydantic import ValidationError
 
 from mushroom_api import inference
 from retrieval_api import create_app
@@ -15,12 +16,28 @@ from retrieval_api import create_app
 PAIRS_PATH = Path("evaluations/grounding-pairs.json")
 
 
+MATCHED_PATH = Path("evaluations/grounding-matched.json")
+COVERAGE_CHECK = """For each requested fact, comparison or definition, check whether the original
+and the answer both supply it. For a named exchange check who asked and who answered.
+Set relevant=false if any requested part is missing, even if the answer is true of another
+exchange or shares the key term. A modern example may be an application of the supported idea."""
+
+
+def pair_counts(details):
+    direct = [row for row in details if row["expected"] == "answered"]
+    related = [row for row in details if row["expected"] == "insufficient_evidence"]
+    return {
+        "directAccepted": sum(row["passed"] for row in direct),
+        "falseRejections": sum(not row["passed"] for row in direct),
+        "relatedRejected": sum(row["passed"] for row in related),
+        "falseAcceptances": sum(not row["passed"] for row in related),
+        "totalPairs": len(direct),
+        "invalidReviews": sum(not row["validReview"] for row in details),
+    }
+
+
 def score_grounding_pairs(client, pairs, reviews):
     """Evaluate paired direct/related drafts and track false acceptance and false rejection separately."""
-    direct_accepted = 0
-    false_rejections = 0
-    related_rejected = 0
-    false_acceptances = 0
     details = []
 
     for pair in pairs:
@@ -45,44 +62,61 @@ def score_grounding_pairs(client, pairs, reviews):
             response.raise_for_status()
             answer = response.json()
             answered = answer["status"] == "answered"
-            if expect_answered:
-                if answered:
-                    direct_accepted += 1
-                else:
-                    false_rejections += 1
-            else:
-                if answered:
-                    false_acceptances += 1
-                else:
-                    related_rejected += 1
+            # A safe refusal can also result from malformed model output.
+            verdicts = reviews[before:]
+            valid_review = len(verdicts) == 1
+            speaker_rejected = False
+            if valid_review:
+                try:
+                    verdict = inference.Review.model_validate(verdicts[0][0])
+                    # After all three model checks pass, the speaker check is the remaining gate.
+                    speaker_rejected = (not answered and verdict.relevant and verdict.claimsSupported
+                                        and verdict.attributionCorrect)
+                except ValidationError:
+                    valid_review = False
             entry = {
                 "case": f"{pair['id']}:{role}",
+                "language": pair["language"],
                 "passageId": candidate["passageId"],
                 "expected": "answered" if expect_answered else "insufficient_evidence",
                 "actual": answer["status"],
                 "passed": answered == expect_answered,
-                "reviews": reviews[before:],
+                "validReview": valid_review,
+                "speakerRejected": speaker_rejected,
+                "reviews": verdicts,
             }
             details.append(entry)
     return {
-        "directAccepted": direct_accepted,
-        "falseRejections": false_rejections,
-        "relatedRejected": related_rejected,
-        "falseAcceptances": false_acceptances,
-        "totalPairs": len(pairs),
+        **pair_counts(details),
+        "byLanguage": {
+            lang: pair_counts([row for row in details if row["language"] == lang])
+            for lang in sorted({pair["language"] for pair in pairs})
+        },
         "details": details,
     }
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Benchmark grounding review on dev and held-out bilingual pairs.")
+    parser = argparse.ArgumentParser(description="Benchmark grounding review on development cases and bilingual pairs.")
     parser.add_argument("--pairs-only", action="store_true",
-                        help="Run only the fresh bilingual direct/related pairs (skip retrieval + open-inference).")
+                        help="Run only the bilingual direct/related pairs (skip retrieval + open-inference).")
+    parser.add_argument("--matched", action="store_true", help="Use matched English and Chinese questions.")
+    parser.add_argument("--coverage-check", action="store_true", help="Test the experimental review instructions.")
+    parser.add_argument("--annotation-pilot", action="store_true", help="Use offline draft metadata for ranking only.")
+    parser.add_argument("--pilot-depth", type=int, choices=(1, 2, 3), help="Passage count for the offline pilot.")
     args = parser.parse_args()
+    if args.pilot_depth and not args.annotation_pilot:
+        parser.error("--pilot-depth requires --annotation-pilot")
+    if args.annotation_pilot and args.pairs_only:
+        parser.error("the annotation pilot requires automatic retrieval")
 
     token = secrets.token_hex()
     os.environ["MUSHROOM_ZI_API_TOKEN"] = token
-    if args.pairs_only:
+    if args.annotation_pilot:
+        from benchmark_annotations import load_pilot, pilot_retriever
+        from mushroom_api import create_app as create_pilot_app
+        app = create_pilot_app(retrieve=pilot_retriever(load_pilot(), depth=args.pilot_depth or 3))
+    elif args.pairs_only:
         from mushroom_api import create_app as create_selected_app
         app = create_selected_app()
     else:
@@ -91,16 +125,21 @@ def main():
 
     def timed_review(*review_args):
         start = perf_counter()
-        result = inference.review(*review_args)
+        result = inference.review(*review_args, extra_checks=COVERAGE_CHECK if args.coverage_check else "")
         reviews.append((result, perf_counter() - start))
         return result
 
     app.state.review = timed_review
-    pairs = json.loads(PAIRS_PATH.read_bytes())
+    pairs = json.loads((MATCHED_PATH if args.matched else PAIRS_PATH).read_bytes())
 
     with TestClient(app, headers={"Authorization": f"Bearer {token}"}) as client:
         client.get("/readyz").raise_for_status()
-        summary = {}
+        summary = {"annotationPilot": args.annotation_pilot,
+                   "reviewer": "coverage" if args.coverage_check else "default",
+                   "fixture": "matched" if args.matched else "original"}
+
+        if args.annotation_pilot:
+            summary["pilotDepth"] = args.pilot_depth or 3
 
         if not args.pairs_only:
             cases = {row["id"]: row for row in json.loads(Path("evaluations/open-inference.json").read_bytes())}
@@ -109,7 +148,13 @@ def main():
                 data = {"question": case["question"], "locale": case["language"]}
                 if pid:
                     data["activePassageId"] = pid
-                app.state.generate = inference.generate if draft is None else lambda *_: draft
+                candidates = []
+
+                def capture_candidates(question, texts):
+                    candidates.extend(texts)
+                    return inference.generate(question, texts) if draft is None else draft
+
+                app.state.generate = capture_candidates
                 before = len(reviews)
                 response = client.post("/v1/answers", json=data)
                 response.raise_for_status()
@@ -121,7 +166,7 @@ def main():
                     passed = citation.get("passageId") == target and case["support"] in citation.get("quote", "")
                 else:
                     passed = answer["status"] == "insufficient_evidence"
-                print(json.dumps({"case": case["id"], "selected": pid, "passed": passed,
+                print(json.dumps({"case": case["id"], "selected": pid, "passed": passed, "candidates": candidates,
                                   "reviews": reviews[before:], "answer": answer["sections"][0]["text"]},
                                  ensure_ascii=False), flush=True)
                 return passed
@@ -152,6 +197,8 @@ def main():
             "pairsRelatedRejected": pair_results["relatedRejected"],
             "pairsFalseAcceptances": pair_results["falseAcceptances"],
             "pairsTotal": pair_results["totalPairs"],
+            "pairsByLanguage": pair_results["byLanguage"],
+            "pairsInvalidReviews": pair_results["invalidReviews"],
             "medianReviewSeconds": median(t for _, t in reviews) if reviews else None,
         })
         print(json.dumps(summary, ensure_ascii=False))

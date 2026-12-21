@@ -1,0 +1,961 @@
+{
+  "schemaVersion": 1,
+  "origin": "ai-generated",
+  "people": {
+    "confucius": [
+      "孔子",
+      "Confucius",
+      "The Master",
+      "子"
+    ],
+    "zigong": [
+      "子貢",
+      "Zigong",
+      "Tsze-kung",
+      "端木賜"
+    ],
+    "zengzi": [
+      "曾子",
+      "Zengzi",
+      "曾參"
+    ],
+    "yan-hui": [
+      "顏淵",
+      "顏回",
+      "Yan Hui"
+    ],
+    "fan-chi": [
+      "樊遲",
+      "Fan Chi"
+    ],
+    "zixia": [
+      "子夏",
+      "Zixia"
+    ],
+    "zai-yu": [
+      "宰予",
+      "Zai Yu"
+    ],
+    "disciples": [
+      "門人",
+      "disciples"
+    ]
+  },
+  "passages": [
+    {
+      "passageId": "analects.01.01",
+      "originalSha256": "f890041ccd599be5c6e2b626546a4e1e01abfb8820325f0428982f580bcb6a0c",
+      "reviewStatus": "draft",
+      "themes": [
+        "learning",
+        "practice",
+        "friendship"
+      ],
+      "teaching": {
+        "en": "Practice brings joy, as do visiting friends. A cultivated person can remain calm when overlooked.",
+        "zh": "學而時習與朋友相聚帶來喜悅，君子不因無人賞識而生氣。"
+      },
+      "application": {
+        "en": "rehearsing a skill without praise",
+        "zh": "練習技能而未獲稱讚"
+      },
+      "question": {
+        "en": "How can I stay composed when my work goes unnoticed?",
+        "zh": "沒有人欣賞時如何保持平靜？"
+      },
+      "related": [
+        "analects.01.16"
+      ],
+      "turns": [
+        {
+          "start": 0,
+          "end": 40,
+          "speaker": "confucius",
+          "addressee": null,
+          "attribution": "explicit",
+          "marker": "子曰",
+          "text": "子曰。學而時習之、不亦說乎。 有朋自遠方來、不亦樂乎。人不知而不慍、不亦君子乎。"
+        }
+      ]
+    },
+    {
+      "passageId": "analects.01.16",
+      "originalSha256": "e5c0c268cc7f6502664453cd832de54cd78a380547ef6136cafb0dc27ee78000",
+      "reviewStatus": "draft",
+      "themes": [
+        "recognition",
+        "understanding-others",
+        "self-reflection"
+      ],
+      "teaching": {
+        "en": "Instead of worrying that others fail to understand you, worry about how little you know of them.",
+        "zh": "與其擔心別人不了解自己，不如反省自己是否了解他人。"
+      },
+      "application": {
+        "en": "feeling misunderstood by colleagues",
+        "zh": "被同事誤解"
+      },
+      "question": {
+        "en": "Where can I turn my attention when nobody seems to understand me?",
+        "zh": "別人不懂我時，我可以先了解誰？"
+      },
+      "related": [
+        "analects.04.14",
+        "analects.01.01"
+      ],
+      "turns": [
+        {
+          "start": 0,
+          "end": 17,
+          "speaker": "confucius",
+          "addressee": null,
+          "attribution": "explicit",
+          "marker": "子曰",
+          "text": "子曰。不患人之不己知、患不知人也。"
+        }
+      ]
+    },
+    {
+      "passageId": "analects.02.03",
+      "originalSha256": "45c33d20cbead2fc29f1f37f7ecc8f5c399a77cdef00dc1fa35e37a99a0de060",
+      "reviewStatus": "draft",
+      "themes": [
+        "government",
+        "virtue",
+        "ritual",
+        "shame"
+      ],
+      "teaching": {
+        "en": "Punishment encourages evasion without shame. Virtue and ritual foster shame and reform.",
+        "zh": "刑罰使人求免而無恥，德禮使人有羞恥心而歸正。"
+      },
+      "application": {
+        "en": "setting team norms beyond penalties",
+        "zh": "團隊規範與懲罰"
+      },
+      "question": {
+        "en": "Can fear of penalties teach people to feel ashamed of wrongdoing?",
+        "zh": "怎樣的治理能使人知恥？"
+      },
+      "related": [
+        "analects.13.23"
+      ],
+      "turns": [
+        {
+          "start": 0,
+          "end": 34,
+          "speaker": "confucius",
+          "addressee": null,
+          "attribution": "explicit",
+          "marker": "子曰",
+          "text": "子曰。道之以政、齊之以刑、民免而無恥。道之以德、齊之以禮、有恥且格。"
+        }
+      ]
+    },
+    {
+      "passageId": "analects.02.11",
+      "originalSha256": "41d263729f47d8602b28318f5722e4951e0cfb0e611b2b1fc3888c443f1d655f",
+      "reviewStatus": "draft",
+      "themes": [
+        "teaching",
+        "learning",
+        "review"
+      ],
+      "teaching": {
+        "en": "Revisiting old knowledge to discover new insights can qualify someone to teach.",
+        "zh": "溫習舊知而得到新理解，可以為師。"
+      },
+      "application": {
+        "en": "preparing a lesson from familiar material",
+        "zh": "重讀舊教材備課"
+      },
+      "question": {
+        "en": "What makes a teacher more than a repeater of old lessons?",
+        "zh": "如何從舊知中找到可以教人的新意？"
+      },
+      "related": [
+        "analects.02.15"
+      ],
+      "turns": [
+        {
+          "start": 0,
+          "end": 15,
+          "speaker": "confucius",
+          "addressee": null,
+          "attribution": "explicit",
+          "marker": "子曰",
+          "text": "子曰。溫故而知新、可以爲師矣。"
+        }
+      ]
+    },
+    {
+      "passageId": "analects.02.15",
+      "originalSha256": "8976ccd7d99e5f36b2bd0803c96786656ec763f43ecc074edad3a372cab20c6e",
+      "reviewStatus": "draft",
+      "themes": [
+        "learning",
+        "reflection",
+        "judgment"
+      ],
+      "teaching": {
+        "en": "Study without reflection leaves confusion. Reflection without study brings danger.",
+        "zh": "只學不思則迷惑，只思不學則危險。"
+      },
+      "application": {
+        "en": "balancing coursework with reflection",
+        "zh": "讀書與獨立思考"
+      },
+      "question": {
+        "en": "Why pair studying with thinking for oneself?",
+        "zh": "只讀書或只空想各有什麼問題？"
+      },
+      "related": [
+        "analects.15.31"
+      ],
+      "turns": [
+        {
+          "start": 0,
+          "end": 17,
+          "speaker": "confucius",
+          "addressee": null,
+          "attribution": "explicit",
+          "marker": "子曰",
+          "text": "子曰。學而不思則罔、思而不學則殆。"
+        }
+      ]
+    },
+    {
+      "passageId": "analects.04.14",
+      "originalSha256": "722662122fbcde83868fac6bd1974a95d377968213fcee875d4b067b7623a7f7",
+      "reviewStatus": "draft",
+      "themes": [
+        "recognition",
+        "merit",
+        "office"
+      ],
+      "teaching": {
+        "en": "Develop the qualities needed for office and recognition instead of worrying about lacking them.",
+        "zh": "少擔心沒有職位或名聲，培養足以立身和被認識的實力。"
+      },
+      "application": {
+        "en": "preparing for a promotion",
+        "zh": "培養升遷所需能力"
+      },
+      "question": {
+        "en": "What should I work on when I lack a position?",
+        "zh": "沒有職位時應該先培養什麼？"
+      },
+      "related": [
+        "analects.01.16"
+      ],
+      "turns": [
+        {
+          "start": 0,
+          "end": 26,
+          "speaker": "confucius",
+          "addressee": null,
+          "attribution": "explicit",
+          "marker": "子曰",
+          "text": "子曰。不患無位、患所以立。 不患莫己知、求爲可知也。"
+        }
+      ]
+    },
+    {
+      "passageId": "analects.04.15",
+      "originalSha256": "8608c3ca294a53fce0ac2b56a060770fdc2c77a014b7b9a9bffc665dc33d2bf8",
+      "reviewStatus": "draft",
+      "themes": [
+        "loyalty",
+        "reciprocity",
+        "unity"
+      ],
+      "teaching": {
+        "en": "Confucius describes one thread through his way. Zengzi explains it to the disciples as loyalty and reciprocity.",
+        "zh": "孔子說其道一以貫之，曾子向門人解釋為忠恕。"
+      },
+      "application": {
+        "en": "balancing commitment and consideration",
+        "zh": "盡心又體諒他人"
+      },
+      "question": {
+        "en": "How did Zengzi describe what unifies the Master's way?",
+        "zh": "曾子如何向門人解釋一以貫之？"
+      },
+      "related": [
+        "analects.15.24"
+      ],
+      "turns": [
+        {
+          "start": 0,
+          "end": 13,
+          "speaker": "confucius",
+          "addressee": "zengzi",
+          "attribution": "explicit",
+          "marker": "子曰",
+          "text": "子曰、參乎、吾道一以貫之。"
+        },
+        {
+          "start": 13,
+          "end": 19,
+          "speaker": "zengzi",
+          "addressee": "confucius",
+          "attribution": "explicit",
+          "marker": "曾子曰",
+          "text": "曾子曰、唯。"
+        },
+        {
+          "start": 22,
+          "end": 31,
+          "speaker": "disciples",
+          "addressee": "zengzi",
+          "attribution": "explicit",
+          "marker": "門人問",
+          "text": "門人問曰、何謂也。"
+        },
+        {
+          "start": 31,
+          "end": 46,
+          "speaker": "zengzi",
+          "addressee": "disciples",
+          "attribution": "explicit",
+          "marker": "曾子曰",
+          "text": "曾子曰、夫子之道、忠恕而已矣。"
+        }
+      ]
+    },
+    {
+      "passageId": "analects.04.17",
+      "originalSha256": "28b2ebb09a5bc025db6bd4fa63c2fefa5fd8ad8d71c54e383c5d3727c6859979",
+      "reviewStatus": "draft",
+      "themes": [
+        "self-reflection",
+        "emulation",
+        "character"
+      ],
+      "teaching": {
+        "en": "Emulate the worthy and examine yourself for faults you see in others.",
+        "zh": "見到賢者向他看齊，見到不賢者反省自己。"
+      },
+      "application": {
+        "en": "checking my own conduct before criticizing",
+        "zh": "批評別人前自省"
+      },
+      "question": {
+        "en": "What can another person's poor behavior teach me about myself?",
+        "zh": "看到別人的缺點可以怎樣自我檢查？"
+      },
+      "related": [
+        "analects.07.22"
+      ],
+      "turns": [
+        {
+          "start": 0,
+          "end": 19,
+          "speaker": "confucius",
+          "addressee": null,
+          "attribution": "explicit",
+          "marker": "子曰",
+          "text": "子曰。見賢思齊焉。 見不賢而內自省也。"
+        }
+      ]
+    },
+    {
+      "passageId": "analects.05.10",
+      "originalSha256": "7655ddfd3ecc61f33b3232d12e1990a05380328cb4e7df3a5af440152f97b6d7",
+      "reviewStatus": "draft",
+      "themes": [
+        "judgment",
+        "speech",
+        "conduct"
+      ],
+      "teaching": {
+        "en": "After Zai Yu sleeps during the day, Confucius describes changing from trusting words to observing actions too.",
+        "zh": "宰予晝寢後，孔子說自己從聽言信行轉為聽言觀行。"
+      },
+      "application": {
+        "en": "checking promises against follow-through",
+        "zh": "核對承諾與實際行動"
+      },
+      "question": {
+        "en": "Why did the Master begin to watch what people actually did?",
+        "zh": "孔子為何改變聽信別人的方式？"
+      },
+      "related": [
+        "analects.04.17"
+      ],
+      "turns": [
+        {
+          "start": 5,
+          "end": 29,
+          "speaker": "confucius",
+          "addressee": null,
+          "attribution": "explicit",
+          "marker": "子曰",
+          "text": "子曰。朽木不可雕也、糞土之牆不可朽也。於予與何誅"
+        },
+        {
+          "start": 30,
+          "end": 68,
+          "speaker": "confucius",
+          "addressee": null,
+          "attribution": "explicit",
+          "marker": "子曰",
+          "text": "子曰。始吾於人也、聽其言而信其行。 今吾於人也、聽其言而觀其行。於予與改是。"
+        }
+      ]
+    },
+    {
+      "passageId": "analects.06.30",
+      "originalSha256": "9fe9a68062052647f1f7dbbd379d1e87ada2094c3137869dc72ab3fea2a46123",
+      "reviewStatus": "draft",
+      "themes": [
+        "benevolence",
+        "mutual-aid",
+        "empathy"
+      ],
+      "teaching": {
+        "en": "Confucius answers Zigong about helping many people. Seek to establish and advance others as you wish to advance yourself.",
+        "zh": "孔子答子貢，從自己的立身與發展推及幫助他人立身和發展。"
+      },
+      "application": {
+        "en": "helping teammates grow alongside me",
+        "zh": "和同事一起成長"
+      },
+      "question": {
+        "en": "Can my own ambitions guide how I help others succeed?",
+        "zh": "追求個人成就時如何扶持身邊的人？"
+      },
+      "related": [
+        "analects.15.24"
+      ],
+      "turns": [
+        {
+          "start": 0,
+          "end": 23,
+          "speaker": "zigong",
+          "addressee": "confucius",
+          "attribution": "explicit",
+          "marker": "子貢曰",
+          "text": "子貢曰。如有博施於民而能濟衆、何如 可謂仁乎。"
+        },
+        {
+          "start": 23,
+          "end": 74,
+          "speaker": "confucius",
+          "addressee": "zigong",
+          "attribution": "explicit",
+          "marker": "子曰",
+          "text": "子曰。何事於仁 必也聖乎。堯舜其猶病諸 夫仁者、己欲立而立人、己欲達而達人。能近取譬、可謂仁之方也已。"
+        }
+      ]
+    },
+    {
+      "passageId": "analects.07.16",
+      "originalSha256": "93149e4a8220765f7311bd1a175fa9afce26f8827d0daf6f823dc99059938039",
+      "reviewStatus": "draft",
+      "themes": [
+        "wealth",
+        "righteousness",
+        "contentment"
+      ],
+      "teaching": {
+        "en": "Simple food and water can bring joy. Wealth and rank gained unjustly are like floating clouds.",
+        "zh": "粗食飲水也能快樂，不義所得的富貴如浮雲。"
+      },
+      "application": {
+        "en": "declining an unethical bonus",
+        "zh": "拒絕不當獎金"
+      },
+      "question": {
+        "en": "What kind of riches would the Master disregard?",
+        "zh": "什麼樣的富貴不值得追求？"
+      },
+      "related": [
+        "analects.04.14"
+      ],
+      "turns": [
+        {
+          "start": 0,
+          "end": 35,
+          "speaker": "confucius",
+          "addressee": null,
+          "attribution": "explicit",
+          "marker": "子曰",
+          "text": "子曰。飯疏食飮水、曲肱而枕之、樂亦在其中矣。不義而富且貴、於我如浮雲。"
+        }
+      ]
+    },
+    {
+      "passageId": "analects.07.22",
+      "originalSha256": "1d9bf3fe2863ee1676d934b354c755b97cca37b2bb406ba9f5060dfae863a50b",
+      "reviewStatus": "draft",
+      "themes": [
+        "learning",
+        "emulation",
+        "self-correction"
+      ],
+      "teaching": {
+        "en": "Travel companions can teach by example. Follow their strengths and correct their faults in yourself.",
+        "zh": "同行之人皆可為師，學其長處，對照其短處改正自己。"
+      },
+      "application": {
+        "en": "learning from peers",
+        "zh": "向同輩取長補短"
+      },
+      "question": {
+        "en": "How can both good and bad examples be teachers?",
+        "zh": "同行者的優缺點各能教我什麼？"
+      },
+      "related": [
+        "analects.04.17"
+      ],
+      "turns": [
+        {
+          "start": 0,
+          "end": 29,
+          "speaker": "confucius",
+          "addressee": null,
+          "attribution": "explicit",
+          "marker": "子曰",
+          "text": "子曰。三人行、必有我師焉。擇其善者而從之、其不善者而改之。"
+        }
+      ]
+    },
+    {
+      "passageId": "analects.12.01",
+      "originalSha256": "68c29aa7756ed404fcd12c6e879dae479655b66ea45f88ce86bec9a9395d94de",
+      "reviewStatus": "draft",
+      "themes": [
+        "benevolence",
+        "ritual",
+        "self-restraint"
+      ],
+      "teaching": {
+        "en": "Confucius tells Yan Hui to restrain himself and return to ritual in looking, listening, speaking and acting.",
+        "zh": "孔子告訴顏淵克己復禮，視聽言動皆不違禮。"
+      },
+      "application": {
+        "en": "choosing what to watch and say online",
+        "zh": "網路言行自律"
+      },
+      "question": {
+        "en": "Which everyday senses and actions are governed by ritual?",
+        "zh": "克己復禮要從哪些日常行為做起？"
+      },
+      "related": [
+        "analects.12.22"
+      ],
+      "turns": [
+        {
+          "start": 0,
+          "end": 5,
+          "speaker": "yan-hui",
+          "addressee": "confucius",
+          "attribution": "explicit",
+          "marker": "顏淵問",
+          "text": "顏淵問仁。"
+        },
+        {
+          "start": 5,
+          "end": 40,
+          "speaker": "confucius",
+          "addressee": "yan-hui",
+          "attribution": "explicit",
+          "marker": "子曰",
+          "text": "子曰。克己復禮、爲仁。一日克己復禮、天下歸仁焉。爲仁由己、而由人乎哉。"
+        },
+        {
+          "start": 40,
+          "end": 48,
+          "speaker": "yan-hui",
+          "addressee": "confucius",
+          "attribution": "explicit",
+          "marker": "顏淵曰",
+          "text": "顏淵曰。請問其目"
+        },
+        {
+          "start": 49,
+          "end": 72,
+          "speaker": "confucius",
+          "addressee": "yan-hui",
+          "attribution": "explicit",
+          "marker": "子曰",
+          "text": "子曰。非禮勿視、非禮勿聽、非禮勿言、非禮勿動。"
+        },
+        {
+          "start": 72,
+          "end": 88,
+          "speaker": "yan-hui",
+          "addressee": "confucius",
+          "attribution": "explicit",
+          "marker": "顏淵曰",
+          "text": "顏淵曰。囘雖不敏、請事斯語矣。。"
+        }
+      ]
+    },
+    {
+      "passageId": "analects.12.07",
+      "originalSha256": "c243a642ab9da0ec231dd511960f941c45139deb2b050388cb80c30e4d2eab15",
+      "reviewStatus": "draft",
+      "themes": [
+        "government",
+        "public-trust",
+        "priorities"
+      ],
+      "teaching": {
+        "en": "In the discussion with Zigong, arms go first and food second. Death is inevitable, but society cannot stand without trust.",
+        "zh": "子貢問政，先去兵，再去食。人皆有死，民無信不立。"
+      },
+      "application": {
+        "en": "preserving trust during a crisis",
+        "zh": "危機中維護公信力"
+      },
+      "question": {
+        "en": "Which resources could a government sacrifice before losing trust?",
+        "zh": "政事艱難時兵、食、信如何取捨？"
+      },
+      "related": [
+        "analects.02.03"
+      ],
+      "turns": [
+        {
+          "start": 0,
+          "end": 5,
+          "speaker": "zigong",
+          "addressee": "confucius",
+          "attribution": "explicit",
+          "marker": "子貢問",
+          "text": "子貢問政。"
+        },
+        {
+          "start": 5,
+          "end": 19,
+          "speaker": "confucius",
+          "addressee": "zigong",
+          "attribution": "explicit",
+          "marker": "子曰",
+          "text": "子曰。足食、足兵、民信之矣。"
+        },
+        {
+          "start": 19,
+          "end": 36,
+          "speaker": "zigong",
+          "addressee": "confucius",
+          "attribution": "explicit",
+          "marker": "子貢曰",
+          "text": "子貢曰。必不得已而去、於斯三者何先"
+        },
+        {
+          "start": 37,
+          "end": 42,
+          "speaker": "confucius",
+          "addressee": "zigong",
+          "attribution": "contextual",
+          "marker": "曰",
+          "text": "曰。去兵。"
+        },
+        {
+          "start": 42,
+          "end": 59,
+          "speaker": "zigong",
+          "addressee": "confucius",
+          "attribution": "explicit",
+          "marker": "子貢曰",
+          "text": "子貢曰。必不得已而去、於斯二者何先"
+        },
+        {
+          "start": 60,
+          "end": 77,
+          "speaker": "confucius",
+          "addressee": "zigong",
+          "attribution": "contextual",
+          "marker": "曰",
+          "text": "曰。去食。自古皆有死。民無信不立。"
+        }
+      ],
+      "note": "The two bare 曰 replies are assigned by conversational context. Verify against the translation before approval."
+    },
+    {
+      "passageId": "analects.12.22",
+      "originalSha256": "2d4504349bbb47cb086d7a188c412ef750bb23a579a82a93479f7e731ef54302",
+      "reviewStatus": "draft",
+      "themes": [
+        "benevolence",
+        "wisdom",
+        "people"
+      ],
+      "teaching": {
+        "en": "Fan Chi learns that benevolence is loving people and wisdom is knowing people. The exchange continues with promoting the upright.",
+        "zh": "樊遲問仁與知，答以愛人與知人，並談舉用正直的人。"
+      },
+      "application": {
+        "en": "choosing trustworthy leaders",
+        "zh": "選拔正直人才"
+      },
+      "question": {
+        "en": "How are love and understanding related to humaneness and wisdom?",
+        "zh": "樊遲所問的仁與知各跟人有何關係？"
+      },
+      "related": [
+        "analects.12.01",
+        "analects.01.16"
+      ],
+      "turns": [
+        {
+          "start": 0,
+          "end": 5,
+          "speaker": "fan-chi",
+          "addressee": "confucius",
+          "attribution": "explicit",
+          "marker": "樊遲問",
+          "text": "樊遲問仁。"
+        },
+        {
+          "start": 5,
+          "end": 11,
+          "speaker": "confucius",
+          "addressee": "fan-chi",
+          "attribution": "explicit",
+          "marker": "子曰",
+          "text": "子曰。愛人。"
+        },
+        {
+          "start": 11,
+          "end": 14,
+          "speaker": "fan-chi",
+          "addressee": "confucius",
+          "attribution": "contextual",
+          "marker": "問知",
+          "text": "問知。"
+        },
+        {
+          "start": 14,
+          "end": 20,
+          "speaker": "confucius",
+          "addressee": "fan-chi",
+          "attribution": "explicit",
+          "marker": "子曰",
+          "text": "子曰。知人。"
+        },
+        {
+          "start": 25,
+          "end": 40,
+          "speaker": "confucius",
+          "addressee": "fan-chi",
+          "attribution": "explicit",
+          "marker": "子曰",
+          "text": "子曰。擧直錯諸枉、能使枉者直。"
+        },
+        {
+          "start": 40,
+          "end": 83,
+          "speaker": "fan-chi",
+          "addressee": "zixia",
+          "attribution": "explicit",
+          "marker": "樊遲退、見子夏曰",
+          "text": "樊遲退、見子夏曰。鄕也、吾見於夫子而問知』 。子曰。擧直錯諸枉、能使枉者直。』 何謂也"
+        },
+        {
+          "start": 84,
+          "end": 131,
+          "speaker": "zixia",
+          "addressee": "fan-chi",
+          "attribution": "explicit",
+          "marker": "子夏曰",
+          "text": "子夏曰。富哉言乎。舜有天下、選於紅．擧奛陶、不仁者遠矣。湯有天下、選於衆、擧伊尹、不仁者遠矣。"
+        }
+      ],
+      "note": "The turn addressed to Zixia includes a report of the earlier reply. Preserve the nested quotation and the edition’s unusual characters for review."
+    },
+    {
+      "passageId": "analects.13.23",
+      "originalSha256": "13a568c88ab1d154f23bb26cffea5d5c3c167584456c1030587b923a3d680174",
+      "reviewStatus": "draft",
+      "themes": [
+        "harmony",
+        "disagreement",
+        "conformity"
+      ],
+      "teaching": {
+        "en": "An exemplary person maintains harmony without uniformity. Mere conformity can lack harmony.",
+        "zh": "君子和而不同，表面一致未必和睦。"
+      },
+      "application": {
+        "en": "disagreeing respectfully in a team",
+        "zh": "團隊中保留不同意見"
+      },
+      "question": {
+        "en": "Can people get along while holding different opinions?",
+        "zh": "意見不同還能和睦相處嗎？"
+      },
+      "related": [
+        "analects.02.03"
+      ],
+      "turns": [
+        {
+          "start": 0,
+          "end": 17,
+          "speaker": "confucius",
+          "addressee": null,
+          "attribution": "explicit",
+          "marker": "子曰",
+          "text": "子曰。君子和而不同。小人同而不和。"
+        }
+      ]
+    },
+    {
+      "passageId": "analects.15.24",
+      "originalSha256": "eea7e02d56d82e674c15c976bdafd8a36f8598360a410f9dfadfa855d0d2bfb3",
+      "reviewStatus": "draft",
+      "themes": [
+        "reciprocity",
+        "restraint",
+        "empathy"
+      ],
+      "teaching": {
+        "en": "Confucius gives Zigong reciprocity as lifelong guidance. Do not impose on others what you would reject yourself.",
+        "zh": "孔子以恕答子貢終身可行之言，己所不欲勿施於人。"
+      },
+      "application": {
+        "en": "considering another person's boundaries",
+        "zh": "尊重他人的界限"
+      },
+      "question": {
+        "en": "Which principle can guide how I treat others throughout my life?",
+        "zh": "有哪個字能指引一生待人之道？"
+      },
+      "related": [
+        "analects.04.15",
+        "analects.06.30"
+      ],
+      "turns": [
+        {
+          "start": 0,
+          "end": 18,
+          "speaker": "zigong",
+          "addressee": "confucius",
+          "attribution": "explicit",
+          "marker": "子貢問曰",
+          "text": "子貢問曰。有一言而可以終身行之者乎。"
+        },
+        {
+          "start": 18,
+          "end": 35,
+          "speaker": "confucius",
+          "addressee": "zigong",
+          "attribution": "explicit",
+          "marker": "子曰",
+          "text": "子曰。其恕乎。己所不欲、勿施於人。"
+        }
+      ]
+    },
+    {
+      "passageId": "analects.15.31",
+      "originalSha256": "2845d5aad3faf778d8a5e7bd918c51a1577a9a3291fd7fa30a1e9282141de53d",
+      "reviewStatus": "draft",
+      "themes": [
+        "learning",
+        "reflection",
+        "experience"
+      ],
+      "teaching": {
+        "en": "Confucius found that skipping meals and sleep to think was less useful than learning.",
+        "zh": "孔子曾廢寢忘食地思考，認為無益，不如學習。"
+      },
+      "application": {
+        "en": "breaking a cycle of overthinking",
+        "zh": "停止反覆空想"
+      },
+      "question": {
+        "en": "What did the Master learn from thinking through the night?",
+        "zh": "孔子整夜思考後有什麼體會？"
+      },
+      "related": [
+        "analects.02.15"
+      ],
+      "turns": [
+        {
+          "start": 0,
+          "end": 26,
+          "speaker": "confucius",
+          "addressee": null,
+          "attribution": "explicit",
+          "marker": "子曰",
+          "text": "子曰。吾嘗終日不食、終夜不寢、以思。無益、不如學也。"
+        }
+      ]
+    },
+    {
+      "passageId": "analects.16.04",
+      "originalSha256": "23650fac5bbcca223171b60e88c9329faf7c596b6f734c48194c6fafa898fe87",
+      "reviewStatus": "draft",
+      "themes": [
+        "friendship",
+        "integrity",
+        "knowledge"
+      ],
+      "teaching": {
+        "en": "Upright, trustworthy and well-informed friends benefit us. Three other kinds of friendship can harm us.",
+        "zh": "正直、誠信、見聞廣博的朋友有益，另有三種損友。"
+      },
+      "application": {
+        "en": "choosing a supportive circle of friends",
+        "zh": "選擇交友圈"
+      },
+      "question": {
+        "en": "Which traits make friends good influences?",
+        "zh": "良友有哪三種特質？"
+      },
+      "related": [
+        "analects.01.01"
+      ],
+      "turns": [
+        {
+          "start": 0,
+          "end": 41,
+          "speaker": "confucius",
+          "addressee": null,
+          "attribution": "explicit",
+          "marker": "孔子曰",
+          "text": "孔子曰。益者三友、損者三友。友直、友諒、友多聞。益矣。友便辟、友善柔、友便侫損矣。"
+        }
+      ]
+    },
+    {
+      "passageId": "analects.19.21",
+      "originalSha256": "2de17c822e3ee710b8c3818ec62a05532f9b6dc2eb4cc8448f5c38972e309dac",
+      "reviewStatus": "draft",
+      "themes": [
+        "mistakes",
+        "accountability",
+        "self-correction"
+      ],
+      "teaching": {
+        "en": "Zigong compares the exemplary person's mistakes to eclipses of the sun and moon. Everyone sees the error and looks up to the person after correction.",
+        "zh": "子貢以日月食比喻君子之過，犯錯眾人皆見，改正後眾人仰望。"
+      },
+      "application": {
+        "en": "correcting a public mistake",
+        "zh": "公開改過"
+      },
+      "question": {
+        "en": "Whose comparison of faults to an eclipse explains how respect returns after an error?",
+        "zh": "誰用日月食說明君子改過後如何重獲敬重？"
+      },
+      "related": [
+        "analects.04.17"
+      ],
+      "turns": [
+        {
+          "start": 0,
+          "end": 33,
+          "speaker": "zigong",
+          "addressee": null,
+          "attribution": "explicit",
+          "marker": "子貢曰",
+          "text": "子貢曰。君子之過也、如日月之食焉。過也、人皆見之。更也、人皆仰之。"
+        }
+      ]
+    }
+  ]
+}

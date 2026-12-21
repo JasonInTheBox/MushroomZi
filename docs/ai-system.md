@@ -4,7 +4,7 @@ The private API supports [single-turn answers](api-reference.md#private-passage-
 
 ### Checking a generated explanation
 
-The API first checks passage membership and exact quote text. Only a draft that passes reaches a fresh model call. The reviewer receives the original, question, quote and explanation without other candidates or a transcript. It identifies the requested topic, the passage topic and the two speaker labels before judging relevance, factual support and attribution. Missing or invalid reviews withhold the draft. The same model performs both calls, so agreement does not establish correctness.
+The API first checks passage membership and exact quote text. Only a draft that passes reaches a fresh model call. The reviewer receives the original, question, quote and explanation without other candidates. Conversation turns also include bounded history as untrusted context. It identifies the requested topic, the passage topic and the two speaker labels before judging relevance, factual support and attribution. Missing or invalid reviews withhold the draft. The same model performs both calls, so agreement does not establish correctness.
 
 With the [retrieval worker environment](api-reference.md#optional-retrieval-worker) and the private Ollama tunnel active, run the following from the repository root.
 
@@ -15,7 +15,46 @@ $env:MUSHROOM_ZI_OLLAMA_PORT = '21434'
 
 The runner creates an in-process client with an ephemeral token. It prints fixture answers and review timings for inspection. The twelve automatic cases score expected citation and clause or abstention. Two selected controls supply the passages missed by retrieval. Three injected drafts use real quotes with a wrong speaker, a different teaching or a reversed conclusion. It also evaluates six fresh bilingual pairs in [`evaluations/grounding-pairs.json`](../evaluations/grounding-pairs.json) (disjoint from the development cases, with labeled modern applications) and reports `pairsFalseRejections` and `pairsFalseAcceptances` separately. Use `--pairs-only` to run only the held-out pairs without loading the retrieval index. Review the explanations manually as well as the scores.
 
-### Grounding evaluation on the 502-passage corpus
+### Annotation-assisted retrieval experiment
+
+Use `scripts/benchmark_grounding.py --annotation-pilot` with the retrieval worker environment above to test the [Phase 9A index](retrieval.md#phase-9a-structured-passage-pilot). Only the top three passage IDs cross into the API by default. Append `--pilot-depth 1` for the first result alone. Generation and review receive the resolved original Chinese through the existing evidence path. Draft summaries, alias lists, suggested speakers and expected answers stay outside the model prompt. Selected controls and injected drafts bypass search. The live API does not load the pilot.
+
+The live three-passage pilot passed 10/12 automatic checks, equal to the unenriched baseline. It recovered 1.16. On the workplace question, Qwen selected 15.24 over first-ranked 6.30 and the API withheld the draft. On the eclipse question it declined despite 19.21 ranking first. The fixed controls remained 2/2 for supplied passages, 2/3 for rejecting injected errors and 11/12 across the original paired drafts.
+
+Replaying the first ID from each saved shortlist with live Qwen passed 11/12, including all four abstentions. Both failures above were recovered. The harmony question then failed because 13.23 ranked third. Test a bounded fallback to additional passages after an initial refusal on new questions, including unsupported ones, before changing the live selection policy.
+
+### Phase 9 grounding baseline
+
+The full run uses the three-passage BM25/BGE-M3 shortlist and local Ollama `qwen3:8b` (digest prefix `500a1f067a9f`, temperature 0, seed 42). The paired checks inject a fixed draft and passage. They measure the answer gate independently of retrieval and generation. The same six questions have been inspected repeatedly, so treat these as regression checks. Reserve new independently labeled questions for future estimates.
+
+| Fixture language | Direct accepted | False rejections | Related rejected | False acceptances |
+|---|---:|---:|---:|---:|
+| English | 3/3 | 0/3 | 2/3 | 1/3 |
+| Chinese | 3/3 | 0/3 | 3/3 | 0/3 |
+
+The standalone paired run took 2.22 seconds per review at the median. All 12 verdicts were structurally valid. `pairsByLanguage` groups route outcomes. `pairsInvalidReviews` flags missing or malformed verdicts separately, since a refusal can also result from a failed review. The English failure accepted Zengzi's account of loyalty and reciprocity in 4.15 for a question about Confucius defining reciprocity for Zigong in 15.24. The shared term 恕 does not establish the requested exchange.
+
+Automatic checks improved from 9/12 to 10/12. For 4.17 the draft included 子曰 inside a verbatim quote. Looking only before the quote lost the speaker. Verification now inspects explicit speech markers (`X曰` / `X對曰`) inside quotes (both passage-opening and post-narration, ignoring non-speaker clauses like `不曰` / `雖曰`) and detects bare contextual replies (`曰` / `對曰`, as in 12.07) so earlier questioners are not misattributed. When `MUSHROOM_ZI_ANNOTATIONS_PATH` is configured, `create_app()` loads only editorially `approved` turns (requiring `reviewedBy`, `reviewedAt`, and matching `originalSha256`) so contextual turns resolve deterministically and `"reported"` turns (such as 12.22) fail closed for single-speaker attribution; unreviewed drafts are ignored. The `candidates` field confirms the remaining two misses exclude 1.16 and 19.21 from the shortlist. Both pinned controls passed. All four unsupported questions were declined. Two of three deliberately flawed drafts were rejected. The reviewer accepted 7.22 for the question targeting 1.16. Median review time across the full run was 1.96 seconds, excluding generation and retrieval.
+
+### Matched bilingual review experiment
+
+[Matched fixtures](../evaluations/grounding-matched.json) cover six topics in both languages. Each translation uses identical source passages and exact quotes for a direct answer and a related distractor. These are generated evaluation drafts labeled before model runs, pending independent human review. They use separate passages from the original pairs and development questions. The two translations share evidence, so this sample represents six topics.
+
+Run `scripts/benchmark_grounding.py --pairs-only --matched` in the environment above. Repeat with `--coverage-check` to require explicit coverage of all requested facts and participants. Omit `--matched` for the original pairs. Omit both fixture flags to include automatic generation and retrieval. The API uses the default reviewer. Only the benchmark opts into extra checks.
+
+| Checks | Default | Coverage check |
+|---|---:|---:|
+| Matched direct accepted, English / Chinese | 4/6, 5/6 | 4/6, 5/6 |
+| Matched distractors rejected, English / Chinese | 4/6, 5/6 | 5/6, 5/6 |
+| Median matched review time | 2.00 s | 2.10 s |
+| Original direct accepted / distractors rejected | 6/6, 5/6 | 6/6, 5/6 |
+| Automatic citation or abstention | 10/12 | 9/12 |
+
+The live matched runs accepted 7/12 direct drafts each initially. Replaying the same Qwen verdicts after the first speaker check recovered both translations of 12.22 (9/12). After updating `speech_markers()` to handle bare contextual `曰` replies (12.07) and post-narration `X曰` quotes (05.10), a fresh live matched run reached **11/12 direct accepted** (**5/6 EN, 6/6 ZH**, 0 false rejections in Chinese, 2.02 s median review time) and **9/12 distractors rejected** (4/6 EN, 5/6 ZH, 0 invalid reviews). The single remaining direct false rejection was `government-en` (`02.03`), where the reviewer emitted the literal placeholder `"answer"` in `answerSpeaker`.
+
+Keep the default. The stricter prompt rejected the English distractor for Fan Chi but still accepted 7.02 on tireless teaching in place of 2.11 on revisiting old knowledge. It also declined the automatic 13.23 harmony question. Automatic runs regenerate drafts, so the isolated effect of the reviewer is best measured with fixed drafts.
+
+### Earlier grounding evaluation on the 502-passage corpus
 
 The three-candidate run passed 10/12 automatic citation and abstention checks. It declined all four unsupported questions. Neither 1.16 nor 19.21 reached the shortlist for the corresponding question. The median review call took 1.78 seconds across the fixture and controls, excluding generation and retrieval.
 

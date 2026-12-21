@@ -166,6 +166,24 @@ def test_invalid_quote_skips_review_and_offline_review_withholds_draft(client):
     assert response.status_code == 503 and VALID["explanation"] not in response.text
 
 
+@pytest.mark.parametrize("speaker, status", [("孔子", "answered"), ("曾子", "insufficient_evidence")])
+def test_full_quote_includes_its_own_speaker(client, speaker, status):
+    pid = "analects.04.17"
+    client.app.state.generate = lambda *_: VALID | {
+        "passageId": pid, "quote": "子曰。見賢思齊焉。 見不賢而內自省也。"}
+    client.app.state.review = lambda *_: SUPPORTED | {"sourceSpeaker": speaker, "answerSpeaker": speaker}
+    assert client.post("/v1/answers", json=QUESTION | {"activePassageId": pid}).json()["status"] == status
+
+
+@pytest.mark.parametrize("speaker, status", [("孔子", "answered"), ("樊遲", "insufficient_evidence")])
+def test_repeated_replies_have_one_explicit_speaker(client, speaker, status):
+    pid = "analects.12.22"
+    client.app.state.generate = lambda *_: VALID | {
+        "passageId": pid, "quote": "樊遲問仁。子曰。愛人。問知。子曰。知人"}
+    client.app.state.review = lambda *_: SUPPORTED | {"sourceSpeaker": speaker, "answerSpeaker": speaker}
+    assert client.post("/v1/answers", json=QUESTION | {"activePassageId": pid}).json()["status"] == status
+
+
 def test_speaker_alias_does_not_match_inside_another_name(client):
     client.app.state.review = lambda *_: SUPPORTED | {"sourceSpeaker": "子曰", "answerSpeaker": "孔子"}
     assert client.post("/v1/answers", json=QUESTION).json()["status"] == "answered"
@@ -222,9 +240,13 @@ def test_dialogue_questioner_is_not_treated_as_reply_speaker(client, source_spea
     assert response.json()["status"] == status
 
 
-def test_earlier_speaker_in_dialogue_cannot_claim_later_quote(client):
+@pytest.mark.parametrize("quote", [
+    "夫子之道、忠恕而已矣",
+    "子曰、參乎、吾道一以貫之。曾子曰、唯。子出。門人問曰、何謂也。曾子曰、夫子之道、忠恕而已矣。",
+])
+def test_earlier_speaker_in_dialogue_cannot_claim_later_quote(client, quote):
     pid = "analects.04.15"
-    client.app.state.generate = lambda *_: VALID | {"passageId": pid, "quote": "夫子之道、忠恕而已矣"}
+    client.app.state.generate = lambda *_: VALID | {"passageId": pid, "quote": quote}
     client.app.state.review = lambda *_: SUPPORTED | {"sourceSpeaker": "子", "answerSpeaker": "Confucius"}
     assert client.post("/v1/answers", json=QUESTION | {"activePassageId": pid}).json()["status"] == "insufficient_evidence"
 
@@ -328,3 +350,75 @@ def test_checked_in_answer_stream_schema_matches_models():
     schema_file = Path("apps/api/schemas/v1-answer-stream.schema.json")
     assert schema_file.exists()
     assert json.loads(schema_file.read_bytes()) == answer_stream_schema()
+
+
+@pytest.mark.parametrize("source_speaker, answer_speaker, status", [
+    ("孔子", "Confucius", "answered"),
+    ("孔子", "Zigong", "insufficient_evidence"),
+])
+def test_bare_reply_in_dialogue_is_not_misattributed_to_questioner(client, source_speaker, answer_speaker, status):
+    pid = "analects.12.07"
+    client.app.state.generate = lambda *_: VALID | {
+        "passageId": pid, "quote": "去食。自古皆有死。民無信不立",
+    }
+    client.app.state.review = lambda *_: SUPPORTED | {
+        "sourceSpeaker": source_speaker, "answerSpeaker": answer_speaker,
+    }
+    assert client.post("/v1/answers", json=QUESTION | {"activePassageId": pid}).json()["status"] == status
+
+
+@pytest.mark.parametrize("answer_speaker, status", [
+    ("Confucius", "answered"),
+    ("宰予", "insufficient_evidence"),
+])
+def test_post_narration_quote_with_explicit_speaker_matches(client, answer_speaker, status):
+    pid = "analects.05.10"
+    client.app.state.generate = lambda *_: VALID | {"passageId": pid, "quote": "子曰。朽木不可雕也"}
+    client.app.state.review = lambda *_: SUPPORTED | {"sourceSpeaker": "子", "answerSpeaker": answer_speaker}
+    assert client.post("/v1/answers", json=QUESTION | {"activePassageId": pid}).json()["status"] == status
+
+
+def test_non_speaker_yue_inside_opening_quote_does_not_reject_speaker(client):
+    pid = "analects.15.16"
+    client.app.state.generate = lambda *_: VALID | {"passageId": pid, "quote": "子曰。不曰。如之何"}
+    client.app.state.review = lambda *_: SUPPORTED | {"sourceSpeaker": "子", "answerSpeaker": "Confucius"}
+    assert client.post("/v1/answers", json=QUESTION | {"activePassageId": pid}).json()["status"] == "answered"
+
+
+def test_approved_turns_resolve_contextual_and_block_reported_speech(monkeypatch, tmp_path):
+    pilot = json.loads(Path("content/annotations/analects-pilot.json").read_bytes())
+    for row in pilot["passages"]:
+        if row["passageId"] == "analects.12.07":
+            row["reviewStatus"] = "approved"
+            row["reviewedBy"] = "Jason"
+            row["reviewedAt"] = "2026-12-20T22:00:00Z"
+        elif row["passageId"] == "analects.12.22":
+            row["reviewStatus"] = "approved"
+            row["reviewedBy"] = "Jason"
+            row["reviewedAt"] = "2026-12-20T22:00:00Z"
+            row["turns"][-2]["attribution"] = "reported"
+    ann_file = tmp_path / "approved.json"
+    ann_file.write_text(json.dumps(pilot, ensure_ascii=False), encoding="utf-8")
+
+    monkeypatch.setenv("MUSHROOM_ZI_API_TOKEN", TOKEN)
+    app = create_app(annotations_path=ann_file)
+    with TestClient(app, headers={"Authorization": f"Bearer {TOKEN}"}) as session:
+        # Even if the 8B reviewer wrongly writes sourceSpeaker=子貢, approved turns resolve 12.07 reply to Confucius.
+        pid = "analects.12.07"
+        app.state.generate = lambda *_: VALID | {"passageId": pid, "quote": "去食。自古皆有死。民無信不立"}
+        app.state.review = lambda *_: SUPPORTED | {"sourceSpeaker": "子貢", "answerSpeaker": "Confucius"}
+        assert session.post("/v1/answers", json=QUESTION | {"activePassageId": pid}).json()["status"] == "answered"
+
+        # And claiming Zigong spoke that reply is deterministically rejected even if reviewer agrees.
+        app.state.review = lambda *_: SUPPORTED | {"sourceSpeaker": "子貢", "answerSpeaker": "Zigong"}
+        assert session.post(
+            "/v1/answers", json=QUESTION | {"activePassageId": pid}
+        ).json()["status"] == "insufficient_evidence"
+
+        # Approved reported speech in 12.22 fails closed for single-speaker attribution.
+        pid_rep = "analects.12.22"
+        app.state.generate = lambda *_: VALID | {"passageId": pid_rep, "quote": "吾見於夫子而問知"}
+        app.state.review = lambda *_: SUPPORTED | {"sourceSpeaker": "樊遲", "answerSpeaker": "Fan Chi"}
+        assert session.post(
+            "/v1/answers", json=QUESTION | {"activePassageId": pid_rep}
+        ).json()["status"] == "insufficient_evidence"

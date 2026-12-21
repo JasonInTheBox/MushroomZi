@@ -2,6 +2,56 @@
 
 **Current:** CPU/browser TF-IDF with passage-level best evidence. **Target:** versioned passage-evidence retrieval, measured additions and a preserved local fallback.
 
+## Phase 9A structured passage pilot
+
+The [draft dataset](../content/annotations/analects-pilot.json) contains 20 passages, 38 explicitly marked turns and three contextual attributions. The [validator](../scripts/passage_annotations.py) checks IDs, participants, markers, original text digests and exact ordered spans. Run from the repository root in the semantic environment.
+
+```powershell
+.venv/semantic/Scripts/python.exe -X utf8 scripts/passage_annotations.py
+.venv/semantic/Scripts/python.exe -X utf8 scripts/benchmark_annotations.py
+```
+
+### Editorial contract
+
+- Look up the original edition and citation through the passage ID in `content/books/analects`. The digest covers the exact original text. Offsets are zero-based Unicode code points with an exclusive end, including punctuation and spaces. Narration between turns may be omitted. Turn text can include the introducing words and reported speech.
+- A speaker ID names the outer speaker, while the addressee is a proposed audience and may be null. Check the longest matching alias first. In 12.07, the last two replies begin with bare 曰. Their attribution to Confucius depends on context. In 12.22, Fan Chi reports an earlier reply to Zixia. The nested words require separate review before automated attribution.
+- The first theme is primary. Other themes, teaching summaries, applications, possible questions and links are editorial suggestions. A relationship expresses topical proximity without claiming agreement. No outside scholarship has been imported. All entries are AI drafts, including those with explicit markers. A valid span proves textual alignment only.
+- Before promotion, compare each turn with the original and aligned Legge translation using [`scripts/review_annotations.py`](../scripts/review_annotations.py) (`--status`, `--show`, `--decide`, or `--serve`). Record `reviewedBy`, `reviewedAt`, and any `reviewNote`; the validator rejects `approved` entries without attribution and rejects stale approval metadata on `draft` entries. Preserve unresolved cases. Keep evaluation questions and their relevance judgments outside the index.
+
+### Retrieval results
+
+The [benchmark](../scripts/benchmark_annotations.py) compares all 502 passages using the existing BM25 and BGE-M3 fusion. Each step appends one search record per annotated passage. The last step adds participant aliases and primary themes of linked passages. Each row includes all previous fields.
+
+| Index | Open Hit@1 | Open Hit@3 | Open MRR | Matched Hit@3 | Search Hit@3 | Search Hit@5 |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline | 3/8 | 6/8 | 0.577 | 11/12 | 21/24 | 23/24 |
+| Add themes | 3/8 | 6/8 | 0.594 | 11/12 | 22/24 | 24/24 |
+| Add bilingual teaching summaries | 6/8 | 7/8 | 0.813 | 12/12 | 23/24 | 24/24 |
+| Add questions and applications | 7/8 | 8/8 | 0.917 | 12/12 | 23/24 | 24/24 |
+| Add aliases and relationships | 7/8 | 8/8 | 0.917 | 12/12 | 23/24 | 24/24 |
+
+The 1.16 target moved from rank 34 to 6 with themes and then to 1 with questions and applications. The 19.21 target moved from 4 to 1 with the teaching summary. No target rank changed for the 16 search questions whose accepted passages were all outside the pilot. The matched fixture gives direct support grade 2 and related material grade 1. Other passages are unjudged. Direct evidence outranked the paired distractor on all 12 questions even at baseline. Missing targets contribute zero reciprocal rank. The benchmark shares one dense scoring pass across variants and reports estimated warm retrieval time, excluding index creation and generation.
+
+The annotations were written with knowledge of the existing examples. All eight open targets and all six matched topics have draft annotations. These are development results with unequal coverage. They cannot establish the effect of annotating the whole corpus. Compare with a separate, independently labeled set after freezing the annotations.
+
+### Phase 9A.3 independent bilingual ablation
+
+Run `.venv/semantic/Scripts/python.exe -X utf8 scripts/benchmark_annotations.py --independent` against the frozen 16-query fixture [`evaluations/retrieval-independent.json`](../evaluations/retrieval-independent.json) (8 unseen bilingual queries targeting pilot passages and 8 unannotated control passages outside the pilot). Each single field is tested in isolation on top of the 502-passage baseline to measure both lift and partial-coverage crowding regressions:
+
+| Variant | Annotated Hit@1 | Annotated Hit@3 | Annotated MRR | Unannotated Hit@1 | Unannotated MRR | Unannotated regressions |
+|---|---:|---:|---:|---:|---:|---:|
+| `baseline` | 6/8 | 7/8 | 0.8125 | 6/8 | 0.7917 | 0 |
+| `only.themes` | 6/8 | 7/8 | 0.8125 | 6/8 | 0.7917 | 0 |
+| `only.teaching` | 7/8 | 8/8 | 0.9375 | 6/8 | 0.7865 | 1 (rank 6→8) |
+| `only.application` | 6/8 | 7/8 | 0.8173 | 6/8 | 0.7917 | 0 |
+| `only.question` | 7/8 | 8/8 | 0.9375 | 5/8 | 0.7262 | 2 (rank 1→2, 6→7) |
+| `only.participants` | 6/8 | 7/8 | 0.8125 | 6/8 | 0.7917 | 0 |
+| `only.related` | 6/8 | 7/8 | 0.8125 | 6/8 | 0.7763 | 1 (rank 6→23) |
+| `adaptive.teaching` (separate pool, `0.35`) | 7/8 | 7/8 | 0.8776 | 5/8 | 0.7222 | 2 (rank 1→2, 6→8) |
+| `all` | 8/8 | 8/8 | 1.0000 | 5/8 | 0.7143 | 2 (rank 1→2, 6→21) |
+
+`only.teaching` (joint pool) delivered the cleanest gain on unseen queries (lifting `analects.05.10` from unranked to rank 1, Annotated Hit@3 `8/8`, MRR `0.9375`) without hurting unannotated Hit@1 (`6/8`, zero top-5 regressions). By contrast, scoring the 20-passage `teaching` pool separately (`adaptive.teaching`) degraded both slices because RRF over a small pool always assigns rank 1 to whichever pilot passage is least unrelated, giving irrelevant pilot passages an unconditional boost. Likewise, `only.question` and `only.related` introduced partial-coverage crowding regressions on unannotated controls (`analects.04.12` rank `1→2`, `analects.06.20` rank `6→23`). Keep joint-pool `teaching` as the candidate field and expand uniformly across all 502 passages (9A.5) before indexing additional fields.
+
 ## Historical baseline
 
 At Git revision `758cc67` the ten English and Traditional Chinese queries scored Hit@5 **0.90** and MRR **0.8283**. “Study and practice” ranked 1.1 twelfth. Extra prose in its earlier English record may contribute. The Windows export contained 1,072 search records at 543,433 raw bytes and 977 passage pages. Build byte counts can vary by line endings.
