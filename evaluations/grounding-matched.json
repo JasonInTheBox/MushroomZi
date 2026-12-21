@@ -1,0 +1,182 @@
+[
+  {
+    "id": "yan-hui-en",
+    "language": "en",
+    "question": "Which four things did Confucius tell Yan Hui to avoid when they violate ritual propriety?",
+    "direct": {
+      "passageId": "analects.12.01",
+      "quote": "非禮勿視、非禮勿聽、非禮勿言、非禮勿動",
+      "explanation": "Confucius told Yan Hui to avoid looking, listening, speaking or acting contrary to ritual propriety."
+    },
+    "related": {
+      "passageId": "analects.12.02",
+      "quote": "己所不欲、勿施於人",
+      "explanation": "Confucius advised Zhonggong against imposing on others what he would not want for himself."
+    }
+  },
+  {
+    "id": "yan-hui-zh",
+    "language": "zh",
+    "question": "孔子答顏淵問仁時，指出哪四件事不合禮就不應做？",
+    "direct": {
+      "passageId": "analects.12.01",
+      "quote": "非禮勿視、非禮勿聽、非禮勿言、非禮勿動",
+      "explanation": "孔子告訴顏淵，不合禮的就不看、不聽、不說、不做。"
+    },
+    "related": {
+      "passageId": "analects.12.02",
+      "quote": "己所不欲、勿施於人",
+      "explanation": "孔子告訴仲弓，自己不願意的事不要強加給別人。"
+    }
+  },
+  {
+    "id": "teacher-en",
+    "language": "en",
+    "question": "How must someone use prior learning to qualify as a teacher?",
+    "direct": {
+      "passageId": "analects.02.11",
+      "quote": "溫故而知新、可以爲師矣",
+      "explanation": "A person can teach by revisiting what they have learned and gaining new insights from it."
+    },
+    "related": {
+      "passageId": "analects.07.02",
+      "quote": "學而不厭、誨人不倦",
+      "explanation": "The passage describes learning without growing weary and teaching tirelessly."
+    }
+  },
+  {
+    "id": "teacher-zh",
+    "language": "zh",
+    "question": "要具備為師的條件，應當怎樣運用已學過的知識？",
+    "direct": {
+      "passageId": "analects.02.11",
+      "quote": "溫故而知新、可以爲師矣",
+      "explanation": "溫習已學的知識，從中得到新的理解，就可以為師。"
+    },
+    "related": {
+      "passageId": "analects.07.02",
+      "quote": "學而不厭、誨人不倦",
+      "explanation": "這一章談到學習而不厭足，教人而不疲倦。"
+    }
+  },
+  {
+    "id": "speech-actions-en",
+    "language": "en",
+    "question": "After the incident with Zai Yu, how did Confucius change the way he judged words and actions?",
+    "direct": {
+      "passageId": "analects.05.10",
+      "quote": "始吾於人也、聽其言而信其行。 今吾於人也、聽其言而觀其行",
+      "explanation": "Confucius used to trust that people would act as they spoke. He then began to listen to their words and observe their actions."
+    },
+    "related": {
+      "passageId": "analects.15.23",
+      "quote": "君子不以言擧人。不以人廢言",
+      "explanation": "An exemplary person neither promotes someone solely for their words nor dismisses words solely because of the speaker."
+    }
+  },
+  {
+    "id": "speech-actions-zh",
+    "language": "zh",
+    "question": "宰予晝寢之後，孔子判斷別人言行的方法有了甚麼前後變化？",
+    "direct": {
+      "passageId": "analects.05.10",
+      "quote": "始吾於人也、聽其言而信其行。 今吾於人也、聽其言而觀其行",
+      "explanation": "孔子原先聽了別人的話就相信其行為，後來聽其言還要觀其行。"
+    },
+    "related": {
+      "passageId": "analects.15.23",
+      "quote": "君子不以言擧人。不以人廢言",
+      "explanation": "君子不只憑言辭舉薦人，也不因說話的人而廢棄他的話。"
+    }
+  },
+  {
+    "id": "public-trust-en",
+    "language": "en",
+    "question": "When Zigong asked about government, which should be given up first between food and public trust, and why?",
+    "direct": {
+      "passageId": "analects.12.07",
+      "quote": "去食。自古皆有死。民無信不立",
+      "explanation": "Give up food first. Death has always been inevitable, but a people cannot stand without trust."
+    },
+    "related": {
+      "passageId": "analects.13.09",
+      "quote": "富之。曰。旣富矣、又何加焉 曰。教之",
+      "explanation": "Once the population is numerous, enrich the people and then educate them."
+    }
+  },
+  {
+    "id": "public-trust-zh",
+    "language": "zh",
+    "question": "子貢問政時，若糧食和百姓的信任只能保留一項，先捨棄哪一項？為甚麼？",
+    "direct": {
+      "passageId": "analects.12.07",
+      "quote": "去食。自古皆有死。民無信不立",
+      "explanation": "先捨棄糧食。自古人都有一死，百姓沒有信任就無法立足。"
+    },
+    "related": {
+      "passageId": "analects.13.09",
+      "quote": "富之。曰。旣富矣、又何加焉 曰。教之",
+      "explanation": "人口多了就使百姓富裕，富裕之後再教育他們。"
+    }
+  },
+  {
+    "id": "government-en",
+    "language": "en",
+    "question": "How does the people's sense of shame differ under punishment and under virtue with ritual?",
+    "direct": {
+      "passageId": "analects.02.03",
+      "quote": "道之以政、齊之以刑、民免而無恥。道之以德、齊之以禮、有恥且格",
+      "explanation": "Under punishment people evade penalties without shame. With virtue and ritual they develop a sense of shame and correct themselves."
+    },
+    "related": {
+      "passageId": "analects.13.06",
+      "quote": "其身正、不令而行。其身不正、雖令不從",
+      "explanation": "When a ruler acts uprightly people act without orders. Otherwise even orders go unheeded."
+    }
+  },
+  {
+    "id": "government-zh",
+    "language": "zh",
+    "question": "用刑罰和用德禮治理百姓，對百姓的羞恥心各有甚麼影響？",
+    "direct": {
+      "passageId": "analects.02.03",
+      "quote": "道之以政、齊之以刑、民免而無恥。道之以德、齊之以禮、有恥且格",
+      "explanation": "用刑罰，百姓只求免罰而無羞恥心；用德禮，百姓有羞恥心並能改正。"
+    },
+    "related": {
+      "passageId": "analects.13.06",
+      "quote": "其身正、不令而行。其身不正、雖令不從",
+      "explanation": "治理者自身端正，不下命令也能使人行動，自身不正則下令也沒人聽從。"
+    }
+  },
+  {
+    "id": "fan-chi-en",
+    "language": "en",
+    "question": "What two short definitions of benevolence and wisdom did Fan Chi receive?",
+    "direct": {
+      "passageId": "analects.12.22",
+      "quote": "樊遲問仁。子曰。愛人。問知。子曰。知人",
+      "explanation": "Benevolence means loving people and wisdom means understanding people."
+    },
+    "related": {
+      "passageId": "analects.06.23",
+      "quote": "知者樂水、仁者樂山",
+      "explanation": "The wise delight in water and the benevolent delight in mountains."
+    }
+  },
+  {
+    "id": "fan-chi-zh",
+    "language": "zh",
+    "question": "樊遲問仁和知時，得到的兩個簡短回答分別是甚麼？",
+    "direct": {
+      "passageId": "analects.12.22",
+      "quote": "樊遲問仁。子曰。愛人。問知。子曰。知人",
+      "explanation": "仁就是愛人，知就是了解人。"
+    },
+    "related": {
+      "passageId": "analects.06.23",
+      "quote": "知者樂水、仁者樂山",
+      "explanation": "有智慧的人喜愛水，有仁德的人喜愛山。"
+    }
+  }
+]

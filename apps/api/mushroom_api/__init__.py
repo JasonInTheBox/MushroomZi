@@ -112,18 +112,62 @@ SPEAKER_ALIASES = {
 }
 
 
-def quote_speaker(prefix):
-    # Find the last explicit "X曰" or "X對曰" introducing speech before the quote,
-    # ignoring questioners ("X問曰") and non-speaker clauses ("不曰", "雖曰", "謂X曰").
-    matches = re.findall(r"(?:^|[。、，,\s])([一-鿿]{1,3}?)(?:對)?曰", prefix)
-    for raw in reversed(matches):
+def speech_markers(text):
+    # Yield normalized speakers for explicit "X曰" / "X對曰" speech markers and None for bare
+    # contextual replies ("曰" / "對曰"), ignoring questioners ("X問曰") and non-speaker clauses.
+    matches = re.findall(r"(?:^|[。、，,\s])([一-鿿]{0,3}?)(?:對)?曰", text)
+    for raw in matches:
+        if not raw:
+            yield None
+            continue
         if raw.endswith("問") or raw in {"不", "雖", "或"} or "謂" in raw:
             continue
-        return SPEAKER_ALIASES.get(raw.casefold(), raw)
-    return ""
+        yield SPEAKER_ALIASES.get(raw.casefold(), raw)
 
 
-def speaker_matches(verdict, text, quote=""):
+def load_approved_turns(path: Path | None, originals: dict) -> dict[str, tuple[list[dict], dict[str, str]]]:
+    """Load only editorially approved turn spans whose source SHA-256 matches the active original."""
+    if path is None or not path.exists():
+        return {}
+    data = json.loads(path.read_bytes())
+    alias_to_canonical = {}
+    for person_id, aliases in data.get("people", {}).items():
+        if not aliases:
+            continue
+        canonical = SPEAKER_ALIASES.get(aliases[0].casefold(), aliases[0])
+        alias_to_canonical[person_id] = canonical
+        for alias in aliases:
+            alias_to_canonical[alias.casefold()] = canonical
+    approved = {}
+    for row in data.get("passages", []):
+        if row.get("reviewStatus") != "approved" or not (row.get("reviewedBy") and row.get("reviewedAt")):
+            continue
+        pid = row.get("passageId")
+        original = originals.get(pid)
+        if not original:
+            continue
+        if hashlib.sha256(original["text"].encode()).hexdigest() != row.get("originalSha256"):
+            continue
+        approved[pid] = (row.get("turns", []), alias_to_canonical)
+    return approved
+
+
+def approved_turn_speaker(turns: list[dict], alias_map: dict[str, str], text: str, quote: str) -> str | None:
+    """Resolve the speaker of quote from approved turn spans. Returns '__ambiguous__' for reported/multi-speaker."""
+    if not quote or quote not in text:
+        return None
+    start = text.find(quote)
+    end = start + len(quote)
+    overlapping = [t for t in turns if t["start"] < end and t["end"] > start]
+    if not overlapping:
+        return None
+    if any(t.get("attribution") == "reported" for t in overlapping):
+        return "__ambiguous__"
+    speakers = {alias_map.get(t["speaker"], t["speaker"]) for t in overlapping}
+    return next(iter(speakers)) if len(speakers) == 1 else "__ambiguous__"
+
+
+def speaker_matches(verdict, text, quote="", approved_turns=None):
     if verdict.answerSpeaker in {"", "无", "無"}:
         return True
     # 子 and 孔子 can both denote the Master. Never match 子 inside e.g. 曾子 or questioners in X問曰.
@@ -134,10 +178,27 @@ def speaker_matches(verdict, text, quote=""):
     speaker = normalize(verdict.answerSpeaker)
     if not speaker:
         return False
+    if approved_turns is not None:
+        turns, alias_map = approved_turns
+        expected = approved_turn_speaker(turns, alias_map, text, quote)
+        if expected == "__ambiguous__":
+            return False
+        if expected:
+            return speaker == expected or alias_map.get(verdict.answerSpeaker.casefold()) == expected
     prefix = text[:text.find(quote)] if quote and quote in text else text
-    expected = quote_speaker(prefix)
-    if expected:
-        return speaker == expected
+    # If the quote itself contains speech markers (opening or post-narration), every marker must
+    # explicitly identify the same speaker so multi-speaker dialogues are not attributed to one person.
+    if quote and "曰" in quote:
+        quote_markers = list(speech_markers(quote))
+        if quote_markers:
+            return None not in quote_markers and set(quote_markers) == {speaker}
+    prefix_markers = list(speech_markers(prefix))
+    if prefix_markers:
+        if prefix_markers[-1] is not None:
+            return speaker == prefix_markers[-1]
+        # Contextual bare 曰 / 對曰 reply (e.g. 12.07): do not misattribute to an earlier speaker;
+        # require reviewer agreement between sourceSpeaker and answerSpeaker.
+        return speaker == normalize(verdict.sourceSpeaker)
     if speaker != normalize(verdict.sourceSpeaker):
         return False
     forms = ("子", "孔子") if speaker == "孔子" else (speaker,)
@@ -152,13 +213,14 @@ def draft_has_quote(evidence, draft):
     )
 
 
-def checked_answer(question, evidence, draft, revision, review):
+def checked_answer(question, evidence, draft, revision, review, approved_turns_by_id=None):
     supported = False
     original = evidence.get(draft.passageId) if draft else None
     if draft_has_quote(evidence, draft):
         verdict = inference.Review.model_validate(review(question, original["text"], draft))
+        turns = approved_turns_by_id.get(draft.passageId) if approved_turns_by_id else None
         supported = (verdict.relevant and verdict.claimsSupported and verdict.attributionCorrect
-                     and speaker_matches(verdict, original["text"], draft.quote))
+                     and speaker_matches(verdict, original["text"], draft.quote, approved_turns=turns))
     if not supported:
         notice = ("I couldn't verify an answer from the available passages." if question.locale == "en"
                   else "無法根據現有章節核實答案。")
@@ -176,9 +238,15 @@ def checked_answer(question, evidence, draft, revision, review):
     return Answer(status="answered", corpusRevision=revision, sections=[section], citations=[citation])
 
 
-def create_app(retrieve=None, fetch_jwks=None, store=None):
+def create_app(retrieve=None, fetch_jwks=None, store=None, annotations_path=None):
     authenticate = auth.build_authenticator(fetch_jwks=fetch_jwks)
     originals, revision = load_originals()
+    ann_path = Path(annotations_path) if annotations_path else (
+        Path(os.getenv("MUSHROOM_ZI_ANNOTATIONS_PATH", "")) if os.getenv("MUSHROOM_ZI_ANNOTATIONS_PATH") else None
+    )
+    approved_turns = load_approved_turns(ann_path, originals)
+    def verify_answer(question, evidence, draft, rev, review_fn):
+        return checked_answer(question, evidence, draft, rev, review_fn, approved_turns_by_id=approved_turns)
     database_url = os.getenv("MUSHROOM_ZI_DATABASE_URL", "").strip()
     if store is not None:
         conv_store = store
@@ -207,7 +275,7 @@ def create_app(retrieve=None, fetch_jwks=None, store=None):
         retrieve_fn=retrieve,
         get_generate=lambda: app.state.generate,
         get_review=lambda: app.state.review,
-        checked_answer_fn=checked_answer,
+        checked_answer_fn=verify_answer,
     )
     app.state.conv_graph = conv_graph
     busy = Lock()
@@ -255,9 +323,9 @@ def create_app(retrieve=None, fetch_jwks=None, store=None):
                 texts = {key: item["text"] for key, item in evidence.items()}
                 try:
                     draft = inference.Draft.model_validate(app.state.generate(question, texts)) if texts else None
-                    return checked_answer(question, evidence, draft, revision, app.state.review)
+                    return verify_answer(question, evidence, draft, revision, app.state.review)
                 except (ValidationError, json.JSONDecodeError):
-                    return checked_answer(question, evidence, None, revision, app.state.review)
+                    return verify_answer(question, evidence, None, revision, app.state.review)
             except (httpx.HTTPError, OSError, ResponseError, RuntimeError, ValueError):
                 raise HTTPException(503) from None
             finally:
@@ -284,10 +352,10 @@ def create_app(retrieve=None, fetch_jwks=None, store=None):
                     yield format_sse(ProgressEvent(stage="reviewing"))
                 try:
                     result = await anyio.to_thread.run_sync(
-                        checked_answer, question, evidence, draft, revision, app.state.review
+                        verify_answer, question, evidence, draft, revision, app.state.review
                     )
                 except (ValidationError, json.JSONDecodeError):
-                    result = checked_answer(question, evidence, None, revision, app.state.review)
+                    result = verify_answer(question, evidence, None, revision, app.state.review)
                 yield format_sse(FinalEvent(response=result))
             except (httpx.HTTPError, OSError, ResponseError, RuntimeError, ValueError):
                 yield format_sse(ErrorEvent(code="model_unavailable", requestId=str(uuid4()), retryable=True))

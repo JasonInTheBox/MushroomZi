@@ -7,6 +7,7 @@ import pytest
 
 
 PAIRS_PATH = Path("evaluations/grounding-pairs.json")
+MATCHED_PATH = Path("evaluations/grounding-matched.json")
 OPEN_PATH = Path("evaluations/open-inference.json")
 BOOKS_DIR = Path("content/books/analects")
 
@@ -19,9 +20,10 @@ def load_originals():
     return originals
 
 
-def test_grounding_pairs_are_valid_bilingual_and_disjoint_from_dev_fixture():
+@pytest.mark.parametrize("path", [PAIRS_PATH, MATCHED_PATH])
+def test_grounding_pairs_are_valid_bilingual_and_disjoint_from_dev_fixture(path):
     originals = load_originals()
-    pairs = json.loads(PAIRS_PATH.read_bytes())
+    pairs = json.loads(path.read_bytes())
     open_cases = json.loads(OPEN_PATH.read_bytes())
 
     dev_ids = {
@@ -46,6 +48,22 @@ def test_grounding_pairs_are_valid_bilingual_and_disjoint_from_dev_fixture():
             assert len(re.findall(r"[一-鿿]", item["quote"])) >= 2
             assert item["quote"] in originals[pid], f"Quote not verbatim in {pid}"
             assert item["explanation"].strip()
+
+
+def test_matched_languages_share_evidence_and_exclude_prior_passages():
+    prior = {pair[role]["passageId"] for pair in json.loads(PAIRS_PATH.read_bytes())
+             for role in ("direct", "related")}
+    topics = {}
+    for row in json.loads(MATCHED_PATH.read_bytes()):
+        topic, lang = row["id"].rsplit("-", 1)
+        assert lang == row["language"]
+        assert row["question"].strip()
+        evidence = [(row[role]["passageId"], row[role]["quote"]) for role in ("direct", "related")]
+        assert not any(pid in prior for pid, _ in evidence)
+        topics.setdefault(topic, {})[lang] = evidence
+    assert len(topics) >= 6
+    for translations in topics.values():
+        assert translations["en"] == translations["zh"]
 
 
 def test_score_grounding_pairs_tracks_false_acceptances_and_rejections_separately(monkeypatch):
@@ -89,3 +107,27 @@ def test_score_grounding_pairs_tracks_false_acceptances_and_rejections_separatel
     assert result["relatedRejected"] == 1
     assert result["falseAcceptances"] == 1
     assert len(result["details"]) == 4
+    assert result["invalidReviews"] == 0
+    assert result["byLanguage"]["en"] == {
+        "directAccepted": 1, "falseRejections": 0, "relatedRejected": 0,
+        "falseAcceptances": 1, "totalPairs": 1, "invalidReviews": 0,
+    }
+    assert result["byLanguage"]["zh"] == {
+        "directAccepted": 0, "falseRejections": 1, "relatedRejected": 1,
+        "falseAcceptances": 0, "totalPairs": 1, "invalidReviews": 0,
+    }
+
+    wrong = {"sourceSpeaker": "子", "answerSpeaker": "曾子", "requiredTopic": "a", "passageTopic": "a",
+             "relevant": True, "claimsSupported": True, "attributionCorrect": True}
+    verdicts = iter([wrong, wrong])
+    with TestClient(app, headers={"Authorization": f"Bearer {token}"}) as client:
+        rejected = score_grounding_pairs(client, pairs[:1], reviews)
+    assert all(row["speakerRejected"] for row in rejected["details"])
+
+    # A malformed verdict withholds both drafts. Report that separately from API outcomes.
+    verdicts = iter([{}, {}])
+    with TestClient(app, headers={"Authorization": f"Bearer {token}"}) as client:
+        invalid = score_grounding_pairs(client, pairs[:1], reviews)
+    assert invalid["invalidReviews"] == 2
+    assert invalid["falseRejections"] == invalid["relatedRejected"] == 1
+    assert not any(row["validReview"] or row["speakerRejected"] for row in invalid["details"])

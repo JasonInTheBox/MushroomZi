@@ -53,7 +53,7 @@ $body = @{ question = 'Must harmony mean agreement? Explain the contrast and giv
 Invoke-RestMethod http://127.0.0.1:18000/v1/answers -Method Post -Headers $headers -ContentType application/json -Body $body
 ```
 
-Startup verifies the model weights and loads or builds the SQLite vector cache. BM25 and BGE-M3 rank publishable records. Reciprocal rank fusion combines the top 30 from each and groups them into up to three distinct passages. Restart after corpus changes.
+Startup verifies the model weights and loads or builds the SQLite vector cache. BM25 and BGE-M3 rank publishable records. Reciprocal rank fusion combines the top 30 from each and groups them into up to three distinct passages. When `MUSHROOM_ZI_ANNOTATIONS_PATH` is set, startup also indexes editorially `approved` bilingual `teaching` records into the joint retrieval pool and enables approved-turn speaker verification in `apps/api` (ignoring `draft` and `needs_revision` entries). Only authoritative passage IDs cross into answer generation. Restart after corpus or annotation changes.
 
 ## Private conversations
 
