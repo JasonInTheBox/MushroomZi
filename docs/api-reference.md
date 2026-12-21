@@ -1,6 +1,6 @@
 # HTTP API, Pydantic and TypeScript contracts
 
-**Status:** The private prototype implements health, readiness and answers with selected or automatically retrieved evidence. The broader contract is planned. Existing static passage URLs and browser keyword search continue to work independently.
+**Status:** The private prototype implements health, readiness, conversations and answers with selected or automatically retrieved evidence. The broader contract is planned. Existing static passage URLs and browser keyword search continue to work independently.
 
 ## Private passage prototype
 
@@ -54,6 +54,19 @@ Invoke-RestMethod http://127.0.0.1:18000/v1/answers -Method Post -Headers $heade
 ```
 
 Startup verifies the model weights and loads or builds the SQLite vector cache. BM25 and BGE-M3 rank publishable records. Reciprocal rank fusion combines the top 30 from each and groups them into up to three distinct passages. Restart after corpus changes.
+
+## Private conversations
+
+Run one API worker. Use the signed-in beta configuration above for the reader. Apply `db/migrations/0005_conversations.sql` to the private Supabase database and set server-only `MUSHROOM_ZI_DATABASE_URL` for persistence. Persistent conversations require an allowlisted account UUID. The operator token receives 403 on those routes. Without a database URL the transcript lives only in the API process.
+
+| Route under `/v1/conversations` | Current JSON behavior |
+|---|---|
+| POST / GET on the collection | Create a thread (201) or list the caller's threads (default 20, limit 1–50). |
+| GET / DELETE `/{id}` | Return the transcript or mark the thread deleted (204). Other owners and deleted threads receive 404. SQL retains the rows. |
+| POST `/{id}/turns` | Submit `ChatRequest` with a UUID `turnId`. Return a verified `TurnResponse` or the prior result for an identical retry. Conflicting claims return 409 and a busy model returns 429. |
+| GET `/{id}/turns/{turnId}` | Recover the completed response. A missing result returns 404. |
+
+Retry checks for a saved response before resubmitting the same ID on 404. The pending ID lasts while the question stays in the open panel. After reload use **Recent threads** for committed messages. Further questions use the currently open passage. **New thread** leaves saved conversations intact. **Delete thread** requires confirmation.
 
 ## Planned beta contract
 

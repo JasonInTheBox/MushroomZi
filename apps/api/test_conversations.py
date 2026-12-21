@@ -162,6 +162,61 @@ def test_model_failure_releases_turn_lease_for_retry(monkeypatch):
         assert recovered.status_code == 200 and recovered.json()["status"] == "answered"
 
 
+def test_langgraph_checkpoint_reconciles_after_wipe_and_purges_on_delete(monkeypatch):
+    seen_queries = []
+
+    def fake_retrieve(query):
+        seen_queries.append(query)
+        return ["analects.01.16"]
+
+    app, headers_for = make_jwt_setup(monkeypatch, retrieve=fake_retrieve)
+    with TestClient(app) as client:
+        h_a = headers_for("user-a")
+        cid = client.post("/v1/conversations", headers=h_a).json()["id"]
+
+        r1 = client.post(
+            f"/v1/conversations/{cid}/turns",
+            json={"turnId": str(uuid4()), "question": "Q0", "locale": "en"},
+            headers=h_a,
+        )
+        assert r1.status_code == 200
+        cfg = {"configurable": {"thread_id": cid}}
+        snap1 = app.state.conv_graph._graph.get_state(cfg)
+        assert snap1.values["completed_sequence"] == 2
+
+        # Simulate restart / lost checkpoint: next turn must rebuild from transcript.
+        app.state.conv_graph.purge_thread(cid)
+        r2 = client.post(
+            f"/v1/conversations/{cid}/turns",
+            json={"turnId": str(uuid4()), "question": "Q1", "locale": "en"},
+            headers=h_a,
+        )
+        assert r2.status_code == 200
+        snap2 = app.state.conv_graph._graph.get_state(cfg)
+        assert snap2.values["rebuilt_from_transcript"] is True
+        assert snap2.values["completed_sequence"] == 4
+        assert seen_queries == ["Q0", "Q0 | Q1"]
+
+        graph = app.state.conv_graph._graph
+        graph.update_state(cfg, {"completed_sequence": 999, "summary": "stale"}, as_node="generate_and_verify")
+        r3 = client.post(
+            f"/v1/conversations/{cid}/turns",
+            json={"turnId": str(uuid4()), "question": "Q2", "locale": "en"},
+            headers=h_a,
+        )
+        assert r3.status_code == 200
+        restored = graph.get_state(cfg).values
+        assert restored["rebuilt_from_transcript"] is True
+        assert restored["completed_sequence"] == 6
+        assert "stale" not in restored["summary"]
+        assert seen_queries[-1] == "Q0 | Q1 | Q2"
+
+        # Deleting the conversation purges its LangGraph checkpoint.
+        assert client.delete(f"/v1/conversations/{cid}", headers=h_a).status_code == 204
+        snap_after = app.state.conv_graph._graph.get_state(cfg)
+        assert not snap_after.values
+
+
 def test_postgres_conversation_store_end_to_end(monkeypatch):
     dsn = os.getenv("MUSHROOM_ZI_TEST_DATABASE_URL", "").strip()
     if not dsn:
@@ -176,6 +231,11 @@ def test_postgres_conversation_store_end_to_end(monkeypatch):
         )
     try:
         monkeypatch.setenv("MUSHROOM_ZI_DATABASE_URL", dsn)
+        operator = uuid4().hex
+        monkeypatch.setenv("MUSHROOM_ZI_API_TOKEN", operator)
+        with TestClient(create_app()) as client:
+            assert client.post("/v1/conversations", headers={"Authorization": f"Bearer {operator}"}).status_code == 403
+
         app, headers_for = make_jwt_setup(monkeypatch, users=f"{user_a},{user_b}")
         with TestClient(app) as client:
             h_a = headers_for(user_a)
@@ -215,3 +275,71 @@ def test_postgres_conversation_store_end_to_end(monkeypatch):
     finally:
         with psycopg.connect(dsn, autocommit=True) as conn, conn.cursor() as cur:
             cur.execute("DELETE FROM auth.users WHERE id IN (%s, %s)", (user_a, user_b))
+
+def test_delete_during_generation_cannot_restore_checkpoint(monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+
+    app, headers = make_jwt_setup(monkeypatch)
+    started, resume = Event(), Event()
+
+    def paused(*args):
+        started.set()
+        assert resume.wait(10)
+        return VALID
+
+    app.state.generate = paused
+    with TestClient(app, headers=headers("user-a")) as client, ThreadPoolExecutor(1) as pool:
+        cid = client.post("/v1/conversations").json()["id"]
+        url = f"/v1/conversations/{cid}"
+        payload = dict(turnId=str(uuid4()), locale="en", activePassageId="analects.01.16", question="Why?")
+        pending = pool.submit(client.post, url + "/turns", json=payload)
+        try:
+            assert started.wait(5)
+            assert client.delete(url).status_code == 204
+        finally:
+            resume.set()
+        assert pending.result().status_code == 404
+        assert client.get(url).status_code == 404
+        assert not app.state.conv_graph._graph.get_state({"configurable": {"thread_id": cid}}).values
+
+
+def test_repeated_text_keeps_distinct_turns(monkeypatch):
+    queries = []
+    app, headers = make_jwt_setup(monkeypatch, retrieve=lambda q: queries.append(q) or ["analects.01.16"])
+    with TestClient(app, headers=headers("user-a")) as client:
+        cid = client.post("/v1/conversations").json()["id"]
+        for text in ("first", "second", "repeat", "repeat", "last"):
+            response = client.post(f"/v1/conversations/{cid}/turns", json={
+                "question": text, "locale": "en", "turnId": str(uuid4())})
+            assert response.status_code == 200
+        assert queries[-1] == "second | repeat | repeat | last"
+
+
+def test_pinned_followup_context_reaches_both_prompts_after_checkpoint_loss(monkeypatch):
+    from mushroom_api import inference
+    calls = []
+
+    def record(system, data, schema):
+        calls.append(data)
+        return VALID if schema is inference.Draft else SUPPORTED
+
+    app, headers = make_jwt_setup(monkeypatch)
+    app.state.generate, app.state.review = inference.generate, inference.review
+    monkeypatch.setattr(inference, "invoke", record)
+    with TestClient(app, headers=headers("user-a")) as client:
+        cid = client.post("/v1/conversations").json()["id"]
+        url = f"/v1/conversations/{cid}/turns"
+        for question in ["x" * 500, "A", "B", "C", "Explain that"]:
+            if question == "Explain that":
+                app.state.conv_graph.purge_thread(cid)
+            result = client.post(url, json=dict(turnId=str(uuid4()), question=question,
+                                 locale="en", activePassageId="analects.01.16"))
+            assert result.json()["status"] == "answered"
+        assert "recentMessages" not in calls[0]
+        for data in calls[-2:]:
+            assert data["earlierQuestions"] == "x" * 400
+            assert [m["text"] for m in data["recentMessages"][::2]] == ["A", "B", "C"]
+            assert data["recentMessages"][-1] == {"role": "assistant", "text": VALID["explanation"]}
+            assert data["question"] == "Explain that"
+        assert len(calls[-2]["passages"]) == 1

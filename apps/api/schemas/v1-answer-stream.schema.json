@@ -381,5 +381,309 @@
         "$ref": "#/$defs/ErrorEvent"
       }
     ]
+  },
+  "conversation": {
+    "$defs": {
+      "ChatRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "question": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          },
+          "locale": {
+            "enum": [
+              "en",
+              "zh"
+            ],
+            "title": "Locale",
+            "type": "string"
+          },
+          "activePassageId": {
+            "anyOf": [
+              {
+                "pattern": "^analects\\.[0-9]{2}\\.[0-9]{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Activepassageid"
+          },
+          "turnId": {
+            "format": "uuid",
+            "title": "Turnid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "locale",
+          "turnId"
+        ],
+        "title": "ChatRequest",
+        "type": "object"
+      },
+      "Citation": {
+        "properties": {
+          "documentId": {
+            "title": "Documentid",
+            "type": "string"
+          },
+          "passageId": {
+            "title": "Passageid",
+            "type": "string"
+          },
+          "passagePath": {
+            "title": "Passagepath",
+            "type": "string"
+          },
+          "sourceTitle": {
+            "title": "Sourcetitle",
+            "type": "string"
+          },
+          "sourceUrl": {
+            "title": "Sourceurl",
+            "type": "string"
+          },
+          "locator": {
+            "title": "Locator",
+            "type": "string"
+          },
+          "contentHash": {
+            "title": "Contenthash",
+            "type": "string"
+          },
+          "quote": {
+            "title": "Quote",
+            "type": "string"
+          }
+        },
+        "required": [
+          "documentId",
+          "passageId",
+          "passagePath",
+          "sourceTitle",
+          "sourceUrl",
+          "locator",
+          "contentHash",
+          "quote"
+        ],
+        "title": "Citation",
+        "type": "object"
+      },
+      "ConversationDetail": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "updatedAt": {
+            "title": "Updatedat",
+            "type": "string"
+          },
+          "messages": {
+            "items": {
+              "$ref": "#/$defs/MessageRecord"
+            },
+            "title": "Messages",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "updatedAt",
+          "messages"
+        ],
+        "title": "ConversationDetail",
+        "type": "object"
+      },
+      "ConversationList": {
+        "properties": {
+          "conversations": {
+            "items": {
+              "$ref": "#/$defs/ConversationSummary"
+            },
+            "title": "Conversations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "conversations"
+        ],
+        "title": "ConversationList",
+        "type": "object"
+      },
+      "ConversationSummary": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "updatedAt": {
+            "title": "Updatedat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "updatedAt"
+        ],
+        "title": "ConversationSummary",
+        "type": "object"
+      },
+      "MessageRecord": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "turnId": {
+            "title": "Turnid",
+            "type": "string"
+          },
+          "sequence": {
+            "title": "Sequence",
+            "type": "integer"
+          },
+          "role": {
+            "enum": [
+              "user",
+              "assistant"
+            ],
+            "title": "Role",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "committed",
+              "answered",
+              "insufficient_evidence",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/$defs/Citation"
+            },
+            "title": "Citations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "turnId",
+          "sequence",
+          "role",
+          "status",
+          "text",
+          "citations"
+        ],
+        "title": "MessageRecord",
+        "type": "object"
+      },
+      "Section": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "interpretation",
+              "notice"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "generated": {
+            "title": "Generated",
+            "type": "boolean"
+          },
+          "citationIds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Citationids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "text",
+          "generated",
+          "citationIds"
+        ],
+        "title": "Section",
+        "type": "object"
+      },
+      "TurnResponse": {
+        "properties": {
+          "status": {
+            "enum": [
+              "answered",
+              "insufficient_evidence"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "corpusRevision": {
+            "title": "Corpusrevision",
+            "type": "string"
+          },
+          "sections": {
+            "items": {
+              "$ref": "#/$defs/Section"
+            },
+            "title": "Sections",
+            "type": "array"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/$defs/Citation"
+            },
+            "title": "Citations",
+            "type": "array"
+          },
+          "turnId": {
+            "title": "Turnid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "corpusRevision",
+          "sections",
+          "citations",
+          "turnId"
+        ],
+        "title": "TurnResponse",
+        "type": "object"
+      }
+    },
+    "anyOf": [
+      {
+        "$ref": "#/$defs/ChatRequest"
+      },
+      {
+        "$ref": "#/$defs/TurnResponse"
+      },
+      {
+        "$ref": "#/$defs/ConversationList"
+      },
+      {
+        "$ref": "#/$defs/ConversationDetail"
+      }
+    ]
   }
 }

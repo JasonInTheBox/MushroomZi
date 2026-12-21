@@ -57,6 +57,10 @@ def render_typescript(schema: dict) -> str:
     for name in ("Citation", "Section", "Answer", "ProgressEvent", "FinalEvent", "ErrorEvent"):
         blocks.append("")
         blocks.append(render_interface(name, stream_defs[name], stream_defs))
+    conversation_defs = schema["conversation"]["$defs"]
+    for name, obj in conversation_defs.items():
+        if name not in stream_defs:
+            blocks.extend(["", render_interface(name, obj, conversation_defs)])
     blocks.extend([
         "",
         "export type AnswerStreamEvent = ProgressEvent | FinalEvent | ErrorEvent;",

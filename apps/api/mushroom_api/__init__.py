@@ -19,7 +19,8 @@ import psycopg
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 from starlette.exceptions import HTTPException
 
-from . import auth, conversations, inference
+from . import auth, conversations, graph, inference
+from .conversations import Citation
 
 
 class Question(BaseModel):
@@ -27,17 +28,6 @@ class Question(BaseModel):
     question: str = Field(min_length=1, max_length=500)
     locale: Literal["en", "zh"]
     activePassageId: str | None = Field(default=None, pattern=r"^analects\.[0-9]{2}\.[0-9]{2}$")
-
-
-class Citation(BaseModel):
-    documentId: str
-    passageId: str
-    passagePath: str
-    sourceTitle: str
-    sourceUrl: str
-    locator: str
-    contentHash: str
-    quote: str
 
 
 class Section(BaseModel):
@@ -98,6 +88,9 @@ def answer_stream_schema() -> dict:
         "question": Question.model_json_schema(),
         "answer": Answer.model_json_schema(),
         "streamEvent": TypeAdapter(AnswerStreamEvent).json_schema(),
+        "conversation": TypeAdapter(Union[
+            ChatRequest, TurnResponse, conversations.ConversationList, conversations.ConversationDetail,
+        ]).json_schema(),
     }
 
 
@@ -208,6 +201,15 @@ def create_app(retrieve=None, fetch_jwks=None, store=None):
         )
     app.state.generate = inference.generate
     app.state.review = inference.review
+    conv_graph = graph.ConversationGraph(
+        originals=originals,
+        revision=revision,
+        retrieve_fn=retrieve,
+        get_generate=lambda: app.state.generate,
+        get_review=lambda: app.state.review,
+        checked_answer_fn=checked_answer,
+    )
+    app.state.conv_graph = conv_graph
     busy = Lock()
 
     def authorize(request: Request):
@@ -298,16 +300,25 @@ def create_app(retrieve=None, fetch_jwks=None, store=None):
             headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
         )
 
-    @app.post("/v1/conversations", dependencies=[Depends(authorize)], status_code=201,
+    def authorize_conversation(request: Request):
+        authorize(request)
+        if isinstance(conv_store, conversations.PostgresConversationStore):
+            # Persistent threads reference auth.users. The operator token has no account.
+            try:
+                UUID(request.state.caller.subject)
+            except ValueError:
+                raise HTTPException(403) from None
+
+    @app.post("/v1/conversations", dependencies=[Depends(authorize_conversation)], status_code=201,
               response_model=conversations.ConversationSummary)
     def create_conversation(request: Request):
         return conv_store.create(request.state.caller.subject)
 
-    @app.get("/v1/conversations", dependencies=[Depends(authorize)], response_model=conversations.ConversationList)
+    @app.get("/v1/conversations", dependencies=[Depends(authorize_conversation)], response_model=conversations.ConversationList)
     def list_conversations(request: Request, limit: int = 20):
         return conv_store.list_for_user(request.state.caller.subject, limit=limit)
 
-    @app.get("/v1/conversations/{conversation_id}", dependencies=[Depends(authorize)],
+    @app.get("/v1/conversations/{conversation_id}", dependencies=[Depends(authorize_conversation)],
              response_model=conversations.ConversationDetail)
     def get_conversation(conversation_id: UUID, request: Request):
         try:
@@ -315,15 +326,16 @@ def create_app(retrieve=None, fetch_jwks=None, store=None):
         except conversations.ConversationNotFoundError:
             raise HTTPException(404) from None
 
-    @app.delete("/v1/conversations/{conversation_id}", dependencies=[Depends(authorize)], status_code=204)
+    @app.delete("/v1/conversations/{conversation_id}", dependencies=[Depends(authorize_conversation)], status_code=204)
     def delete_conversation(conversation_id: UUID, request: Request):
         try:
             conv_store.delete(str(conversation_id), request.state.caller.subject)
         except conversations.ConversationNotFoundError:
             raise HTTPException(404) from None
+        conv_graph.purge_thread(str(conversation_id))
         return Response(status_code=204)
 
-    @app.get("/v1/conversations/{conversation_id}/turns/{turn_id}", dependencies=[Depends(authorize)],
+    @app.get("/v1/conversations/{conversation_id}/turns/{turn_id}", dependencies=[Depends(authorize_conversation)],
              response_model=TurnResponse)
     def get_turn(conversation_id: UUID, turn_id: UUID, request: Request):
         try:
@@ -334,7 +346,7 @@ def create_app(retrieve=None, fetch_jwks=None, store=None):
             raise HTTPException(404)
         return persisted
 
-    @app.post("/v1/conversations/{conversation_id}/turns", dependencies=[Depends(authorize)],
+    @app.post("/v1/conversations/{conversation_id}/turns", dependencies=[Depends(authorize_conversation)],
               response_model=TurnResponse)
     def post_turn(conversation_id: UUID, chat: ChatRequest, request: Request):
         cid = str(conversation_id)
@@ -363,27 +375,31 @@ def create_app(retrieve=None, fetch_jwks=None, store=None):
 
         committed = False
         try:
-            query = conversations.build_followup_query(chat.question, claim.history)
-            ids = [pid] if pid else retrieve(query)[:3]
-            evidence = {key: originals[key] for key in ids if key in originals}
-            texts = {key: item["text"] for key, item in evidence.items()}
-            try:
-                draft = inference.Draft.model_validate(app.state.generate(chat, texts)) if texts else None
-                result = checked_answer(chat, evidence, draft, revision, app.state.review)
-            except (ValidationError, json.JSONDecodeError):
-                result = checked_answer(chat, evidence, None, revision, app.state.review)
+            final_state = conv_graph.run_turn(
+                conversation_id=cid,
+                turn_id=tid,
+                question=chat.question,
+                locale=chat.locale,
+                active_passage_id=pid,
+                history=claim.history,
+            )
             persisted = conv_store.commit_turn(
-                cid, user_id, tid, claim.lease_version, req_hash, chat.question, result.model_dump()
+                cid, user_id, tid, claim.lease_version, req_hash, chat.question, final_state["answer"]
             )
             committed = True
             return persisted
+        except conversations.ConversationNotFoundError:
+            raise HTTPException(404) from None
         except conversations.StaleLeaseError:
             raise HTTPException(409) from None
         except (httpx.HTTPError, OSError, ResponseError, RuntimeError, ValueError, psycopg.Error):
             raise HTTPException(503) from None
         finally:
-            if not committed:
-                conv_store.release_turn(cid, user_id, claim.lease_version)
-            busy.release()
+            try:
+                if not committed:
+                    conv_graph.purge_thread(cid)
+                    conv_store.release_turn(cid, user_id, claim.lease_version)
+            finally:
+                busy.release()
 
     return app

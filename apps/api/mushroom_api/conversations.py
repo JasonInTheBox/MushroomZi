@@ -16,6 +16,17 @@ MAX_HISTORY_TURNS = 3
 DEFAULT_LEASE_SECONDS = 120.0
 
 
+class Citation(BaseModel):
+    documentId: str
+    passageId: str
+    passagePath: str
+    sourceTitle: str
+    sourceUrl: str
+    locator: str
+    contentHash: str
+    quote: str
+
+
 class ConversationSummary(BaseModel):
     id: str
     updatedAt: str
@@ -28,7 +39,7 @@ class MessageRecord(BaseModel):
     role: Literal["user", "assistant"]
     status: Literal["committed", "answered", "insufficient_evidence", "failed"]
     text: str
-    citations: list[dict]
+    citations: list[Citation]
 
 
 class ConversationDetail(BaseModel):
@@ -62,9 +73,9 @@ def request_hash(question: str, locale: str, active_passage_id: str | None) -> s
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
-def build_followup_query(question: str, history: list[MessageRecord]) -> str:
+def build_followup_query(question: str, questions: list[str]) -> str:
     """Attach bounded recent user turns so retrieval resolves short follow-ups without unbounded growth."""
-    recent_users = [m.text for m in history if m.role == "user"][-MAX_HISTORY_TURNS:]
+    recent_users = questions[-MAX_HISTORY_TURNS:]
     if not recent_users:
         return question
     return " | ".join([*recent_users, question])
