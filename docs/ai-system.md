@@ -150,6 +150,14 @@ flowchart LR
   Review --> Req
 ```
 
+### Private trace boundaries
+
+The API emits a terminal JSON record to the local `mushroom_api.trace` logger at INFO level for each [counted request](api-reference.md#request-correlation-and-metrics). Enable that logger explicitly when collecting diagnostics. Use route templates or `unmatched`, bounded stage names, numeric timings and fixed outcome labels. Omit question text, responses, raw URLs, user IDs, conversation IDs, credentials and exception messages. Server access logs are separate. Use `--no-access-log` with Uvicorn when raw request paths must stay out of logs.
+
+Retrieval, generation, review and commit have separate millisecond timings when performed. Total time includes streaming and response delivery through the application. The model revision is the last digest observed by this worker at readiness, when available. Refresh readiness after replacing a model. Token counters sum available Ollama prompt and generation counts across both calls. Missing fields mean unavailable or skipped. Refusals record a bounded validation reason for missing evidence, model abstention, invalid structures, a failed quote check, relevance, support, attribution or speaker mismatch.
+
+Disable hosted tracing around private graph execution, checkpoint operations and live model calls. The synthetic invocation guard requires a trusted internal `synthetic=True` marker, `MUSHROOM_ZI_LANGSMITH_OPT_IN=1` and a configured `LANGSMITH_API_KEY`. No HTTP request can select that mode. Hosted export and retention have not been exercised in these local tests.
+
 Monitoring alerts on aggregate behavior such as timeout and 429 rates. Observability lets a developer inspect per-stage timing, model revision, token counts, retrieval mode and validation outcomes. Evaluation compares output quality on labeled cases. Use correlation IDs and stage metadata with content redaction at capture. LangSmith uses synthetic/public approved traces, conservative sampling and checked retention. Keep personal chat and note bodies local to application storage and out of hosted traces.
 
 Deterministic Pytest and Playwright checks cover contracts, RLS, citations, stream order, retries, cancellation and offline fallbacks with stubs. Human-reviewed bilingual tasks grade citation accuracy, groundedness, interpretation quality, insufficiency behavior, follow-up and structured outputs. Separate retrieval miss from generation failure using gold evidence replays. Calibrate judge rubrics against human scores on dev data, measure disagreement by language, version the judge and use held-out cases. Compare against release gates agreed before deployment. Record corpus, prompt, model, graph revision, hardware, timings and exact run configuration.

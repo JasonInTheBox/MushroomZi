@@ -55,6 +55,22 @@ Invoke-RestMethod http://127.0.0.1:18000/v1/answers -Method Post -Headers $heade
 
 Startup verifies the model weights and loads or builds the SQLite vector cache. BM25 and BGE-M3 rank publishable records. Reciprocal rank fusion combines the top 30 from each and groups them into up to three distinct passages. When `MUSHROOM_ZI_ANNOTATIONS_PATH` is set, startup also indexes editorially `approved` bilingual `teaching` records into the joint retrieval pool and enables approved-turn speaker verification in `apps/api` (ignoring `draft` and `needs_revision` entries). Only authoritative passage IDs cross into answer generation. Restart after corpus or annotation changes.
 
+## Request correlation and metrics
+
+The private API echoes a trimmed `X-Request-Id` of 1–64 ASCII letters, digits, periods, underscores or hyphens. Missing or invalid IDs receive a UUID. Use an opaque identifier free of personal or credential data, since accepted IDs appear in logs. Allowed browser origins can supply and read the header. Handled JSON errors and terminal SSE errors carry the same value in `requestId`. Preflight responses are handled by CORS.
+
+Authorized operators and allowlisted beta users can call `GET /metrics` with the usual bearer header. Counters cover one worker and reset on restart. The response contains aggregate integers only.
+
+| Field | Count |
+|---|---|
+| `requestsTotal` | Traced requests. Includes answer and turn submissions, replays, cancellations and HTTP errors. Successful health checks, metrics reads and conversation management are excluded. |
+| `answeredTotal`, `insufficientEvidenceTotal` | New final answers and refusals, including streamed results and committed turns. A replay counts as a request without adding another answer. |
+| `busy429Total` | Requests rejected with HTTP 429. |
+| `unavailable503Total` | HTTP 503 responses plus terminal SSE model failures after HTTP 200 headers were sent. |
+| `authRejectedTotal` | HTTP 401 and 403 responses. |
+
+For example, one committed answer followed by a retry of the same turn adds two requests and one answer. A failed stream retains its original HTTP status in the trace and records `model_unavailable` as the outcome. See [trace boundaries](ai-system.md#private-trace-boundaries).
+
 ## Private conversations
 
 Run one API worker. Use the signed-in beta configuration above for the reader. Apply `db/migrations/0005_conversations.sql` to the private Supabase database and set server-only `MUSHROOM_ZI_DATABASE_URL` for persistence. Persistent conversations require an allowlisted account UUID. The operator token receives 403 on those routes. Without a database URL the transcript lives only in the API process.
