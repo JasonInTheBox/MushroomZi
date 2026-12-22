@@ -12,7 +12,7 @@ Local and CI compatibility tests use the v1 projection. The [Legge cutover](corp
 - [`scripts/project_corpus.py`](../scripts/project_corpus.py) validates all 20 JSON files before connecting. It derives the release ID from a SHA-256 of the canonical JSON and a pipeline version, then acquires a transaction-scoped lock before applying the snapshot. It preserves editorial IDs, retires absent rows, and switches the active release in the same transaction. Replaying the active snapshot returns the same ID with no data writes. Release rows identify imported snapshots. The content tables hold the current projection and withdrawn rows.
 - The content table stores exact text and a SHA-256 of its UTF-8 bytes. Publication flags follow the existing browser policy. Generated commentary stays in the private schema with publication disabled.
 
-The reconciled projection contains 20 books, 20 chapters, 502 passages and 1,107 content rows. Passage numbers identify links. Sorting by number alone would misplace supplemental ID 14.46, which follows 14.11 in the reader. PostgreSQL integration checks cover repeat imports, withdrawal, restoration, and rollback after a write fails. [Local commands](../README.md#local-postgresql-projection)
+The reconciled projection contains 20 books, 20 chapters, 502 passages and 1,107 content rows. Passage numbers identify links. Sorting by number alone would misplace supplemental ID 14.46, which follows 14.11 in the reader. PostgreSQL integration checks cover repeat imports, withdrawal, restoration, and rollback after a write fails. CI runs them with the row-level access checks in `db/tests/`. [Local commands](../README.md#local-postgresql-projection)
 
 ## Private bookmarks
 

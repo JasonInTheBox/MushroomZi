@@ -4,6 +4,9 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -73,3 +76,55 @@ jobs:
           compression-level: 0
           if-no-files-found: error
           retention-days: 7
+
+  database:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: public.ecr.aws/supabase/postgres:17.12.0.006
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -h 127.0.0.1"
+          --health-interval 2s
+          --health-retries 30
+    env:
+      # Disposable database on the runner, so this password protects nothing.
+      SERVER: postgresql://postgres:postgres@127.0.0.1:5432
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+          cache: pip
+      - run: python -m pip install -r requirements.txt ./apps/api
+      # The image ships an old auth.uid(). Supabase Auth's own migrations add the current one.
+      - name: Apply Supabase Auth migrations
+        run: |
+          docker run --rm --network "container:${{ job.services.db.id }}" \
+            -e GOTRUE_DB_DRIVER=postgres \
+            -e DATABASE_URL=postgres://supabase_auth_admin:postgres@127.0.0.1:5432/postgres \
+            -e GOTRUE_SITE_URL=http://localhost \
+            -e API_EXTERNAL_URL=http://localhost \
+            -e GOTRUE_JWT_SECRET=unused-ci-placeholder-value-32-chars \
+            public.ecr.aws/supabase/gotrue:v2.199.0 auth migrate
+      - name: Apply project migrations and import the corpus
+        run: |
+          for file in db/migrations/*.sql; do
+            psql "$SERVER/postgres" --set ON_ERROR_STOP=1 --single-transaction --file "$file"
+          done
+          MUSHROOM_ZI_DATABASE_URL="$SERVER/postgres" python scripts/project_corpus.py
+      - name: Check that readers can only reach their own data
+        run: |
+          for file in db/tests/*.sql; do
+            psql "$SERVER/postgres" --set ON_ERROR_STOP=1 --file "$file"
+          done
+      - name: Test conversation storage
+        run: MUSHROOM_ZI_TEST_DATABASE_URL="$SERVER/postgres" python -m pytest apps/api/test_conversations.py
+      # These tests apply the first migration themselves, so they need an empty database.
+      - name: Test the corpus import
+        run: |
+          psql "$SERVER/postgres" --command "CREATE DATABASE corpus_empty"
+          MUSHROOM_ZI_TEST_DATABASE_URL="$SERVER/corpus_empty" python -m pytest scripts/test_project_corpus.py
