@@ -1,14 +1,13 @@
 """LangGraph conversational turn workflow with bounded compression and SQL checkpoint reconciliation."""
-import json
 from typing import Callable, TypedDict
 from threading import Lock
 
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
-from pydantic import ValidationError
+from langsmith import tracing_context
 
 from .conversations import MAX_HISTORY_TURNS, MessageRecord, build_followup_query
-from . import inference
+from . import inference, observability
 
 
 MAX_SUMMARY_CHARS = 400
@@ -45,7 +44,7 @@ class ConversationGraph:
         originals: dict,
         revision: str,
         retrieve_fn: Callable[[str], list[str]] | None,
-        get_generate: Callable[[], Callable],
+        generate: Callable,
         get_review: Callable[[], Callable],
         checked_answer_fn: Callable,
         checkpointer: MemorySaver | None = None,
@@ -53,7 +52,7 @@ class ConversationGraph:
         self._originals = originals
         self._revision = revision
         self._retrieve_fn = retrieve_fn
-        self._get_generate = get_generate
+        self._generate = generate
         self._get_review = get_review
         self._checked_answer_fn = checked_answer_fn
         self.checkpointer = checkpointer or MemorySaver()
@@ -72,12 +71,13 @@ class ConversationGraph:
             return {"rewritten_query": build_followup_query(state["question"], questions)}
 
         def retrieve(state: TurnState) -> dict:
-            pid = state["active_passage_id"]
-            if pid:
-                ids = [pid] if pid in self._originals else []
-            else:
-                ids = [key for key in self._retrieve_fn(state["rewritten_query"])[:3] if key in self._originals]
-            return {"evidence_ids": ids}
+            with observability.stage("retrieveMs"):
+                pid = state["active_passage_id"]
+                if pid:
+                    ids = [pid] if pid in self._originals else []
+                else:
+                    ids = [key for key in self._retrieve_fn(state["rewritten_query"])[:3] if key in self._originals]
+                return {"evidence_ids": ids}
 
         def generate_and_verify(state: TurnState) -> dict:
             evidence = {key: self._originals[key] for key in state["evidence_ids"] if key in self._originals}
@@ -85,13 +85,8 @@ class ConversationGraph:
 
             req = inference.Prompt(state["question"], state["locale"], state["active_passage_id"],
                                    state["summary"], state["recent"])
-            generate = self._get_generate()
-            review = self._get_review()
-            try:
-                draft = inference.Draft.model_validate(generate(req, texts)) if texts else None
-                result = self._checked_answer_fn(req, evidence, draft, self._revision, review)
-            except (ValidationError, json.JSONDecodeError):
-                result = self._checked_answer_fn(req, evidence, None, self._revision, review)
+            draft = self._generate(req, texts)
+            result = self._checked_answer_fn(req, evidence, draft, self._revision, self._get_review())
             return {
                 "answer": result.model_dump(),
                 "completed_sequence": state["completed_sequence"] + 2,
@@ -107,7 +102,7 @@ class ConversationGraph:
         return builder.compile(checkpointer=self.checkpointer)
 
     def purge_thread(self, conversation_id: str) -> None:
-        with self._lock:
+        with tracing_context(enabled=False), self._lock:
             if conversation_id in self._running:
                 self._purge_pending.add(conversation_id)
             else:
@@ -142,14 +137,16 @@ class ConversationGraph:
         }
         with self._lock:
             self._running.add(conversation_id)
-        try:
-            values = self._graph.get_state(config).values
-            initial["rebuilt_from_transcript"] = values.get("completed_sequence") != committed_seq
-            return self._graph.invoke(initial, config=config)
-        finally:
-            # MemorySaver can write checkpoints until invoke finishes, even after DELETE.
-            with self._lock:
-                self._running.discard(conversation_id)
-                if conversation_id in self._purge_pending:
-                    self.checkpointer.delete_thread(conversation_id)
-                    self._purge_pending.discard(conversation_id)
+        # The graph itself receives private history before any individual model call.
+        with tracing_context(enabled=False):
+            try:
+                values = self._graph.get_state(config).values
+                initial["rebuilt_from_transcript"] = values.get("completed_sequence") != committed_seq
+                return self._graph.invoke(initial, config=config)
+            finally:
+                # MemorySaver can write checkpoints until invoke finishes, even after DELETE.
+                with self._lock:
+                    self._running.discard(conversation_id)
+                    if conversation_id in self._purge_pending:
+                        self.checkpointer.delete_thread(conversation_id)
+                        self._purge_pending.discard(conversation_id)

@@ -1003,7 +1003,36 @@
           }
         }
       ],
-      "commentary": [],
+      "commentary": [
+        {
+          "id": "analects.05.27.explanation.en.generated",
+          "kind": "project_explanation",
+          "language": "en",
+          "text": "Confucius laments that he has not met anyone who can see their own faults and take themselves to task for them. The words may be a sharp exhortation more than a literal count of the people he knew. The difficulty lies in two steps: noticing a fault, and judging it honestly within oneself.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.05.27.explanation.zh-hant.generated",
+          "kind": "project_explanation",
+          "language": "zh-Hant",
+          "text": "孔子感嘆，自己還沒有見過能看出自身過失、並在內心責備自己的人。這句話也許是語氣強烈的勉勵，未必是對所識之人的確實統計。難處有兩步：先察覺過失，再誠實地在心裡檢討。",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.05.27.application.en.generated",
+          "kind": "modern_application",
+          "language": "en",
+          "text": "Recall one recent mistake and describe your part in it without excuses or insults toward yourself. Then decide on one repair. The aim is an honest correction, not endless self-blame.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.05.27.application.zh-hant.generated",
+          "kind": "modern_application",
+          "language": "zh-Hant",
+          "text": "回想最近的一個過失，不找藉口，也不辱罵自己，只說清楚自己的責任，然後決定一個補救的做法。目的是誠實改正，不是沒完沒了地自責。",
+          "author": "Mushroom Zi (AI-generated)"
+        }
+      ],
       "themes": []
     },
     {

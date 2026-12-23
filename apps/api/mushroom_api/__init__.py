@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 from threading import Lock
 from typing import Annotated, Literal, Union
-from uuid import UUID, uuid4
+from uuid import UUID
 
 import anyio
 import httpx
@@ -19,7 +19,7 @@ import psycopg
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 from starlette.exceptions import HTTPException
 
-from . import auth, conversations, graph, inference
+from . import auth, conversations, graph, inference, observability
 from .conversations import Citation
 
 
@@ -217,14 +217,34 @@ def draft_has_quote(evidence, draft):
 
 
 def checked_answer(question, evidence, draft, revision, review, approved_turns_by_id=None):
-    supported = False
     original = evidence.get(draft.passageId) if draft else None
-    if draft_has_quote(evidence, draft):
-        verdict = inference.Review.model_validate(review(question, original["text"], draft))
+    reason = None
+    if not evidence:
+        reason = "no_candidates"
+    elif draft is None:
+        reason = "invalid_draft"
+    elif draft.status != "answered":
+        reason = "no_answer"
+    elif not draft_has_quote(evidence, draft):
+        reason = "invalid_quote"
+    else:
         turns = approved_turns_by_id.get(draft.passageId) if approved_turns_by_id else None
-        supported = (verdict.relevant and verdict.claimsSupported and verdict.attributionCorrect
-                     and speaker_matches(verdict, original["text"], draft.quote, approved_turns=turns))
-    if not supported:
+        try:
+            with observability.stage("reviewMs"):
+                verdict = inference.Review.model_validate(review(question, original["text"], draft))
+        except (ValidationError, json.JSONDecodeError):
+            reason = "invalid_review"
+        else:
+            if not verdict.relevant:
+                reason = "irrelevant"
+            elif not verdict.claimsSupported:
+                reason = "unsupported"
+            elif not verdict.attributionCorrect:
+                reason = "attribution"
+            elif not speaker_matches(verdict, original["text"], draft.quote, approved_turns=turns):
+                reason = "speaker"
+    if reason:
+        observability.record(validationReason=reason)
         notice = ("I couldn't verify an answer from the available passages." if question.locale == "en"
                   else "無法根據現有章節核實答案。")
         return Answer(status="insufficient_evidence", corpusRevision=revision, citations=[],
@@ -248,8 +268,20 @@ def create_app(retrieve=None, fetch_jwks=None, store=None, annotations_path=None
         Path(os.getenv("MUSHROOM_ZI_ANNOTATIONS_PATH", "")) if os.getenv("MUSHROOM_ZI_ANNOTATIONS_PATH") else None
     )
     approved_turns = load_approved_turns(ann_path, originals)
+
+    def generate(question, texts):
+        observability.record(candidateCount=len(texts))
+        if not texts:
+            return None
+        with observability.stage("generateMs"):
+            try:
+                return inference.Draft.model_validate(app.state.generate(question, texts))
+            except (ValidationError, json.JSONDecodeError):
+                return None
+
     def verify_answer(question, evidence, draft, rev, review_fn):
         return checked_answer(question, evidence, draft, rev, review_fn, approved_turns_by_id=approved_turns)
+
     database_url = os.getenv("MUSHROOM_ZI_DATABASE_URL", "").strip()
     if store is not None:
         conv_store = store
@@ -263,20 +295,25 @@ def create_app(retrieve=None, fetch_jwks=None, store=None, annotations_path=None
         for origin in os.getenv("MUSHROOM_ZI_CORS_ORIGINS", "").split(",")
         if origin.strip()
     ]
+    app.add_middleware(observability.TraceMiddleware, revision=revision, model=inference.MODEL)
+    app.state.model_revision = None
     if cors_origins:
         app.add_middleware(
             CORSMiddleware,
             allow_origins=cors_origins,
             allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
-            allow_headers=["Authorization", "Content-Type", "Accept"],
+            allow_headers=["Authorization", "Content-Type", "Accept", "X-Request-Id"],
+            expose_headers=["X-Request-Id"],
         )
     app.state.generate = inference.generate
     app.state.review = inference.review
+    app.state.metrics = observability.MetricsCounter()
+    app.state.on_trace = None
     conv_graph = graph.ConversationGraph(
         originals=originals,
         revision=revision,
         retrieve_fn=retrieve,
-        get_generate=lambda: app.state.generate,
+        generate=generate,
         get_review=lambda: app.state.review,
         checked_answer_fn=verify_answer,
     )
@@ -292,7 +329,8 @@ def create_app(retrieve=None, fetch_jwks=None, store=None, annotations_path=None
         status = exc.status_code if isinstance(exc, HTTPException) else 422
         code = {401: "unauthorized", 403: "forbidden", 404: "not_found", 409: "turn_conflict",
                 422: "invalid_input", 429: "busy", 503: "model_unavailable"}.get(status, "request_failed")
-        return JSONResponse({"code": code, "message": code.replace("_", " "), "requestId": str(uuid4())},
+        observability.record(outcome=code)
+        return JSONResponse({"code": code, "message": code.replace("_", " "), "requestId": request.state.request_id},
                             status_code=status)
 
     @app.get("/healthz")
@@ -302,11 +340,19 @@ def create_app(retrieve=None, fetch_jwks=None, store=None, annotations_path=None
     @app.get("/readyz", dependencies=[Depends(authorize)])
     def ready():
         try:
-            if inference.ready():
+            app.state.model_revision = None
+            ready_model = inference.ready()
+            if ready_model:
+                if isinstance(ready_model, dict):
+                    app.state.model_revision = ready_model.get("digest")
                 return {"status": "ready"}
         except (httpx.HTTPError, ValueError, KeyError, TypeError):
             pass
         raise HTTPException(503)
+
+    @app.get("/metrics", dependencies=[Depends(authorize)])
+    def metrics():
+        return app.state.metrics.snapshot()
 
     @app.post("/v1/answers", dependencies=[Depends(authorize)], response_model=Answer)
     def answer(question: Question, request: Request):
@@ -319,16 +365,20 @@ def create_app(retrieve=None, fetch_jwks=None, store=None, annotations_path=None
             raise HTTPException(429)
 
         wants_sse = "text/event-stream" in request.headers.get("accept", "").lower()
-        if not wants_sse:
-            try:
+        observability.record(locale=question.locale, retrievalMode="selected" if pid else "hybrid")
+
+        def select():
+            with observability.stage("retrieveMs"):
                 ids = [pid] if pid else retrieve(question.question)[:3]
                 evidence = {key: originals[key] for key in ids if key in originals}
-                texts = {key: item["text"] for key, item in evidence.items()}
-                try:
-                    draft = inference.Draft.model_validate(app.state.generate(question, texts)) if texts else None
-                    return verify_answer(question, evidence, draft, revision, app.state.review)
-                except (ValidationError, json.JSONDecodeError):
-                    return verify_answer(question, evidence, None, revision, app.state.review)
+                return evidence, {key: item["text"] for key, item in evidence.items()}
+
+        if not wants_sse:
+            try:
+                evidence, texts = select()
+                result = verify_answer(question, evidence, generate(question, texts), revision, app.state.review)
+                observability.record(outcome=result.status)
+                return result
             except (httpx.HTTPError, OSError, ResponseError, RuntimeError, ValueError):
                 raise HTTPException(503) from None
             finally:
@@ -336,32 +386,22 @@ def create_app(retrieve=None, fetch_jwks=None, store=None, annotations_path=None
 
         async def stream():
             try:
-                if pid:
-                    ids = [pid]
-                else:
+                if not pid:
                     yield format_sse(ProgressEvent(stage="retrieving"))
-                    ids = (await anyio.to_thread.run_sync(retrieve, question.question))[:3]
-                evidence = {key: originals[key] for key in ids if key in originals}
-                texts = {key: item["text"] for key, item in evidence.items()}
-                draft = None
+                evidence, texts = await anyio.to_thread.run_sync(select)
                 if texts:
                     yield format_sse(ProgressEvent(stage="generating"))
-                    try:
-                        raw = await anyio.to_thread.run_sync(app.state.generate, question, texts)
-                        draft = inference.Draft.model_validate(raw)
-                    except (ValidationError, json.JSONDecodeError):
-                        draft = None
+                draft = await anyio.to_thread.run_sync(generate, question, texts)
                 if draft_has_quote(evidence, draft):
                     yield format_sse(ProgressEvent(stage="reviewing"))
-                try:
-                    result = await anyio.to_thread.run_sync(
-                        verify_answer, question, evidence, draft, revision, app.state.review
-                    )
-                except (ValidationError, json.JSONDecodeError):
-                    result = verify_answer(question, evidence, None, revision, app.state.review)
+                result = await anyio.to_thread.run_sync(
+                    verify_answer, question, evidence, draft, revision, app.state.review
+                )
+                observability.record(outcome=result.status)
                 yield format_sse(FinalEvent(response=result))
             except (httpx.HTTPError, OSError, ResponseError, RuntimeError, ValueError):
-                yield format_sse(ErrorEvent(code="model_unavailable", requestId=str(uuid4()), retryable=True))
+                observability.record(outcome="model_unavailable")
+                yield format_sse(ErrorEvent(code="model_unavailable", requestId=request.state.request_id, retryable=True))
             finally:
                 busy.release()
 
@@ -429,6 +469,7 @@ def create_app(retrieve=None, fetch_jwks=None, store=None, annotations_path=None
         if not pid and retrieve is None:
             raise HTTPException(503)
 
+        observability.record(locale=chat.locale, retrievalMode="selected" if pid else "hybrid")
         req_hash = conversations.request_hash(chat.question, chat.locale, pid)
         try:
             claim = conv_store.claim_turn(cid, user_id, tid, req_hash)
@@ -438,6 +479,7 @@ def create_app(retrieve=None, fetch_jwks=None, store=None, annotations_path=None
             raise HTTPException(409) from None
 
         if claim.existing_response is not None:
+            observability.record(outcome="replayed")
             return claim.existing_response
 
         if not busy.acquire(blocking=False):
@@ -454,10 +496,12 @@ def create_app(retrieve=None, fetch_jwks=None, store=None, annotations_path=None
                 active_passage_id=pid,
                 history=claim.history,
             )
-            persisted = conv_store.commit_turn(
-                cid, user_id, tid, claim.lease_version, req_hash, chat.question, final_state["answer"]
-            )
+            with observability.stage("commitMs"):
+                persisted = conv_store.commit_turn(
+                    cid, user_id, tid, claim.lease_version, req_hash, chat.question, final_state["answer"]
+                )
             committed = True
+            observability.record(outcome=final_state["answer"]["status"])
             return persisted
         except conversations.ConversationNotFoundError:
             raise HTTPException(404) from None

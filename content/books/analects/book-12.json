@@ -650,7 +650,36 @@
           }
         }
       ],
-      "commentary": [],
+      "commentary": [
+        {
+          "id": "analects.12.16.explanation.en.generated",
+          "kind": "project_explanation",
+          "language": "en",
+          "text": "成人之美 describes helping what is good in others come to completion. Legge translates it as perfecting their admirable qualities; it can also cover helping people carry out good aims. One reading is that our influence on others is part of our own character, including what we choose not to encourage.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.12.16.explanation.zh-hant.generated",
+          "kind": "project_explanation",
+          "language": "zh-Hant",
+          "text": "「成人之美」指幫助別人成就美好的一面。理雅各譯作使人的優良品質臻於完善，也可以包括協助別人實現良善的目標。一種讀法是，我們對他人的影響也是自身品格的一部分，包括選擇不助長什麼。",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.12.16.application.en.generated",
+          "kind": "modern_application",
+          "language": "en",
+          "text": "Notice one good effort by someone else this week and give it practical support: a specific compliment, an introduction, or an hour of your time. Avoid joining in when others encourage a harmful choice.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.12.16.application.zh-hant.generated",
+          "kind": "modern_application",
+          "language": "zh-Hant",
+          "text": "這週留意別人一件用心做的好事，給予實際的支持：一句具體的稱讚、一次引介，或一小時的時間。當旁人慫恿有害的選擇時，不要跟著起鬨。",
+          "author": "Mushroom Zi (AI-generated)"
+        }
+      ],
       "themes": []
     },
     {

@@ -983,7 +983,36 @@
           }
         }
       ],
-      "commentary": [],
+      "commentary": [
+        {
+          "id": "analects.14.24.explanation.en.generated",
+          "kind": "project_explanation",
+          "language": "en",
+          "text": "The contrast is between learning 爲己, for oneself, and 爲人, for others. \"For oneself\" here is usually read as self-improvement, not selfishness, and \"for others\" as seeking their approval, as Legge puts it. The praise of ancient times works as a challenge to the learners of Confucius's own day.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.14.24.explanation.zh-hant.generated",
+          "kind": "project_explanation",
+          "language": "zh-Hant",
+          "text": "這一章以「爲己」與「爲人」對照。「爲己」通常解作充實、提升自己，而不是自私；「爲人」則解作求取別人的認可，理雅各也這樣翻譯。孔子稱道古人，也是在提醒當時的學習者。",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.14.24.application.en.generated",
+          "kind": "modern_application",
+          "language": "en",
+          "text": "Think of something you are learning. Would you continue if you could never post about it, list it, or be praised for it? Let the answer guide where you spend your next free hour.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.14.24.application.zh-hant.generated",
+          "kind": "modern_application",
+          "language": "zh-Hant",
+          "text": "想一件你正在學的事：如果永遠不能發文分享、不能寫進履歷，也得不到稱讚，你還會繼續嗎？讓答案決定你下一個空閒的小時要怎麼用。",
+          "author": "Mushroom Zi (AI-generated)"
+        }
+      ],
       "themes": []
     },
     {

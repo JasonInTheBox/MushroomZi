@@ -864,7 +864,36 @@
           }
         }
       ],
-      "commentary": [],
+      "commentary": [
+        {
+          "id": "analects.15.24.explanation.en.generated",
+          "kind": "project_explanation",
+          "language": "en",
+          "text": "Zigong asks for one word to live by, and Confucius offers 恕. Legge translates it as \"reciprocity\"; it also suggests considering others by way of one's own feelings. The rule is stated as a restraint: do not impose what you would not want. It does not promise that others want everything we want.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.15.24.explanation.zh-hant.generated",
+          "kind": "project_explanation",
+          "language": "zh-Hant",
+          "text": "子貢想求一個可以終身奉行的字，孔子答以「恕」。理雅各譯作 \"reciprocity\"（互惠），這個字也含有推己及人之意。這條原則以克制的方式說出：自己不願承受的，不要加在別人身上。它並沒有說，別人一定想要我們所想要的。",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.15.24.application.en.generated",
+          "kind": "modern_application",
+          "language": "en",
+          "text": "Before sending a difficult message, read it as if you were receiving it. Change one thing you would not want said to you, while keeping the honest point.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.15.24.application.zh-hant.generated",
+          "kind": "modern_application",
+          "language": "zh-Hant",
+          "text": "發出一則不易開口的訊息之前，先以收件人的角度讀一遍。改掉一處你自己也不想聽到的說法，同時保留真誠的重點。",
+          "author": "Mushroom Zi (AI-generated)"
+        }
+      ],
       "themes": []
     },
     {
@@ -1126,7 +1155,36 @@
           }
         }
       ],
-      "commentary": [],
+      "commentary": [
+        {
+          "id": "analects.15.31.explanation.en.generated",
+          "kind": "project_explanation",
+          "language": "en",
+          "text": "Confucius reports trying to think without food or sleep and finding it no use compared with learning. One reading is that thought needs material from study, practice, or other people. This sits beside 2.15, which warns against both learning without thought and thought without learning.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.15.31.explanation.zh-hant.generated",
+          "kind": "project_explanation",
+          "language": "zh-Hant",
+          "text": "孔子說自己曾不吃不睡，整日整夜地思考，結果無益，不如去學習。一種讀法是，思考需要來自書本、實踐或他人的材料。這可與 2.15 對照，那一章既提醒不要學而不思，也提醒不要思而不學。",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.15.31.application.en.generated",
+          "kind": "modern_application",
+          "language": "en",
+          "text": "If you have been turning a problem over without progress, stop and rest. Then learn one new thing about it: read a page, run a small test, or ask someone with experience.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.15.31.application.zh-hant.generated",
+          "kind": "modern_application",
+          "language": "zh-Hant",
+          "text": "如果一個問題在心裡反覆打轉卻毫無進展，先停下來休息，再去學一點相關的新東西：讀一頁資料、做一個小測試，或請教有經驗的人。",
+          "author": "Mushroom Zi (AI-generated)"
+        }
+      ],
       "themes": []
     },
     {

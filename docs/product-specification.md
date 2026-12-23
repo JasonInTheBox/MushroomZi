@@ -39,7 +39,7 @@ The product helps people understand the *Analects* and consider how its ideas ap
 
 ## Daily passage
 
-Provide a daily passage with the original text, attributed English translation, explanation, and a relatable modern application. Select deterministically by UTC calendar day, cycle through passages in corpus order, and refresh at UTC midnight. Only passages with a publishable English translation and both generated commentary types in English and Traditional Chinese are eligible. This requires neither an AI API nor a database.
+Provide a daily passage with the original text, attributed English translation, explanation, and a relatable modern application. Select deterministically by UTC calendar day, cycle through passages in corpus order, and refresh at UTC midnight. Only passages with a publishable English translation and both generated commentary types in English and Traditional Chinese are eligible. Thirty passages currently qualify, so the cycle repeats every 30 days. This requires neither an AI API nor a database.
 
 ## Mushroom Zi companion
 

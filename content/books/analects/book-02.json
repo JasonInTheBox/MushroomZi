@@ -163,7 +163,36 @@
           }
         }
       ],
-      "commentary": [],
+      "commentary": [
+        {
+          "id": "analects.02.04.explanation.en.generated",
+          "kind": "project_explanation",
+          "language": "en",
+          "text": "Confucius looks back on his life as a long course of learning, with each stage building on the last. Some phrases are hard to pin down, especially 耳順 at sixty, which Legge explains as an ear ready to receive truth. The passage describes one life and need not be read as a timetable for everyone.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.02.04.explanation.zh-hant.generated",
+          "kind": "project_explanation",
+          "language": "zh-Hant",
+          "text": "孔子回顧一生，把它看作一段漫長的學習歷程，每個階段都承接前一階段。有些說法不易確解，尤其是六十歲的「耳順」，理雅各解作耳朵能順從地接受真理。這是一個人的自述，不必當成人人都要遵守的時間表。",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.02.04.application.en.generated",
+          "kind": "modern_application",
+          "language": "en",
+          "text": "Write down one thing you understand better now than you did ten years ago, and one thing you still want to learn. Choose a small step toward the second without measuring yourself against someone else's age or pace.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.02.04.application.zh-hant.generated",
+          "kind": "modern_application",
+          "language": "zh-Hant",
+          "text": "寫下一件你現在比十年前更明白的事，再寫下一件仍想學習的事。為後者選一個小小的起步，不必拿自己的年齡或進度與別人比較。",
+          "author": "Mushroom Zi (AI-generated)"
+        }
+      ],
       "themes": []
     },
     {
@@ -459,7 +488,36 @@
           }
         }
       ],
-      "commentary": [],
+      "commentary": [
+        {
+          "id": "analects.02.11.explanation.en.generated",
+          "kind": "project_explanation",
+          "language": "en",
+          "text": "One reading is that reviewing what we already know can open up new understanding, and that this ability helps make someone fit to teach. The link between 溫故 and 知新 is open: the new may grow out of the old, or a person may keep up both together.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.02.11.explanation.zh-hant.generated",
+          "kind": "project_explanation",
+          "language": "zh-Hant",
+          "text": "一種讀法是，重溫已知的內容能帶來新的體會，而具備這種能力的人可以為人師。「溫故」與「知新」的關係並不只有一種解釋：新知可以從舊學中生出，也可以是兩者並行、同時用功。",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.02.11.application.en.generated",
+          "kind": "modern_application",
+          "language": "en",
+          "text": "Return to a book, note, or skill you learned some time ago. Look for one thing you notice now that you missed before, and explain it to someone in your own words.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.02.11.application.zh-hant.generated",
+          "kind": "modern_application",
+          "language": "zh-Hant",
+          "text": "重新翻開一本以前讀過的書、一份筆記，或重拾一項學過的技能。找出一個當時沒有留意到的地方，再用自己的話說給別人聽。",
+          "author": "Mushroom Zi (AI-generated)"
+        }
+      ],
       "themes": []
     },
     {
@@ -581,7 +639,36 @@
           }
         }
       ],
-      "commentary": [],
+      "commentary": [
+        {
+          "id": "analects.02.14.explanation.en.generated",
+          "kind": "project_explanation",
+          "language": "en",
+          "text": "The contrast is between 周, a broad and fair regard for others, and 比, taking sides within a narrow group. Legge's \"catholic\" means wide in sympathy here, not a religious affiliation. One reading is that closeness becomes a problem when loyalty to a group replaces fairness.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.02.14.explanation.zh-hant.generated",
+          "kind": "project_explanation",
+          "language": "zh-Hant",
+          "text": "這一章以「周」與「比」對照：前者指待人廣泛而公正，後者指結成小圈子、彼此偏袒。理雅各譯文中的 \"catholic\" 在此是胸懷寬廣之意，與教派無關。一種讀法是，親近本身並無不妥，問題在於以小圈子的忠誠取代公正。",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.02.14.application.en.generated",
+          "kind": "modern_application",
+          "language": "en",
+          "text": "When you next judge a disagreement, imagine that the people involved had swapped sides. If your view changes only because of who is speaking, look at the facts again.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.02.14.application.zh-hant.generated",
+          "kind": "modern_application",
+          "language": "zh-Hant",
+          "text": "下次評斷一場爭執時，想像雙方的立場互換。如果你的看法只因說話的人不同而改變，就再看一次事實。",
+          "author": "Mushroom Zi (AI-generated)"
+        }
+      ],
       "themes": []
     },
     {
@@ -616,7 +703,36 @@
           }
         }
       ],
-      "commentary": [],
+      "commentary": [
+        {
+          "id": "analects.02.15.explanation.en.generated",
+          "kind": "project_explanation",
+          "language": "en",
+          "text": "One reading is that learning and reflection correct each other. Study without thought leaves a person confused, while thought without study leaves them on unsafe ground. The word 殆 can suggest danger or doubt, so the second warning may be read in more than one way.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.02.15.explanation.zh-hant.generated",
+          "kind": "project_explanation",
+          "language": "zh-Hant",
+          "text": "一種讀法是，學習與思考能互相補正：只學不想，容易迷惘；只想不學，則缺乏穩固的依據。「殆」可解作危險，也可解作疑惑，因此後半句不只一種讀法。",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.02.15.application.en.generated",
+          "kind": "modern_application",
+          "language": "en",
+          "text": "After reading something new, write one sentence on what you think it means. If you already hold a strong opinion, look for one good source that could test it.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.02.15.application.zh-hant.generated",
+          "kind": "modern_application",
+          "language": "zh-Hant",
+          "text": "讀到新的內容後，用一句話寫下自己的理解。若你早有定見，不妨找一份可靠的資料來檢驗它。",
+          "author": "Mushroom Zi (AI-generated)"
+        }
+      ],
       "themes": []
     },
     {
@@ -687,6 +803,34 @@
         }
       ],
       "commentary": [
+        {
+          "id": "analects.02.17.explanation.en.generated",
+          "kind": "project_explanation",
+          "language": "en",
+          "text": "Confucius is speaking to his disciple Zilu, whom he calls by his given name, You (Legge's \"Yu\"). One reading is that knowledge includes an honest sense of its own limits. Admitting what we do not know is treated as part of knowing, not as a failure of it.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.02.17.explanation.zh-hant.generated",
+          "kind": "project_explanation",
+          "language": "zh-Hant",
+          "text": "孔子在這裡直呼弟子子路的名字「由」。一種讀法是，真正的「知」也包括誠實看待自己所知的界限。承認不知道，是「知」的一部分，並不等於求知失敗。",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.02.17.application.en.generated",
+          "kind": "modern_application",
+          "language": "en",
+          "text": "In your next conversation, separate what you know, what you are guessing, and what you need to check. Try saying \"I don't know yet\" once when it is true.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.02.17.application.zh-hant.generated",
+          "kind": "modern_application",
+          "language": "zh-Hant",
+          "text": "下次談話時，分清哪些是你知道的、哪些是猜測、哪些還需要查證。確實不知道時，試著說一次：「我還不知道。」",
+          "author": "Mushroom Zi (AI-generated)"
+        },
         {
           "id": "analects.02.17.muller.comment.01",
           "kind": "scholarly_interpretation",

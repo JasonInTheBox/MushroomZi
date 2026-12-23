@@ -8,6 +8,8 @@ from langchain_ollama import ChatOllama
 from langsmith import tracing_context
 from pydantic import BaseModel, ConfigDict, Field
 
+from .observability import count_tokens, langsmith_tracing_enabled
+
 
 HOST = f"http://127.0.0.1:{int(os.getenv('MUSHROOM_ZI_OLLAMA_PORT', '11434'))}"
 MODEL = "qwen3:8b"
@@ -61,7 +63,7 @@ def ready():
     with httpx.Client(trust_env=False, timeout=3) as client:
         response = client.get(f"{HOST}/api/tags")
         response.raise_for_status()
-        return any(item["name"] == MODEL for item in response.json()["models"])
+        return next((item for item in response.json()["models"] if item["name"] == MODEL), None)
 
 
 def generate(question, texts):
@@ -108,13 +110,14 @@ requested or made, attributionCorrect is true. Mark uncertain checks false."""
     return invoke_for_question(question, system, data, Review)
 
 
-def invoke(system, data, schema, *, reasoning=False, model_name=MODEL, num_predict=256):
+def invoke(system, data, schema, *, reasoning=False, model_name=MODEL, num_predict=256, synthetic=False):
     payload = json.dumps(data, ensure_ascii=False)
-    with tracing_context(enabled=False):
+    with tracing_context(enabled=langsmith_tracing_enabled(synthetic=synthetic)):
         model = ChatOllama(model=model_name, base_url=HOST, reasoning=reasoning, temperature=0, seed=42,
                            num_ctx=4096, num_predict=num_predict, format=schema.model_json_schema(),
                            client_kwargs={"trust_env": False, "timeout": 120})
         message = model.invoke([("system", system), ("human", payload)])
+    count_tokens(message.response_metadata)
     if message.response_metadata.get("done_reason") != "stop":
         return {}
     return json.loads(message.content)
