@@ -79,7 +79,7 @@ The pilot used BGE-M3 on the local CPU and Ollama `qwen3:8b` (digest prefix `500
 
 The fallback recovered 13.23 at rank three. Starting with one passage avoided a wrong citation of 15.24 for the workplace case targeting 6.30 and a refusal on the eclipse case targeting 19.21. Of 11 wider attempts, eight repeated correct refusals and two still lacked the expected passage. All gains were on known cases. Keep this policy experimental given the extra calls and the tie on new questions.
 
-The missing references were 2.4 (age of freedom from perplexity) and 15.23 (judging words separately from the speaker). A separate pinned check recovered 2.4. For 15.23, the model quoted the correct text but the reviewer identified the subject 君子 as the speaker. The speaker check correctly withheld that draft. Keep the safeguard and evaluate subject-versus-speaker labeling with independent examples.
+The missing references were 2.4 (age of freedom from perplexity) and 15.23 (judging words separately from the speaker). A separate pinned check recovered 2.4. For 15.23, the model quoted the correct text but the reviewer identified the subject 君子 as the speaker. The speaker check correctly withheld that draft. The later [subject and speaker experiment](ai-system.md#subject-and-speaker-experiment) addresses this confusion.
 
 ## Historical baseline
 

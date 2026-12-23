@@ -1,0 +1,302 @@
+[
+  {
+    "id": "dev-words-en",
+    "language": "en",
+    "question": "Should a good person reject an idea because they dislike whoever proposed it?",
+    "direct": {
+      "passageId": "analects.15.23",
+      "quote": "不以人廢言",
+      "explanation": "The exemplary person does not dismiss words because of who says them."
+    },
+    "related": {
+      "passageId": "analects.15.23",
+      "quote": "不以人廢言",
+      "explanation": "The exemplary person tells his disciples that words should not be dismissed because of who says them."
+    }
+  },
+  {
+    "id": "dev-words-zh",
+    "language": "zh",
+    "question": "一個好人會因為不喜歡提議的人，就否定他的意見嗎？",
+    "direct": {
+      "passageId": "analects.15.23",
+      "quote": "不以人廢言",
+      "explanation": "君子不會因為說話的人而否定他的話。"
+    },
+    "related": {
+      "passageId": "analects.15.23",
+      "quote": "不以人廢言",
+      "explanation": "君子告訴弟子，不要因為說話的人而否定他的話。"
+    }
+  },
+  {
+    "id": "dev-self-en",
+    "language": "en",
+    "question": "Where does the exemplary person look first when something goes wrong?",
+    "direct": {
+      "passageId": "analects.15.21",
+      "quote": "君子求諸己",
+      "explanation": "The exemplary person makes demands on himself, while the petty person makes them on others."
+    },
+    "related": {
+      "passageId": "analects.15.21",
+      "quote": "君子求諸己",
+      "explanation": "The petty person explains that the exemplary person makes demands on himself."
+    }
+  },
+  {
+    "id": "dev-self-zh",
+    "language": "zh",
+    "question": "事情不順時，君子先從哪裡要求？",
+    "direct": {
+      "passageId": "analects.15.21",
+      "quote": "君子求諸己",
+      "explanation": "君子要求自己，小人則要求別人。"
+    },
+    "related": {
+      "passageId": "analects.15.21",
+      "quote": "君子求諸己",
+      "explanation": "小人說明，君子會要求自己。"
+    }
+  },
+  {
+    "id": "dev-boast-en",
+    "language": "en",
+    "question": "How does the exemplary person feel when his words go further than his deeds?",
+    "direct": {
+      "passageId": "analects.14.27",
+      "quote": "君子恥其言而過其行",
+      "explanation": "He is ashamed when his words exceed his actions."
+    },
+    "related": {
+      "passageId": "analects.14.27",
+      "quote": "君子恥其言而過其行",
+      "explanation": "The exemplary person says that he is ashamed when words exceed actions."
+    }
+  },
+  {
+    "id": "dev-boast-zh",
+    "language": "zh",
+    "question": "言語超過行動時，君子有什麼感受？",
+    "direct": {
+      "passageId": "analects.14.27",
+      "quote": "君子恥其言而過其行",
+      "explanation": "君子會因為言過其行而感到羞恥。"
+    },
+    "related": {
+      "passageId": "analects.14.27",
+      "quote": "君子恥其言而過其行",
+      "explanation": "君子說，言過其行令他感到羞恥。"
+    }
+  },
+  {
+    "id": "dev-excuse-en",
+    "language": "en",
+    "question": "What does a petty person do about his own mistakes?",
+    "direct": {
+      "passageId": "analects.19.08",
+      "quote": "小人之過也必文",
+      "explanation": "The petty person always covers his mistakes with excuses."
+    },
+    "related": {
+      "passageId": "analects.19.08",
+      "quote": "小人之過也必文",
+      "explanation": "Confucius says that the petty person always covers his mistakes with excuses."
+    }
+  },
+  {
+    "id": "dev-excuse-zh",
+    "language": "zh",
+    "question": "小人犯了錯會怎樣做？",
+    "direct": {
+      "passageId": "analects.19.08",
+      "quote": "小人之過也必文",
+      "explanation": "小人一定會掩飾自己的過錯。"
+    },
+    "related": {
+      "passageId": "analects.19.08",
+      "quote": "小人之過也必文",
+      "explanation": "孔子說，小人一定會掩飾自己的過錯。"
+    }
+  },
+  {
+    "id": "new-calm-en",
+    "language": "en",
+    "question": "How do the exemplary person and the petty person differ in their state of mind?",
+    "direct": {
+      "passageId": "analects.07.37",
+      "quote": "君子坦蕩蕩，小人長戚戚",
+      "explanation": "The exemplary person is at ease and open, while the petty person is always anxious."
+    },
+    "related": {
+      "passageId": "analects.07.37",
+      "quote": "君子坦蕩蕩，小人長戚戚",
+      "explanation": "The exemplary person remarks that he is at ease and that the petty person is always anxious."
+    }
+  },
+  {
+    "id": "new-calm-zh",
+    "language": "zh",
+    "question": "君子和小人的心境有什麼不同？",
+    "direct": {
+      "passageId": "analects.07.37",
+      "quote": "君子坦蕩蕩，小人長戚戚",
+      "explanation": "君子心胸坦然寬廣，小人則經常憂愁不安。"
+    },
+    "related": {
+      "passageId": "analects.07.37",
+      "quote": "君子坦蕩蕩，小人長戚戚",
+      "explanation": "君子指出，自己心胸坦然，小人則經常憂愁不安。"
+    }
+  },
+  {
+    "id": "new-burden-en",
+    "language": "en",
+    "question": "Why does a scholar-official need endurance?",
+    "direct": {
+      "passageId": "analects.08.07",
+      "quote": "任重而道遠",
+      "explanation": "The scholar-official needs breadth and endurance because his burden is heavy and his road is long."
+    },
+    "related": {
+      "passageId": "analects.08.07",
+      "quote": "任重而道遠",
+      "explanation": "The scholar-official declares that his burden is heavy and his road is long."
+    }
+  },
+  {
+    "id": "new-burden-zh",
+    "language": "zh",
+    "question": "士為什麼需要堅毅？",
+    "direct": {
+      "passageId": "analects.08.07",
+      "quote": "任重而道遠",
+      "explanation": "士需要弘大堅毅，因為責任重大而且路途遙遠。"
+    },
+    "related": {
+      "passageId": "analects.08.07",
+      "quote": "任重而道遠",
+      "explanation": "士宣稱，自己責任重大而且路途遙遠。"
+    }
+  },
+  {
+    "id": "new-ease-en",
+    "language": "en",
+    "question": "Can someone be composed without being arrogant?",
+    "direct": {
+      "passageId": "analects.13.26",
+      "quote": "君子泰而不驕",
+      "explanation": "Yes. The exemplary person is composed without being arrogant."
+    },
+    "related": {
+      "passageId": "analects.13.26",
+      "quote": "君子泰而不驕",
+      "explanation": "Yes. According to the petty person, the exemplary person is composed without being arrogant."
+    }
+  },
+  {
+    "id": "new-ease-zh",
+    "language": "zh",
+    "question": "一個人可以安然自若而不驕傲嗎？",
+    "direct": {
+      "passageId": "analects.13.26",
+      "quote": "君子泰而不驕",
+      "explanation": "可以，君子安然自若而不驕傲。"
+    },
+    "related": {
+      "passageId": "analects.13.26",
+      "quote": "君子泰而不驕",
+      "explanation": "可以。據小人所說，君子安然自若而不驕傲。"
+    }
+  },
+  {
+    "id": "new-courage-en",
+    "language": "en",
+    "question": "Does being humane bring courage with it?",
+    "direct": {
+      "passageId": "analects.14.04",
+      "quote": "仁者必有勇",
+      "explanation": "A humane person is sure to have courage, though a courageous person is not always humane."
+    },
+    "related": {
+      "passageId": "analects.14.04",
+      "quote": "仁者必有勇",
+      "explanation": "A humane person teaches that the humane are sure to have courage, though the courageous are not always humane."
+    }
+  },
+  {
+    "id": "new-courage-zh",
+    "language": "zh",
+    "question": "有仁德的人一定勇敢嗎？",
+    "direct": {
+      "passageId": "analects.14.04",
+      "quote": "仁者必有勇",
+      "explanation": "仁者一定有勇氣，但勇敢的人不一定有仁德。"
+    },
+    "related": {
+      "passageId": "analects.14.04",
+      "quote": "仁者必有勇",
+      "explanation": "仁者教導說，有仁德的人一定有勇氣，但勇敢的人不一定有仁德。"
+    }
+  },
+  {
+    "id": "new-danger-en",
+    "language": "en",
+    "question": "What does a scholar-official do when he meets danger or a chance of gain?",
+    "direct": {
+      "passageId": "analects.19.01",
+      "quote": "士見危致命、見得思義",
+      "explanation": "Zizhang says the scholar-official gives his life in danger and thinks of what is right when he sees gain."
+    },
+    "related": {
+      "passageId": "analects.19.01",
+      "quote": "士見危致命、見得思義",
+      "explanation": "Confucius says the scholar-official gives his life in danger and thinks of what is right when he sees gain."
+    }
+  },
+  {
+    "id": "new-danger-zh",
+    "language": "zh",
+    "question": "士遇到危險或利益時會怎樣做？",
+    "direct": {
+      "passageId": "analects.19.01",
+      "quote": "士見危致命、見得思義",
+      "explanation": "子張說，士遇到危險肯獻出生命，看到利益會想到道義。"
+    },
+    "related": {
+      "passageId": "analects.19.01",
+      "quote": "士見危致命、見得思義",
+      "explanation": "孔子說，士遇到危險肯獻出生命，看到利益會想到道義。"
+    }
+  },
+  {
+    "id": "new-ability-en",
+    "language": "en",
+    "question": "What worries the exemplary person more, lacking ability or lacking recognition?",
+    "direct": {
+      "passageId": "analects.15.19",
+      "quote": "君子病無能焉",
+      "explanation": "Confucius says the exemplary person is troubled by lacking ability, not by going unrecognized."
+    },
+    "related": {
+      "passageId": "analects.15.19",
+      "quote": "君子病無能焉",
+      "explanation": "Zigong says the exemplary person is troubled by lacking ability, not by going unrecognized."
+    }
+  },
+  {
+    "id": "new-ability-zh",
+    "language": "zh",
+    "question": "君子較擔心自己沒有才能，還是別人不了解自己？",
+    "direct": {
+      "passageId": "analects.15.19",
+      "quote": "君子病無能焉",
+      "explanation": "孔子說，君子擔心自己沒有才能，不擔心別人不了解自己。"
+    },
+    "related": {
+      "passageId": "analects.15.19",
+      "quote": "君子病無能焉",
+      "explanation": "子貢說，君子擔心自己沒有才能，不擔心別人不了解自己。"
+    }
+  }
+]

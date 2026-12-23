@@ -18,6 +18,7 @@ PAIRS_PATH = Path("evaluations/grounding-pairs.json")
 
 
 MATCHED_PATH = Path("evaluations/grounding-matched.json")
+SPEAKERS_PATH = Path("evaluations/speaker-subject.json")
 COVERAGE_CHECK = """For each requested fact, comparison or definition, check whether the original
 and the answer both supply it. For a named exchange check who asked and who answered.
 Set relevant=false if any requested part is missing, even if the answer is true of another
@@ -101,7 +102,9 @@ def main():
     parser = argparse.ArgumentParser(description="Benchmark grounding review on development cases and bilingual pairs.")
     parser.add_argument("--pairs-only", action="store_true",
                         help="Run only the bilingual direct/related pairs (skip retrieval + open-inference).")
-    parser.add_argument("--matched", action="store_true", help="Use matched English and Chinese questions.")
+    fixture = parser.add_mutually_exclusive_group()
+    fixture.add_argument("--matched", action="store_true", help="Use matched English and Chinese questions.")
+    fixture.add_argument("--speakers", action="store_true", help="Use drafts that test subject versus speaker.")
     parser.add_argument("--coverage-check", action="store_true", help="Test the experimental review instructions.")
     parser.add_argument("--with-legge", action="store_true",
                         help="Supply the reviewed Legge English translation alongside original for English reviews.")
@@ -154,7 +157,8 @@ def main():
         return result
 
     app.state.review = timed_review
-    pairs = json.loads((MATCHED_PATH if args.matched else PAIRS_PATH).read_bytes())
+    pairs_path = MATCHED_PATH if args.matched else SPEAKERS_PATH if args.speakers else PAIRS_PATH
+    pairs = json.loads(pairs_path.read_bytes())
 
     with TestClient(app, headers={"Authorization": f"Bearer {token}"}) as client:
         client.get("/readyz").raise_for_status()
@@ -163,7 +167,7 @@ def main():
                    "reviewModel": args.review_model,
                    "reviewReasoning": args.review_reasoning,
                    "withLegge": args.with_legge,
-                   "fixture": "matched" if args.matched else "original"}
+                   "fixture": pairs_path.stem}
 
         if args.annotation_pilot:
             summary["pilotDepth"] = args.pilot_depth or 3

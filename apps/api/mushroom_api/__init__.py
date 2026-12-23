@@ -242,7 +242,9 @@ def checked_answer(question, evidence, draft, revision, review, approved_turns_b
             elif not verdict.attributionCorrect:
                 reason = "attribution"
             elif not speaker_matches(verdict, original["text"], draft.quote, approved_turns=turns):
-                reason = "speaker"
+                with observability.stage("speakerMs"):
+                    if not inference.only_describes(draft.explanation, verdict.answerSpeaker):
+                        reason = "speaker"
     if reason:
         observability.record(validationReason=reason)
         notice = ("I couldn't verify an answer from the available passages." if question.locale == "en"

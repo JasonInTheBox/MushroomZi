@@ -7,7 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import TypeAdapter
 
-from mushroom_api import AnswerStreamEvent, answer_stream_schema, create_app
+from mushroom_api import AnswerStreamEvent, answer_stream_schema, create_app, inference
 
 
 TOKEN = "a" * 48
@@ -202,6 +202,33 @@ def test_named_speaker_is_distinct_from_the_subject(client, speaker, status):
     client.app.state.review = lambda *_: SUPPORTED | {"sourceSpeaker": "子貢", "answerSpeaker": speaker}
     response = client.post("/v1/answers", json=QUESTION | {"activePassageId": pid})
     assert response.json()["status"] == status
+
+
+ONLY_DESCRIBES = inference.only_describes
+
+
+@pytest.mark.parametrize("reply, status", [
+    ({"role": "described"}, "answered"), ({"role": "speaker"}, "insufficient_evidence"),
+    ({"role": "reported"}, "insufficient_evidence"), ({}, "insufficient_evidence")])
+def test_subject_named_as_speaker_needs_a_clear_second_check(client, monkeypatch, reply, status):
+    pid, answer = "analects.15.23", "The exemplary person does not dismiss words because of who says them."
+    seen = []
+    monkeypatch.setattr(inference, "only_describes", ONLY_DESCRIBES)
+    monkeypatch.setattr(inference, "invoke", lambda system, data, schema, **_: seen.append(data) or reply)
+    client.app.state.generate = lambda *_: VALID | {"passageId": pid, "quote": "不以人廢言", "explanation": answer}
+
+    def ask():
+        return client.post("/v1/answers", json=QUESTION | {"activePassageId": pid}).json()["status"]
+
+    client.app.state.review = lambda *_: SUPPORTED | {"answerSpeaker": "君子"}
+    assert ask() == status
+    assert seen == [{"text": answer, "person": "君子"}]
+    # Any other failed check is final, and a correct speaker needs no second call.
+    client.app.state.review = lambda *_: SUPPORTED | {"answerSpeaker": "君子", "claimsSupported": False}
+    assert ask() == "insufficient_evidence"
+    client.app.state.review = lambda *_: SUPPORTED | {"answerSpeaker": "孔子", "sourceSpeaker": "子"}
+    assert ask() == "answered"
+    assert len(seen) == 1
 
 
 def test_timeout_releases_model_slot(client):
