@@ -269,9 +269,12 @@ def test_postgres_conversation_store_end_to_end(monkeypatch):
                 store.commit_turn(cid, user_a, tid2, claim.lease_version - 1, h2, "Next?", first.json())
             store.release_turn(cid, user_a, claim.lease_version)
 
-            # Soft delete hides conversation immediately.
+            # Deletion removes the stored transcript, not just access to it.
             assert client.delete(f"/v1/conversations/{cid}", headers=h_a).status_code == 204
             assert client.get(f"/v1/conversations/{cid}", headers=h_a).status_code == 404
+            with psycopg.connect(dsn) as conn:
+                assert conn.execute("SELECT count(*) FROM public.conversations WHERE id = %s", (cid,)).fetchone() == (0,)
+                assert conn.execute("SELECT count(*) FROM public.messages WHERE conversation_id = %s", (cid,)).fetchone() == (0,)
     finally:
         with psycopg.connect(dsn, autocommit=True) as conn, conn.cursor() as cur:
             cur.execute("DELETE FROM auth.users WHERE id IN (%s, %s)", (user_a, user_b))
