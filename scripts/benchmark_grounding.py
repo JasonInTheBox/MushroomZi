@@ -10,6 +10,7 @@ from time import perf_counter
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
+from answer_evaluation import answer_matches
 from mushroom_api import inference
 from retrieval_api import create_app
 
@@ -186,12 +187,7 @@ def main():
                 response.raise_for_status()
                 answer = response.json()
                 citation = next(iter(answer["citations"]), {})
-                expected = case.get("citation")
-                if expected:
-                    target = "analects." + ".".join(part.zfill(2) for part in expected.split("."))
-                    passed = citation.get("passageId") == target and case["support"] in citation.get("quote", "")
-                else:
-                    passed = answer["status"] == "insufficient_evidence"
+                passed = answer_matches(case, {"status": answer["status"], **citation})
                 print(json.dumps({"case": case["id"], "selected": pid, "passed": passed, "candidates": candidates,
                                   "reviews": reviews[before:], "answer": answer["sections"][0]["text"]},
                                  ensure_ascii=False), flush=True)

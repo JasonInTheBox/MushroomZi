@@ -21,7 +21,7 @@ Use `scripts/benchmark_grounding.py --annotation-pilot` with the retrieval worke
 
 The live three-passage pilot passed 10/12 automatic checks, equal to the unenriched baseline. It recovered 1.16. On the workplace question, Qwen selected 15.24 over first-ranked 6.30 and the API withheld the draft. On the eclipse question it declined despite 19.21 ranking first. The fixed controls remained 2/2 for supplied passages, 2/3 for rejecting injected errors and 11/12 across the original paired drafts.
 
-Replaying the first ID from each saved shortlist with live Qwen passed 11/12, including all four abstentions. Both failures above were recovered. The harmony question then failed because 13.23 ranked third. Test a bounded fallback to additional passages after an initial refusal on new questions, including unsupported ones, before changing the live selection policy.
+Replaying the first ID from each saved shortlist with live Qwen passed 11/12, including all four abstentions. Both failures above were recovered. The harmony question then failed because 13.23 ranked third. The [bounded fallback comparison](retrieval.md#adaptive-evidence-depth) tests this behavior on both earlier and new questions. The running assistant still receives up to three candidates in one attempt.
 
 ### Phase 9 grounding baseline
 

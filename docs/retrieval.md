@@ -52,6 +52,35 @@ Run `.venv/semantic/Scripts/python.exe -X utf8 scripts/benchmark_annotations.py 
 
 `only.teaching` (joint pool) delivered the cleanest gain on unseen queries (lifting `analects.05.10` from unranked to rank 1, Annotated Hit@3 `8/8`, MRR `0.9375`) without hurting unannotated Hit@1 (`6/8`, zero top-5 regressions). By contrast, scoring the 20-passage `teaching` pool separately (`adaptive.teaching`) degraded both slices because RRF over a small pool always assigns rank 1 to whichever pilot passage is least unrelated, giving irrelevant pilot passages an unconditional boost. Likewise, `only.question` and `only.related` introduced partial-coverage crowding regressions on unannotated controls (`analects.04.12` rank `1→2`, `analects.06.20` rank `6→23`). Keep joint-pool `teaching` as the candidate field and expand uniformly across all 502 passages (9A.5) before indexing additional fields.
 
+## Adaptive evidence depth
+
+The [paired benchmark](../scripts/benchmark_adaptive_retrieval.py) uses one ranking per question from the offline annotation pilot. It submits the first ID and the first three IDs separately through the private answer route, with no reference labels in either request. The adaptive policy keeps the first verified answer. Only an `insufficient_evidence` result permits one additional attempt using the three IDs. HTTP failures stop the experiment. A wrong but accepted answer cannot trigger another attempt.
+
+Run from the repository root in the configured semantic environment with the private Ollama tunnel available.
+
+```powershell
+$env:MUSHROOM_ZI_OLLAMA_PORT = '21434'
+.venv/semantic/Scripts/python.exe -X utf8 scripts/benchmark_adaptive_retrieval.py
+```
+
+The [original set](../evaluations/open-inference.json) contains eight supported and four unsupported questions. The [additional bilingual set](../evaluations/adaptive-retrieval.json) contains four supported questions about passages outside the 20-passage pilot and four questions asking for unavailable details. These labels are provisional. A supported answer must cite the target and quote the required clause. Unsupported questions must receive a refusal. This score does not establish the quality of every explanation.
+
+Each policy uses the same measured responses, so a comparison cannot benefit from sampling a third draft. Adaptive time includes one retrieval and the duration of each attempted answer. One attempt may include both generation and review. The one-passage request runs first and may include a model cold start. Timings are diagnostic. This experiment varies evidence depth after ranking, separately from the earlier `adaptive.teaching` ranking experiment.
+
+### Paired results on Qwen3 8B
+
+The pilot used BGE-M3 on the local CPU and Ollama `qwen3:8b` (digest prefix `500a1f067a9f`) over the private SSH tunnel. The reader and the production retrieval configuration were unchanged.
+
+| Policy | Original | Additional | Supported passes | Correct refusals | Attempts | Median seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| First passage | 11/12 | 6/8 | 9/12 | 8/8 | 20 | 3.65 |
+| First three | 10/12 | 6/8 | 8/12 | 8/8 | 20 | 3.17 |
+| First, then three on refusal | 12/12 | 6/8 | 10/12 | 8/8 | 31 | 3.88 |
+
+The fallback recovered 13.23 at rank three. Starting with one passage avoided a wrong citation of 15.24 for the workplace case targeting 6.30 and a refusal on the eclipse case targeting 19.21. Of 11 wider attempts, eight repeated correct refusals and two still lacked the expected passage. All gains were on known cases. Keep this policy experimental given the extra calls and the tie on new questions.
+
+The missing references were 2.4 (age of freedom from perplexity) and 15.23 (judging words separately from the speaker). A separate pinned check recovered 2.4. For 15.23, the model quoted the correct text but the reviewer identified the subject 君子 as the speaker. The speaker check correctly withheld that draft. Keep the safeguard and evaluate subject-versus-speaker labeling with independent examples.
+
 ## Historical baseline
 
 At Git revision `758cc67` the ten English and Traditional Chinese queries scored Hit@5 **0.90** and MRR **0.8283**. “Study and practice” ranked 1.1 twelfth. Extra prose in its earlier English record may contribute. The Windows export contained 1,072 search records at 543,433 raw bytes and 977 passage pages. Build byte counts can vary by line endings.
