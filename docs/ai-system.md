@@ -64,6 +64,21 @@ Normalizing generic non-speaker placeholders (`"answer"`, `"none"`, `"n/a"`, etc
 
 Keep the default. The stricter prompt rejected the English distractor for Fan Chi but still accepted 7.02 on tireless teaching in place of 2.11 on revisiting old knowledge. It also declined the automatic 13.23 harmony question. Automatic runs regenerate drafts, so the isolated effect of the reviewer is best measured with fixed drafts.
 
+### Subject and speaker experiment
+
+The reviewer often wrote the person a passage describes, such as 君子, into `answerSpeaker`. The speaker check then withheld a sound answer. [Twenty bilingual pairs](../evaluations/speaker-subject.json) over ten topics test this. Each pairs a sound answer with one that credits the wrong speaker. Four topics (`dev-`) guided the prompt. Six (`new-`) were committed before any measurement and run once after the wording was fixed. The drafts are generated and await independent human review. Run them with `scripts/benchmark_grounding.py --pairs-only --speakers`.
+
+| Fixed drafts on `qwen3:8b` | Before | After |
+|---|---:|---:|
+| Development: sound accepted / wrong speaker refused | 0/8, 8/8 | 8/8, 8/8 |
+| Held out: sound accepted / wrong speaker refused | 7/12, 12/12 | **11/12**, 12/12 |
+| Matched pairs: direct accepted / distractors refused | 12/12, 9/12 | 12/12, **8/12** |
+| Original pairs: direct accepted / distractors refused | 6/6, 5/6 | 6/6, 5/6 |
+
+Rewording the field accepted at most 1/8 development answers. Adding a subject field accepted all eight but let five of eight wrong speakers through, because the model filled in the true speaker of the passage. The adopted `only_describes()` check runs only when the speaker comparison is the sole failure. It sees the answer without the passage and labels the named person `speaker`, `reported` or `described`. Only `described` releases the answer. It took about 0.3 seconds per call on a warm model.
+
+The newly accepted distractor, `speech-actions-en`, states 15.23 correctly but does not answer the question about 5.10. The reviewer had already marked it relevant, and the speaker confusion happened to block it. Topic matching remains the main source of false acceptances. The held-out miss was the Chinese answer about 士 in 8.7. The full automatic run was unchanged at 10/12, with 2/2 selected controls and 2/3 injected errors refused. With 15.23 supplied, live Qwen answered in both languages.
+
 ### Earlier grounding evaluation on the 502-passage corpus
 
 The three-candidate run passed 10/12 automatic citation and abstention checks. It declined all four unsupported questions. Neither 1.16 nor 19.21 reached the shortlist for the corresponding question. The median review call took 1.78 seconds across the fixture and controls, excluding generation and retrieval.
