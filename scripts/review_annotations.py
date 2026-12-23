@@ -286,10 +286,22 @@ def make_review_server(path: Path = PILOT, port: int = 8765) -> ThreadingHTTPSer
             self.send_response(status)
             self.send_header("Content-Type", content_type)
             self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Frame-Options", "DENY")
             self.end_headers()
             self.wfile.write(body)
 
+        def _refuse_other_sites(self) -> bool:
+            # Loopback alone does not stop a website open in the same browser from sending requests here.
+            port = self.server.server_address[1]
+            host = self.headers.get("Host")
+            if host in {f"127.0.0.1:{port}", f"localhost:{port}"} and self.headers.get("Origin") in {None, f"http://{host}"}:
+                return False
+            self._send(403, "application/json; charset=utf-8", b'{"error":"forbidden"}')
+            return True
+
         def do_GET(self):
+            if self._refuse_other_sites():
+                return
             route = urlparse(self.path).path
             if route == "/":
                 self._send(200, "text/html; charset=utf-8", REVIEW_HTML.encode("utf-8"))
@@ -303,6 +315,8 @@ def make_review_server(path: Path = PILOT, port: int = 8765) -> ThreadingHTTPSer
             self._send(404, "application/json; charset=utf-8", b'{"error":"not_found"}')
 
         def do_POST(self):
+            if self._refuse_other_sites():
+                return
             route = urlparse(self.path).path
             if route != "/api/decide":
                 self._send(404, "application/json; charset=utf-8", b'{"error":"not_found"}')
