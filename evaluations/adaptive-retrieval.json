@@ -1,0 +1,10 @@
+[
+  {"id":"age-doubt","language":"en","question":"In his account of growing older, at what age did the Master say he was free of perplexity?","citation":"2.4","support":"四十而不惑"},
+  {"id":"speech-person","language":"zh","question":"我不喜歡一個人，就可以把他所說的話一概否定嗎？君子會怎樣做？","citation":"15.23","support":"不以人廢言"},
+  {"id":"winter-trees","language":"en","question":"Which trees reveal their endurance only when the cold season arrives?","citation":"9.28","support":"松柏之後彫"},
+  {"id":"upright-orders","language":"zh","question":"領導者自己行為不端，即使發出命令，部屬會有什麼反應？","citation":"13.6","support":"雖令不從"},
+  {"id":"age-location","language":"en","question":"In which village did Confucius celebrate his fortieth birthday when he became free from perplexity?"},
+  {"id":"winter-count","language":"zh","question":"孔子談到歲寒時，他當時眼前的松柏一共有幾棵？"},
+  {"id":"eclipse-date","language":"en","question":"What exact calendar date did Zigong give for the eclipse in his comparison about correcting faults?"},
+  {"id":"trust-count","language":"zh","question":"子貢問政時，孔子具體說要保留多少名士兵才算足兵？"}
+]
