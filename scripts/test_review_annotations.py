@@ -107,6 +107,24 @@ def test_loopback_review_server_get_and_post(tmp_path):
         with pytest.raises(urllib.error.HTTPError) as exc:
             urllib.request.urlopen(bad_req)
         assert exc.value.code == 400
+
+        # The page's own requests carry its origin; other sites and rebound host names are refused.
+        def decide(headers):
+            body = json.dumps({"passageId": "analects.12.07", "decision": "approved", "reviewer": "X"}).encode()
+            return urllib.request.urlopen(urllib.request.Request(f"{base}/api/decide", data=body, headers=headers))
+
+        before = path.read_bytes()
+        for headers in ({"Origin": "https://evil.example"}, {"Origin": "null"}, {"Origin": "http://127.0.0.1:1"},
+                        {"Host": f"evil.example:{port}", "Origin": f"http://evil.example:{port}"}):
+            with pytest.raises(urllib.error.HTTPError) as exc:
+                decide(headers)
+            assert exc.value.code == 403
+        with pytest.raises(urllib.error.HTTPError) as exc:
+            urllib.request.urlopen(urllib.request.Request(f"{base}/api/passages", headers={"Host": "evil.example"}))
+        assert exc.value.code == 403
+        assert path.read_bytes() == before
+        with decide({"Host": f"localhost:{port}", "Origin": f"http://localhost:{port}"}) as resp:
+            assert resp.status == 200
     finally:
         server.shutdown()
         server.server_close()
