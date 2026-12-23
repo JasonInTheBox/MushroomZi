@@ -87,7 +87,6 @@ class _Thread:
     user_id: str
     created_at: datetime
     updated_at: datetime
-    deleted_at: datetime | None = None
     active_turn_id: str | None = None
     lease_until: datetime | None = None
     lease_version: int = 0
@@ -121,7 +120,7 @@ class InMemoryConversationStore:
 
     def _get_owned(self, conversation_id: str, user_id: str) -> _Thread:
         thread = self._threads.get(conversation_id)
-        if thread is None or thread.deleted_at is not None or thread.user_id != user_id:
+        if thread is None or thread.user_id != user_id:
             raise ConversationNotFoundError(conversation_id)
         return thread
 
@@ -136,10 +135,7 @@ class InMemoryConversationStore:
     def list_for_user(self, user_id: str, limit: int = 20) -> ConversationList:
         bounded = max(1, min(limit, 50))
         with self._lock:
-            owned = [
-                t for t in self._threads.values()
-                if t.user_id == user_id and t.deleted_at is None
-            ]
+            owned = [t for t in self._threads.values() if t.user_id == user_id]
             owned.sort(key=lambda t: (t.updated_at, t.id), reverse=True)
             return ConversationList(
                 conversations=[ConversationSummary(id=t.id, updatedAt=self._iso(t.updated_at)) for t in owned[:bounded]]
@@ -156,11 +152,8 @@ class InMemoryConversationStore:
 
     def delete(self, conversation_id: str, user_id: str) -> None:
         with self._lock:
-            thread = self._get_owned(conversation_id, user_id)
-            thread.deleted_at = self._now()
-            thread.active_turn_id = None
-            thread.lease_until = None
-            thread.lease_version += 1
+            self._get_owned(conversation_id, user_id)
+            del self._threads[conversation_id]
 
     def get_turn(self, conversation_id: str, user_id: str, turn_id: str) -> dict | None:
         with self._lock:
@@ -346,11 +339,10 @@ class PostgresConversationStore:
 
     def delete(self, conversation_id: str, user_id: str) -> None:
         with self._connect() as conn, conn.cursor() as cur:
+            # Messages cascade; a turn still generating finds no row at commit time.
             cur.execute(
                 """
-                UPDATE public.conversations
-                SET deleted_at = now(), active_turn_id = NULL, lease_until = NULL,
-                    lease_version = lease_version + 1
+                DELETE FROM public.conversations
                 WHERE id = %s AND user_id = %s AND deleted_at IS NULL
                 RETURNING id
                 """,

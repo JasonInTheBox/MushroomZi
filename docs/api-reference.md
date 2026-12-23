@@ -73,7 +73,7 @@ For example, one committed answer followed by a retry of the same turn adds two 
 
 ## Private conversations
 
-Run one API worker. Use the signed-in beta configuration above for the reader. Apply `db/migrations/0005_conversations.sql` to the private Supabase database and set server-only `MUSHROOM_ZI_DATABASE_URL` for persistence. Persistent conversations require an allowlisted account UUID. The operator token receives 403 on those routes. Without a database URL the transcript lives only in the API process.
+Run one API worker. Use the signed-in beta configuration above for the reader. Apply `db/migrations/0005_conversations.sql` to the private Supabase database and set server-only `MUSHROOM_ZI_DATABASE_URL` for persistence. After upgrading an API that only hid deleted conversations, apply `0006_purge_deleted_conversations.sql` once to remove their stored text. Persistent conversations require an allowlisted account UUID. The operator token receives 403 on those routes. Without a database URL the transcript lives only in the API process.
 
 | Route under `/v1/conversations` | Current JSON behavior |
 |---|---|
@@ -95,7 +95,7 @@ Retry checks for a saved response before resubmitting the same ID on 404. The pe
 | `POST /v1/conversations` | `CreateConversationRequest → Conversation` | Owner assigned from JWT; app creates UUID. |
 | `GET /v1/conversations[/{id}]` | Cursor list or detail with paginated messages | Owner only; stable time/ID cursor, bounded page size. |
 | `POST /v1/conversations/{id}/turns` | `ChatRequest → ChatResponse` or SSE | Owner only; unique turn ID, serialized order. Retry returns persisted result for identical payload or 409 on mismatch/in-progress. |
-| `GET /v1/conversations/{id}/turns/{turnId}`, `DELETE /v1/conversations/{id}` | Read status/result or accept deletion | Owner only. Disable reads on deletion and retry graph purge durably. |
+| `GET /v1/conversations/{id}/turns/{turnId}`, `DELETE /v1/conversations/{id}` | Read status/result or delete permanently | Owner only. Deletion removes the conversation and its messages from the database, then purges the in-memory graph state. |
 | Account CRUD | Supabase Auth plus typed RLS-protected profiles, bookmarks, progress and notes | Browser uses caller token. Server routes introduced only where an application-specific workflow needs them. |
 
 ## Field contracts
