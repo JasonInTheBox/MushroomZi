@@ -443,7 +443,36 @@
           }
         }
       ],
-      "commentary": [],
+      "commentary": [
+        {
+          "id": "analects.11.12.explanation.en.generated",
+          "kind": "project_explanation",
+          "language": "en",
+          "text": "Zilu (Legge's \"Chi Lu\") asks about spirits and death. Confucius turns him back to serving people and understanding life. One reading is that he sets priorities without denying that spirits exist. Another is that the two are linked, so that learning to live well prepares us for the larger question.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.11.12.explanation.zh-hant.generated",
+          "kind": "project_explanation",
+          "language": "zh-Hant",
+          "text": "子路（即季路）問起鬼神與死亡，孔子把他引回事奉人與認識生命。一種讀法是，孔子在分辨先後緩急，並未否定鬼神存在。另一種讀法是，兩者相連，學會好好生活，才能面對更大的問題。",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.11.12.application.en.generated",
+          "kind": "modern_application",
+          "language": "en",
+          "text": "If a large question is weighing on you, keep room for it, and also do one useful thing for someone near you today. If it concerns grief or fear, talk with a person you trust.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.11.12.application.zh-hant.generated",
+          "kind": "modern_application",
+          "language": "zh-Hant",
+          "text": "如果有個大問題壓在心頭，給它留點空間，同時今天也為身邊的人做一件有用的事。若與悲傷或恐懼有關，找一位信任的人談談。",
+          "author": "Mushroom Zi (AI-generated)"
+        }
+      ],
       "themes": []
     },
     {
@@ -583,7 +612,36 @@
           }
         }
       ],
-      "commentary": [],
+      "commentary": [
+        {
+          "id": "analects.11.16.explanation.en.generated",
+          "kind": "project_explanation",
+          "language": "en",
+          "text": "Zigong compares two fellow disciples: Shi (師, Zizhang) and Shang (商, Zixia). One goes too far and the other falls short. He assumes that excess is better, but Confucius says 過猶不及: going beyond is like not reaching. One reading is that good judgment depends on fit, not on doing the most.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.11.16.explanation.zh-hant.generated",
+          "kind": "project_explanation",
+          "language": "zh-Hant",
+          "text": "子貢比較兩位同門：師（子張）做得過頭，商（子夏）做得不夠。子貢以為過頭較好，孔子卻說「過猶不及」。一種讀法是，好的判斷在於恰如其分，而不在於做得最多。",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.11.16.application.en.generated",
+          "kind": "modern_application",
+          "language": "en",
+          "text": "Look at one area where you may be overdoing it, such as work, advice, or planning. Reduce it slightly for a week and see whether the result improves.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.11.16.application.zh-hant.generated",
+          "kind": "modern_application",
+          "language": "zh-Hant",
+          "text": "檢視一件你可能做得過頭的事，例如工作、給人建議或籌劃，試著減少一點，一週後看看結果是否更好。",
+          "author": "Mushroom Zi (AI-generated)"
+        }
+      ],
       "themes": []
     },
     {

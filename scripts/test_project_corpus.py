@@ -31,7 +31,7 @@ def test_full_projection_preserves_attribution_and_replays_without_writes(db):
     assert db.execute("SELECT count(*) FROM corpus.chapters").fetchone() == (20,)
     assert db.execute("SELECT count(*) FROM corpus.passages").fetchone() == (502,)
     assert counts(db) == {"original": 502, "translation": 502, "original_variant": 2,
-                          "scholarly_interpretation": 93, "project_explanation": 4, "modern_application": 4}
+                          "scholarly_interpretation": 93, "project_explanation": 60, "modern_application": 60}
     assert db.execute("SELECT count(*) FROM corpus.passage_content WHERE is_publishable").fetchone() == (1099,)
     assert db.execute("""
         SELECT kind, language, contributor, source->>'citation'

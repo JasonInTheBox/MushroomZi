@@ -212,7 +212,36 @@
           }
         }
       ],
-      "commentary": [],
+      "commentary": [
+        {
+          "id": "analects.16.04.explanation.en.generated",
+          "kind": "project_explanation",
+          "language": "en",
+          "text": "Confucius names three helpful kinds of friend: the upright, the sincere, and the well informed. The three harmful kinds are harder to translate, but all involve pleasing manners or clever talk without honesty. One reading is that good friends help us see clearly, even when that is less comfortable.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.16.04.explanation.zh-hant.generated",
+          "kind": "project_explanation",
+          "language": "zh-Hant",
+          "text": "孔子舉出三種有益的朋友：正直的、誠信的、見聞廣博的。三種有害的朋友較難精確翻譯，但都帶有討好的姿態或巧言，而缺少真誠。一種讀法是，好朋友能幫助我們看得清楚，即使那未必令人舒服。",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.16.04.application.en.generated",
+          "kind": "modern_application",
+          "language": "en",
+          "text": "Thank a friend who once told you something true that was hard to hear. Then ask whether you offer your own friends the same honesty, with care.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.16.04.application.zh-hant.generated",
+          "kind": "modern_application",
+          "language": "zh-Hant",
+          "text": "感謝一位曾對你說出逆耳真話的朋友，再問問自己，是否也以同樣的真誠和體貼對待朋友。",
+          "author": "Mushroom Zi (AI-generated)"
+        }
+      ],
       "themes": []
     },
     {

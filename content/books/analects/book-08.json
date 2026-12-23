@@ -268,7 +268,36 @@
           }
         }
       ],
-      "commentary": [],
+      "commentary": [
+        {
+          "id": "analects.08.07.explanation.en.generated",
+          "kind": "project_explanation",
+          "language": "en",
+          "text": "Zengzi says a 士 needs breadth and endurance because the task is ren (仁) and it lasts a lifetime. Legge translates 士 as \"officer\"; it can also mean an educated person committed to public or moral duty. One reading is that the long road calls for steady effort more than a single heroic act.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.08.07.explanation.zh-hant.generated",
+          "kind": "project_explanation",
+          "language": "zh-Hant",
+          "text": "曾子說，「士」須心胸寬廣而意志堅毅，因為他以「仁」為己任，而且終身不止。理雅各把「士」譯作「官員」，這個詞也可指有學養、肩負公共或道德責任的人。一種讀法是，路途既遠，需要的是持續的努力，而不是一時的壯舉。",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.08.07.application.en.generated",
+          "kind": "modern_application",
+          "language": "en",
+          "text": "Choose one long-term responsibility that matters to you. Decide on a pace you can sustain, including rest and help from others, and take the next small step.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.08.07.application.zh-hant.generated",
+          "kind": "modern_application",
+          "language": "zh-Hant",
+          "text": "選一項對你重要的長期責任，定下能持續的步調，把休息與他人的協助也算進去，然後踏出下一小步。",
+          "author": "Mushroom Zi (AI-generated)"
+        }
+      ],
       "themes": []
     },
     {

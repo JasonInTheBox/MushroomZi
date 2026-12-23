@@ -758,7 +758,36 @@
           }
         }
       ],
-      "commentary": [],
+      "commentary": [
+        {
+          "id": "analects.19.21.explanation.en.generated",
+          "kind": "project_explanation",
+          "language": "en",
+          "text": "Zigong, a disciple of Confucius, is speaking here. One reading is that an exemplary person's faults are visible to all, like an eclipse, and that people look up to them again once they change. The image stresses open correction, not freedom from error.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.19.21.explanation.zh-hant.generated",
+          "kind": "project_explanation",
+          "language": "zh-Hant",
+          "text": "這段話出自孔子的弟子子貢。一種讀法是，君子的過失如同日食、月食，人人都看得見；改正之後，人們依然仰望他。這個比喻著重於公開改過，而不是從不犯錯。",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.19.21.application.en.generated",
+          "kind": "modern_application",
+          "language": "en",
+          "text": "If a mistake of yours affected others, name it plainly and say what you will change. Then let your next actions show the correction.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.19.21.application.zh-hant.generated",
+          "kind": "modern_application",
+          "language": "zh-Hant",
+          "text": "若你的過失影響了別人，坦白說明錯在哪裡，以及打算如何改正，再用接下來的行動證明。",
+          "author": "Mushroom Zi (AI-generated)"
+        }
+      ],
       "themes": []
     },
     {

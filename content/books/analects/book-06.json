@@ -443,7 +443,36 @@
           }
         }
       ],
-      "commentary": [],
+      "commentary": [
+        {
+          "id": "analects.06.11.explanation.en.generated",
+          "kind": "project_explanation",
+          "language": "en",
+          "text": "Hui is Yan Hui, a disciple whom Confucius praises for keeping his joy in very poor conditions. The passage does not say what that joy was. One reading is that it came from his learning and way of life. The praise is for his steadiness and does not claim that poverty itself is good.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.06.11.explanation.zh-hant.generated",
+          "kind": "project_explanation",
+          "language": "zh-Hant",
+          "text": "「囘」即顏回，孔子稱讚這位弟子身處貧困仍不改其樂。原文沒有說明他所樂的是什麼；一種讀法是，這份快樂來自他的學習與所奉行的生活之道。孔子稱許的是他的安定，並不是說貧窮本身是好事。",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.06.11.application.en.generated",
+          "kind": "modern_application",
+          "language": "en",
+          "text": "Name one source of satisfaction in your life that does not depend on buying something, and make time for it this week. Remember, too, that people facing hardship may need practical help, not advice to be cheerful.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.06.11.application.zh-hant.generated",
+          "kind": "modern_application",
+          "language": "zh-Hant",
+          "text": "說出生活中一件不必靠消費就能帶來滿足的事，這週為它留點時間。也別忘了，身處困境的人需要的可能是實際的幫助，而不是要他們樂觀的勸告。",
+          "author": "Mushroom Zi (AI-generated)"
+        }
+      ],
       "themes": []
     },
     {
@@ -758,7 +787,36 @@
           }
         }
       ],
-      "commentary": [],
+      "commentary": [
+        {
+          "id": "analects.06.20.explanation.en.generated",
+          "kind": "project_explanation",
+          "language": "en",
+          "text": "The passage ranks three ways of relating to something: knowing it, loving it, and delighting in it. The Chinese says only 之, \"it\", without naming the object; Legge supplies \"the truth\". One reading is that learning goes deepest when it becomes a joy, though knowledge still has its place.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.06.20.explanation.zh-hant.generated",
+          "kind": "project_explanation",
+          "language": "zh-Hant",
+          "text": "這一章排出三個層次：知道它、喜好它、以它為樂。原文只說「之」，沒有指明對象，理雅各則譯作「真理」。一種讀法是，學習成為樂趣時最為深入，但知識仍有它的位置。",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.06.20.application.en.generated",
+          "kind": "modern_application",
+          "language": "en",
+          "text": "Choose something you study mostly out of duty. Spend fifteen minutes on the part that makes you curious, and notice whether the rest becomes easier to return to.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.06.20.application.zh-hant.generated",
+          "kind": "modern_application",
+          "language": "zh-Hant",
+          "text": "選一件你多半出於責任才學的事，花十五分鐘探索其中令你好奇的部分，再留意自己是否更願意回頭學其餘的內容。",
+          "author": "Mushroom Zi (AI-generated)"
+        }
+      ],
       "themes": []
     },
     {
@@ -1142,7 +1200,36 @@
           }
         }
       ],
-      "commentary": [],
+      "commentary": [
+        {
+          "id": "analects.06.30.explanation.en.generated",
+          "kind": "project_explanation",
+          "language": "en",
+          "text": "Zigong asks about helping everyone on a grand scale. Confucius says that even the sage rulers Yao and Shun found this hard, and then describes ren (仁) as something nearer: in seeking to stand, help others stand. One reading is that our own needs can guide us toward understanding others, though they are only a starting point.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.06.30.explanation.zh-hant.generated",
+          "kind": "project_explanation",
+          "language": "zh-Hant",
+          "text": "子貢問的是廣施恩惠、救助眾人。孔子說，連堯、舜這樣的聖王也難以完全做到，接著把「仁」說得切近：自己想立身，也幫助別人立身。一種讀法是，從自身的需要出發可以體會他人，但這只是起點。",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.06.30.application.en.generated",
+          "kind": "modern_application",
+          "language": "en",
+          "text": "Think of help that once made a difference to you. Ask one person whether something similar would be useful to them, and listen before assuming that their needs match yours.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.06.30.application.zh-hant.generated",
+          "kind": "modern_application",
+          "language": "zh-Hant",
+          "text": "想一想曾經對你很有幫助的一次支持，問一個人是否也需要類似的協助。先聽對方怎麼說，不要假定他的需要與你相同。",
+          "author": "Mushroom Zi (AI-generated)"
+        }
+      ],
       "themes": []
     }
   ]

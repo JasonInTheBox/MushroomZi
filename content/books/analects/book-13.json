@@ -635,7 +635,36 @@
           }
         }
       ],
-      "commentary": [],
+      "commentary": [
+        {
+          "id": "analects.13.17.explanation.en.generated",
+          "kind": "project_explanation",
+          "language": "en",
+          "text": "Zixia, now governing Jufu (Legge's \"Chu-fu\"), asks about government. Confucius warns against haste and small gains, because each can defeat the larger purpose. The advice was given to an official, but one reading extends it to any long piece of work. It does not say that slowness is good in itself.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.13.17.explanation.zh-hant.generated",
+          "kind": "project_explanation",
+          "language": "zh-Hant",
+          "text": "子夏任莒父宰時請教為政之道，孔子提醒他不要求快，也不要貪圖小利，因為兩者都可能妨礙更大的目標。這番話原是對官員說的，一種讀法是把它推及任何長期的工作。原文並沒有說慢本身就是好。",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.13.17.application.en.generated",
+          "kind": "modern_application",
+          "language": "en",
+          "text": "Pick one project you are rushing. Write down its main purpose, then remove one shortcut or minor gain that works against it.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.13.17.application.zh-hant.generated",
+          "kind": "modern_application",
+          "language": "zh-Hant",
+          "text": "選一件你正在趕的事，寫下它的主要目的，再放棄一個與目的相違的捷徑或小利。",
+          "author": "Mushroom Zi (AI-generated)"
+        }
+      ],
       "themes": []
     },
     {
@@ -862,7 +891,36 @@
           }
         }
       ],
-      "commentary": [],
+      "commentary": [
+        {
+          "id": "analects.13.23.explanation.en.generated",
+          "kind": "project_explanation",
+          "language": "en",
+          "text": "One reading contrasts harmony (和) with sameness (同): people can work well together without agreeing on everything, and agreement alone does not create harmony. Legge's \"affable\" and \"adulatory\" place more weight on personal manner and flattery.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.13.23.explanation.zh-hant.generated",
+          "kind": "project_explanation",
+          "language": "zh-Hant",
+          "text": "一種讀法是，「和」與「同」並不相等：人可以和諧共處而不必事事一致，表面一致也未必帶來和諧。理雅各的英譯則較著重待人的態度與逢迎之別。",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.13.23.application.en.generated",
+          "kind": "modern_application",
+          "language": "en",
+          "text": "In your next group decision, state one honest concern and one point you support. Notice whether people agree because they are convinced or because disagreeing feels awkward.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.13.23.application.zh-hant.generated",
+          "kind": "modern_application",
+          "language": "zh-Hant",
+          "text": "下次與他人一起做決定時，坦誠說出一項顧慮，也說出一點你支持的地方。留意大家是真心認同，還是不好意思提出異議。",
+          "author": "Mushroom Zi (AI-generated)"
+        }
+      ],
       "themes": []
     },
     {
