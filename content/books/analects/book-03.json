@@ -180,7 +180,36 @@
           }
         }
       ],
-      "commentary": [],
+      "commentary": [
+        {
+          "id": "analects.03.04.explanation.en.generated",
+          "kind": "project_explanation",
+          "language": "en",
+          "text": "Lin Fang asks about the root (本) of ritual. Confucius does not define it directly. He prefers restraint to extravagance, and in mourning, grief to polish. One reading is that ritual form matters but should carry real feeling. The word 易 in the line on mourning is difficult; Legge takes it as minute attention to observances.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.03.04.explanation.zh-hant.generated",
+          "kind": "project_explanation",
+          "language": "zh-Hant",
+          "text": "林放問的是禮的根本。孔子沒有直接下定義，只說禮與其奢侈，寧可儉約；喪事與其儀節周全，寧可真心哀戚。一種讀法是，禮的形式固然重要，但應承載真實的情感。喪事一句中的「易」字不易確解，理雅各解作對儀節的細緻講究。",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.03.04.application.en.generated",
+          "kind": "modern_application",
+          "language": "en",
+          "text": "Before the next celebration or farewell you help plan, ask what it is meant to express. Keep the parts that serve that purpose, and drop one that is only for show.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.03.04.application.zh-hant.generated",
+          "kind": "modern_application",
+          "language": "zh-Hant",
+          "text": "下次協助籌備慶祝或告別的場合時，先問它想表達什麼。保留能表達這份心意的部分，去掉一項只為排場的安排。",
+          "author": "Mushroom Zi (AI-generated)"
+        }
+      ],
       "themes": []
     },
     {

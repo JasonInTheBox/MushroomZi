@@ -47,7 +47,7 @@ The pre-migration corpus at Git revision `758cc67` contains 489 Chinese passages
 |---|---|
 | Python corpus | The validator, search exporter and legacy importer use `content/books/analects/`. The validator and legacy writer share version 1 JSON Schema, Pydantic and corpus-wide ID checks. |
 | Legacy importer | `scripts/import_analects_html.py` and `content/source-import-overrides.json` record the Muller mapping and numbering exceptions. The historical `--report` accepts an archived HTML file. Legacy writes stop when active books contain Legge translations. |
-| Web | `web/src/lib/content.ts` reads the active books. The catalog, passage reader, and daily card use the first eligible English translation. Both reader views preserve paragraph breaks, and generated daily commentary stays labeled. |
+| Web | `web/src/lib/content.ts` reads the active books. The catalog, passage reader, and daily card use the first eligible English translation. Both reader views preserve paragraph breaks, and generated daily commentary stays labeled. The cutover test compares everything except generated commentary, which can grow after the migration. |
 | Search | Python and browser TF-IDF rank the active English translations. Tests verify Legge attribution and matching original and translation IDs. |
 | Agent and plans | Keep the established stack and nested Next.js guidance. The architecture, roadmaps and this inspection own the current migration. The old source reports stay historical. |
 

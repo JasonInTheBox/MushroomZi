@@ -286,7 +286,36 @@
           }
         }
       ],
-      "commentary": [],
+      "commentary": [
+        {
+          "id": "analects.07.08.explanation.en.generated",
+          "kind": "project_explanation",
+          "language": "en",
+          "text": "Confucius describes teaching that waits for the learner's own effort. 憤 and 悱 suggest struggling to understand and struggling to put something into words. One reading is that a teacher's hint works best once a student is already searching. The final line can sound severe; it may stress the learner's share of the work.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.07.08.explanation.zh-hant.generated",
+          "kind": "project_explanation",
+          "language": "zh-Hant",
+          "text": "孔子描述的教學，要等學生自己先用心。「憤」與「悱」分別指努力想弄懂卻還不明白、想說卻還說不出來。一種讀法是，學生已在思索時，老師的提示最有效。末句聽來嚴厲，或許是在強調學習者自己也須出力。",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.07.08.application.en.generated",
+          "kind": "modern_application",
+          "language": "en",
+          "text": "Before asking for an answer, write down what you have tried and where you are stuck. When helping someone else, offer one hint first and give them time to work with it.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.07.08.application.zh-hant.generated",
+          "kind": "modern_application",
+          "language": "zh-Hant",
+          "text": "向人要答案之前，先寫下自己試過什麼、卡在哪裡。幫助別人時，先給一個提示，留點時間讓對方自己想。",
+          "author": "Mushroom Zi (AI-generated)"
+        }
+      ],
       "themes": []
     },
     {
@@ -584,7 +613,36 @@
           }
         }
       ],
-      "commentary": [],
+      "commentary": [
+        {
+          "id": "analects.07.16.explanation.en.generated",
+          "kind": "project_explanation",
+          "language": "en",
+          "text": "Confucius says that joy can be found even with plain food, water, and a bent arm for a pillow. He does not reject all wealth: the text speaks of riches and honours gained unjustly (不義). One reading of the \"floating cloud\" is that such gains are distant from him and do not last.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.07.16.explanation.zh-hant.generated",
+          "kind": "project_explanation",
+          "language": "zh-Hant",
+          "text": "孔子說，即使吃粗飯、喝水、彎著手臂當枕頭，其中也有快樂。他並非否定一切財富，原文指的是「不義」而得的富貴。對「浮雲」的一種讀法是，這樣的富貴與他無關，也不能長久。",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.07.16.application.en.generated",
+          "kind": "modern_application",
+          "language": "en",
+          "text": "When an opportunity looks attractive, ask how the benefit is gained and who bears the cost. Write down one line you would not cross for money or status.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.07.16.application.zh-hant.generated",
+          "kind": "modern_application",
+          "language": "zh-Hant",
+          "text": "遇到誘人的機會時，問問這份好處從何而來、由誰付出代價。寫下一條你不會為金錢或地位而跨越的界線。",
+          "author": "Mushroom Zi (AI-generated)"
+        }
+      ],
       "themes": []
     },
     {

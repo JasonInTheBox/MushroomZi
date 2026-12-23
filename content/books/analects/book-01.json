@@ -247,7 +247,36 @@
           }
         }
       ],
-      "commentary": [],
+      "commentary": [
+        {
+          "id": "analects.01.04.explanation.en.generated",
+          "kind": "project_explanation",
+          "language": "en",
+          "text": "Zengzi, a disciple of Confucius, checks his own conduct in three relationships: with those he works for, with friends, and with his teacher. 三省 can mean examining three points, as Legge has it, or examining oneself repeatedly. The last question may concern what he was taught or what he teaches others.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.01.04.explanation.zh-hant.generated",
+          "kind": "project_explanation",
+          "language": "zh-Hant",
+          "text": "曾子是孔子的弟子，他從替人辦事、與朋友交往、師生傳授三方面檢視自己。「三省」可解作反省三件事，也可解作多次反省；「傳不習乎」可指老師所傳的學問，也可指自己傳授給別人的內容。",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.01.04.application.en.generated",
+          "kind": "modern_application",
+          "language": "en",
+          "text": "At the end of today, ask three short questions: Did I do my best for someone who relied on me? Was I honest with a friend? Did I practise something I learned? Pick one answer to act on tomorrow.",
+          "author": "Mushroom Zi (AI-generated)"
+        },
+        {
+          "id": "analects.01.04.application.zh-hant.generated",
+          "kind": "modern_application",
+          "language": "zh-Hant",
+          "text": "今天結束前，問自己三個簡短的問題：別人託付的事，我盡力了嗎？對朋友，我坦誠嗎？學到的東西，我練習了嗎？選其中一個答案，明天付諸行動。",
+          "author": "Mushroom Zi (AI-generated)"
+        }
+      ],
       "themes": []
     },
     {
