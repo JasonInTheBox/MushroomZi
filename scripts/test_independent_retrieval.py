@@ -2,14 +2,47 @@
 import json
 from pathlib import Path
 
-from benchmark_annotations import INDEPENDENT_FIXTURE, benchmark_independent, cases, independent_variants
+from benchmark_annotations import INDEPENDENT_FIXTURE, benchmark_independent, cases, independent_variants, original_pilot
 from passage_annotations import load_pilot
 from search_analects import BOOKS_DIR, build_records
 
 
+def test_holdout_has_paired_questions_and_verbatim_support():
+    from benchmark_evidence import holdout, originals
+
+    source = originals()
+    cases = list(holdout())
+    assert len(cases) == len({case["question"] for case in cases}) == 40
+    assert sum(case["target"] is None for case in cases) == 8
+    for en, zh in zip(cases[::2], cases[1::2]):
+        assert (en["language"], zh["language"]) == ("en", "zh")
+        assert en["target"] == zh["target"] and en["support"] == zh["support"]
+        if en["target"]:
+            assert en["support"] and en["support"] in source[en["target"]]
+        else:
+            assert en["support"] is None
+
+
+def test_evidence_pilot_requires_named_participant_and_incident():
+    from benchmark_evidence import evidence_matches
+
+    pilot = load_pilot()
+    for question in ("What changed after Zai Yu slept during the day?", "宰予晝寢後有何改變？"):
+        assert evidence_matches(question, "宰予晝寢。子曰。", pilot)
+        assert not evidence_matches(question, "子曰。君子不以言舉人、不以人廢言。", pilot)
+        assert not evidence_matches(question, "宰予問。", pilot)
+        assert not evidence_matches(question, "晝寢。", pilot)
+    assert evidence_matches("How should we judge words?", "不以人廢言", pilot)
+    assert evidence_matches("How does one qualify as a teacher?", "可以爲師矣", pilot)
+    assert evidence_matches("如何為師？", "可以為師矣", pilot)
+    assert evidence_matches("How can a companion be my teacher?", "三人行、必有我師焉", pilot)
+    assert not evidence_matches("How does one qualify as a teacher?", "三人行、必有我師焉", pilot)
+
+
 def test_independent_fixture_is_balanced_disjoint_and_valid():
     pilot = load_pilot()
-    pilot_ids = {p.passage_id for p in pilot.passages}
+    pilot_ids = {p.passage_id for p in original_pilot(pilot).passages}
+    assert len(pilot_ids) == 20
     corpus_ids = {
         item["id"]
         for path in sorted(BOOKS_DIR.glob("book-*.json"))

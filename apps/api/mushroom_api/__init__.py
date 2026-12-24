@@ -125,8 +125,15 @@ def speech_markers(text):
         yield SPEAKER_ALIASES.get(raw.casefold(), raw)
 
 
+def approved_content_sha256(row: dict) -> str:
+    """Match content_sha256 in scripts/passage_annotations.py, which the installed package cannot import."""
+    review = {"reviewStatus", "reviewedBy", "reviewedAt", "reviewNote", "approvedSha256"}
+    content = {key: value for key, value in row.items() if key not in review}
+    return hashlib.sha256(json.dumps(content, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
 def load_approved_turns(path: Path | None, originals: dict) -> dict[str, tuple[list[dict], dict[str, str]]]:
-    """Load only editorially approved turn spans whose source SHA-256 matches the active original."""
+    """Load approved turn spans whose source and approved content are both unchanged."""
     if path is None or not path.exists():
         return {}
     data = json.loads(path.read_bytes())
@@ -142,6 +149,8 @@ def load_approved_turns(path: Path | None, originals: dict) -> dict[str, tuple[l
     for row in data.get("passages", []):
         if row.get("reviewStatus") != "approved" or not (row.get("reviewedBy") and row.get("reviewedAt")):
             continue
+        if row.get("approvedSha256") != approved_content_sha256(row):
+            continue
         pid = row.get("passageId")
         original = originals.get(pid)
         if not original:
@@ -156,12 +165,12 @@ def approved_turn_speaker(turns: list[dict], alias_map: dict[str, str], text: st
     """Resolve the speaker of quote from approved turn spans. Returns '__ambiguous__' for reported/multi-speaker."""
     if not quote or quote not in text:
         return None
-    start = text.find(quote)
-    end = start + len(quote)
-    overlapping = [t for t in turns if t["start"] < end and t["end"] > start]
+    # The draft has no offset. A later repetition may be reported speech (12.22).
+    starts = [i for i in range(len(text)) if text.startswith(quote, i)]
+    overlapping = [t for t in turns if any(t["start"] < i + len(quote) and t["end"] > i for i in starts)]
     if not overlapping:
         return None
-    if any(t.get("attribution") == "reported" for t in overlapping):
+    if any(t.get("attribution") in {"reported", "narration"} or t.get("embeddedQuote") for t in overlapping):
         return "__ambiguous__"
     speakers = {alias_map.get(t["speaker"], t["speaker"]) for t in overlapping}
     return next(iter(speakers)) if len(speakers) == 1 else "__ambiguous__"
@@ -216,7 +225,7 @@ def draft_has_quote(evidence, draft):
     )
 
 
-def checked_answer(question, evidence, draft, revision, review, approved_turns_by_id=None):
+def checked_answer(question, evidence, draft, revision, review, approved_turns_by_id=None, *, only_describes=None):
     original = evidence.get(draft.passageId) if draft else None
     reason = None
     if not evidence:
@@ -243,7 +252,8 @@ def checked_answer(question, evidence, draft, revision, review, approved_turns_b
                 reason = "attribution"
             elif not speaker_matches(verdict, original["text"], draft.quote, approved_turns=turns):
                 with observability.stage("speakerMs"):
-                    if not inference.only_describes(draft.explanation, verdict.answerSpeaker):
+                    classify = only_describes or inference.only_describes
+                    if not classify(draft.explanation, verdict.answerSpeaker):
                         reason = "speaker"
     if reason:
         observability.record(validationReason=reason)
@@ -282,7 +292,8 @@ def create_app(retrieve=None, fetch_jwks=None, store=None, annotations_path=None
                 return None
 
     def verify_answer(question, evidence, draft, rev, review_fn):
-        return checked_answer(question, evidence, draft, rev, review_fn, approved_turns_by_id=approved_turns)
+        return checked_answer(question, evidence, draft, rev, review_fn, approved_turns_by_id=approved_turns,
+                              only_describes=app.state.only_describes)
 
     database_url = os.getenv("MUSHROOM_ZI_DATABASE_URL", "").strip()
     if store is not None:
@@ -309,6 +320,7 @@ def create_app(retrieve=None, fetch_jwks=None, store=None, annotations_path=None
         )
     app.state.generate = inference.generate
     app.state.review = inference.review
+    app.state.only_describes = None
     app.state.metrics = observability.MetricsCounter()
     app.state.on_trace = None
     conv_graph = graph.ConversationGraph(

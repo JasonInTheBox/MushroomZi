@@ -38,11 +38,10 @@ jobs:
           if actual != review["source"]["snapshotSha256"]:
               raise SystemExit(f"Legge snapshot digest changed: {actual}")
           PY
+      - run: python -m pip install ./apps/api
       - run: python -m pytest scripts
       - name: Test private API with a simulated model
-        run: |
-          python -m pip install ./apps/api
-          python -m pytest apps/api
+        run: python -m pytest apps/api
 
       - uses: actions/setup-node@v7
         with:

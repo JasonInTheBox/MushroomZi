@@ -1,0 +1,92 @@
+[
+  {
+    "id": "friend-en",
+    "language": "en",
+    "question": "What limit did Confucius set when Zigong asked about advising a friend?",
+    "direct": {
+      "passageId": "analects.12.23",
+      "quote": "不可則止",
+      "explanation": "Confucius told Zigong to stop if the friend would not accept guidance."
+    },
+    "related": {
+      "passageId": "analects.02.13",
+      "quote": "先行其言、而后從之",
+      "explanation": "Confucius told Zigong that an exemplary person acts before speaking."
+    }
+  },
+  {
+    "id": "friend-zh",
+    "language": "zh",
+    "question": "子貢問友時，孔子認為勸朋友到甚麼地步就該停下來？",
+    "direct": {
+      "passageId": "analects.12.23",
+      "quote": "不可則止",
+      "explanation": "孔子告訴子貢，朋友不接受勸導就要停止。"
+    },
+    "related": {
+      "passageId": "analects.02.13",
+      "quote": "先行其言、而后從之",
+      "explanation": "孔子告訴子貢，君子先做再說。"
+    }
+  },
+  {
+    "id": "demeanor-en",
+    "language": "en",
+    "question": "What did Confucius say was difficult when Zixia asked about filial conduct?",
+    "direct": {
+      "passageId": "analects.02.08",
+      "quote": "色難",
+      "explanation": "Confucius told Zixia that maintaining the right expression is difficult."
+    },
+    "related": {
+      "passageId": "analects.02.07",
+      "quote": "不敬、何以別乎",
+      "explanation": "Confucius stressed respect when answering Ziyou."
+    }
+  },
+  {
+    "id": "demeanor-zh",
+    "language": "zh",
+    "question": "子夏問孝時，孔子說難在何處？",
+    "direct": {
+      "passageId": "analects.02.08",
+      "quote": "色難",
+      "explanation": "孔子告訴子夏，難的是保持合宜的臉色。"
+    },
+    "related": {
+      "passageId": "analects.02.07",
+      "quote": "不敬、何以別乎",
+      "explanation": "孔子回答子游時強調敬。"
+    }
+  },
+  {
+    "id": "farming-en",
+    "language": "en",
+    "question": "Whose expertise did Confucius acknowledge when Fan Chi asked to learn farming?",
+    "direct": {
+      "passageId": "analects.13.04",
+      "quote": "吾不如老農",
+      "explanation": "Confucius said he was no match for an experienced farmer."
+    },
+    "related": {
+      "passageId": "analects.12.22",
+      "quote": "問知。子曰。知人",
+      "explanation": "Confucius told Fan Chi that wisdom means knowing people."
+    }
+  },
+  {
+    "id": "farming-zh",
+    "language": "zh",
+    "question": "樊遲請學稼時，孔子自認不如誰？",
+    "direct": {
+      "passageId": "analects.13.04",
+      "quote": "吾不如老農",
+      "explanation": "孔子說自己不如老農。"
+    },
+    "related": {
+      "passageId": "analects.12.22",
+      "quote": "問知。子曰。知人",
+      "explanation": "孔子告訴樊遲，知就是知人。"
+    }
+  }
+]

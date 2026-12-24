@@ -6,24 +6,29 @@ import json
 from pathlib import Path
 from urllib.parse import urlparse
 
-from passage_annotations import PILOT, load_pilot
+from passage_annotations import PILOT, content_sha256, load_pilot
+from source_evidence import legge, parallel_turns, source_index
 from validate_corpus import BOOKS_DIR
 
 
 def load_corpus_passages() -> dict[str, dict]:
     passages = {}
+    evidence = source_index()
     for path in sorted(BOOKS_DIR.glob("book-*.json")):
         book = json.loads(path.read_bytes())
         for item in book["passages"]:
-            legge = next((t for t in item.get("translations", []) if t.get("language") == "en"), None)
+            translation = legge(item)
             passages[item["id"]] = {
                 "id": item["id"],
                 "book": book["book"]["number"],
                 "number": item["number"],
                 "original": item["original"]["text"],
                 "originalCitation": item["original"]["source"]["citation"],
-                "translation": legge["text"] if legge else "",
-                "translationCredit": f"{legge['translator']} · {legge['source']['citation']}" if legge else "",
+                "translation": translation["text"],
+                "translationCredit": f"{translation['translator']} · {translation['source']['citation']}",
+                "evidence": evidence[item["id"]],
+                "notes": [f"{c['author']} · {c['source']['citation']}" for c in item.get("commentary", [])
+                          if c["kind"] == "scholarly_interpretation"],
             }
     return passages
 
@@ -60,6 +65,9 @@ def apply_decision(
 
     now = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     target["reviewStatus"] = decision
+    target.pop("approvedSha256", None)
+    if decision == "approved":
+        target["approvedSha256"] = content_sha256(target)
     if decision == "draft":
         target.pop("reviewedBy", None)
         target.pop("reviewedAt", None)
@@ -81,7 +89,7 @@ def apply_decision(
     tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     try:
         # Validate full invariants (SHA-256, non-overlapping spans, review metadata) before committing.
-        load_pilot(tmp)
+        parallel_turns(load_pilot(tmp))
     except Exception:
         tmp.unlink(missing_ok=True)
         raise
@@ -101,20 +109,30 @@ def format_passage_view(passage_id: str, path: Path = PILOT) -> str:
         f"Original ({src['originalCitation']}): {src['original']}",
         f"Legge ({src['translationCredit']}): {src['translation']}",
         f"Themes: {', '.join(row.themes)}",
-        f"Teaching EN: {row.teaching.en}",
-        f"Teaching ZH: {row.teaching.zh}",
-        f"Application EN: {row.application.en}",
-        f"Application ZH: {row.application.zh}",
-        f"Question EN: {row.question.en}",
-        f"Question ZH: {row.question.zh}",
+        f"Topic evidence: {src['evidence']['theme']} · {src['evidence']['quote']}",
+        *(f"{label} {lang.upper()}: {getattr(value, lang)}"
+          for label, value in (("Teaching", row.teaching), ("Application", row.application), ("Question", row.question))
+          if value for lang in ("en", "zh")),
         f"Related: {', '.join(row.related) or '(none)'}",
         "Turns:",
     ]
+    parallel = parallel_turns(pilot).get(passage_id)
     for i, turn in enumerate(row.turns, 1):
         to = f" -> {turn.addressee}" if turn.addressee else ""
         lines.append(
             f"  {i}. [{turn.start}:{turn.end}] {turn.speaker}{to} ({turn.attribution}, marker={turn.marker!r}): {turn.text}"
         )
+        if turn.reported_speaker:
+            lines.append(f"     Reported speaker: {turn.reported_speaker}")
+        if parallel:
+            match = parallel[i - 1]
+            lines.append(f"     Legge ({match['basis']}): {match['english']}")
+    if row.focus:
+        lines.extend([f"Event: {row.focus.event.en} / {row.focus.event.zh}",
+                      f"Subject: {row.focus.subject or '(none specified)'}",
+                      f"Source evidence: {' | '.join(row.focus.evidence)}"])
+        if row.focus.subject_title:
+            lines.append(f"Subject as written in this passage: {row.focus.subject_title}")
     if row.note:
         lines.append(f"Author note: {row.note}")
     if row.reviewed_by:
@@ -142,7 +160,7 @@ REVIEW_HTML = """<!doctype html>
   .card { border: 1px solid #ddd6c8; padding: 14px 16px; margin: 12px 0; background: #fffdf9; }
   .zh { font-size: 1.35rem; line-height: 1.9; }
   .turn { border-left: 3px solid #8c7a5b; padding: 6px 10px; margin: 8px 0; background: #faf6ee; }
-  .turn.contextual, .turn.reported { border-left-color: #b45309; background: #fef7ec; }
+  .turn.contextual, .turn.reported, .turn.anonymous { border-left-color: #b45309; background: #fef7ec; }
   label { display: block; margin: 8px 0 4px; font-size: 0.9rem; }
   input, textarea { width: 100%; box-sizing: border-box; padding: 6px 8px; font-family: inherit; border: 1px solid #c9c0b0; }
   .actions { display: flex; gap: 8px; margin-top: 12px; }
@@ -152,8 +170,9 @@ REVIEW_HTML = """<!doctype html>
 </head>
 <body>
 <aside>
-  <h1>Pilot Annotations</h1>
+  <h1>Annotation Review</h1>
   <div id="summary" style="font-size:0.85rem;margin-bottom:10px;"></div>
+  <input id="filter" type="search" aria-label="Filter by passage, theme, speaker or evidence" placeholder="Try unresolved, conflict or a passage ID">
   <div id="list"></div>
 </aside>
 <main id="detail">Select a passage to review.</main>
@@ -174,20 +193,31 @@ function el(tag, attrs = {}, text = "") {
 async function refresh() {
   const resp = await fetch("/api/passages");
   const data = await resp.json();
-  rows = data.passages;
+  rows = [...data.passages, ...data.sourceOnly];
   const s = data.summary.counts;
   document.getElementById("summary").textContent =
-    `Approved: ${s.approved} · Needs revision: ${s.needs_revision} · Draft: ${s.draft}`;
+    `Approved: ${s.approved} · Needs revision: ${s.needs_revision} · Draft: ${s.draft} · Source only: ${data.sourceOnly.length}`;
+  renderList();
+  const current = rows.find(r => r.passageId === selectedId) || rows[0];
+  if (current) { selectedId = current.passageId; renderListActive(); renderDetail(current); }
+}
+
+document.getElementById("filter").oninput = renderList;
+function renderList() {
+  const filter = document.getElementById("filter").value.trim().toLowerCase();
   const list = document.getElementById("list");
   list.replaceChildren();
   for (const row of rows) {
+    const evidence = row.source.evidence;
+    const terms = [row.passageId, evidence.theme, evidence.quote, ...(row.themes || []),
+      ...(row.turns || []).flatMap(t => [t.speaker, t.attribution]),
+      ...(row.parallel || []).map(match => match.basis)];
+    if (!terms.some(s => s.includes(filter))) continue;
     const btn = el("button", { className: "item" + (row.passageId === selectedId ? " active" : ""), type: "button" });
     btn.append(el("span", {}, row.passageId), el("span", { className: "badge " + row.reviewStatus }, row.reviewStatus));
     btn.onclick = () => { selectedId = row.passageId; renderListActive(); renderDetail(row); };
     list.append(btn);
   }
-  const current = rows.find(r => r.passageId === selectedId) || rows[0];
-  if (current) { selectedId = current.passageId; renderListActive(); renderDetail(current); }
 }
 
 function renderListActive() {
@@ -207,14 +237,27 @@ function renderDetail(row) {
     el("p", {}, row.source.translation),
     el("small", {}, `${row.source.originalCitation} · ${row.source.translationCredit}`)
   );
+  const evidence = row.source.evidence;
+  srcCard.append(el("p", {}, "Draft topic · " + evidence.theme + " · “" + evidence.quote + "”"));
+  if (evidence.uncertain) srcCard.append(el("p", {}, evidence.uncertain));
+  if (evidence.opening) srcCard.append(el("p", {}, "Opening only · " + evidence.opening.chinese + " / " + evidence.opening.english));
+  for (const note of row.source.notes) srcCard.append(el("p", {}, "Commentary reference · " + note));
   main.append(srcCard);
+  if (!row.turns) {
+    main.append(el("p", {}, "Source only. A complete dialogue and teaching review is pending."));
+    return;
+  }
 
   const turnsCard = el("div", { className: "card" });
   turnsCard.append(el("strong", {}, "Source-aligned turns"));
-  for (const t of row.turns) {
+  for (const [i, t] of row.turns.entries()) {
     const div = el("div", { className: "turn " + t.attribution });
     const meta = `[${t.start}:${t.end}] ${t.speaker}${t.addressee ? " → " + t.addressee : ""} · ${t.attribution} · marker: ${t.marker}`;
     div.append(el("div", {}, meta), el("div", { lang: "zh-Hant" }, t.text));
+    if (t.reportedSpeaker) div.append(el("p", {}, "Reported speaker: " + t.reportedSpeaker));
+    if (t.embeddedQuote) div.append(el("p", {}, "Embedded quotation includes “" + t.embeddedQuote + "”"));
+    const match = row.parallel?.[i];
+    if (match) div.append(el("p", {}, `Legge · ${match.basis} · “${match.english}”`));
     turnsCard.append(div);
   }
   if (row.note) turnsCard.append(el("p", {}, `Note: ${row.note}`));
@@ -223,14 +266,17 @@ function renderDetail(row) {
   const metaCard = el("div", { className: "card" });
   metaCard.append(
     el("p", {}, `Themes: ${row.themes.join(", ")}`),
-    el("p", {}, `Teaching (EN): ${row.teaching.en}`),
-    el("p", {}, `Teaching (ZH): ${row.teaching.zh}`),
-    el("p", {}, `Application (EN): ${row.application.en}`),
-    el("p", {}, `Application (ZH): ${row.application.zh}`),
-    el("p", {}, `Question (EN): ${row.question.en}`),
-    el("p", {}, `Question (ZH): ${row.question.zh}`),
     el("p", {}, `Related: ${row.related.join(", ") || "(none)"}`)
   );
+  for (const key of ["teaching", "application", "question"]) {
+    if (row[key]) metaCard.append(el("p", {}, key + " · " + row[key].en + " / " + row[key].zh));
+  }
+  if (row.focus) metaCard.append(
+    el("p", {}, "Event: " + row.focus.event.en + " / " + row.focus.event.zh),
+    el("p", {}, "Subject: " + (row.focus.subject || "(none specified)")),
+    el("p", { lang: "zh-Hant" }, "Source evidence: " + row.focus.evidence.join(" | "))
+  );
+  if (row.focus?.subjectTitle) metaCard.append(el("p", {}, "Subject as written in this passage: " + row.focus.subjectTitle));
   main.append(metaCard);
 
   const formCard = el("div", { className: "card" });
@@ -240,6 +286,8 @@ function renderDetail(row) {
   const noteInput = el("textarea", { id: "reviewNote", rows: "2" }, row.reviewNote || "");
   const actions = el("div", { className: "actions" });
   const status = el("div", { id: "status", role: "status" });
+  const unresolved = row.turns.some(t => t.speaker === "unresolved");
+  if (unresolved) status.textContent = "Resolve the speaker in the annotation and parallel evidence before approval.";
 
   async function decide(decision) {
     if (revInput.value.trim()) localStorage.setItem("mz_reviewer", revInput.value.trim());
@@ -261,6 +309,7 @@ function renderDetail(row) {
 
   for (const [label, val] of [["Approve", "approved"], ["Needs revision", "needs_revision"], ["Reset to draft", "draft"]]) {
     const b = el("button", { className: "action", type: "button" }, label);
+    b.disabled = unresolved && val === "approved";
     b.onclick = () => decide(val);
     actions.append(b);
   }
@@ -308,8 +357,16 @@ def make_review_server(path: Path = PILOT, port: int = 8765) -> ThreadingHTTPSer
                 return
             if route == "/api/passages":
                 raw = json.loads(path.read_bytes())
-                enriched = [{**row, "source": corpus[row["passageId"]]} for row in raw["passages"]]
-                payload = {"summary": review_summary(path), "passages": enriched}
+                pilot = load_pilot(path)
+                aligned = parallel_turns(pilot)
+                # Use the loaded status, since an edit after approval cancels it.
+                enriched = [{**row, "reviewStatus": loaded.review_status, "source": corpus[row["passageId"]],
+                             "parallel": aligned.get(row["passageId"])}
+                            for row, loaded in zip(raw["passages"], pilot.passages)]
+                included = {r["passageId"] for r in enriched}
+                remaining = [{"passageId": pid, "source": src, "reviewStatus": "source only"}
+                             for pid, src in corpus.items() if pid not in included]
+                payload = {"summary": review_summary(path), "passages": enriched, "sourceOnly": remaining}
                 self._send(200, "application/json; charset=utf-8", json.dumps(payload, ensure_ascii=False).encode("utf-8"))
                 return
             self._send(404, "application/json; charset=utf-8", b'{"error":"not_found"}')
@@ -342,7 +399,7 @@ def make_review_server(path: Path = PILOT, port: int = 8765) -> ThreadingHTTPSer
 def main():
     parser = argparse.ArgumentParser(description="Review Phase 9A passage annotations against source text.")
     parser.add_argument("--path", type=Path, default=PILOT, help="Path to annotations JSON.")
-    parser.add_argument("--status", action="store_true", help="Show review counts and flagged contextual/reported turns.")
+    parser.add_argument("--status", action="store_true", help="Show review counts and contextual, reported or anonymous turns.")
     parser.add_argument("--show", metavar="PASSAGE_ID", help="Print side-by-side original, Legge translation, and turns.")
     parser.add_argument("--decide", metavar="PASSAGE_ID", help="Record an editorial decision for one passage.")
     parser.add_argument("--decision", choices=("draft", "approved", "needs_revision"))

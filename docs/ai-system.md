@@ -1,10 +1,12 @@
 # AI workflows, validation and observability
 
+**Evaluation status.** Benchmarks are paused pending [corpus-wide metadata review](retrieval.md#source-coverage). The recorded comparisons are historical. Continue source integrity checks and editorial review without running model or ranking experiments.
+
 The private API supports [single-turn answers](api-reference.md#private-passage-prototype) and [conversations](api-reference.md#private-conversations). The diagram also includes planned steps such as repair.
 
 ### Checking a generated explanation
 
-The API first checks passage membership and exact quote text. Only a draft that passes reaches a fresh model call. The reviewer receives the original, question, quote and explanation without other candidates. Conversation turns also include bounded history as untrusted context. It identifies the requested topic, the passage topic and the two speaker labels before judging relevance, factual support and attribution. Missing or invalid reviews withhold the draft. The same model performs both calls, so agreement does not establish correctness.
+The API first checks passage membership and exact quote text. Only a draft that passes reaches a fresh model call. The reviewer receives the original, question, quote and explanation without other candidates. Conversation turns also include bounded history as untrusted context. It identifies the requested topic, the passage topic and the two speaker labels before judging relevance, factual support and attribution. Missing or invalid reviews withhold the draft. A remaining speaker mismatch can trigger a [subject check](#subject-and-speaker-experiment). The same model performs generation and verification by default, so agreement does not establish correctness.
 
 With the [retrieval worker environment](api-reference.md#optional-retrieval-worker) and the private Ollama tunnel active, run the following from the repository root.
 
@@ -34,7 +36,7 @@ The full run uses the three-passage BM25/BGE-M3 shortlist and local Ollama `qwen
 
 The standalone paired run took 2.22 seconds per review at the median. All 12 verdicts were structurally valid. `pairsByLanguage` groups route outcomes. `pairsInvalidReviews` flags missing or malformed verdicts separately, since a refusal can also result from a failed review. The English failure accepted Zengzi's account of loyalty and reciprocity in 4.15 for a question about Confucius defining reciprocity for Zigong in 15.24. The shared term 恕 does not establish the requested exchange.
 
-Automatic checks improved from 9/12 to 10/12. For 4.17 the draft included 子曰 inside a verbatim quote. Looking only before the quote lost the speaker. Verification now inspects explicit speech markers (`X曰` / `X對曰`) inside quotes (both passage-opening and post-narration, ignoring non-speaker clauses like `不曰` / `雖曰`) and detects bare contextual replies (`曰` / `對曰`, as in 12.07) so earlier questioners are not misattributed. When `MUSHROOM_ZI_ANNOTATIONS_PATH` is configured, `create_app()` loads only editorially `approved` turns (requiring `reviewedBy`, `reviewedAt`, and matching `originalSha256`) so contextual turns resolve deterministically and `"reported"` turns (such as 12.22) fail closed for single-speaker attribution; unreviewed drafts are ignored. The `candidates` field confirms the remaining two misses exclude 1.16 and 19.21 from the shortlist. Both pinned controls passed. All four unsupported questions were declined. Two of three deliberately flawed drafts were rejected. The reviewer accepted 7.22 for the question targeting 1.16. Median review time across the full run was 1.96 seconds, excluding generation and retrieval.
+Automatic checks improved from 9/12 to 10/12. For 4.17 the draft included 子曰 inside a verbatim quote. Looking only before the quote lost the speaker. Verification now inspects explicit speech markers (`X曰` / `X對曰`) inside quotes (both passage-opening and post-narration, ignoring non-speaker clauses like `不曰` / `雖曰`) and detects bare contextual replies (`曰` / `對曰`, as in 12.07) so earlier questioners are not misattributed. When `MUSHROOM_ZI_ANNOTATIONS_PATH` is configured, `create_app()` loads only editorially `approved` turns (requiring `reviewedBy`, `reviewedAt`, and matching `originalSha256`) so contextual turns resolve deterministically and single-speaker checks abstain on reported speech, narration and turns marked with `embeddedQuote`. Unreviewed drafts are ignored. The `candidates` field confirms the remaining two misses exclude 1.16 and 19.21 from the shortlist. Both pinned controls passed. All four unsupported questions were declined. Two of three deliberately flawed drafts were rejected. The reviewer accepted 7.22 for the question targeting 1.16. Median review time across the full run was 1.96 seconds, excluding generation and retrieval.
 
 ### Matched bilingual review experiment
 
@@ -63,6 +65,40 @@ A follow-up A/B/C experiment on [`evaluations/grounding-matched.json`](../evalua
 Normalizing generic non-speaker placeholders (`"answer"`, `"none"`, `"n/a"`, etc.) raised direct acceptance to **12/12** (0 false rejections) at **2.05 s**. Adding the Legge English reference did not change scores. Enabling `reasoning=True` cut false acceptances from 3 to **1** (`11/12` distractors rejected, `6/6` EN), but increased median latency 6× (`12.33 s`) and caused 2 `num_predict=1024` truncations (`invalidReviews=2`). Keep `reasoning=False` + placeholder cleanup as the interactive default and reserve reasoning mode for offline high-precision audits.
 
 Keep the default. The stricter prompt rejected the English distractor for Fan Chi but still accepted 7.02 on tireless teaching in place of 2.11 on revisiting old knowledge. It also declined the automatic 13.23 harmony question. Automatic runs regenerate drafts, so the isolated effect of the reviewer is best measured with fixed drafts.
+
+### Evidence verification pilot
+
+The [offline experiment](../scripts/benchmark_evidence.py) uses names from the existing bilingual annotation pilot and two source requirements for daytime sleep and qualifying to teach. For example, 5.10 names 宰予 and records 晝寢. The general advice in 15.23 lacks both. Names and concepts can veto a draft but cannot authorize an answer or become a citation. The comparison treats 爲 and 為 as equivalent without rewriting the corpus. The rules skip ambiguous references to the Master and collective disciples.
+
+Run these from the repository root with the private model reachable. Each command sends the same candidate drafts to the API and scores the extra check by replaying the returned decisions. Reference answers and target IDs never enter the check.
+
+```powershell
+.venv/semantic/Scripts/python.exe -X utf8 scripts/benchmark_grounding.py --pairs-only --matched --evidence-check
+.venv/semantic/Scripts/python.exe -X utf8 scripts/benchmark_grounding.py --pairs-only --exchanges --evidence-check
+.venv/semantic/Scripts/python.exe -X utf8 scripts/benchmark_grounding.py --pairs-only --speakers --evidence-check
+```
+
+| Fixed drafts, Qwen3 8B | Sound accepted before → after | Distractors refused before → after |
+|---|---:|---:|
+| Matched development questions | 12/12 → 12/12 | 8/12 → 12/12 |
+| [New exchanges](../evaluations/exchanges.json) | 6/6 → 6/6 | 5/6 → 6/6 |
+| Speaker controls | 19/20 → 19/20 | 20/20 → 20/20 |
+
+The new cases cover three exchanges in two languages. For 子夏問孝, the reviewer accepted a response to 子游. The name check rejected it. The same person can appear in unrelated exchanges, and names may be implicit. The existing 8.7 Chinese refusal remained. The two topic rules were developed on the matched questions. All labels are provisional and need independent review. Keep this experiment offline pending broader tests of implied references, variant names and same-person distractors.
+
+### Replay of five automatic misses
+
+For the [expanded pilot](retrieval.md#expanded-bilingual-evaluation), the original three-candidate run was compared with supplying the target alone. The latter is a diagnostic using the expected label, unavailable at runtime. The expanded run used automatic ranking again.
+
+| Target | Initial result | Target alone | Expanded drafts |
+|---|---|---|---|
+| 2.1, North Star | Outside top three | Answered | First and answered |
+| 12.7, food and trust | First, speaker mismatch | Answered | First, speaker mismatch |
+| 12.22, Fan Chi | Second, draft chose 6.22 | Answered | Second, draft chose 6.22 and was withheld |
+| 12.23, advising a friend | Second, model abstained | Answered | First, model abstained |
+| 13.4, farming | Outside top three | Speaker mismatch | First, speaker mismatch |
+
+All five targets reached the shortlist but only one additional answer passed verification. Approved attribution compares every occurrence of a quotation because the draft contains no source offset. In 12.22 the same phrase appears directly and inside a report. A repeated phrase spanning these contexts cannot independently establish one speaker.
 
 ### Subject and speaker experiment
 
@@ -169,7 +205,9 @@ flowchart LR
 
 The API emits a terminal JSON record to the local `mushroom_api.trace` logger at INFO level for each [counted request](api-reference.md#request-correlation-and-metrics). Enable that logger explicitly when collecting diagnostics. Use route templates or `unmatched`, bounded stage names, numeric timings and fixed outcome labels. Omit question text, responses, raw URLs, user IDs, conversation IDs, credentials and exception messages. Server access logs are separate. Use `--no-access-log` with Uvicorn when raw request paths must stay out of logs.
 
-Retrieval, generation, review and commit have separate millisecond timings when performed. Total time includes streaming and response delivery through the application. The model revision is the last digest observed by this worker at readiness, when available. Refresh readiness after replacing a model. Token counters sum available Ollama prompt and generation counts across both calls. Missing fields mean unavailable or skipped. Refusals record a bounded validation reason for missing evidence, model abstention, invalid structures, a failed quote check, relevance, support, attribution or speaker mismatch.
+Retrieval, generation, primary review, optional speaker classification (`speakerMs`) and commit have separate millisecond timings when performed. Total time includes streaming and response delivery through the application. The model revision is the last digest observed by this worker at readiness, when available. Refresh readiness after replacing a model. Token counters sum available Ollama prompt and generation counts across all calls, including the optional classifier. Missing fields mean unavailable or skipped. Refusals record a bounded validation reason for missing evidence, model abstention, invalid structures, a failed quote check, relevance, support, attribution or speaker mismatch.
+
+In the grounding benchmark, `--review-model` and `--review-reasoning` apply to both review stages. Each review duration includes any speaker check before calculating `medianReviewSeconds`. The report also gives the total `speakerSeconds` and `speakerCalls`.
 
 Disable hosted tracing around private graph execution, checkpoint operations and live model calls. The synthetic invocation guard requires a trusted internal `synthetic=True` marker, `MUSHROOM_ZI_LANGSMITH_OPT_IN=1` and a configured `LANGSMITH_API_KEY`. No HTTP request can select that mode. Hosted export and retention have not been exercised in these local tests.
 

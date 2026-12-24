@@ -105,6 +105,9 @@ def main():
     fixture = parser.add_mutually_exclusive_group()
     fixture.add_argument("--matched", action="store_true", help="Use matched English and Chinese questions.")
     fixture.add_argument("--speakers", action="store_true", help="Use drafts that test subject versus speaker.")
+    fixture.add_argument("--exchanges", action="store_true", help="Test new named exchanges.")
+    parser.add_argument("--evidence-check", action="store_true",
+                        help="Replay accepted fixed drafts against experimental source requirements.")
     parser.add_argument("--coverage-check", action="store_true", help="Test the experimental review instructions.")
     parser.add_argument("--with-legge", action="store_true",
                         help="Supply the reviewed Legge English translation alongside original for English reviews.")
@@ -115,6 +118,8 @@ def main():
     parser.add_argument("--annotation-pilot", action="store_true", help="Use offline draft metadata for ranking only.")
     parser.add_argument("--pilot-depth", type=int, choices=(1, 2, 3), help="Passage count for the offline pilot.")
     args = parser.parse_args()
+    if args.evidence_check and not args.pairs_only:
+        parser.error("--evidence-check requires --pairs-only")
     if args.pilot_depth and not args.annotation_pilot:
         parser.error("--pilot-depth requires --annotation-pilot")
     if args.annotation_pilot and args.pairs_only:
@@ -123,9 +128,9 @@ def main():
     token = secrets.token_hex()
     os.environ["MUSHROOM_ZI_API_TOKEN"] = token
     if args.annotation_pilot:
-        from benchmark_annotations import load_pilot, pilot_retriever
+        from benchmark_annotations import load_pilot, original_pilot, pilot_retriever
         from mushroom_api import create_app as create_pilot_app
-        app = create_pilot_app(retrieve=pilot_retriever(load_pilot(), depth=args.pilot_depth or 3))
+        app = create_pilot_app(retrieve=pilot_retriever(original_pilot(load_pilot()), depth=args.pilot_depth or 3))
     elif args.pairs_only:
         from mushroom_api import create_app as create_selected_app
         app = create_selected_app()
@@ -156,8 +161,24 @@ def main():
         reviews.append((result, perf_counter() - start))
         return result
 
+    speaker_times = []
+
+    def timed_speaker(explanation, person):
+        start = perf_counter()
+        result = inference.only_describes(explanation, person, model_name=args.review_model,
+                                         reasoning=args.review_reasoning)
+        elapsed = perf_counter() - start
+        speaker_times.append(elapsed)
+        # The benchmark issues one request at a time, immediately after its primary review.
+        verdict, duration = reviews[-1]
+        reviews[-1] = (verdict, duration + elapsed)
+        return result
+
     app.state.review = timed_review
+    app.state.only_describes = timed_speaker
     pairs_path = MATCHED_PATH if args.matched else SPEAKERS_PATH if args.speakers else PAIRS_PATH
+    if args.exchanges:
+        pairs_path = Path("evaluations/exchanges.json")
     pairs = json.loads(pairs_path.read_bytes())
 
     with TestClient(app, headers={"Authorization": f"Bearer {token}"}) as client:
@@ -215,6 +236,21 @@ def main():
             summary.update({"automatic": automatic, "selected": controls, "negativesRejected": rejected})
 
         pair_results = score_grounding_pairs(client, pairs, reviews)
+        if args.evidence_check:
+            from benchmark_evidence import evidence_matches, load_pilot, originals
+
+            pilot = load_pilot()
+            source = originals()
+            questions = {pair["id"]: pair["question"] for pair in pairs}
+            checked = []
+            for row in pair_results["details"]:
+                question = questions[row["case"].rsplit(":", 1)[0]]
+                blocked = row["actual"] == "answered" and not evidence_matches(
+                    question, source[row["passageId"]], pilot)
+                row["evidenceBlocked"] = blocked
+                actual = "insufficient_evidence" if blocked else row["actual"]
+                checked.append(row | {"actual": actual, "passed": actual == row["expected"]})
+            summary["evidenceCheck"] = pair_counts(checked)
         for entry in pair_results["details"]:
             print(json.dumps(entry, ensure_ascii=False), flush=True)
         summary.update({
@@ -226,6 +262,8 @@ def main():
             "pairsByLanguage": pair_results["byLanguage"],
             "pairsInvalidReviews": pair_results["invalidReviews"],
             "medianReviewSeconds": median(t for _, t in reviews) if reviews else None,
+            "speakerCalls": len(speaker_times),
+            "speakerSeconds": sum(speaker_times),
         })
         print(json.dumps(summary, ensure_ascii=False))
 

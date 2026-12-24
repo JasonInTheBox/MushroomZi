@@ -109,7 +109,7 @@ Build the first static release in GitHub Actions and use the verified artifact f
 
 **Context and options:** Direct public-Vercel browser calls to private FastAPI introduce cross-origin and private network constraints. Bridging a Vercel function to the tailnet requires dedicated networking. A same-origin beta site on the PC requires authorized tailnet access and reduces cross-origin complexity.
 
-**Decision and consequences:** Use a private same-origin beta and an initial two-step LangChain chain. Introduce LangGraph with multi-turn state and use scoped read-only MCP after service contracts stabilize. Local inference is the default. Gemini is an explicit optional experiment. PC availability controls AI availability. Revisit after measurements and review public access separately. [AI workflows](ai-system.md) · [Deployment](deployment.md)
+**Decision and consequences:** Use a private same-origin beta. LangGraph coordinates conversations. LangChain calls generate and review each draft. When speaker attribution is the sole remaining mismatch, a third call checks whether the named person is merely described. This recovers sound answers without overriding failures of relevance or support. Keep scoped read-only MCP for later evaluation. Local inference is the default. Gemini is an explicit optional experiment. PC availability controls AI availability. Revisit after measurements and review public access separately. [AI workflows](ai-system.md) · [Deployment](deployment.md)
 
 ### A-013 · Passage annotations and evidence
 

@@ -7,7 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import TypeAdapter
 
-from mushroom_api import AnswerStreamEvent, answer_stream_schema, create_app, inference
+from mushroom_api import AnswerStreamEvent, answer_stream_schema, approved_content_sha256, create_app, inference
 
 
 TOKEN = "a" * 48
@@ -420,18 +420,39 @@ def test_empty_speaker_placeholders_do_not_cause_false_rejection(client, placeho
     assert client.post("/v1/answers", json=QUESTION | {"activePassageId": pid}).json()["status"] == "answered"
 
 
+def test_narration_and_embedded_quotes_cannot_establish_a_speaker():
+    from mushroom_api import approved_turn_speaker
+
+    pilot = json.loads(Path("content/annotations/analects-pilot.json").read_bytes())
+    rows = {r["passageId"]: r for r in pilot["passages"]}
+    for pid, quote in [("analects.05.14", "子路有聞"), ("analects.16.13", "學詩乎")]:
+        turns = rows[pid]["turns"]
+        text = "".join(t["text"] for t in turns)
+        assert approved_turn_speaker(turns, {}, text, quote) == "__ambiguous__"
+
+
+def test_editing_an_approved_annotation_cancels_its_approval(tmp_path):
+    from mushroom_api import load_approved_turns, load_originals
+
+    data = json.loads(Path("content/annotations/analects-pilot.json").read_bytes())
+    originals, _ = load_originals()
+    path = tmp_path / "edited.json"
+    # Every committed approval must be readable here, which also keeps both digests identical.
+    approved = {row["passageId"] for row in data["passages"] if row["reviewStatus"] == "approved"}
+    path.write_text(json.dumps(data), encoding="utf-8")
+    assert load_approved_turns(path, originals).keys() == approved
+    row = next(row for row in data["passages"] if row["passageId"] == "analects.12.07")
+    row["turns"][3]["speaker"] = "zigong"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    assert load_approved_turns(path, originals).keys() == approved - {"analects.12.07"}
+
+
 def test_approved_turns_resolve_contextual_and_block_reported_speech(monkeypatch, tmp_path):
     pilot = json.loads(Path("content/annotations/analects-pilot.json").read_bytes())
     for row in pilot["passages"]:
-        if row["passageId"] == "analects.12.07":
-            row["reviewStatus"] = "approved"
-            row["reviewedBy"] = "Jason"
-            row["reviewedAt"] = "2026-12-20T22:00:00Z"
-        elif row["passageId"] == "analects.12.22":
-            row["reviewStatus"] = "approved"
-            row["reviewedBy"] = "Jason"
-            row["reviewedAt"] = "2026-12-20T22:00:00Z"
-            row["turns"][-2]["attribution"] = "reported"
+        if row["passageId"] in {"analects.12.07", "analects.12.22"}:
+            row.update(reviewStatus="approved", reviewedBy="Jason", reviewedAt="2026-12-20T22:00:00Z",
+                       approvedSha256=approved_content_sha256(row))
     ann_file = tmp_path / "approved.json"
     ann_file.write_text(json.dumps(pilot, ensure_ascii=False), encoding="utf-8")
 
@@ -452,6 +473,12 @@ def test_approved_turns_resolve_contextual_and_block_reported_speech(monkeypatch
 
         # Approved reported speech in 12.22 fails closed for single-speaker attribution.
         pid_rep = "analects.12.22"
+        # The same saying occurs directly and inside Fan Chi's report. A quote alone cannot locate it.
+        app.state.generate = lambda *_: VALID | {"passageId": pid_rep, "quote": "擧直錯諸枉、能使枉者直"}
+        app.state.review = lambda *_: SUPPORTED | {"sourceSpeaker": "子", "answerSpeaker": "Confucius"}
+        assert session.post(
+            "/v1/answers", json=QUESTION | {"activePassageId": pid_rep}
+        ).json()["status"] == "insufficient_evidence"
         app.state.generate = lambda *_: VALID | {"passageId": pid_rep, "quote": "吾見於夫子而問知"}
         app.state.review = lambda *_: SUPPORTED | {"sourceSpeaker": "樊遲", "answerSpeaker": "Fan Chi"}
         assert session.post(
