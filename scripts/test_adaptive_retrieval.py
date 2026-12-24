@@ -40,14 +40,15 @@ def test_score_requires_both_source_and_clause():
 
 
 def test_new_questions_are_balanced_and_support_is_exact():
-    from benchmark_annotations import cases
+    from benchmark_annotations import cases, original_pilot
     from passage_annotations import load_pilot
     from search_analects import BOOKS_DIR
 
     rows = json.loads(Path("evaluations/adaptive-retrieval.json").read_bytes())
     existing = {query.strip().casefold() for _, _, query, _, _ in cases()}
-    pilot = load_pilot().passages
-    existing.update(q.casefold() for p in pilot for q in (p.question.en, p.question.zh))
+    pilot = load_pilot()
+    original_ids = {p.passage_id for p in original_pilot(pilot).passages}
+    existing.update(q.casefold() for p in pilot.passages for q in (p.question.en, p.question.zh))
     originals = {p["id"]: p["original"]["text"] for f in BOOKS_DIR.glob("book-*.json")
                  for p in json.loads(f.read_bytes())["passages"]}
     assert len({case["id"] for case in rows}) == len(rows) == 8
@@ -58,7 +59,7 @@ def test_new_questions_are_balanced_and_support_is_exact():
         assert case["question"].strip().casefold() not in existing
         if "citation" in case:
             pid = "analects." + ".".join(x.zfill(2) for x in case["citation"].split("."))
-            assert pid not in {p.passage_id for p in pilot}
+            assert pid not in original_ids
             assert case["support"] and case["support"] in originals[pid]
 
 
@@ -86,3 +87,6 @@ def test_pair_comparison_prices_fallback_and_exposes_false_acceptance():
     assert summary["adaptive"]["falseAcceptances"] == 1
     assert summary["adaptive"]["attempts"] == 4
     assert summary["three"]["attempts"] == 2
+    missing = compare(client, lambda _: ids, [example | {"citation": "1.16", "support": "不患人之不己知"}])
+    assert summarize(missing)["three"]["wrongCitations"] == 0
+    assert summarize(missing)["three"]["missingSupport"] == 1

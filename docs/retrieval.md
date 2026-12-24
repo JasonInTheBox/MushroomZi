@@ -4,23 +4,107 @@
 
 ## Phase 9A structured passage pilot
 
-The [draft dataset](../content/annotations/analects-pilot.json) contains 20 passages, 38 explicitly marked turns and three contextual attributions. The [validator](../scripts/passage_annotations.py) checks IDs, participants, markers, original text digests and exact ordered spans. Run from the repository root in the semantic environment.
+**Benchmark pause.** Wait until every passage has appropriate themes and sufficient search and verification metadata. Historical scores below predate this decision. An exact topic excerpt or an opening speaker match alone cannot establish readiness.
+
+### Source coverage
+
+Run `.venv/phase8/Scripts/python.exe -X utf8 scripts/source_evidence.py` for an offline integrity check. It performs no retrieval or inference.
+
+- [Draft topic labels](../content/annotations/source-themes.json) cover all 502 IDs. Each includes a verbatim Chinese cue. The cue is a locator for an editorial suggestion. Read the full passage to assess the theme. For example, 14.38 mentions seven people without identifying their action within the passage.
+- The [source index](../scripts/source_evidence.py) joins each cue to its Chinese original and Legge translation ID. It finds matching opening formulas in 315 passages. Absence of a match leaves the opening unresolved. Later dialogue requires separate evidence.
+- The [parallel excerpts](../content/annotations/legge-turns.json) align 861 segments across all 502 passages. Each excerpt must occur in order in that passage’s local Legge translation. Chinese offsets, speakers, addressees and reported speakers must match the annotation. The English evidence distinguishes named, contextual, reported and anonymous attributions. A match verifies the excerpt and recorded alignment, not the correctness of every interpretation.
+- The default local editor shows 502 annotated records and zero source-only records. Draft scaffolding leaves absent teachings, questions and applications empty. It cannot approve an unresolved speaker or a missing teaching. Preserve the source IDs and review each new dialogue before indexing it.
+
+The owner approved all 502 records on 2026-12-23. Of these, 14.1, 16.12, 19.14, 19.15 and 20.1 had their speakers confirmed individually. Four (5.10, 12.7, 12.22 and 13.4) were decided one at a time. The other 493 were approved in bulk without being read individually, and their `reviewNote` says so. Treat them as authorized for use, not as checked readings. In 5.10 both sources distinguish the sleeping subject from the Master. In 12.7 Legge explicitly names the Master for both bare 曰 replies. In 12.22 Fan Chi reports the Master's earlier statement to Zixia, who then responds. In 13.4 Legge's gardening reply is passive and the Chinese reply uses bare 曰. The teacher's identity there remains contextual. The final remark follows Fan Chi's departure with no named addressee.
+
+The [draft dataset](../content/annotations/analects-pilot.json) contains 502 passages with 657 explicitly marked turns, 143 contextual turns, eight reported turns, 11 anonymous turns and 42 narrative segments. The [validator](../scripts/passage_annotations.py) checks IDs, participants, markers, original text digests and exact ordered spans. Run from the repository root in the semantic environment.
 
 ```powershell
 .venv/semantic/Scripts/python.exe -X utf8 scripts/passage_annotations.py
-.venv/semantic/Scripts/python.exe -X utf8 scripts/benchmark_annotations.py
+.venv/semantic/Scripts/python.exe -X utf8 scripts/source_evidence.py
 ```
+
+### Book 1 review
+
+All 16 passages of 學而 have bilingual draft teachings, suggested applications, questions, related passage IDs and Chinese evidence. The 20 turns have ordered excerpts from Legge. The applications are modern suggestions. Related passages are comparisons, not additional evidence for an attribution.
+
+- In 1.10, Ziqin asks Zigong about 夫子. Legge gives “our master”. The proposed identity is contextual and `subjectTitle` applies only within this passage. The name 子貢 inside the question marker identifies the listener. The response starts at the next 子貢曰.
+- In 1.15, Zigong cites the Book of Poetry in his second turn. The cited text belongs inside his turn. Confucius responds in the fourth turn.
+- In 1.9, the translation supplies detail about mourning and sacrifices. In 1.12, Legge renders 和 as “natural ease”. Check the translation alongside the project reading before approving either summary.
+
+### Book 2 review
+
+All 24 passages of 為政 have detailed drafts with 36 turns aligned to Legge. The 20 newly added passages account for 32 turns. Supplied applications are modern examples. The draft notes distinguish translation choices and commentary from direct textual evidence.
+
+- In 2.5, Meng Yizi receives the first answer. Confucius later quotes his own reply to Fan Chi. The words 樊遲御 describe who was driving. They do not give Fan Chi a speaking turn. Compare 2.6–2.8, where Meng Wubo, Ziyou and Zixia each receive a different answer about filial conduct.
+- In 2.9, 囘 identifies the subject discussed. The local Muller comment connects Legge’s Hui to Yan Yuan. In 2.17, 由 is addressed directly. Compare the exchange with Zilu in 13.3. Neither single character is registered as a global name.
+- In 2.18, 子張學干祿 describes Zizhang’s aim. His role as listener is inferred from context. In 2.19 the stored text reads 哀公聞曰, and Legge presents a question. The draft preserves the source spelling.
+- In 2.21, both sources leave the questioner unnamed. The quotation introduced by 書云 belongs to the Master’s answer. An anonymous role records the lack of a name, while an unresolved speaker still needs identification or a reasoned editorial decision.
+
+The independent and adaptive fixtures retain the original 20 passage IDs from `917db69` for their historical coverage groups. In particular, 2.4 and 2.18 now have drafts but belonged to the unannotated group when those fixtures were prepared. This preserves group membership only. The historical scores have not been rerun.
+
+### Book 3 review
+
+All 26 passages of 八佾 have bilingual drafts and 43 turns aligned to Legge. The draft notes flag interpretation choices, including the comparison in 3.5. Modern applications remain editorial suggestions.
+
+- In 3.6, the name 冉有 identifies the listener. The reply 對 曰。不能 is contextual. Legge gives “He answered” after naming Zan Yu. In 3.8, neither version names the speaker of the follow-up 禮后乎. The draft assigns it to Zixia from the exchange.
+- In 3.11, 指其掌 describes a gesture. In 3.12 the direct speech begins at 子曰. The anonymous markers 或問 and 或曰 also occur in this book.
+- In 3.21 Legge includes the chestnut explanation in Zai Wo’s reply. Confucius comments afterward. In 3.22 Guan Zhong is the subject of discussion. Legge names the Master in the final reply where the Chinese has only 曰.
+- In 3.24 the warden speaks twice. 從者見之 describes the introduction. The interview itself has no quoted dialogue. The title 夫子 is scoped to the passage.
+
+### Books 4–20 review
+
+The 419 additional drafts bring all 20 books to full draft coverage. Each entry has bilingual topic, teaching, application and question fields, at least two themes, Chinese evidence and a suggested comparison. Questions follow a topic-based template. Applications are contemporary examples. Links suggested by shared themes or subjects still need editorial review.
+
+The editor accepts `unresolved` to find blocked passages, currently none, and `conflict` to find the two where Legge gives a different name. The table records the original questions. All are decided below.
+
+| Passage | Evidence to review |
+| --- | --- |
+| 14.1 | Neither edition identifies the speaker beginning 克、伐、怨、欲. |
+| 16.12 | The closing question 其斯之謂與 has no named speaker. |
+| 19.14 and 19.15 | Chinese 子游曰 names Ziyou. Legge prints Tsze-hsia (Zixia). The archived Muller translation mapping gives Zi Lu. The [alignment review](legge-alignment-review.md) locates the source lines. Matching chapter numbers cannot resolve a name conflict. |
+| 20.1 | Legge supplies T’ang for the declaration beginning 予小子履. The later quotation beginning 雖有周親 remains unnamed. |
+
+Decisions by the owner, with outside sources for comparison:
+
+- **14.1:** Yuan Xian (憲). The [*Shiji*](https://zh.wikisource.org/wiki/史記/卷067) introduces the line with 子思曰, his courtesy name. The [Xing Bing subcommentary](https://zh.wikisource.org/zh-hant/論語注疏_(四庫全書本)/卷14) also has him ask again.
+- **20.1:** King Wu. [*Mozi*](https://zh.wikisource.org/wiki/墨子/兼愛中) gives him a close variant, and the [subcommentary](https://zh.wikisource.org/zh-hant/論語注疏_(四庫全書本)/卷20) calls it his address to the troops. The older note it explains reads a general statement.
+- **19.14 and 19.15:** Ziyou, as the authoritative Chinese names him. A `conflict` with Legge may be resolved only by an explicit Chinese marker.
+- **16.12:** Confucius for the closing question, with the preceding account left as narration. [Zhu Xi](https://zh.wikisource.org/zh-hant/四書大全_(四庫全書本)/論語集註大全卷16) suspects that 孔子曰 dropped out of the chapter. This is a conjecture about the text, so the turn stays contextual.
+
+Review wording separately from speaker identity. Examples include 不亦不可乎 in 6.2, a damaged token in 9.12, 千乘 versus Legge’s ten thousand in 11.24, 擧爾所不知 in 13.2, the repeated 邦有道 in 15.7 and 岗 in 16.7. Preserve the edition bytes. In 14.38 both sources give seven without identifying the people or action. The neighboring passage is a comparison only.
+
+The editor uses `narration` for descriptions without direct speech, including 36 wholly narrative passages. In 10.11 the question about injuries and the observation about horses occupy separate spans. An `embeddedQuote` marks an excerpt inside a larger turn, as in Boyu’s account in 16.13. In 17.3 and 17.7 a disciple quotes the Master before the Master answers. Automated single-speaker verification abstains on narrative, reported and marked mixed spans.
+
+### Phase 9B metadata audit
+
+The first pass checked all 502 IDs against the local Chinese text and Legge translation. It checked theme coverage, speaker names, evidence spans and links. Interpretation still requires editorial review. The audit preceded the bulk approval described under source coverage.
+
+| Check | Result |
+| --- | --- |
+| Source themes | Every original topic appears in the detailed themes. The primary editorial theme can differ. For example, 2.3 covers punishment as one approach to government. |
+| Chinese support | 918 supporting excerpts. In 12.2 the question 仲弓問仁 is followed by the concrete instruction 己所不欲、勿施於人. |
+| English support | 688 named, 110 contextual, 42 narrative, 11 anonymous, eight reported and two conflicting segments. These describe the English evidence independently of the Chinese attribution. |
+| Cross-references | 606 directed links. In 6.3 and 11.7 the questioners differ but both answers identify Yan Hui. Only 6.3 specifies not displacing anger or repeating mistakes. |
+| Quotations | 24 turns mark an embedded excerpt. In 1.15 Zigong cites a poem. His role in the exchange does not establish authorship of the verse. |
+
+The offline check requires a recorded name or role within each English excerpt labeled `named`. A name match cannot establish who spoke on its own. Short names and titles such as Yu or “the duke” need the surrounding conversation. Do not add ambiguous forms as global aliases. For 5.2 Legge uses a pronoun for the speaker even though the Chinese has 子謂.
+
+Check translation differences before promotion. In 9.8 the local Muller commentary and Legge attach 空空如也 to different people. In 14.12 Legge reads 久要 as a longstanding agreement while the commentary also discusses endurance in hardship. The teaching identifies the reading it follows. In 8.5 the commentary suggests a possible friend without naming him in either base text. The draft leaves him unnamed.
 
 ### Editorial contract
 
+- All 502 records link a bilingual event or situation to verbatim evidence and an optional named subject. The subject may differ from the speaker or addressee. The event and subject aliases form the last experimental ranking stage. Evidence snippets are for checking the teaching against the original. Unreviewed scaffold entries can omit this information.
+- Review 5.10 for the distinction between Zai Yu and the speaker, 12.07 for implied speakers, 12.22 for Fan Chi quoting Confucius to Zixia, and 13.04 for the change of audience after Fan Chi leaves. The original text is unchanged, including unusual characters in 12.22.
+
 - Look up the original edition and citation through the passage ID in `content/books/analects`. The digest covers the exact original text. Offsets are zero-based Unicode code points with an exclusive end, including punctuation and spaces. Narration between turns may be omitted. Turn text can include the introducing words and reported speech.
 - A speaker ID names the outer speaker, while the addressee is a proposed audience and may be null. Check the longest matching alias first. In 12.07, the last two replies begin with bare 曰. Their attribution to Confucius depends on context. In 12.22, Fan Chi reports an earlier reply to Zixia. The nested words require separate review before automated attribution.
-- The first theme is primary. Other themes, teaching summaries, applications, possible questions and links are editorial suggestions. A relationship expresses topical proximity without claiming agreement. No outside scholarship has been imported. All entries are AI drafts, including those with explicit markers. A valid span proves textual alignment only.
-- Before promotion, compare each turn with the original and aligned Legge translation using [`scripts/review_annotations.py`](../scripts/review_annotations.py) (`--status`, `--show`, `--decide`, or `--serve`). The `--serve` page accepts requests only from itself, so another open website cannot record a decision. Record `reviewedBy`, `reviewedAt`, and any `reviewNote`; the validator rejects `approved` entries without attribution and rejects stale approval metadata on `draft` entries. Preserve unresolved cases. Keep evaluation questions and their relevance judgments outside the index.
+- The first theme is primary. Other themes, teaching summaries, applications, possible questions and links are editorial suggestions. A relationship expresses topical proximity without claiming agreement. No outside scholarship has been imported. All entries originated as AI drafts. Only records with an explicit editorial approval and provenance can enter the approved index. A valid span proves textual alignment only.
+- Before promotion, compare each turn with the original and aligned Legge translation using [`scripts/review_annotations.py`](../scripts/review_annotations.py) (`--status`, `--show`, `--decide`, or `--serve`). The `--serve` page accepts requests only from itself, so another open website cannot record a decision. Record `reviewedBy`, `reviewedAt`, and any `reviewNote`. Each approval also stores `approvedSha256`, a digest of the approved content. A later edit cancels the approval for search and speaker checks until the entry is approved again. The validator rejects `approved` entries without attribution and rejects stale approval metadata on `draft` entries. Preserve unresolved cases. Keep evaluation questions and their relevance judgments outside the index.
 
 ### Retrieval results
 
-The [benchmark](../scripts/benchmark_annotations.py) compares all 502 passages using the existing BM25 and BGE-M3 fusion. Each step appends one search record per annotated passage. The last step adds participant aliases and primary themes of linked passages. Each row includes all previous fields.
+The [benchmark](../scripts/benchmark_annotations.py) compares all 502 passages using BM25 and BGE-M3 fusion. Each step appends one search record per annotated passage. The historical table below used the initial 20 passages before the event stage. Each row includes all previous fields.
 
 | Index | Open Hit@1 | Open Hit@3 | Open MRR | Matched Hit@3 | Search Hit@3 | Search Hit@5 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -142,7 +226,40 @@ The model abstained on both retrieval misses. For 1.16 the candidates were 7.28,
 
 Ollama reported all 5,586,592,726 model bytes in VRAM. A loaded GPU sample showed 2,460 MiB free. This run did not measure peak usage or GPU co-location with BGE-M3.
 
+### Expanded bilingual evaluation
+
+The [40 questions](../evaluations/evidence-holdout.json) were frozen before adding events and the three new passages. They cover 16 answerable topics in both languages and four unsupported topics in both languages. Half of the answerable topics have pilot annotations. The prompts and labels are AI drafts derived from the original edition. They need independent human review. The set is now diagnostic and should not be used to tune a release threshold.
+
+Run `.venv/semantic/Scripts/python.exe -X utf8 scripts/benchmark_evidence.py --holdout` with the private model connected. Only the question and locale enter the answer request. Each supported success requires the intended ID and the required source phrase inside a validated citation. A successful refusal requires an unanswerable question. Neither metric certifies every claim in a generated explanation.
+
+| Qwen3 8B with BGE-M3 and BM25 | Baseline | Expanded pilot |
+|---|---:|---:|
+| Target among top three | 24/32 | 29/32 |
+| English supported citations | 9/16 | 12/16 |
+| Chinese supported citations | 10/16 | 12/16 |
+| Supported citations on annotated topics | 9/16 | 15/16 |
+| Supported citations on other topics | 10/16 | 9/16 |
+| Incorrect passage IDs | 3 | 1 |
+| Unsupported requests refused | 8/8 | 8/8 |
+| Median seconds per request | 3.63 | 4.22 |
+
+The expanded pilot held 23 passages. `--policy annotated` now loads all 502, so a rerun will not reproduce this column. An additional replay of the source filter changed no decisions. An overlapping diagnostic run used the same server for part of the pilot, so repeat latency tests under isolated load. Cumulative top-three hits across baseline, themes, teaching, questions, relationships and events were 24, 23, 28, 27, 27 and 29. The remaining wrong citation answered the English question on emulating the worthy with 4.14 instead of 4.17. The Chinese 2.17 target fell outside the top three. Keep draft retrieval offline while checking coverage bias and alternate names.
+
+### Automatic evidence verification experiment
+
+With the semantic environment and private Ollama tunnel active, run `.venv/semantic/Scripts/python.exe -X utf8 scripts/benchmark_evidence.py`. This uses CPU BGE-M3, BM25 and Qwen3 8B. For each ranking the API sees the question and up to three originals. Only the scorer reads the target passage ID from the direct draft. The third policy replays the annotation-assisted responses with the [source check](ai-system.md#evidence-verification-pilot) so that generation is identical.
+
+| Policy on 24 supported questions | Target in top three | Target cited | Other ID cited | Refused | Median seconds |
+|---|---:|---:|---:|---:|---:|
+| Hybrid retrieval | 21 | 16 | 0 | 8 | 4.105 |
+| Hybrid with draft annotations | 22 | 19 | 0 | 5 | 4.479 |
+| Annotations plus source check | 22 | 19 | 0 | 5 | 4.479 |
+
+The three additional citations were the English questions about Yan Hui, Zai Yu and Fan Chi in the matched development set. Both rankings cited the target on five of six original questions and four of six new exchange questions. The source check caught errors in controlled drafts but had no incorrect automatic citations to reject here. These are passage IDs, not independent judgments of answer quality. Timing covers warm retrieval and API processing including SSH transport, plus the local replay check where applicable. Keep the default ranking and reviewer until a larger independently labeled set shows a gain.
+
 ### Candidate depth and answer quality
+
+The adaptive benchmark separates an answer citing a different passage (`wrongCitations`) from one citing the target without the required supporting clause (`missingSupport`). Both fail the supported question. A refusal counts toward neither citation error.
 
 Run `.venv/semantic/Scripts/python.exe scripts/benchmark_answer_retrieval.py` from the repository root with both pinned models available. Only the eight questions with a reference passage enter this retrieval comparison. Reranking scores the first 20 fused evidence records before grouping. Times cover retrieval on CPU and exclude model loading and answer generation. The same ordering supplies all three cutoffs.
 

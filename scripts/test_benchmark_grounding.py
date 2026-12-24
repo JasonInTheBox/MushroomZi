@@ -20,7 +20,7 @@ def load_originals():
     return originals
 
 
-@pytest.mark.parametrize("path", [PAIRS_PATH, MATCHED_PATH])
+@pytest.mark.parametrize("path", [PAIRS_PATH, MATCHED_PATH, Path("evaluations/exchanges.json")])
 def test_grounding_pairs_are_valid_bilingual_and_disjoint_from_dev_fixture(path):
     originals = load_originals()
     pairs = json.loads(path.read_bytes())
@@ -98,6 +98,7 @@ def test_score_grounding_pairs_tracks_false_acceptances_and_rejections_separatel
         return v
 
     app.state.review = stub_review
+    app.state.only_describes = lambda *_: False
     with TestClient(app, headers={"Authorization": f"Bearer {token}"}) as client:
         result = score_grounding_pairs(client, pairs, reviews)
 

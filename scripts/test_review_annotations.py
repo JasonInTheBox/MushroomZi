@@ -18,14 +18,16 @@ def copy_pilot(tmp_path):
 
 def test_review_summary_and_passage_view():
     summary = review_summary(PILOT)
-    assert summary["total"] == 20
-    assert summary["counts"]["draft"] == 20
+    assert summary["total"] == len(load_pilot().passages)
+    assert sum(summary["counts"].values()) == summary["total"]
     assert any(item["passageId"] == "analects.12.07" for item in summary["flaggedTurns"])
 
     view = format_passage_view("analects.12.07", PILOT)
     assert "analects.12.07" in view
     assert "contextual" in view
     assert "子貢問政" in view
+    assert "Reported speaker" in format_passage_view("analects.12.22", PILOT)
+    assert "Subject: zai-yu" in format_passage_view("analects.05.10", PILOT)
 
 
 def test_apply_decision_enforces_provenance_and_reset(tmp_path):
@@ -47,12 +49,33 @@ def test_apply_decision_enforces_provenance_and_reset(tmp_path):
         "analects.12.22", "needs_revision", reviewer="Jason", note="Mark nested speech as reported", path=path
     )
     assert flagged["reviewStatus"] == "needs_revision"
-    assert review_summary(path)["counts"] == {"draft": 18, "approved": 1, "needs_revision": 1}
+    assert load_pilot(path).passages[0].review_status == "approved"
+    assert review_summary(path)["counts"]["needs_revision"] >= 1
+
+    # An edit cancels the approval, leaves other rows reviewable, and a new approval restores it.
+    data = json.loads(path.read_bytes())
+    data["passages"][0]["teaching"]["en"] = "Edited after approval."
+    path.write_text(json.dumps(data), encoding="utf-8")
+    assert load_pilot(path).passages[0].review_status == "needs_revision"
+    apply_decision("analects.01.01", "approved", reviewer="Jason", path=path)
+    assert load_pilot(path).passages[0].review_status == "approved"
 
     reset = apply_decision("analects.01.01", "draft", path=path)
     assert reset["reviewStatus"] == "draft"
     assert "reviewedBy" not in reset and "reviewedAt" not in reset
     assert load_pilot(path).passages[0].review_status == "draft"
+
+
+def test_unresolved_speakers_block_approval(tmp_path):
+    path = copy_pilot(tmp_path)
+    data = json.loads(path.read_bytes())
+    row = next(p for p in data["passages"] if p["passageId"] == "analects.19.14")
+    row["turns"][0].update(speaker="unresolved", attribution="contextual")
+    path.write_text(json.dumps(data), encoding="utf-8")
+    before = path.read_bytes()
+    with pytest.raises(ValueError, match="unresolved speaker"):
+        apply_decision("analects.19.14", "approved", reviewer="Editor", path=path)
+    assert path.read_bytes() == before
 
 
 def test_reported_attribution_is_accepted_by_schema(tmp_path):
@@ -80,8 +103,13 @@ def test_loopback_review_server_get_and_post(tmp_path):
 
         with urllib.request.urlopen(f"{base}/api/passages") as resp:
             payload = json.loads(resp.read().decode("utf-8"))
-            assert payload["summary"]["total"] == 20
+            assert payload["summary"]["total"] == len(payload["passages"])
             assert payload["passages"][0]["source"]["original"].startswith("子曰")
+            assert len(payload["passages"]) == 502 and not payload["sourceOnly"]
+            trust = next(r for r in payload["passages"] if r["passageId"] == "analects.12.07")
+            assert "said the Master" in trust["parallel"][3]["english"]
+            assert all(t["english"] in trust["source"]["translation"] for t in trust["parallel"])
+            assert all(r["source"]["evidence"]["quote"] in r["source"]["original"] for r in payload["passages"])
 
         req = urllib.request.Request(
             f"{base}/api/decide",

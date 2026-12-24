@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 
 from passage_annotations import PILOT, load_pilot
+from source_evidence import source_index
 from validate_corpus import BOOKS_DIR
 
 BASE_PEOPLE = {
@@ -25,7 +26,7 @@ BASE_PEOPLE = {
     "ji-kangzi": ["季康子", "Ji Kangzi"],
     "meng-yizi": ["孟懿子", "Meng Yizi"],
     "disciples": ["門人", "disciples"],
-    "narrator": ["narrator"],
+    "unresolved": ["unresolved"],
 }
 
 SPEECH_RE = re.compile(r"(?:^|(?<=[。、，,\s]))([一-鿿]{0,3}?)(?:問|對)?曰")
@@ -52,7 +53,7 @@ def extract_draft_turns(text: str, alias_map: dict[str, str]) -> list[dict]:
         return [{
             "start": 0,
             "end": len(text),
-            "speaker": "narrator",
+            "speaker": "unresolved",
             "addressee": None,
             "attribution": "contextual",
             "marker": text[:min(4, len(text))],
@@ -69,13 +70,13 @@ def extract_draft_turns(text: str, alias_map: dict[str, str]) -> list[dict]:
         if not span_text:
             continue
         marker = match.group(0)
-        # Resolve longest matching alias at the start of span_text (matching passage_annotations.py).
-        alias = max((name for name in alias_map if span_text.startswith(name)), key=len, default="")
-        if alias and marker.startswith(alias):
+        # Require the entire name. 子 is also the first character of many disciples' names.
+        alias = marker[:-1].removesuffix("問").removesuffix("對")
+        if alias in alias_map:
             speaker = alias_map[alias]
             attribution = "explicit"
         else:
-            speaker = "confucius" if marker in {"曰", "對曰"} else "narrator"
+            speaker = "unresolved"
             attribution = "contextual"
         turns.append({
             "start": start,
@@ -104,6 +105,7 @@ def scaffold_corpus(books: set[int] | None = None, seed_path: Path = PILOT) -> d
             seeded[row["passageId"]] = row
 
     alias_map = _alias_lookup(people)
+    evidence = source_index()
     passages = []
     for book_file in sorted(BOOKS_DIR.glob("book-*.json")):
         book_data = json.loads(book_file.read_bytes())
@@ -116,28 +118,14 @@ def scaffold_corpus(books: set[int] | None = None, seed_path: Path = PILOT) -> d
                 passages.append(seeded[pid])
                 continue
             original = item["original"]["text"]
-            legge = next((t["text"] for t in item.get("translations", []) if t.get("language") == "en"), "")
-            summary_en = " ".join(legge.split())[:220] or f"Analects passage {pid}"
             passages.append({
                 "passageId": pid,
                 "originalSha256": hashlib.sha256(original.encode("utf-8")).hexdigest(),
                 "reviewStatus": "draft",
-                "themes": [f"book-{book_num:02d}"],
-                "teaching": {
-                    "en": summary_en,
-                    "zh": original[:120],
-                },
-                "application": {
-                    "en": f"Everyday reflection on {pid} (draft pending editorial review).",
-                    "zh": f"{pid} 日常應用草稿（待審閱）。",
-                },
-                "question": {
-                    "en": f"What does Analects {book_num}.{item['number']} teach?",
-                    "zh": f"《論語》{book_num}.{item['number']} 講述了什麼道理？",
-                },
+                "themes": list(dict.fromkeys([evidence[pid]["theme"], *item.get("themes", [])])),
                 "related": [],
                 "turns": extract_draft_turns(original, alias_map),
-                "note": "Scaffolded draft turn spans; review before approval.",
+                "note": evidence[pid].get("uncertain", "Draft segmentation. Check every turn before approval."),
             })
     return {
         "schemaVersion": 1,

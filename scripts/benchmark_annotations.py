@@ -14,10 +14,20 @@ from search_analects import BOOKS_DIR, TextRecord, build_records, evidence_score
 INDEPENDENT_FIXTURE = Path("evaluations/retrieval-independent.json")
 
 
+def original_pilot(pilot):
+    """Keep the membership used to label the independent and adaptive fixtures (917db69)."""
+    ids = """01.01 01.16 02.03 02.11 02.15 04.14 04.15 04.17 05.10 06.30
+             07.16 07.22 12.01 12.07 12.22 13.23 15.24 15.31 16.04 19.21""".split()
+    rows = {p.passage_id: p for p in pilot.passages}
+    return pilot.model_copy(update={"passages": [rows[f"analects.{pid}"] for pid in ids]})
+
+
 def _field_records(pilot, field_name):
     rows = {p.passage_id: p for p in pilot.passages}
     extra = []
     for pid, p in rows.items():
+        if field_name in {"teaching", "application", "question"} and not getattr(p, field_name):
+            continue
         if field_name == "themes":
             fields = [theme.replace("-", " ") for theme in p.themes]
         elif field_name == "teaching":
@@ -28,7 +38,7 @@ def _field_records(pilot, field_name):
             fields = [p.question.en, p.question.zh]
         elif field_name == "participants":
             participants = dict.fromkeys(
-                person for turn in p.turns for person in (turn.speaker, turn.addressee) if person
+                person for turn in p.turns for person in (turn.speaker, turn.addressee) if person and person != "unresolved"
             )
             fields = [alias for person in participants for alias in pilot.people[person]]
         elif field_name == "related":
@@ -67,18 +77,26 @@ def variants(records, pilot):
     rows = {p.passage_id: p for p in pilot.passages}
     if not rows.keys() <= {record.passage_id for record in records}:
         raise ValueError("Pilot references an ineligible passage")
-    for stage in ("themes", "teaching", "questions", "relationships"):
+    for stage in ("themes", "teaching", "questions", "relationships", "focus"):
         extra = []
         for pid, p in rows.items():
             if stage == "themes":
                 fields = [theme.replace("-", " ") for theme in p.themes]
             elif stage == "teaching":
+                if not p.teaching:
+                    continue
                 fields = [p.teaching.en, p.teaching.zh]
             elif stage == "questions":
-                fields = [p.question.en, p.question.zh, p.application.en, p.application.zh]
+                fields = [text for pair in (p.question, p.application) if pair for text in (pair.en, pair.zh)]
+                if not fields:
+                    continue
+            elif stage == "focus":
+                if not p.focus:
+                    continue
+                fields = [p.focus.event.en, p.focus.event.zh, *pilot.people.get(p.focus.subject, [])]
             else:
                 participants = dict.fromkeys(person for turn in p.turns
-                                             for person in (turn.speaker, turn.addressee) if person)
+                                             for person in (turn.speaker, turn.addressee) if person and person != "unresolved")
                 fields = [alias for person in participants for alias in pilot.people[person]]
                 fields += [rows[other].themes[0].replace("-", " ") for other in p.related if other in rows]
             extra.append(TextRecord(
@@ -186,6 +204,8 @@ def adaptive_ranked(base_records, base_index, extra_records, extra_index, query,
 
 def benchmark_independent(pilot, make_dense=dense_scorer, fixture_path=INDEPENDENT_FIXTURE):
     """Measure each annotation field independently on unseen annotated and unannotated bilingual queries."""
+    if fixture_path == INDEPENDENT_FIXTURE:
+        pilot = original_pilot(pilot)
     base = build_records(BOOKS_DIR, publishable_only=True)
     variant_list = list(independent_variants(base, pilot))
     indexes = {name: (records, build_bm25_index(records, k1=1.2, b=0.25)) for name, records in variant_list}

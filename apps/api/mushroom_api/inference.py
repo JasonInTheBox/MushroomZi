@@ -115,7 +115,7 @@ requested or made, attributionCorrect is true. Mark uncertain checks false."""
     return invoke_for_question(question, system, data, Review)
 
 
-def only_describes(explanation, person):
+def only_describes(explanation, person, *, model_name=MODEL, reasoning=False):
     """Confirm the answer describes person's conduct and credits nobody with speaking."""
     # The review often puts a passage's subject (君子) in answerSpeaker, and rewording it did not help.
     # Judging the answer alone does. Only a clear "described" releases it.
@@ -137,7 +137,9 @@ Examples:
 "賢人解釋，長輩應受尊敬。" 賢人 = speaker
 "商人不聽別人的勸告，也不感到後悔。" 商人 = described"""
     try:
-        verdict = Role.model_validate(invoke(system, {"text": explanation, "person": person}, Role, num_predict=32))
+        verdict = Role.model_validate(invoke(system, {"text": explanation, "person": person}, Role,
+                                             model_name=model_name, reasoning=reasoning,
+                                             num_predict=1024 if reasoning else 32))
     except (ValidationError, json.JSONDecodeError):
         return False
     return verdict.role == "described"

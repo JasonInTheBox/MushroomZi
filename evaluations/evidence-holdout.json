@@ -1,0 +1,142 @@
+[
+  {
+    "id": "visitors",
+    "passageId": "analects.01.01",
+    "support": "有朋自遠方來",
+    "en": "What makes a visit from distant friends a happy occasion in the opening saying?",
+    "zh": "開篇哪一種來訪讓人感到快樂？"
+  },
+  {
+    "id": "office",
+    "passageId": "analects.04.14",
+    "support": "患所以立",
+    "en": "When I have no official position, what should concern me about my qualifications?",
+    "zh": "尚未獲得官位時，應當憂慮自己是否具備甚麼條件？"
+  },
+  {
+    "id": "thread",
+    "passageId": "analects.04.15",
+    "support": "忠恕",
+    "en": "After Confucius left, which two words did Zengzi use to explain the Way to the disciples?",
+    "zh": "孔子離去後，曾子用哪兩個字向門人解釋夫子之道？"
+  },
+  {
+    "id": "worthy",
+    "passageId": "analects.04.17",
+    "support": "見賢思齊",
+    "en": "What should seeing a worthy person make me aspire to?",
+    "zh": "看見賢德的人時，應立下甚麼志向？"
+  },
+  {
+    "id": "sage",
+    "passageId": "analects.06.30",
+    "support": "必也聖乎",
+    "en": "What higher ideal did Confucius invoke when Zigong described someone who could rescue the multitude?",
+    "zh": "子貢提到有人能博施濟眾，孔子認為這恐怕已達到甚麼境界？"
+  },
+  {
+    "id": "pillow",
+    "passageId": "analects.07.16",
+    "support": "曲肱而枕之",
+    "en": "What did Confucius use for a pillow in his description of a joyful simple life?",
+    "zh": "孔子描述粗食飲水的樂趣時，以甚麼作枕頭？"
+  },
+  {
+    "id": "conformity",
+    "passageId": "analects.13.23",
+    "support": "小人同而不和",
+    "en": "How does the petty person's agreement fall short of true harmony?",
+    "zh": "小人表面上與人一致，實際上欠缺甚麼？"
+  },
+  {
+    "id": "friends",
+    "passageId": "analects.16.04",
+    "support": "友多聞",
+    "en": "Besides upright and honest friends, what third kind of friend is beneficial?",
+    "zh": "除了正直和誠信的人，還有哪一類朋友對自己有益？"
+  },
+  {
+    "id": "daily",
+    "passageId": "analects.01.04",
+    "support": "與朋友交而不信乎",
+    "en": "In his daily self-examination, what does Zengzi ask about his dealings with friends?",
+    "zh": "曾子每日自省時，對自己與朋友往來提出甚麼問題？"
+  },
+  {
+    "id": "admission",
+    "passageId": "analects.02.17",
+    "support": "不知爲不知",
+    "en": "What does the Master tell You to acknowledge about matters outside his knowledge?",
+    "zh": "孔子教導由，遇到自己不知道的事應如何承認？"
+  },
+  {
+    "id": "neighbors",
+    "passageId": "analects.04.25",
+    "support": "必有鄰",
+    "en": "Why does virtue never remain alone?",
+    "zh": "有德者不會孤單，必定會有甚麼？"
+  },
+  {
+    "id": "wen",
+    "passageId": "analects.05.15",
+    "support": "不恥下問",
+    "en": "When Zigong asked about Kong Wenzi, what kind of questioning was he unashamed of?",
+    "zh": "子貢詢問孔文子的諡號時，孔子說他不以向誰請教為恥？"
+  },
+  {
+    "id": "mourning",
+    "passageId": "analects.07.09",
+    "support": "未嘗飽",
+    "en": "How much did Confucius eat when seated beside someone in mourning?",
+    "zh": "孔子在有喪事的人身旁吃飯時，會吃到飽嗎？"
+  },
+  {
+    "id": "river",
+    "passageId": "analects.09.17",
+    "support": "不舍晝夜",
+    "en": "By the river, what did Confucius say about the flow during day and night?",
+    "zh": "孔子站在河邊說，流逝的事物晝夜會停下來嗎？"
+  },
+  {
+    "id": "basket",
+    "passageId": "analects.09.19",
+    "support": "未成一簣",
+    "en": "In the mountain-building analogy, how much work remained when the builder stopped?",
+    "zh": "堆山的比喻中，停下來時還差多少土才完工？"
+  },
+  {
+    "id": "wind",
+    "passageId": "analects.12.19",
+    "support": "草上之風必偃",
+    "en": "In the reply to Ji Kangzi, what happens to grass when the wind passes over it?",
+    "zh": "孔子答季康子時，用風吹過草地後的甚麼現象作比喻？"
+  },
+  {
+    "id": "village",
+    "passageId": null,
+    "support": null,
+    "en": "Which village did the visiting friends in the opening saying come from?",
+    "zh": "開篇提到遠來的朋友從哪個村莊出發？"
+  },
+  {
+    "id": "disciples",
+    "passageId": null,
+    "support": null,
+    "en": "How many disciples heard Zengzi explain the single thread of the Way?",
+    "zh": "曾子解釋一以貫之時，在場聽講的門人有多少位？"
+  },
+  {
+    "id": "river-name",
+    "passageId": null,
+    "support": null,
+    "en": "What was the name of the river where the Master spoke of time passing?",
+    "zh": "孔子感嘆晝夜不息的那條河叫甚麼名字？"
+  },
+  {
+    "id": "meal",
+    "passageId": null,
+    "support": null,
+    "en": "What dish was served when Confucius sat beside the mourner?",
+    "zh": "孔子在有喪事的人身旁吃的是哪一道菜？"
+  }
+]

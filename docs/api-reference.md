@@ -78,7 +78,7 @@ Run one API worker. Use the signed-in beta configuration above for the reader. A
 | Route under `/v1/conversations` | Current JSON behavior |
 |---|---|
 | POST / GET on the collection | Create a thread (201) or list the caller's threads (default 20, limit 1–50). |
-| GET / DELETE `/{id}` | Return the transcript or mark the thread deleted (204). Other owners and deleted threads receive 404. SQL retains the rows. |
+| GET / DELETE `/{id}` | Return the transcript or permanently delete the caller’s thread and its turns (204). Other owners and requests for missing or deleted threads receive 404. |
 | POST `/{id}/turns` | Submit `ChatRequest` with a UUID `turnId`. Return a verified `TurnResponse` or the prior result for an identical retry. Conflicting claims return 409 and a busy model returns 429. |
 | GET `/{id}/turns/{turnId}` | Recover the completed response. A missing result returns 404. |
 
