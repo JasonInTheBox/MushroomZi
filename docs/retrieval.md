@@ -15,7 +15,7 @@ Run `.venv/phase8/Scripts/python.exe -X utf8 scripts/source_evidence.py` for an 
 - The [parallel excerpts](../content/annotations/legge-turns.json) align 861 segments across all 502 passages. Each excerpt must occur in order in that passage’s local Legge translation. Chinese offsets, speakers, addressees and reported speakers must match the annotation. The English evidence distinguishes named, contextual, reported and anonymous attributions. A match verifies the excerpt and recorded alignment, not the correctness of every interpretation.
 - The default local editor shows 502 annotated records and zero source-only records. Draft scaffolding leaves absent teachings, questions and applications empty. It cannot approve an unresolved speaker or a missing teaching. Preserve the source IDs and review each new dialogue before indexing it.
 
-The owner approved all 502 records on 2026-12-23. Of these, 14.1, 16.12, 19.14, 19.15 and 20.1 had their speakers confirmed individually. Four (5.10, 12.7, 12.22 and 13.4) were decided one at a time. The other 493 were approved in bulk without being read individually, and their `reviewNote` says so. Treat them as authorized for use, not as checked readings. In 5.10 both sources distinguish the sleeping subject from the Master. In 12.7 Legge explicitly names the Master for both bare 曰 replies. In 12.22 Fan Chi reports the Master's earlier statement to Zixia, who then responds. In 13.4 Legge's gardening reply is passive and the Chinese reply uses bare 曰. The teacher's identity there remains contextual. The final remark follows Fan Chi's departure with no named addressee.
+The owner approved all 502 records on 2026-12-23. The 20 Book 10 records have since been [rewritten](#book-10-rewrite) and returned to draft. Of these, 14.1, 16.12, 19.14, 19.15 and 20.1 had their speakers confirmed individually. Four (5.10, 12.7, 12.22 and 13.4) were decided one at a time. The other 493 were approved in bulk without being read individually, and their `reviewNote` says so. Treat them as authorized for use, not as checked readings. In 5.10 both sources distinguish the sleeping subject from the Master. In 12.7 Legge explicitly names the Master for both bare 曰 replies. In 12.22 Fan Chi reports the Master's earlier statement to Zixia, who then responds. In 13.4 Legge's gardening reply is passive and the Chinese reply uses bare 曰. The teacher's identity there remains contextual. The final remark follows Fan Chi's departure with no named addressee.
 
 The [draft dataset](../content/annotations/analects-pilot.json) contains 502 passages with 657 explicitly marked turns, 143 contextual turns, eight reported turns, 11 anonymous turns and 42 narrative segments. The [validator](../scripts/passage_annotations.py) checks IDs, participants, markers, original text digests and exact ordered spans. Run from the repository root in the semantic environment.
 
@@ -268,6 +268,21 @@ The three additional citations were the English questions about Yan Hui, Zai Yu 
 | Earlier questions on other passages | 37/44 | 39/44 |
 
 The fresh set gained three targets and lost two, so it shows no clear benefit. Most of the earlier gain comes from passages in the original pilot, which many earlier questions were written to test. The other 482 teachings are shorter, with a median of 11 English words against 15.5, and often omit the scene. The 10.11 teaching mentions injuries and horses but not the fire. Leave `MUSHROOM_ZI_ANNOTATIONS_PATH` unset for retrieval until fuller teachings improve a new fresh set. The questions above are now diagnostic.
+
+### Book 10 rewrite
+
+The 20 Book 10 teachings now name the scene in plain English and Chinese. They were written from the original and Legge. The [80 questions](../evaluations/book-10-notes.json) came from `gemma2:9b-instruct-q4_K_M`, which saw only the passages. They were committed before the rewrite and read only after the measurement. Each version runs through the same live search.
+
+| Target among the top three | No notes | Earlier notes | Rewritten notes |
+|---|---:|---:|---:|
+| Book 10, English | 35/40 | 35/40 | 36/40 |
+| Book 10, Chinese | 26/40 | 28/40 | **37/40** |
+| Book 10, target ranked first | 46/80 | 51/80 | **65/80** |
+| All other question sets | 95/128 | 106/128 | 108/128 |
+
+Against the earlier notes, 11 Book 10 questions entered the top three and one left. Elsewhere one earlier question left, when 10.2 moved above 1.1 for a question on visitors. The two gains elsewhere were both 10.11, whose earlier miss was known before the rewrite. The questions are literal and some of the Chinese is unnatural, so real readers may do worse. Measure drafts with `scripts/benchmark_approved_notes.py --drafts`. Add `--notes` for an earlier file.
+
+The rewritten notes are drafts until the owner reads and approves them.
 
 ### Candidate depth and answer quality
 

@@ -13692,8 +13692,8 @@
         "speech"
       ],
       "teaching": {
-        "en": "The Master varies his speech with setting and rank.",
-        "zh": "孔子視場合與交談對象調整言談。"
+        "en": "In his home village Confucius seemed simple and quiet, almost as if he could not speak well. In the ancestral temple and at court he spoke fluently but with care. He was easygoing with junior officials, polite and exact with senior ones, and respectfully uneasy when the ruler was present.",
+        "zh": "孔子在家鄉顯得樸實寡言，好像不太會說話；到了宗廟和朝廷，說話清楚流暢，只是很謹慎。他和下級官員談話輕鬆直率，和上級官員談話溫和而講究分寸，國君在場時則恭敬不安。"
       },
       "focus": {
         "event": {
@@ -13721,18 +13721,14 @@
         "zh": "隨場合調整問候。"
       },
       "originalSha256": "8e25894b95c174db5ae9865911315da921d6a8e8dc971767d9080794d473e624",
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "question": {
         "en": "What does this passage say about village and court?",
         "zh": "本章如何談到鄉黨朝廷？"
       },
       "related": [
         "analects.07.38"
-      ],
-      "reviewedBy": "Junjie Liu",
-      "reviewedAt": "2026-12-24T05:37:44Z",
-      "reviewNote": "Approved in bulk at the owner's request. Not read individually.",
-      "approvedSha256": "2476c0a11194f57aa0201854fcce4d5715fe7327cb7d550dd118e16f788e5d9e"
+      ]
     },
     {
       "passageId": "analects.10.02",
@@ -13741,8 +13737,8 @@
         "etiquette"
       ],
       "teaching": {
-        "en": "After ushering a visitor out he reports the departure to the ruler.",
-        "zh": "送客後回報國君客已不再回頭。"
+        "en": "When the ruler asked him to receive a guest, his expression turned serious and his way of walking changed. He bowed to the people on his left and right while his robe stayed neat, and hurried forward with his arms out like a bird's wings. After the visitor left, he reported that the guest was no longer looking back.",
+        "zh": "國君派他接待賓客時，他神情立刻變得莊重，走路的樣子也不同了。他向左右兩旁的人作揖，衣服前後仍然整齊，快步向前時像鳥展開翅膀。客人離開後，他一定回報說客人已經不再回頭看了。"
       },
       "focus": {
         "event": {
@@ -13770,18 +13766,14 @@
         "zh": "確認客人平安離開。"
       },
       "originalSha256": "ffa7059cc43a6801edbc6f19da02dd059a3e0b5dce1aa77466eb00f9d2061f02",
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "question": {
         "en": "What does this passage say about receiving guests?",
         "zh": "本章如何談到接賓？"
       },
       "related": [
         "analects.10.03"
-      ],
-      "reviewedBy": "Junjie Liu",
-      "reviewedAt": "2026-12-24T05:37:44Z",
-      "reviewNote": "Approved in bulk at the owner's request. Not read individually.",
-      "approvedSha256": "a8d357e61e8fd22f2ae08c2e70089bb43d75a6f1ef094bee6e162cf3bc2ec575"
+      ]
     },
     {
       "passageId": "analects.10.03",
@@ -13790,8 +13782,8 @@
         "respect"
       ],
       "teaching": {
-        "en": "Posture, steps and breathing change with proximity to the ruler’s place.",
-        "zh": "近君位時姿勢、步履和呼吸皆有變化。"
+        "en": "Entering the palace gate, he bent low as if the gate were too small for him. He did not stand in the middle of the doorway or step on the threshold. Passing the ruler's empty seat he looked tense, and going up to the hall he lifted his robe and held his breath. Once he came down the steps, he relaxed and looked pleased.",
+        "zh": "走進宮殿大門時，他彎著身子，好像門太小容不下他。他不站在門的正中間，也不踩門檻。經過國君的空座位時神色緊張，提起衣襬上堂時屏住呼吸，好像不敢喘氣。走下台階後才放鬆，露出愉快的樣子。"
       },
       "focus": {
         "event": {
@@ -13819,18 +13811,14 @@
         "zh": "留意正式場合入場禮節。"
       },
       "originalSha256": "b46f4896a70a71efb20d23f72d535013ed247ed96f59872f46e4318997b1dcf8",
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "question": {
         "en": "What does this passage say about palace entry?",
         "zh": "本章如何談到入公門？"
       },
       "related": [
         "analects.10.02"
-      ],
-      "reviewedBy": "Junjie Liu",
-      "reviewedAt": "2026-12-24T05:37:44Z",
-      "reviewNote": "Approved in bulk at the owner's request. Not read individually.",
-      "approvedSha256": "30ef9681180eb8653e58ad479b56138dee42c9a0a523c3ac5a013ef522fc2a6d"
+      ]
     },
     {
       "passageId": "analects.10.04",
@@ -13839,8 +13827,8 @@
         "court"
       ],
       "teaching": {
-        "en": "Ceremonial gravity relaxes at the private meeting.",
-        "zh": "執圭時恭謹，私見時和悅。"
+        "en": "On a mission abroad he carried the ruler's jade tablet bent over, as if it were too heavy to hold. He looked nervous and took small, dragging steps. When presenting the gifts his face was calm, and at the private meeting afterwards he was cheerful.",
+        "zh": "出使他國時，他捧著國君的玉圭，彎著身子，好像重得拿不動，神情緊張，小步拖著腳走。獻上禮物時臉色和緩，到了私下會面時就輕鬆愉快。"
       },
       "focus": {
         "event": {
@@ -13868,18 +13856,14 @@
         "zh": "比較公私拜訪。"
       },
       "originalSha256": "713356869e40b1a10a0550f34684ae92f46dbaa5cacd458d1734ef4f33b49f29",
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "question": {
         "en": "What does this passage say about carrying the scepter?",
         "zh": "本章如何談到執圭？"
       },
       "related": [
         "analects.10.03"
-      ],
-      "reviewedBy": "Junjie Liu",
-      "reviewedAt": "2026-12-24T05:37:44Z",
-      "reviewNote": "Approved in bulk at the owner's request. Not read individually.",
-      "approvedSha256": "b6758871039f3b13d1d9d66b19cb50b47f5e6b0a4815571c850c2186fb66cb1b"
+      ]
     },
     {
       "passageId": "analects.10.05",
@@ -13888,8 +13872,8 @@
         "ritual"
       ],
       "teaching": {
-        "en": "Clothing changes with weather, mourning and ceremonial duties.",
-        "zh": "服飾隨時節、喪事與禮儀調整。"
+        "en": "These are rules about clothes, traditionally read as Confucius's own habits. They avoid purple trim and red for casual wear, use a light layer over an inner garment in hot weather, and match fur coats to the color of the robe. The right sleeve of the house coat is shorter, and the sleeping garment is one and a half times body length. Lamb's fur and black caps are not worn to offer condolences. Fasting calls for clean linen, different food and a different seat.",
+        "zh": "這一章談穿衣服的規矩，傳統上看作孔子的習慣。不用深紫色鑲邊，便服不用紅色；夏天穿薄衣，裡面要有內衣；皮衣要配同色的外衣。家居皮衣的右袖較短，睡衣長度是身高的一倍半。弔喪不穿黑羊皮衣、不戴黑帽。齋戒時穿乾淨的布衣，改變飲食，也換座位。"
       },
       "focus": {
         "event": {
@@ -13917,18 +13901,14 @@
         "zh": "按場合選衣。"
       },
       "originalSha256": "b92fe4234d3d915da3bbab688435752821651cd786547c297cd8284bf4bf444c",
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "question": {
         "en": "What does this passage say about choosing garments?",
         "zh": "本章如何談到服飾之宜？"
       },
       "related": [
         "analects.09.27"
-      ],
-      "reviewedBy": "Junjie Liu",
-      "reviewedAt": "2026-12-24T05:37:44Z",
-      "reviewNote": "Approved in bulk at the owner's request. Not read individually.",
-      "approvedSha256": "574dcd61086235b3febd35e37feab1b3e7b7fefc0209d1d89a99fef734734e40"
+      ]
     },
     {
       "passageId": "analects.10.06",
@@ -13937,8 +13917,8 @@
         "moderation"
       ],
       "teaching": {
-        "en": "The account describes care over food quality and stopping before wine causes disorder.",
-        "zh": "記述慎選食物、飲酒不至亂。"
+        "en": "This passage lists eating habits. He did not mind his rice being finely cleaned or his meat being thinly cut. He refused food that was spoiled, discolored, smelly, badly cooked, out of season, cut wrongly or served without the right sauce. He ate less meat than rice, set no fixed limit on wine but never got drunk, avoided wine and dried meat from the market, and always had ginger. He did not talk while eating or in bed, and offered a little even of a simple meal.",
+        "zh": "這一章列出飲食習慣：不嫌米舂得精、肉切得細。變味、腐壞、顏色或氣味不對、煮壞了、不合時令、切得不正或沒有合適醬料的食物，他都不吃。吃肉不多過吃飯，喝酒沒有定量但不喝醉，不買市場上的酒和肉乾，每餐都有薑。吃飯時不交談，睡覺時不說話，即使粗茶淡飯也先恭敬地祭一下。"
       },
       "focus": {
         "event": {
@@ -13966,7 +13946,7 @@
         "zh": "討論地方飲食習慣。"
       },
       "originalSha256": "fa3b51eb7b5be0ef998542b13f199eca445be683df386f32926f2ae92fc7c8d8",
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "question": {
         "en": "What does this passage say about dining habits?",
         "zh": "本章如何談到飲食之節？"
@@ -13974,11 +13954,7 @@
       "related": [
         "analects.10.12"
       ],
-      "note": "The local commentary reports Zhu Xi’s proposed correction of 瓜 to 必. The source remains unchanged.",
-      "reviewedBy": "Junjie Liu",
-      "reviewedAt": "2026-12-24T05:37:44Z",
-      "reviewNote": "Approved in bulk at the owner's request. Not read individually.",
-      "approvedSha256": "9d1cacfd115e0d2cc3b1956231f71e1fe8f9bfcce1f3a7a41e809327f0072553"
+      "note": "The local commentary reports Zhu Xi’s proposed correction of 瓜 to 必. The source remains unchanged."
     },
     {
       "passageId": "analects.10.07",
@@ -13987,8 +13963,8 @@
         "order"
       ],
       "teaching": {
-        "en": "He waits for a properly placed mat before sitting.",
-        "zh": "席位不正便不坐。"
+        "en": "If his seating mat was not laid straight, he would not sit down on it.",
+        "zh": "坐席沒有擺正，他就不坐下。"
       },
       "focus": {
         "event": {
@@ -14016,18 +13992,14 @@
         "zh": "聚會前安排座位。"
       },
       "originalSha256": "95b150290bb38524b43851420b64982dfaf774c1108616133aaddabf0df8cdf1",
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "question": {
         "en": "What does this passage say about straightening a mat?",
         "zh": "本章如何談到正席？"
       },
       "related": [
         "analects.10.12"
-      ],
-      "reviewedBy": "Junjie Liu",
-      "reviewedAt": "2026-12-24T05:37:44Z",
-      "reviewNote": "Approved in bulk at the owner's request. Not read individually.",
-      "approvedSha256": "d311a0dcac3274ed156fb4fb8de0d4796792aca919d0d8069fcafbe725d27bc7"
+      ]
     },
     {
       "passageId": "analects.10.08",
@@ -14036,8 +14008,8 @@
         "respect"
       ],
       "teaching": {
-        "en": "He lets elders depart first and dresses formally for the village rite.",
-        "zh": "飲酒待長者先離，鄉儺時穿朝服。"
+        "en": "At village drinking parties he waited for the old people with walking sticks to leave, and then left right after them. When the villagers held a ceremony to drive away evil spirits and disease, he put on his court clothes and stood on the eastern steps.",
+        "zh": "和鄉親一起喝酒時，他等拄著拐杖的老人離開，才跟著離開。鄉里舉行驅鬼除疫的儀式時，他穿上朝服，站在東邊的台階上。"
       },
       "focus": {
         "event": {
@@ -14065,18 +14037,14 @@
         "zh": "方便長者先行。"
       },
       "originalSha256": "7d855f49316e51d34a01846c7b0e596cc9c3d5df038627871bfe54741a744a7b",
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "question": {
         "en": "What does this passage say about village observances?",
         "zh": "本章如何談到鄉里禮俗？"
       },
       "related": [
         "analects.10.09"
-      ],
-      "reviewedBy": "Junjie Liu",
-      "reviewedAt": "2026-12-24T05:37:44Z",
-      "reviewNote": "Approved in bulk at the owner's request. Not read individually.",
-      "approvedSha256": "5e025528d318a5790ad642f3e0df1eb25aae12b0f16d9e93743e4134bf5ce037"
+      ]
     },
     {
       "passageId": "analects.10.09",
@@ -14085,8 +14053,8 @@
         "respect"
       ],
       "teaching": {
-        "en": "Two bows accompany a message of inquiry abroad.",
-        "zh": "託人赴他邦問候時再拜相送。"
+        "en": "When he sent a messenger to greet someone in another state, he bowed twice as he saw the messenger off.",
+        "zh": "他託人到別的國家問候別人時，會向使者拜兩次，送他上路。"
       },
       "focus": {
         "event": {
@@ -14114,18 +14082,14 @@
         "zh": "託人轉達問候。"
       },
       "originalSha256": "d312d7f800ef979be4cdabce6f8c351903ebb29793d6ccdbdb8d56c50e5069d2",
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "question": {
         "en": "What does this passage say about sending greetings?",
         "zh": "本章如何談到遙致問候？"
       },
       "related": [
         "analects.10.08"
-      ],
-      "reviewedBy": "Junjie Liu",
-      "reviewedAt": "2026-12-24T05:37:44Z",
-      "reviewNote": "Approved in bulk at the owner's request. Not read individually.",
-      "approvedSha256": "4279b2a1301008410d740232fa22d3bd236b1192737bb01719a4e8c8a9dc8c2f"
+      ]
     },
     {
       "passageId": "analects.10.10",
@@ -14134,8 +14098,8 @@
         "caution"
       ],
       "teaching": {
-        "en": "He accepts the gift but declines to taste unfamiliar medicine.",
-        "zh": "恭受贈藥，因不了解而不敢嘗。"
+        "en": "Ji Kangzi, a powerful official, sent him medicine as a gift. He bowed and accepted it, but said he did not know what it was and did not dare to taste it.",
+        "zh": "當權的季康子送藥給他，他行禮收下，但坦白說自己不了解這種藥，不敢吃。"
       },
       "focus": {
         "event": {
@@ -14164,18 +14128,14 @@
         "zh": "坦言不了解贈品。"
       },
       "originalSha256": "8372504a6df4432de806d422a3eeff4f6d2d1333ff3a9db1d5a2f101b63c6c04",
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "question": {
         "en": "What does this passage say about unfamiliar medicine?",
         "zh": "本章如何談到受藥？"
       },
       "related": [
         "analects.07.13"
-      ],
-      "reviewedBy": "Junjie Liu",
-      "reviewedAt": "2026-12-24T05:37:44Z",
-      "reviewNote": "Approved in bulk at the owner's request. Not read individually.",
-      "approvedSha256": "307e8be553b8d96481fa14b51c8ffa23432b97d6892b6d0ebb852982e74be5fe"
+      ]
     },
     {
       "passageId": "analects.10.11",
@@ -14185,8 +14145,8 @@
         "benevolence"
       ],
       "teaching": {
-        "en": "The Master asks about injuries. The narrator adds that he did not ask about horses.",
-        "zh": "孔子問人有無受傷，敘述者補記不問馬。"
+        "en": "A stable burned down in a fire. When Confucius came back from court, he asked whether any people were hurt. The account adds that he did not ask about the horses.",
+        "zh": "馬廄失火燒掉了。孔子退朝回來，先問有沒有人受傷。文中還補充說，他沒有問馬的情況。"
       },
       "focus": {
         "event": {
@@ -14224,18 +14184,14 @@
         "zh": "事後先關心人員狀況。"
       },
       "originalSha256": "3c4c19df99fba16f536551336188a79cd1e654bf425362f0c04f98f850a1d260",
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "question": {
         "en": "What does this passage say about the stable fire?",
         "zh": "本章如何談到廐焚？"
       },
       "related": [
         "analects.12.22"
-      ],
-      "reviewedBy": "Junjie Liu",
-      "reviewedAt": "2026-12-24T05:37:44Z",
-      "reviewNote": "Approved in bulk at the owner's request. Not read individually.",
-      "approvedSha256": "99425c297825405baa7e35ecec9b9ff00615804e5e19bc149b71a2af8565a1a5"
+      ]
     },
     {
       "passageId": "analects.10.12",
@@ -14244,8 +14200,8 @@
         "ritual"
       ],
       "teaching": {
-        "en": "Cooked, raw and live gifts receive different treatment.",
-        "zh": "熟食、生肉和活物各有處置方式。"
+        "en": "When the ruler sent him cooked food, he straightened his mat and tasted it first. He cooked raw meat and offered it to his ancestors, and he kept a live animal alive and raised it. When he ate with the ruler, he tasted the food first while the ruler made the offering.",
+        "zh": "國君送來熟食，他擺正坐席先嚐一口；送來生肉，他煮熟後先供奉祖先；送來活的動物，他就養起來。陪國君吃飯，國君行祭禮時，他先嚐飯菜。"
       },
       "focus": {
         "event": {
@@ -14273,18 +14229,14 @@
         "zh": "詢問傳統贈禮的用途。"
       },
       "originalSha256": "c48244bf29ec6db4b422c231a0d0d6ac0c32748d834a7d02612128899ecf969a",
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "question": {
         "en": "What does this passage say about gifts of food?",
         "zh": "本章如何談到君賜食物？"
       },
       "related": [
         "analects.10.06"
-      ],
-      "reviewedBy": "Junjie Liu",
-      "reviewedAt": "2026-12-24T05:37:44Z",
-      "reviewNote": "Approved in bulk at the owner's request. Not read individually.",
-      "approvedSha256": "8432bcc7b34e5148891d746c5cc3428216ab55e65bdbfbe0589b65aa0ed59512"
+      ]
     },
     {
       "passageId": "analects.10.13",
@@ -14293,8 +14245,8 @@
         "respect"
       ],
       "teaching": {
-        "en": "Even in illness he observes formal dress conventions for a visit.",
-        "zh": "病中受君探視仍依禮加朝服。"
+        "en": "When he was sick in bed and the ruler came to visit, he lay with his head to the east and had his court robe spread over him, with the sash laid across it.",
+        "zh": "他生病躺在床上，國君來探望時，他頭朝東躺著，把朝服蓋在身上，再放上腰帶。"
       },
       "focus": {
         "event": {
@@ -14322,18 +14274,14 @@
         "zh": "討論探病禮節。"
       },
       "originalSha256": "ce172f60b7962780fdfab0c9e8e5afbd7a417ae9dd632178006e191228012508",
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "question": {
         "en": "What does this passage say about a ruler’s visit?",
         "zh": "本章如何談到君視疾？"
       },
       "related": [
         "analects.09.12"
-      ],
-      "reviewedBy": "Junjie Liu",
-      "reviewedAt": "2026-12-24T05:37:44Z",
-      "reviewNote": "Approved in bulk at the owner's request. Not read individually.",
-      "approvedSha256": "0ec454d17d5c1d22b57f90bba3ff15e6df2ff595b594a632cd20f37706c2ceb0"
+      ]
     },
     {
       "passageId": "analects.10.14",
@@ -14342,8 +14290,8 @@
         "promptness"
       ],
       "teaching": {
-        "en": "He sets out before the carriage is ready.",
-        "zh": "君命召即行，不等備車。"
+        "en": "When the ruler called for him, he set off on foot at once and did not wait for the horses to be harnessed to his carriage.",
+        "zh": "國君召見他，他馬上動身走路去，不等馬車準備好。"
       },
       "focus": {
         "event": {
@@ -14371,18 +14319,14 @@
         "zh": "收到召喚及時回應。"
       },
       "originalSha256": "cf6c8a38042953c798b474429acdf67ca9336911dde5b28a1166f7d1ea6d7398",
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "question": {
         "en": "What does this passage say about answering a summons?",
         "zh": "本章如何談到應召？"
       },
       "related": [
         "analects.09.16"
-      ],
-      "reviewedBy": "Junjie Liu",
-      "reviewedAt": "2026-12-24T05:37:44Z",
-      "reviewNote": "Approved in bulk at the owner's request. Not read individually.",
-      "approvedSha256": "ed82ceeedd359492313d9ce0d72d8d0fc89b1e797998bc589d7e1f626df3a5d2"
+      ]
     },
     {
       "passageId": "analects.10.15",
@@ -14391,8 +14335,8 @@
         "inquiry"
       ],
       "teaching": {
-        "en": "He asks about every matter upon entering the temple.",
-        "zh": "入大廟後每事都問。"
+        "en": "When he went into the great ancestral temple, he asked questions about everything he saw there.",
+        "zh": "他進入太廟時，每件事都要向人請教。"
       },
       "focus": {
         "event": {
@@ -14421,18 +14365,14 @@
         "zh": "請主人說明陌生禮俗。"
       },
       "originalSha256": "2a63019088e1d3edff62daada00994891d82c6bf2618c6557d4d711ff4ba9f0a",
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "question": {
         "en": "What does this passage say about temple questions?",
         "zh": "本章如何談到廟中問事？"
       },
       "related": [
         "analects.03.15"
-      ],
-      "reviewedBy": "Junjie Liu",
-      "reviewedAt": "2026-12-24T05:37:44Z",
-      "reviewNote": "Approved in bulk at the owner's request. Not read individually.",
-      "approvedSha256": "6d6c9bb5f0a8ca18475087c1fbc69750053ea5c88c2bcd8ef7cbe9abcea0a879"
+      ]
     },
     {
       "passageId": "analects.10.16",
@@ -14441,8 +14381,8 @@
         "friendship"
       ],
       "teaching": {
-        "en": "He offers to bury a friend who lacks someone to take charge.",
-        "zh": "朋友死而無人料理，他願辦理喪事。"
+        "en": "When a friend died and had no family to take charge, he said he would hold the funeral himself. When a friend gave him a present, even one as costly as a carriage and horses, he did not bow, unless it was meat from an ancestral sacrifice.",
+        "zh": "朋友死了，沒有親人料理後事，他就說由他來辦喪事。朋友送禮，即使是車和馬這樣貴重的東西，他也不行拜禮，除非送的是祭祀用過的肉。"
       },
       "focus": {
         "event": {
@@ -14470,18 +14410,14 @@
         "zh": "為喪親朋友安排支援。"
       },
       "originalSha256": "598161715a3680d822bd00f054718431cab5d50d5e4915363b8709132fffffd0",
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "question": {
         "en": "What does this passage say about burial arrangements?",
         "zh": "本章如何談到為友治喪？"
       },
       "related": [
         "analects.11.08"
-      ],
-      "reviewedBy": "Junjie Liu",
-      "reviewedAt": "2026-12-24T05:37:44Z",
-      "reviewNote": "Approved in bulk at the owner's request. Not read individually.",
-      "approvedSha256": "73a3fada856d0f60ee57db2100650b0ae19512694f0f04c5cedcd51bad7b44f2"
+      ]
     },
     {
       "passageId": "analects.10.17",
@@ -14490,8 +14426,8 @@
         "rest"
       ],
       "teaching": {
-        "en": "At home formal bearing relaxes.",
-        "zh": "居家時儀態較自在。"
+        "en": "He did not sleep stretched out stiffly like a dead body, and at home he relaxed and did not keep up a formal manner.",
+        "zh": "他睡覺時不像死屍那樣直挺挺地躺著，平常在家也很放鬆，不擺出嚴肅的樣子。"
       },
       "focus": {
         "event": {
@@ -14520,7 +14456,7 @@
         "zh": "比較公私場合的姿態。"
       },
       "originalSha256": "faaa662ed1c3dec42f43060d086153461312079c2af3e693cd6afddaf4085022",
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "question": {
         "en": "What does this passage say about manner at home?",
         "zh": "本章如何談到居家儀態？"
@@ -14528,11 +14464,7 @@
       "related": [
         "analects.07.04"
       ],
-      "note": "The local note records a variant 不客 for 不容. The draft follows Legge on informal bearing.",
-      "reviewedBy": "Junjie Liu",
-      "reviewedAt": "2026-12-24T05:37:44Z",
-      "reviewNote": "Approved in bulk at the owner's request. Not read individually.",
-      "approvedSha256": "4295ef060ccb20274c0ad6d8b09ba7e720193bce5b0014d42d8d5270d8342a97"
+      "note": "The local note records a variant 不客 for 不容. The draft follows Legge on informal bearing."
     },
     {
       "passageId": "analects.10.18",
@@ -14541,8 +14473,8 @@
         "mourning"
       ],
       "teaching": {
-        "en": "Mourning clothes prompt a change of manner even with a familiar person.",
-        "zh": "即使相熟，見對方穿喪服也會改容。"
+        "en": "His expression turned serious when he met someone in mourning clothes, even a close friend, and he was polite to officials in ceremonial caps and to blind people. From his carriage he leaned forward to salute mourners and people carrying population records. He stood up when a feast was served, and his face changed at sudden thunder or a fierce wind.",
+        "zh": "看見穿喪服的人，即使很熟，他也會變得嚴肅；看見戴禮帽的人和盲人，也一定有禮貌。坐在車上遇到穿喪服的人或背著戶籍簿的人，他會俯身致意。別人端上豐盛的酒席，他會站起來；忽然打雷或颳大風，他的神色也會改變。"
       },
       "focus": {
         "event": {
@@ -14570,18 +14502,14 @@
         "zh": "尊重熟悉同事的哀痛。"
       },
       "originalSha256": "609516062753eda6d1d26d6890e9a624e3d8ff5a62cb0198555a697b3fae38cf",
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "question": {
         "en": "What does this passage say about visible deference?",
         "zh": "本章如何談到禮敬之容？"
       },
       "related": [
         "analects.09.10"
-      ],
-      "reviewedBy": "Junjie Liu",
-      "reviewedAt": "2026-12-24T05:37:44Z",
-      "reviewNote": "Approved in bulk at the owner's request. Not read individually.",
-      "approvedSha256": "e3df0f350bdc2c9c48886d3aaebcd32eb396ce6adf6a79530dc7c5d5b86b2ba1"
+      ]
     },
     {
       "passageId": "analects.10.19",
@@ -14590,8 +14518,8 @@
         "etiquette"
       ],
       "teaching": {
-        "en": "Upright boarding accompanies restraint in speech and gestures.",
-        "zh": "登車正立，車中言語動作有節。"
+        "en": "Getting into a carriage, he stood up straight and held the strap. While riding he did not look back into the carriage, talk fast or point with his finger.",
+        "zh": "上車時，他站得端正，拉著扶手的繩帶。坐在車裡，他不回頭張望，不急促說話，也不用手指指點點。"
       },
       "focus": {
         "event": {
@@ -14619,18 +14547,14 @@
         "zh": "搭車注意禮貌。"
       },
       "originalSha256": "b66f4a2b3e1451330290fced07148e69c8b0ddb6169e7e06d4f50d4ad22eedbc",
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "question": {
         "en": "What does this passage say about carriage decorum?",
         "zh": "本章如何談到乘車之禮？"
       },
       "related": [
         "analects.10.03"
-      ],
-      "reviewedBy": "Junjie Liu",
-      "reviewedAt": "2026-12-24T05:37:44Z",
-      "reviewNote": "Approved in bulk at the owner's request. Not read individually.",
-      "approvedSha256": "e516afcd8c16514ec712b7762b61bdfe21e6ce42bced83ec41d70c9b9586faca"
+      ]
     },
     {
       "passageId": "analects.10.20",
@@ -14640,8 +14564,8 @@
         "hunting"
       ],
       "teaching": {
-        "en": "Legge assigns the exclamation about the pheasant’s timing to the Master.",
-        "zh": "理雅各把感嘆雌雉得時的話歸於孔子。"
+        "en": "Birds see a look on someone's face, fly up, circle and then settle again. Someone, the Master in Legge's version, remarks that the hen pheasant on the mountain bridge has found its right moment. Zilu makes a move toward it, and it sniffs three times and flies away. The meaning of this scene is much debated.",
+        "zh": "鳥看見人的神色不對就飛起來，盤旋一陣才停下。有人感嘆山間橋上的母野雞正得其時，理雅各認為這是孔子說的。子路向牠做了動作，牠嗅了幾下就飛走。這個場景的意思歷來說法不一。"
       },
       "focus": {
         "event": {
@@ -14670,18 +14594,14 @@
         "zh": "比較鳥類行為的不同描述。"
       },
       "originalSha256": "ba6b8763a2b0e9c9204b229b04cd35adff0abe5786cb916014a406f3bdd31d4a",
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "question": {
         "en": "What does this passage say about the pheasant?",
         "zh": "本章如何談到雌雉得時？"
       },
       "related": [
         "analects.07.27"
-      ],
-      "reviewedBy": "Junjie Liu",
-      "reviewedAt": "2026-12-24T05:37:44Z",
-      "reviewNote": "Approved in bulk at the owner's request. Not read individually.",
-      "approvedSha256": "1ebf26016d3045a9436188c30f97bb08f77c79165626ccd05f0f25c7adb55898"
+      ]
     },
     {
       "passageId": "analects.11.01",
