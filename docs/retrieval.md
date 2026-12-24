@@ -4,7 +4,7 @@
 
 ## Phase 9A structured passage pilot
 
-**Benchmark pause.** Wait until every passage has appropriate themes and sufficient search and verification metadata. Historical scores below predate this decision. An exact topic excerpt or an opening speaker match alone cannot establish readiness.
+**Benchmark status.** Every passage now has approved metadata. The first comparison since then found [no clear gain on fresh questions](#approved-notes-in-live-search). Earlier scores below predate the full annotation set. An exact topic excerpt or an opening speaker match alone cannot establish readiness.
 
 ### Source coverage
 
@@ -256,6 +256,18 @@ With the semantic environment and private Ollama tunnel active, run `.venv/seman
 | Annotations plus source check | 22 | 19 | 0 | 5 | 4.479 |
 
 The three additional citations were the English questions about Yan Hui, Zai Yu and Fan Chi in the matched development set. Both rankings cited the target on five of six original questions and four of six new exchange questions. The source check caught errors in controlled drafts but had no incorrect automatic citations to reject here. These are passage IDs, not independent judgments of answer quality. Timing covers warm retrieval and API processing including SSH transport, plus the local replay check where applicable. Keep the default ranking and reviewer until a larger independently labeled set shows a gain.
+
+### Approved notes in live search
+
+[`benchmark_approved_notes.py`](../scripts/benchmark_approved_notes.py) runs the assistant's own BM25 and BGE-M3 search with and without the 502 approved teachings. It needs the semantic environment and no language model. The [32 fresh questions](../evaluations/approved-notes.json) cover 16 topics in both languages. They were written and committed before the first run, on passages no earlier fixture targets. Their wording is generated and awaits independent review.
+
+| Target among the top three | Without notes | With notes |
+|---|---:|---:|
+| Fresh questions | 18/32 | 19/32 |
+| Earlier questions on the original 20 notes | 40/52 | 48/52 |
+| Earlier questions on other passages | 37/44 | 39/44 |
+
+The fresh set gained three targets and lost two, so it shows no clear benefit. Most of the earlier gain comes from passages in the original pilot, which many earlier questions were written to test. The other 482 teachings are shorter, with a median of 11 English words against 15.5, and often omit the scene. The 10.11 teaching mentions injuries and horses but not the fire. Leave `MUSHROOM_ZI_ANNOTATIONS_PATH` unset for retrieval until fuller teachings improve a new fresh set. The questions above are now diagnostic.
 
 ### Candidate depth and answer quality
 

@@ -1,6 +1,6 @@
 # AI workflows, validation and observability
 
-**Evaluation status.** Benchmarks are paused pending [corpus-wide metadata review](retrieval.md#source-coverage). The recorded comparisons are historical. Continue source integrity checks and editorial review without running model or ranking experiments.
+**Evaluation status.** The model comparisons below predate the full [annotation set](retrieval.md#source-coverage) and have not been rerun. The approved notes stay out of live search after their [first ranking comparison](retrieval.md#approved-notes-in-live-search).
 
 The private API supports [single-turn answers](api-reference.md#private-passage-prototype) and [conversations](api-reference.md#private-conversations). The diagram also includes planned steps such as repair.
 

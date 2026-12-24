@@ -210,7 +210,7 @@
     ]
   },
   {
-    "id": "15.27-en",
+    "id": "15.27b-en",
     "language": "en",
     "query": "What harm can smooth talk do to a person's character?",
     "relevantPassageIds": [
@@ -218,7 +218,7 @@
     ]
   },
   {
-    "id": "15.27-zh",
+    "id": "15.27b-zh",
     "language": "zh",
     "query": "花言巧語會對德行造成甚麼傷害？",
     "relevantPassageIds": [
