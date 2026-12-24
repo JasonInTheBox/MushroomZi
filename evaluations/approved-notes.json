@@ -1,0 +1,260 @@
+[
+  {
+    "id": "17.03-en",
+    "language": "en",
+    "query": "Who gets teased for using grand methods on a tiny town?",
+    "relevantPassageIds": [
+      "analects.17.03"
+    ]
+  },
+  {
+    "id": "17.03-zh",
+    "language": "zh",
+    "query": "誰因為在小地方用大排場的方法而被老師開玩笑？",
+    "relevantPassageIds": [
+      "analects.17.03"
+    ]
+  },
+  {
+    "id": "13.18-en",
+    "language": "en",
+    "query": "If my dad stole something, should I turn him in?",
+    "relevantPassageIds": [
+      "analects.13.18"
+    ]
+  },
+  {
+    "id": "13.18-zh",
+    "language": "zh",
+    "query": "如果爸爸偷了東西，我應該去告發他嗎？",
+    "relevantPassageIds": [
+      "analects.13.18"
+    ]
+  },
+  {
+    "id": "10.11-en",
+    "language": "en",
+    "query": "After a fire, what did Confucius ask about first?",
+    "relevantPassageIds": [
+      "analects.10.11"
+    ]
+  },
+  {
+    "id": "10.11-zh",
+    "language": "zh",
+    "query": "失火之後，孔子最先關心的是甚麼？",
+    "relevantPassageIds": [
+      "analects.10.11"
+    ]
+  },
+  {
+    "id": "07.19-en",
+    "language": "en",
+    "query": "How does Confucius describe himself when he gets so absorbed he forgets to eat?",
+    "relevantPassageIds": [
+      "analects.07.19"
+    ]
+  },
+  {
+    "id": "07.19-zh",
+    "language": "zh",
+    "query": "孔子怎樣形容自己投入到連飯都忘了吃？",
+    "relevantPassageIds": [
+      "analects.07.19"
+    ]
+  },
+  {
+    "id": "15.40-en",
+    "language": "en",
+    "query": "Can I plan things with someone whose path is completely different from mine?",
+    "relevantPassageIds": [
+      "analects.15.40"
+    ]
+  },
+  {
+    "id": "15.40-zh",
+    "language": "zh",
+    "query": "跟自己走的路完全不同的人，可以一起商量事情嗎？",
+    "relevantPassageIds": [
+      "analects.15.40"
+    ]
+  },
+  {
+    "id": "15.27-en",
+    "language": "en",
+    "query": "Can failing to put up with small things ruin a big plan?",
+    "relevantPassageIds": [
+      "analects.15.27"
+    ]
+  },
+  {
+    "id": "15.27-zh",
+    "language": "zh",
+    "query": "連小事都忍不住，會不會壞了大計畫？",
+    "relevantPassageIds": [
+      "analects.15.27"
+    ]
+  },
+  {
+    "id": "09.23-en",
+    "language": "en",
+    "query": "Why should older people take the young seriously?",
+    "relevantPassageIds": [
+      "analects.09.23"
+    ]
+  },
+  {
+    "id": "09.23-zh",
+    "language": "zh",
+    "query": "為甚麼年長的人不該小看年輕人？",
+    "relevantPassageIds": [
+      "analects.09.23"
+    ]
+  },
+  {
+    "id": "04.19-en",
+    "language": "en",
+    "query": "Should I move far away while my parents are still living?",
+    "relevantPassageIds": [
+      "analects.04.19"
+    ]
+  },
+  {
+    "id": "04.19-zh",
+    "language": "zh",
+    "query": "父母還在世時，我適合搬到很遠的地方嗎？",
+    "relevantPassageIds": [
+      "analects.04.19"
+    ]
+  },
+  {
+    "id": "17.21-en",
+    "language": "en",
+    "query": "What is wrong with eating all day and never using your mind?",
+    "relevantPassageIds": [
+      "analects.17.21"
+    ]
+  },
+  {
+    "id": "17.21-zh",
+    "language": "zh",
+    "query": "整天吃飽、甚麼都不用心，有甚麼不好？",
+    "relevantPassageIds": [
+      "analects.17.21"
+    ]
+  },
+  {
+    "id": "08.14-en",
+    "language": "en",
+    "query": "Should I weigh in on decisions that belong to someone else's job?",
+    "relevantPassageIds": [
+      "analects.08.14",
+      "analects.14.26"
+    ]
+  },
+  {
+    "id": "08.14-zh",
+    "language": "zh",
+    "query": "不是我負責的職務，我該插手出主意嗎？",
+    "relevantPassageIds": [
+      "analects.08.14",
+      "analects.14.26"
+    ]
+  },
+  {
+    "id": "15.10-en",
+    "language": "en",
+    "query": "Why get your tools ready before starting a job?",
+    "relevantPassageIds": [
+      "analects.15.10"
+    ]
+  },
+  {
+    "id": "15.10-zh",
+    "language": "zh",
+    "query": "開工之前為甚麼要先準備好工具？",
+    "relevantPassageIds": [
+      "analects.15.10"
+    ]
+  },
+  {
+    "id": "17.11-en",
+    "language": "en",
+    "query": "Who is compared to a burglar for looking tough but being weak inside?",
+    "relevantPassageIds": [
+      "analects.17.11"
+    ]
+  },
+  {
+    "id": "17.11-zh",
+    "language": "zh",
+    "query": "外表兇、內心軟弱的人被比作哪種小偷？",
+    "relevantPassageIds": [
+      "analects.17.11"
+    ]
+  },
+  {
+    "id": "17.12-en",
+    "language": "en",
+    "query": "Which kind of person that everybody likes actually damages virtue?",
+    "relevantPassageIds": [
+      "analects.17.12"
+    ]
+  },
+  {
+    "id": "17.12-zh",
+    "language": "zh",
+    "query": "哪種人人都說好的人，其實會敗壞道德？",
+    "relevantPassageIds": [
+      "analects.17.12"
+    ]
+  },
+  {
+    "id": "15.27b-en",
+    "language": "en",
+    "query": "What harm can smooth talk do to a person's character?",
+    "relevantPassageIds": [
+      "analects.15.27"
+    ]
+  },
+  {
+    "id": "15.27b-zh",
+    "language": "zh",
+    "query": "花言巧語會對德行造成甚麼傷害？",
+    "relevantPassageIds": [
+      "analects.15.27"
+    ]
+  },
+  {
+    "id": "15.28-en",
+    "language": "en",
+    "query": "If everyone hates a person, should I just go along with them?",
+    "relevantPassageIds": [
+      "analects.15.28"
+    ]
+  },
+  {
+    "id": "15.28-zh",
+    "language": "zh",
+    "query": "大家都討厭一個人，我就該跟著討厭他嗎？",
+    "relevantPassageIds": [
+      "analects.15.28"
+    ]
+  },
+  {
+    "id": "14.11-en",
+    "language": "en",
+    "query": "Is it harder to be poor without bitterness or rich without arrogance?",
+    "relevantPassageIds": [
+      "analects.14.11"
+    ]
+  },
+  {
+    "id": "14.11-zh",
+    "language": "zh",
+    "query": "貧窮卻不抱怨，和富有卻不驕傲，哪一樣比較難？",
+    "relevantPassageIds": [
+      "analects.14.11"
+    ]
+  }
+]

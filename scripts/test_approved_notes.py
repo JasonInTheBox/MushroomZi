@@ -1,0 +1,25 @@
+"""Offline checks for the approved-notes comparison. No model or index is loaded."""
+import json
+from pathlib import Path
+from types import SimpleNamespace
+
+import benchmark_approved_notes
+from search_analects import BOOKS_DIR
+
+
+def test_fresh_questions_avoid_passages_used_by_earlier_fixtures():
+    rows = json.loads(Path("evaluations/approved-notes.json").read_bytes())
+    known = {p["id"] for f in BOOKS_DIR.glob("book-*.json") for p in json.loads(f.read_bytes())["passages"]}
+    fresh = {pid for row in rows for pid in row["relevantPassageIds"]}
+    earlier = {pid for suite, _, _, targets in benchmark_approved_notes.questions() if suite != "fresh" for pid in targets}
+    assert len({row["id"] for row in rows}) == len(rows) == 32
+    assert fresh <= known and not fresh & earlier
+
+
+def test_compare_ranks_the_first_relevant_passage(monkeypatch):
+    monkeypatch.setattr(benchmark_approved_notes, "group_candidates",
+                        lambda pool, limit: [SimpleNamespace(passage_id=pid) for pid in pool[:limit]])
+    rankers = {"without": lambda _: ["a", "b", "c"], "with": lambda _: []}
+    row, = benchmark_approved_notes.compare(rankers, [("fresh", "q", "Q", ["c", "b"])])
+    assert (row["without"], row["with"]) == (2, None)
+    assert row["withoutTop"] == ["a", "b", "c"]
