@@ -12,7 +12,7 @@ def test_fresh_questions_avoid_passages_used_by_earlier_fixtures():
     rows = json.loads(Path("evaluations/approved-notes.json").read_bytes())
     known = {p["id"] for f in BOOKS_DIR.glob("book-*.json") for p in json.loads(f.read_bytes())["passages"]}
     fresh = {pid for row in rows for pid in row["relevantPassageIds"]}
-    later = {"fresh", "book10"}
+    later = {"fresh", "book10", "plain"}
     earlier = {pid for suite, _, _, targets in benchmark_approved_notes.questions() if suite not in later
                for pid in targets}
     assert len({row["id"] for row in rows}) == len(rows) == 32

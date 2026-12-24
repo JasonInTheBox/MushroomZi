@@ -23,9 +23,10 @@ def approve_drafts(source, target):
 
 
 def questions():
-    # Written by gemma2 from the passages alone, before the Book 10 notes were rewritten.
-    for item in json.loads(Path("evaluations/book-10-notes.json").read_bytes()):
-        yield "book10", item["id"], item["query"], item["relevantPassageIds"]
+    # Written by gemma2 from the passages alone and not read before the rewritten notes were measured.
+    for suite, name in (("book10", "book-10-notes"), ("plain", "plain-notes")):
+        for item in json.loads(Path(f"evaluations/{name}.json").read_bytes()):
+            yield suite, item["id"], item["query"], item["relevantPassageIds"]
     for item in json.loads(Path("evaluations/approved-notes.json").read_bytes()):
         yield "fresh", item["id"], item["query"], item["relevantPassageIds"]
     # The notes may have been written with these earlier questions in view.
