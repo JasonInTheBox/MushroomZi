@@ -1,0 +1,7412 @@
+[
+  {
+    "id": "01.02-en",
+    "language": "en",
+    "query": "What kind of people are rare according to the philosopher?",
+    "relevantPassageIds": [
+      "analects.01.02"
+    ]
+  },
+  {
+    "id": "01.02-zh",
+    "language": "zh",
+    "query": "哪一種人據說很少見？",
+    "relevantPassageIds": [
+      "analects.01.02"
+    ]
+  },
+  {
+    "id": "01.03-en",
+    "language": "en",
+    "query": "What does Confucius say about people who are good at speaking and looking charming?",
+    "relevantPassageIds": [
+      "analects.01.03",
+      "analects.17.16"
+    ]
+  },
+  {
+    "id": "01.03-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於會說話和看起來討人喜歡的的人？",
+    "relevantPassageIds": [
+      "analects.01.03",
+      "analects.17.16"
+    ]
+  },
+  {
+    "id": "01.04-en",
+    "language": "en",
+    "query": "What did the philosopher examine himself about three times a day?",
+    "relevantPassageIds": [
+      "analects.01.04"
+    ]
+  },
+  {
+    "id": "01.04-zh",
+    "language": "zh",
+    "query": "哪位哲學家每天會反省三個方面？",
+    "relevantPassageIds": [
+      "analects.01.04"
+    ]
+  },
+  {
+    "id": "01.05-en",
+    "language": "en",
+    "query": "What kind of country does the passage say is ruled well?",
+    "relevantPassageIds": [
+      "analects.01.05"
+    ]
+  },
+  {
+    "id": "01.05-zh",
+    "language": "zh",
+    "query": "這段話說什麼樣的國家治理得好？",
+    "relevantPassageIds": [
+      "analects.01.05"
+    ]
+  },
+  {
+    "id": "01.06-en",
+    "language": "en",
+    "query": "What should a young person do when they are at home?",
+    "relevantPassageIds": [
+      "analects.01.06"
+    ]
+  },
+  {
+    "id": "01.06-zh",
+    "language": "zh",
+    "query": "年輕人待在家裡應該做什麼？",
+    "relevantPassageIds": [
+      "analects.01.06"
+    ]
+  },
+  {
+    "id": "01.07-en",
+    "language": "en",
+    "query": "What does a person do to show they are virtuous?",
+    "relevantPassageIds": [
+      "analects.01.07"
+    ]
+  },
+  {
+    "id": "01.07-zh",
+    "language": "zh",
+    "query": "什麼行為能表現出一個人的品德高尚？",
+    "relevantPassageIds": [
+      "analects.01.07"
+    ]
+  },
+  {
+    "id": "01.08-en",
+    "language": "en",
+    "query": "What does Confucius say about learning and being serious?",
+    "relevantPassageIds": [
+      "analects.01.08",
+      "analects.09.25"
+    ]
+  },
+  {
+    "id": "01.08-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於學習和嚴肅？",
+    "relevantPassageIds": [
+      "analects.01.08",
+      "analects.09.25"
+    ]
+  },
+  {
+    "id": "01.09-en",
+    "language": "en",
+    "query": "What should people do to make sure their people are virtuous?",
+    "relevantPassageIds": [
+      "analects.01.09"
+    ]
+  },
+  {
+    "id": "01.09-zh",
+    "language": "zh",
+    "query": "怎樣才能讓百姓變得有德行？",
+    "relevantPassageIds": [
+      "analects.01.09"
+    ]
+  },
+  {
+    "id": "01.10-en",
+    "language": "en",
+    "query": "What qualities does the master have that help him learn about a country's government?",
+    "relevantPassageIds": [
+      "analects.01.10"
+    ]
+  },
+  {
+    "id": "01.10-zh",
+    "language": "zh",
+    "query": "老師怎樣待人，才能了解一個國家的政治制度？",
+    "relevantPassageIds": [
+      "analects.01.10"
+    ]
+  },
+  {
+    "id": "01.11-en",
+    "language": "en",
+    "query": "What should you observe about someone's character when their father is alive?",
+    "relevantPassageIds": [
+      "analects.01.11",
+      "analects.04.20"
+    ]
+  },
+  {
+    "id": "01.11-zh",
+    "language": "zh",
+    "query": "當一個人父親在世時，應該觀察他什麼？",
+    "relevantPassageIds": [
+      "analects.01.11",
+      "analects.04.20"
+    ]
+  },
+  {
+    "id": "01.12-en",
+    "language": "en",
+    "query": "What is the best quality in the ways of the ancient kings?",
+    "relevantPassageIds": [
+      "analects.01.12"
+    ]
+  },
+  {
+    "id": "01.12-zh",
+    "language": "zh",
+    "query": "古代君王之道，什麼品質最好？",
+    "relevantPassageIds": [
+      "analects.01.12"
+    ]
+  },
+  {
+    "id": "01.13-en",
+    "language": "en",
+    "query": "What does being respectful according to proper etiquette help you avoid?",
+    "relevantPassageIds": [
+      "analects.01.13"
+    ]
+  },
+  {
+    "id": "01.13-zh",
+    "language": "zh",
+    "query": "依照禮儀尊敬別人，可以避免什麼不好的事情？",
+    "relevantPassageIds": [
+      "analects.01.13"
+    ]
+  },
+  {
+    "id": "01.14-en",
+    "language": "en",
+    "query": "What did the Master say about a person who wants to be virtuous?",
+    "relevantPassageIds": [
+      "analects.01.14"
+    ]
+  },
+  {
+    "id": "01.14-zh",
+    "language": "zh",
+    "query": "孔子說，一個想要成為君子的人，在吃飯時有什麼態度？",
+    "relevantPassageIds": [
+      "analects.01.14"
+    ]
+  },
+  {
+    "id": "01.15-en",
+    "language": "en",
+    "query": "What did Confucius say about a poor person who is happy and a rich person who follows rules?",
+    "relevantPassageIds": [
+      "analects.01.15"
+    ]
+  },
+  {
+    "id": "01.15-zh",
+    "language": "zh",
+    "query": "孔子說過什麼關於一個快樂的窮人和一個守禮的富人？",
+    "relevantPassageIds": [
+      "analects.01.15"
+    ]
+  },
+  {
+    "id": "02.01-en",
+    "language": "en",
+    "query": "What celestial object is used as an example of good leadership?",
+    "relevantPassageIds": [
+      "analects.02.01"
+    ]
+  },
+  {
+    "id": "02.01-zh",
+    "language": "zh",
+    "query": "什麼星星被比喻成好領導的例子？",
+    "relevantPassageIds": [
+      "analects.02.01"
+    ]
+  },
+  {
+    "id": "02.02-en",
+    "language": "en",
+    "query": "What is the main idea of the Book of Poetry?",
+    "relevantPassageIds": [
+      "analects.02.02"
+    ]
+  },
+  {
+    "id": "02.02-zh",
+    "language": "zh",
+    "query": "詩歌三百篇，核心思想是什麼？",
+    "relevantPassageIds": [
+      "analects.02.02"
+    ]
+  },
+  {
+    "id": "02.04-en",
+    "language": "en",
+    "query": "What age did someone say they knew the decrees of Heaven?",
+    "relevantPassageIds": [
+      "analects.02.04"
+    ]
+  },
+  {
+    "id": "02.04-zh",
+    "language": "zh",
+    "query": "哪個年齡的人說他們知道天命？",
+    "relevantPassageIds": [
+      "analects.02.04"
+    ]
+  },
+  {
+    "id": "02.05-en",
+    "language": "en",
+    "query": "What did the Master say about how to treat parents when they are alive?",
+    "relevantPassageIds": [
+      "analects.02.05"
+    ]
+  },
+  {
+    "id": "02.05-zh",
+    "language": "zh",
+    "query": "老師說如何對待父母？",
+    "relevantPassageIds": [
+      "analects.02.05"
+    ]
+  },
+  {
+    "id": "02.06-en",
+    "language": "en",
+    "query": "What are parents worried about according to Confucius?",
+    "relevantPassageIds": [
+      "analects.02.06"
+    ]
+  },
+  {
+    "id": "02.06-zh",
+    "language": "zh",
+    "query": "孔子說父母擔心什麼？",
+    "relevantPassageIds": [
+      "analects.02.06"
+    ]
+  },
+  {
+    "id": "02.07-en",
+    "language": "en",
+    "query": "What did Confucius say about the difference between caring for parents and caring for animals?",
+    "relevantPassageIds": [
+      "analects.02.07"
+    ]
+  },
+  {
+    "id": "02.07-zh",
+    "language": "zh",
+    "query": "孔子怎麼說，照顧父母跟照顧動物有什麼不同呢？",
+    "relevantPassageIds": [
+      "analects.02.07"
+    ]
+  },
+  {
+    "id": "02.08-en",
+    "language": "en",
+    "query": "What did Confucius say about taking care of elders when they have work?",
+    "relevantPassageIds": [
+      "analects.02.08"
+    ]
+  },
+  {
+    "id": "02.08-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於年輕人幫忙年長者做事情？",
+    "relevantPassageIds": [
+      "analects.02.08"
+    ]
+  },
+  {
+    "id": "02.09-en",
+    "language": "en",
+    "query": "What did the teacher say about Hui after observing him?",
+    "relevantPassageIds": [
+      "analects.02.09"
+    ]
+  },
+  {
+    "id": "02.09-zh",
+    "language": "zh",
+    "query": "老師觀察回後說了什麼？",
+    "relevantPassageIds": [
+      "analects.02.09"
+    ]
+  },
+  {
+    "id": "02.10-en",
+    "language": "en",
+    "query": "What does the passage say to do to understand a person's character?",
+    "relevantPassageIds": [
+      "analects.02.10"
+    ]
+  },
+  {
+    "id": "02.10-zh",
+    "language": "zh",
+    "query": "哪個段落說要怎麼做才能了解一個人的個性？",
+    "relevantPassageIds": [
+      "analects.02.10"
+    ]
+  },
+  {
+    "id": "02.12-en",
+    "language": "en",
+    "query": "What did Confucius say about scholars?",
+    "relevantPassageIds": [
+      "analects.02.12"
+    ]
+  },
+  {
+    "id": "02.12-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於學者？",
+    "relevantPassageIds": [
+      "analects.02.12"
+    ]
+  },
+  {
+    "id": "02.13-en",
+    "language": "en",
+    "query": "What did Confucius say about how a superior person acts?",
+    "relevantPassageIds": [
+      "analects.02.13"
+    ]
+  },
+  {
+    "id": "02.13-zh",
+    "language": "zh",
+    "query": "孔子說什麼是君子行為的表現？",
+    "relevantPassageIds": [
+      "analects.02.13"
+    ]
+  },
+  {
+    "id": "02.14-en",
+    "language": "en",
+    "query": "What did Confucius say about the difference between a superior person and a mean person?",
+    "relevantPassageIds": [
+      "analects.02.14"
+    ]
+  },
+  {
+    "id": "02.14-zh",
+    "language": "zh",
+    "query": "孔子說君子和小人有什麼不同？",
+    "relevantPassageIds": [
+      "analects.02.14"
+    ]
+  },
+  {
+    "id": "02.16-en",
+    "language": "en",
+    "query": "What did Confucius say about studying different beliefs?",
+    "relevantPassageIds": [
+      "analects.02.16"
+    ]
+  },
+  {
+    "id": "02.16-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於學習不同的信仰？",
+    "relevantPassageIds": [
+      "analects.02.16"
+    ]
+  },
+  {
+    "id": "02.17-en",
+    "language": "en",
+    "query": "What did Confucius say about knowing and not knowing?",
+    "relevantPassageIds": [
+      "analects.02.17"
+    ]
+  },
+  {
+    "id": "02.17-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於知道和不知道？",
+    "relevantPassageIds": [
+      "analects.02.17"
+    ]
+  },
+  {
+    "id": "02.18-en",
+    "language": "en",
+    "query": "What should you do with doubtful things you hear?",
+    "relevantPassageIds": [
+      "analects.02.18"
+    ]
+  },
+  {
+    "id": "02.18-zh",
+    "language": "zh",
+    "query": "聽到的懷疑的事情應該怎麼辦？",
+    "relevantPassageIds": [
+      "analects.02.18"
+    ]
+  },
+  {
+    "id": "02.19-en",
+    "language": "en",
+    "query": "What should a ruler do to make the people obey?",
+    "relevantPassageIds": [
+      "analects.02.19"
+    ]
+  },
+  {
+    "id": "02.19-zh",
+    "language": "zh",
+    "query": "要讓人民服從，統治者應該做什麼？",
+    "relevantPassageIds": [
+      "analects.02.19"
+    ]
+  },
+  {
+    "id": "02.20-en",
+    "language": "en",
+    "query": "What should a ruler do to make people respect him?",
+    "relevantPassageIds": [
+      "analects.02.20"
+    ]
+  },
+  {
+    "id": "02.20-zh",
+    "language": "zh",
+    "query": "什麼可以讓人民尊敬領袖？",
+    "relevantPassageIds": [
+      "analects.02.20"
+    ]
+  },
+  {
+    "id": "02.21-en",
+    "language": "en",
+    "query": "What did Confucius say about filial piety and government?",
+    "relevantPassageIds": [
+      "analects.02.21"
+    ]
+  },
+  {
+    "id": "02.21-zh",
+    "language": "zh",
+    "query": "孔子怎麼說孝道和治理？",
+    "relevantPassageIds": [
+      "analects.02.21"
+    ]
+  },
+  {
+    "id": "02.22-en",
+    "language": "en",
+    "query": "What does Confucius compare a person without trustworthiness to?",
+    "relevantPassageIds": [
+      "analects.02.22"
+    ]
+  },
+  {
+    "id": "02.22-zh",
+    "language": "zh",
+    "query": "孔子用什麼東西比喻沒有誠信的人？",
+    "relevantPassageIds": [
+      "analects.02.22"
+    ]
+  },
+  {
+    "id": "02.23-en",
+    "language": "en",
+    "query": "What dynasty followed the Xia dynasty?",
+    "relevantPassageIds": [
+      "analects.02.23"
+    ]
+  },
+  {
+    "id": "02.23-zh",
+    "language": "zh",
+    "query": "哪個朝代繼承了夏朝的制度？",
+    "relevantPassageIds": [
+      "analects.02.23"
+    ]
+  },
+  {
+    "id": "02.24-en",
+    "language": "en",
+    "query": "What is considered flattery in Confucianism?",
+    "relevantPassageIds": [
+      "analects.02.24"
+    ]
+  },
+  {
+    "id": "02.24-zh",
+    "language": "zh",
+    "query": "孔子認為什麼是奉承行為？",
+    "relevantPassageIds": [
+      "analects.02.24"
+    ]
+  },
+  {
+    "id": "03.01-en",
+    "language": "en",
+    "query": "What kind of performance did Confucius find shocking?",
+    "relevantPassageIds": [
+      "analects.03.01"
+    ]
+  },
+  {
+    "id": "03.01-zh",
+    "language": "zh",
+    "query": "孔子覺得什麼表演令人無法忍受？",
+    "relevantPassageIds": [
+      "analects.03.01"
+    ]
+  },
+  {
+    "id": "03.02-en",
+    "language": "en",
+    "query": "What song did three families use at the end of a ceremony?",
+    "relevantPassageIds": [
+      "analects.03.02"
+    ]
+  },
+  {
+    "id": "03.02-zh",
+    "language": "zh",
+    "query": "哪一首歌曲在儀式結束時被三家使用？",
+    "relevantPassageIds": [
+      "analects.03.02"
+    ]
+  },
+  {
+    "id": "03.03-en",
+    "language": "en",
+    "query": "What does Confucius say about rites and music for someone lacking humanity?",
+    "relevantPassageIds": [
+      "analects.03.03"
+    ]
+  },
+  {
+    "id": "03.03-zh",
+    "language": "zh",
+    "query": "孔子說沒有仁義的人應該做什麼儀式或音樂？",
+    "relevantPassageIds": [
+      "analects.03.03"
+    ]
+  },
+  {
+    "id": "03.04-en",
+    "language": "en",
+    "query": "What did Confucius say about ceremonies for celebrations?",
+    "relevantPassageIds": [
+      "analects.03.04"
+    ]
+  },
+  {
+    "id": "03.04-zh",
+    "language": "zh",
+    "query": "孔子說慶典儀式應該怎麼做？",
+    "relevantPassageIds": [
+      "analects.03.04"
+    ]
+  },
+  {
+    "id": "03.05-en",
+    "language": "en",
+    "query": "What kind of people did the Master compare to the states of China?",
+    "relevantPassageIds": [
+      "analects.03.05"
+    ]
+  },
+  {
+    "id": "03.05-zh",
+    "language": "zh",
+    "query": "孔子提到哪些國家與中國的國家不同？",
+    "relevantPassageIds": [
+      "analects.03.05"
+    ]
+  },
+  {
+    "id": "03.06-en",
+    "language": "en",
+    "query": "What mountain was someone about to sacrifice to?",
+    "relevantPassageIds": [
+      "analects.03.06"
+    ]
+  },
+  {
+    "id": "03.06-zh",
+    "language": "zh",
+    "query": "誰要祭祀哪座山？",
+    "relevantPassageIds": [
+      "analects.03.06"
+    ]
+  },
+  {
+    "id": "03.07-en",
+    "language": "en",
+    "query": "What kind of competition does the passage describe?",
+    "relevantPassageIds": [
+      "analects.03.07"
+    ]
+  },
+  {
+    "id": "03.07-zh",
+    "language": "zh",
+    "query": "這段文字描述什麼樣的競爭？",
+    "relevantPassageIds": [
+      "analects.03.07"
+    ]
+  },
+  {
+    "id": "03.08-en",
+    "language": "en",
+    "query": "What does a person's smile look like in this passage?",
+    "relevantPassageIds": [
+      "analects.03.08"
+    ]
+  },
+  {
+    "id": "03.08-zh",
+    "language": "zh",
+    "query": "這段話裡，人的笑容長什麼樣子？",
+    "relevantPassageIds": [
+      "analects.03.08"
+    ]
+  },
+  {
+    "id": "03.09-en",
+    "language": "en",
+    "query": "What two dynasties did the Master say he could describe the ceremonies of?",
+    "relevantPassageIds": [
+      "analects.03.09"
+    ]
+  },
+  {
+    "id": "03.09-zh",
+    "language": "zh",
+    "query": "孔子提到哪兩個朝代的禮儀他能描述？",
+    "relevantPassageIds": [
+      "analects.03.09"
+    ]
+  },
+  {
+    "id": "03.10-en",
+    "language": "en",
+    "query": "What kind of ceremony did the Master not want to watch?",
+    "relevantPassageIds": [
+      "analects.03.10"
+    ]
+  },
+  {
+    "id": "03.10-zh",
+    "language": "zh",
+    "query": "老師不想看什麼樣的儀式？",
+    "relevantPassageIds": [
+      "analects.03.10"
+    ]
+  },
+  {
+    "id": "03.11-en",
+    "language": "en",
+    "query": "What did Confucius point to when talking about governing the kingdom?",
+    "relevantPassageIds": [
+      "analects.03.11"
+    ]
+  },
+  {
+    "id": "03.11-zh",
+    "language": "zh",
+    "query": "孔子在談論治理國家時，指向什麼？",
+    "relevantPassageIds": [
+      "analects.03.11"
+    ]
+  },
+  {
+    "id": "03.12-en",
+    "language": "en",
+    "query": "What did someone do when sacrificing to the dead?",
+    "relevantPassageIds": [
+      "analects.03.12"
+    ]
+  },
+  {
+    "id": "03.12-zh",
+    "language": "zh",
+    "query": "祭祀亡者時，人們做了什麼？",
+    "relevantPassageIds": [
+      "analects.03.12"
+    ]
+  },
+  {
+    "id": "03.13-en",
+    "language": "en",
+    "query": "What does it mean to offend against Heaven?",
+    "relevantPassageIds": [
+      "analects.03.13"
+    ]
+  },
+  {
+    "id": "03.13-zh",
+    "language": "zh",
+    "query": "誰得罪了天，沒有人可以祈禱？",
+    "relevantPassageIds": [
+      "analects.03.13"
+    ]
+  },
+  {
+    "id": "03.14-en",
+    "language": "en",
+    "query": "What dynasty did the speaker say had complete and elegant regulations?",
+    "relevantPassageIds": [
+      "analects.03.14"
+    ]
+  },
+  {
+    "id": "03.14-zh",
+    "language": "zh",
+    "query": "誰說某個朝代的規矩完整優雅？",
+    "relevantPassageIds": [
+      "analects.03.14"
+    ]
+  },
+  {
+    "id": "03.15-en",
+    "language": "en",
+    "query": "What did someone say about the Master asking questions in a grand temple?",
+    "relevantPassageIds": [
+      "analects.03.15",
+      "analects.10.15"
+    ]
+  },
+  {
+    "id": "03.15-zh",
+    "language": "zh",
+    "query": "有人在廟裡說什麼關於老師問問題的？",
+    "relevantPassageIds": [
+      "analects.03.15",
+      "analects.10.15"
+    ]
+  },
+  {
+    "id": "03.16-en",
+    "language": "en",
+    "query": "What ancient practice did the Master talk about regarding archery?",
+    "relevantPassageIds": [
+      "analects.03.16"
+    ]
+  },
+  {
+    "id": "03.16-zh",
+    "language": "zh",
+    "query": "孔子談論什麼有關射箭的古代習俗？",
+    "relevantPassageIds": [
+      "analects.03.16"
+    ]
+  },
+  {
+    "id": "03.17-en",
+    "language": "en",
+    "query": "What kind of animal was offered as part of a ceremony?",
+    "relevantPassageIds": [
+      "analects.03.17"
+    ]
+  },
+  {
+    "id": "03.17-zh",
+    "language": "zh",
+    "query": "什麼動物被用來祭祀？",
+    "relevantPassageIds": [
+      "analects.03.17"
+    ]
+  },
+  {
+    "id": "03.18-en",
+    "language": "en",
+    "query": "What does Confucius say about following rules when serving a ruler?",
+    "relevantPassageIds": [
+      "analects.03.18"
+    ]
+  },
+  {
+    "id": "03.18-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於服侍君王時遵守規矩的？",
+    "relevantPassageIds": [
+      "analects.03.18"
+    ]
+  },
+  {
+    "id": "03.19-en",
+    "language": "en",
+    "query": "What did Confucius say about how a ruler should treat their advisors?",
+    "relevantPassageIds": [
+      "analects.03.19"
+    ]
+  },
+  {
+    "id": "03.19-zh",
+    "language": "zh",
+    "query": "孔子說什麼是君王應該如何對待他的臣子？",
+    "relevantPassageIds": [
+      "analects.03.19"
+    ]
+  },
+  {
+    "id": "03.20-en",
+    "language": "en",
+    "query": "What kind of music does Confucius say is enjoyable but not over the top?",
+    "relevantPassageIds": [
+      "analects.03.20"
+    ]
+  },
+  {
+    "id": "03.20-zh",
+    "language": "zh",
+    "query": "孔子說什麼音樂是快樂的，但不會太過分？",
+    "relevantPassageIds": [
+      "analects.03.20"
+    ]
+  },
+  {
+    "id": "03.21-en",
+    "language": "en",
+    "query": "What kind of tree did the people of Yin plant near the altars?",
+    "relevantPassageIds": [
+      "analects.03.21"
+    ]
+  },
+  {
+    "id": "03.21-zh",
+    "language": "zh",
+    "query": "殷人用什麼樹種在祭壇旁邊？",
+    "relevantPassageIds": [
+      "analects.03.21"
+    ]
+  },
+  {
+    "id": "03.22-en",
+    "language": "en",
+    "query": "What kind of object did the princes of States have at their gates?",
+    "relevantPassageIds": [
+      "analects.03.22"
+    ]
+  },
+  {
+    "id": "03.22-zh",
+    "language": "zh",
+    "query": "國君們的門前有什麼東西擋住視線？",
+    "relevantPassageIds": [
+      "analects.03.22"
+    ]
+  },
+  {
+    "id": "03.23-en",
+    "language": "en",
+    "query": "What does the teacher say about how music should start?",
+    "relevantPassageIds": [
+      "analects.03.23"
+    ]
+  },
+  {
+    "id": "03.23-zh",
+    "language": "zh",
+    "query": "老師說音樂要怎麼開始演奏？",
+    "relevantPassageIds": [
+      "analects.03.23"
+    ]
+  },
+  {
+    "id": "03.24-en",
+    "language": "en",
+    "query": "What did the followers of the sage say to their friends after meeting with the Master?",
+    "relevantPassageIds": [
+      "analects.03.24"
+    ]
+  },
+  {
+    "id": "03.24-zh",
+    "language": "zh",
+    "query": "大師與人會談後，他的門徒對朋友們說了什麼？",
+    "relevantPassageIds": [
+      "analects.03.24"
+    ]
+  },
+  {
+    "id": "03.25-en",
+    "language": "en",
+    "query": "What two things did the Master say were perfectly beautiful?",
+    "relevantPassageIds": [
+      "analects.03.25"
+    ]
+  },
+  {
+    "id": "03.25-zh",
+    "language": "zh",
+    "query": "老師說什麼東西是完美的漂亮？",
+    "relevantPassageIds": [
+      "analects.03.25"
+    ]
+  },
+  {
+    "id": "03.26-en",
+    "language": "en",
+    "query": "What did Confucius say about someone in a high position who wasn't generous?",
+    "relevantPassageIds": [
+      "analects.03.26"
+    ]
+  },
+  {
+    "id": "03.26-zh",
+    "language": "zh",
+    "query": "孔子說到什麼，關於一個位高的人不慷慨？",
+    "relevantPassageIds": [
+      "analects.03.26"
+    ]
+  },
+  {
+    "id": "04.01-en",
+    "language": "en",
+    "query": "What kind of neighborhood does Confucius say is best?",
+    "relevantPassageIds": [
+      "analects.04.01"
+    ]
+  },
+  {
+    "id": "04.01-zh",
+    "language": "zh",
+    "query": "孔子說什麼樣的鄰里最好呢？",
+    "relevantPassageIds": [
+      "analects.04.01"
+    ]
+  },
+  {
+    "id": "04.02-en",
+    "language": "en",
+    "query": "What does the passage say about people who are not virtuous?",
+    "relevantPassageIds": [
+      "analects.04.02"
+    ]
+  },
+  {
+    "id": "04.02-zh",
+    "language": "zh",
+    "query": "沒有仁義的人，會怎麼樣？",
+    "relevantPassageIds": [
+      "analects.04.02"
+    ]
+  },
+  {
+    "id": "04.03-en",
+    "language": "en",
+    "query": "What did Confucius say about who can love or hate others?",
+    "relevantPassageIds": [
+      "analects.04.03"
+    ]
+  },
+  {
+    "id": "04.03-zh",
+    "language": "zh",
+    "query": "孔子說誰能愛或恨別人？",
+    "relevantPassageIds": [
+      "analects.04.03"
+    ]
+  },
+  {
+    "id": "04.04-en",
+    "language": "en",
+    "query": "What did Confucius say about virtue and wickedness?",
+    "relevantPassageIds": [
+      "analects.04.04"
+    ]
+  },
+  {
+    "id": "04.04-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於美德和邪惡的？",
+    "relevantPassageIds": [
+      "analects.04.04"
+    ]
+  },
+  {
+    "id": "04.05-en",
+    "language": "en",
+    "query": "What do people desire that they shouldn't hold if not obtained properly?",
+    "relevantPassageIds": [
+      "analects.04.05"
+    ]
+  },
+  {
+    "id": "04.05-zh",
+    "language": "zh",
+    "query": "如果沒有正確的方式獲得，人們不應追求什麼？",
+    "relevantPassageIds": [
+      "analects.04.05"
+    ]
+  },
+  {
+    "id": "04.06-en",
+    "language": "en",
+    "query": "What did the speaker say about someone who hated what was not virtuous?",
+    "relevantPassageIds": [
+      "analects.04.06"
+    ]
+  },
+  {
+    "id": "04.06-zh",
+    "language": "zh",
+    "query": "誰說，愛仁的人會怎麼做？",
+    "relevantPassageIds": [
+      "analects.04.06"
+    ]
+  },
+  {
+    "id": "04.07-en",
+    "language": "en",
+    "query": "What does observing someone's faults tell you about them?",
+    "relevantPassageIds": [
+      "analects.04.07"
+    ]
+  },
+  {
+    "id": "04.07-zh",
+    "language": "zh",
+    "query": "看一個人缺點，可以知道他什麼？",
+    "relevantPassageIds": [
+      "analects.04.07"
+    ]
+  },
+  {
+    "id": "04.08-en",
+    "language": "en",
+    "query": "What does it mean to die without regret?",
+    "relevantPassageIds": [
+      "analects.04.08"
+    ]
+  },
+  {
+    "id": "04.08-zh",
+    "language": "zh",
+    "query": "什麼意思是不會有遺憾地死去？",
+    "relevantPassageIds": [
+      "analects.04.08"
+    ]
+  },
+  {
+    "id": "04.09-en",
+    "language": "en",
+    "query": "What did Confucius say about a scholar who cares about good clothes and food?",
+    "relevantPassageIds": [
+      "analects.04.09"
+    ]
+  },
+  {
+    "id": "04.09-zh",
+    "language": "zh",
+    "query": "孔子說過什麼關於一個重視衣服和食物的學者的話？",
+    "relevantPassageIds": [
+      "analects.04.09"
+    ]
+  },
+  {
+    "id": "04.10-en",
+    "language": "en",
+    "query": "What does Confucius say about how a superior person views the world?",
+    "relevantPassageIds": [
+      "analects.04.10"
+    ]
+  },
+  {
+    "id": "04.10-zh",
+    "language": "zh",
+    "query": "孔子說君子對世界有什麼看法？",
+    "relevantPassageIds": [
+      "analects.04.10"
+    ]
+  },
+  {
+    "id": "04.11-en",
+    "language": "en",
+    "query": "What do superior people think about compared to small people?",
+    "relevantPassageIds": [
+      "analects.04.11"
+    ]
+  },
+  {
+    "id": "04.11-zh",
+    "language": "zh",
+    "query": "君子和小人分別想什麼？",
+    "relevantPassageIds": [
+      "analects.04.11"
+    ]
+  },
+  {
+    "id": "04.12-en",
+    "language": "en",
+    "query": "What does someone who always acts in their own self-interest get?",
+    "relevantPassageIds": [
+      "analects.04.12"
+    ]
+  },
+  {
+    "id": "04.12-zh",
+    "language": "zh",
+    "query": "總是為了自己利益的人會被誰抱怨很多？",
+    "relevantPassageIds": [
+      "analects.04.12"
+    ]
+  },
+  {
+    "id": "04.13-en",
+    "language": "en",
+    "query": "What kind of behavior does a ruler need to use to govern well?",
+    "relevantPassageIds": [
+      "analects.04.13"
+    ]
+  },
+  {
+    "id": "04.13-zh",
+    "language": "zh",
+    "query": "什麼樣的行為可以讓君王治理國家順利？",
+    "relevantPassageIds": [
+      "analects.04.13"
+    ]
+  },
+  {
+    "id": "04.16-en",
+    "language": "en",
+    "query": "What did Confucius say about the difference between a superior person and an ordinary person?",
+    "relevantPassageIds": [
+      "analects.04.16"
+    ]
+  },
+  {
+    "id": "04.16-zh",
+    "language": "zh",
+    "query": "孔子說什麼是君子和小人不同的？",
+    "relevantPassageIds": [
+      "analects.04.16"
+    ]
+  },
+  {
+    "id": "04.18-en",
+    "language": "en",
+    "query": "What should a son do if his parents don't listen to his advice?",
+    "relevantPassageIds": [
+      "analects.04.18"
+    ]
+  },
+  {
+    "id": "04.18-zh",
+    "language": "zh",
+    "query": "如果父母不聽兒子的勸告，兒子應該怎麼辦？",
+    "relevantPassageIds": [
+      "analects.04.18"
+    ]
+  },
+  {
+    "id": "04.19-en",
+    "language": "en",
+    "query": "What does Confucius say about traveling when your parents are alive?",
+    "relevantPassageIds": [
+      "analects.04.19"
+    ]
+  },
+  {
+    "id": "04.19-zh",
+    "language": "zh",
+    "query": "孔子說，小孩父母在世時，不能去哪裡旅行？",
+    "relevantPassageIds": [
+      "analects.04.19"
+    ]
+  },
+  {
+    "id": "04.20-en",
+    "language": "en",
+    "query": "What is the minimum amount of time a son must follow his father's way to be considered filial?",
+    "relevantPassageIds": [
+      "analects.04.20",
+      "analects.01.11"
+    ]
+  },
+  {
+    "id": "04.20-zh",
+    "language": "zh",
+    "query": "兒子要照著父親的路走多久才能算孝順？",
+    "relevantPassageIds": [
+      "analects.04.20",
+      "analects.01.11"
+    ]
+  },
+  {
+    "id": "04.21-en",
+    "language": "en",
+    "query": "What should you remember about your parents' ages?",
+    "relevantPassageIds": [
+      "analects.04.21"
+    ]
+  },
+  {
+    "id": "04.21-zh",
+    "language": "zh",
+    "query": "什麼事情要記住父母的年紀？",
+    "relevantPassageIds": [
+      "analects.04.21"
+    ]
+  },
+  {
+    "id": "04.22-en",
+    "language": "en",
+    "query": "What did the ancients fear if they spoke their words?",
+    "relevantPassageIds": [
+      "analects.04.22"
+    ]
+  },
+  {
+    "id": "04.22-zh",
+    "language": "zh",
+    "query": "古代人說話時擔心什麼？",
+    "relevantPassageIds": [
+      "analects.04.22"
+    ]
+  },
+  {
+    "id": "04.23-en",
+    "language": "en",
+    "query": "What does Confucius say about being careful?",
+    "relevantPassageIds": [
+      "analects.04.23"
+    ]
+  },
+  {
+    "id": "04.23-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於小心謹慎的？",
+    "relevantPassageIds": [
+      "analects.04.23"
+    ]
+  },
+  {
+    "id": "04.24-en",
+    "language": "en",
+    "query": "What did Confucius say about how a good person should speak and act?",
+    "relevantPassageIds": [
+      "analects.04.24"
+    ]
+  },
+  {
+    "id": "04.24-zh",
+    "language": "zh",
+    "query": "孔子說君子應該怎麼說話怎麼做？",
+    "relevantPassageIds": [
+      "analects.04.24"
+    ]
+  },
+  {
+    "id": "04.25-en",
+    "language": "en",
+    "query": "What did Confucius say about virtue and having neighbors?",
+    "relevantPassageIds": [
+      "analects.04.25"
+    ]
+  },
+  {
+    "id": "04.25-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於美德和鄰居？",
+    "relevantPassageIds": [
+      "analects.04.25"
+    ]
+  },
+  {
+    "id": "04.26-en",
+    "language": "en",
+    "query": "What does frequent advice to a ruler lead to?",
+    "relevantPassageIds": [
+      "analects.04.26"
+    ]
+  },
+  {
+    "id": "04.26-zh",
+    "language": "zh",
+    "query": "常常給君王提意見會導致什麼？",
+    "relevantPassageIds": [
+      "analects.04.26"
+    ]
+  },
+  {
+    "id": "05.01-en",
+    "language": "en",
+    "query": "What crime was someone imprisoned for?",
+    "relevantPassageIds": [
+      "analects.05.01"
+    ]
+  },
+  {
+    "id": "05.01-zh",
+    "language": "zh",
+    "query": "誰因為什麼罪名被囚禁？",
+    "relevantPassageIds": [
+      "analects.05.01"
+    ]
+  },
+  {
+    "id": "05.02-en",
+    "language": "en",
+    "query": "What kind of punishment did someone avoid if the country was poorly governed?",
+    "relevantPassageIds": [
+      "analects.05.02"
+    ]
+  },
+  {
+    "id": "05.02-zh",
+    "language": "zh",
+    "query": "如果國家治理不好，人們可以避免什麼樣的處罰？",
+    "relevantPassageIds": [
+      "analects.05.02"
+    ]
+  },
+  {
+    "id": "05.03-en",
+    "language": "en",
+    "query": "What did Confucius say about a man named Tsze-chien?",
+    "relevantPassageIds": [
+      "analects.05.03"
+    ]
+  },
+  {
+    "id": "05.03-zh",
+    "language": "zh",
+    "query": "孔子說誰是品格高尚的人？",
+    "relevantPassageIds": [
+      "analects.05.03"
+    ]
+  },
+  {
+    "id": "05.04-en",
+    "language": "en",
+    "query": "What kind of utensil is someone compared to?",
+    "relevantPassageIds": [
+      "analects.05.04"
+    ]
+  },
+  {
+    "id": "05.04-zh",
+    "language": "zh",
+    "query": "誰被比喻成什麼樣的器皿？",
+    "relevantPassageIds": [
+      "analects.05.04"
+    ]
+  },
+  {
+    "id": "05.05-en",
+    "language": "en",
+    "query": "What did someone say about Yung's speaking style?",
+    "relevantPassageIds": [
+      "analects.05.05"
+    ]
+  },
+  {
+    "id": "05.05-zh",
+    "language": "zh",
+    "query": "有人說誰說話很慢？",
+    "relevantPassageIds": [
+      "analects.05.05"
+    ]
+  },
+  {
+    "id": "05.06-en",
+    "language": "en",
+    "query": "What did someone say they couldn't be sure about?",
+    "relevantPassageIds": [
+      "analects.05.06"
+    ]
+  },
+  {
+    "id": "05.06-zh",
+    "language": "zh",
+    "query": "誰說他們還不能確定什麼事？",
+    "relevantPassageIds": [
+      "analects.05.06"
+    ]
+  },
+  {
+    "id": "05.07-en",
+    "language": "en",
+    "query": "What did Confucius say he would do if his teachings didn't gain followers?",
+    "relevantPassageIds": [
+      "analects.05.07"
+    ]
+  },
+  {
+    "id": "05.07-zh",
+    "language": "zh",
+    "query": "孔子說如果他的教誨沒有人聽從，他要做什麼？",
+    "relevantPassageIds": [
+      "analects.05.07"
+    ]
+  },
+  {
+    "id": "05.08-en",
+    "language": "en",
+    "query": "What is the name of the person who is described as standing with a sash girt in a court?",
+    "relevantPassageIds": [
+      "analects.05.08"
+    ]
+  },
+  {
+    "id": "05.08-zh",
+    "language": "zh",
+    "query": "哪個名字的人被描述成束帶立於朝？",
+    "relevantPassageIds": [
+      "analects.05.08"
+    ]
+  },
+  {
+    "id": "05.09-en",
+    "language": "en",
+    "query": "What did someone say they could learn from hearing just one thing?",
+    "relevantPassageIds": [
+      "analects.05.09"
+    ]
+  },
+  {
+    "id": "05.09-zh",
+    "language": "zh",
+    "query": "有人說聽到一個就能了解什麼？",
+    "relevantPassageIds": [
+      "analects.05.09"
+    ]
+  },
+  {
+    "id": "05.11-en",
+    "language": "en",
+    "query": "What did Confucius say about Shan Ch'ang?",
+    "relevantPassageIds": [
+      "analects.05.11"
+    ]
+  },
+  {
+    "id": "05.11-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於申長？",
+    "relevantPassageIds": [
+      "analects.05.11"
+    ]
+  },
+  {
+    "id": "05.12-en",
+    "language": "en",
+    "query": "What did someone say they didn't want others to do to them?",
+    "relevantPassageIds": [
+      "analects.05.12"
+    ]
+  },
+  {
+    "id": "05.12-zh",
+    "language": "zh",
+    "query": "有人說他不希望別人做什麼給他？",
+    "relevantPassageIds": [
+      "analects.05.12"
+    ]
+  },
+  {
+    "id": "05.13-en",
+    "language": "en",
+    "query": "What kind of things can you hear the Master talk about?",
+    "relevantPassageIds": [
+      "analects.05.13"
+    ]
+  },
+  {
+    "id": "05.13-zh",
+    "language": "zh",
+    "query": "什麼事情可以聽到老師講？",
+    "relevantPassageIds": [
+      "analects.05.13"
+    ]
+  },
+  {
+    "id": "05.14-en",
+    "language": "en",
+    "query": "What did someone worry about hearing after learning something new?",
+    "relevantPassageIds": [
+      "analects.05.14"
+    ]
+  },
+  {
+    "id": "05.14-zh",
+    "language": "zh",
+    "query": "聽了新知識後，有人擔心聽到什麼？",
+    "relevantPassageIds": [
+      "analects.05.14"
+    ]
+  },
+  {
+    "id": "05.15-en",
+    "language": "en",
+    "query": "What did Confucius say made someone worthy of being called 'Wan'?",
+    "relevantPassageIds": [
+      "analects.05.15"
+    ]
+  },
+  {
+    "id": "05.15-zh",
+    "language": "zh",
+    "query": "孔子說什麼讓一個人值得被稱為『文』？",
+    "relevantPassageIds": [
+      "analects.05.15"
+    ]
+  },
+  {
+    "id": "05.16-en",
+    "language": "en",
+    "query": "What are four qualities of a superior man according to Confucius?",
+    "relevantPassageIds": [
+      "analects.05.16"
+    ]
+  },
+  {
+    "id": "05.16-zh",
+    "language": "zh",
+    "query": "孔子說哪四個特質是君子特質？",
+    "relevantPassageIds": [
+      "analects.05.16"
+    ]
+  },
+  {
+    "id": "05.17-en",
+    "language": "en",
+    "query": "What did the Master say about Yen P'ing's relationships with others?",
+    "relevantPassageIds": [
+      "analects.05.17"
+    ]
+  },
+  {
+    "id": "05.17-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於晏平仲與人相處的？",
+    "relevantPassageIds": [
+      "analects.05.17"
+    ]
+  },
+  {
+    "id": "05.18-en",
+    "language": "en",
+    "query": "What kind of decorations were on the pillars of a house?",
+    "relevantPassageIds": [
+      "analects.05.18"
+    ]
+  },
+  {
+    "id": "05.18-zh",
+    "language": "zh",
+    "query": "哪個房子柱子上裝飾了什麼東西？",
+    "relevantPassageIds": [
+      "analects.05.18"
+    ]
+  },
+  {
+    "id": "05.19-en",
+    "language": "en",
+    "query": "What story does the passage tell about a man who left his horses behind?",
+    "relevantPassageIds": [
+      "analects.05.19"
+    ]
+  },
+  {
+    "id": "05.19-zh",
+    "language": "zh",
+    "query": "這段文字講述了一個什麼故事？這個故事裡的人離開了國家，也把馬匹留在了那裡。",
+    "relevantPassageIds": [
+      "analects.05.19"
+    ]
+  },
+  {
+    "id": "05.20-en",
+    "language": "en",
+    "query": "What did someone say about thinking twice before acting?",
+    "relevantPassageIds": [
+      "analects.05.20"
+    ]
+  },
+  {
+    "id": "05.20-zh",
+    "language": "zh",
+    "query": "誰說做事情可以考慮兩次？",
+    "relevantPassageIds": [
+      "analects.05.20"
+    ]
+  },
+  {
+    "id": "05.21-en",
+    "language": "en",
+    "query": "What did Ning Wu act like when his country was in order?",
+    "relevantPassageIds": [
+      "analects.05.21"
+    ]
+  },
+  {
+    "id": "05.21-zh",
+    "language": "zh",
+    "query": "寧武在國家太平時是什麼樣子？",
+    "relevantPassageIds": [
+      "analects.05.21"
+    ]
+  },
+  {
+    "id": "05.22-en",
+    "language": "en",
+    "query": "What did a teacher say about his students being too ambitious?",
+    "relevantPassageIds": [
+      "analects.05.22"
+    ]
+  },
+  {
+    "id": "05.22-zh",
+    "language": "zh",
+    "query": "什麼老師說關於學生太有野心的事？",
+    "relevantPassageIds": [
+      "analects.05.22"
+    ]
+  },
+  {
+    "id": "05.23-en",
+    "language": "en",
+    "query": "What did Po-i and Shu-ch'i not keep in mind?",
+    "relevantPassageIds": [
+      "analects.05.23"
+    ]
+  },
+  {
+    "id": "05.23-zh",
+    "language": "zh",
+    "query": "伯夷和叔齊不記住什麼？",
+    "relevantPassageIds": [
+      "analects.05.23"
+    ]
+  },
+  {
+    "id": "05.24-en",
+    "language": "en",
+    "query": "What food did someone beg from Wei-shang Kao?",
+    "relevantPassageIds": [
+      "analects.05.24"
+    ]
+  },
+  {
+    "id": "05.24-zh",
+    "language": "zh",
+    "query": "誰向魏商高乞求什麼食物？",
+    "relevantPassageIds": [
+      "analects.05.24"
+    ]
+  },
+  {
+    "id": "05.25-en",
+    "language": "en",
+    "query": "What did Tso Ch'iu-ming and the Master both find shameful?",
+    "relevantPassageIds": [
+      "analects.05.25"
+    ]
+  },
+  {
+    "id": "05.25-zh",
+    "language": "zh",
+    "query": "左丘明和老師都覺得什麼很可恥呢？",
+    "relevantPassageIds": [
+      "analects.05.25"
+    ]
+  },
+  {
+    "id": "05.26-en",
+    "language": "en",
+    "query": "What does someone want to have chariots and horses for?",
+    "relevantPassageIds": [
+      "analects.05.26"
+    ]
+  },
+  {
+    "id": "05.26-zh",
+    "language": "zh",
+    "query": "有人希望擁有馬車和馬匹，是為了什麼？",
+    "relevantPassageIds": [
+      "analects.05.26"
+    ]
+  },
+  {
+    "id": "05.27-en",
+    "language": "en",
+    "query": "What did Confucius say about people who recognize their own mistakes?",
+    "relevantPassageIds": [
+      "analects.05.27"
+    ]
+  },
+  {
+    "id": "05.27-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於能夠認錯的人？",
+    "relevantPassageIds": [
+      "analects.05.27"
+    ]
+  },
+  {
+    "id": "05.28-en",
+    "language": "en",
+    "query": "What did Confucius say about a hamlet of ten families?",
+    "relevantPassageIds": [
+      "analects.05.28"
+    ]
+  },
+  {
+    "id": "05.28-zh",
+    "language": "zh",
+    "query": "孔子說十戶的村莊裡有什麼人？",
+    "relevantPassageIds": [
+      "analects.05.28"
+    ]
+  },
+  {
+    "id": "06.01-en",
+    "language": "en",
+    "query": "What position could someone named Yung fill?",
+    "relevantPassageIds": [
+      "analects.06.01"
+    ]
+  },
+  {
+    "id": "06.01-zh",
+    "language": "zh",
+    "query": "誰叫雍可以擔任什麼職位？",
+    "relevantPassageIds": [
+      "analects.06.01"
+    ]
+  },
+  {
+    "id": "06.02-en",
+    "language": "en",
+    "query": "What did Chung-kung say about governing people simply?",
+    "relevantPassageIds": [
+      "analects.06.02"
+    ]
+  },
+  {
+    "id": "06.02-zh",
+    "language": "zh",
+    "query": "仲弓怎麼說關於簡樸治理人民的？",
+    "relevantPassageIds": [
+      "analects.06.02"
+    ]
+  },
+  {
+    "id": "06.03-en",
+    "language": "en",
+    "query": "What happened to the student who Confucius said loved to learn very much?",
+    "relevantPassageIds": [
+      "analects.06.03",
+      "analects.11.07"
+    ]
+  },
+  {
+    "id": "06.03-zh",
+    "language": "zh",
+    "query": "孔子說哪個學生非常喜歡學習，後來怎麼了？",
+    "relevantPassageIds": [
+      "analects.06.03",
+      "analects.11.07"
+    ]
+  },
+  {
+    "id": "06.04-en",
+    "language": "en",
+    "query": "What kind of animal pulled the carriage when someone went to Qi?",
+    "relevantPassageIds": [
+      "analects.06.04"
+    ]
+  },
+  {
+    "id": "06.04-zh",
+    "language": "zh",
+    "query": "誰去齊國時，馬是胖的還是瘦的？",
+    "relevantPassageIds": [
+      "analects.06.04"
+    ]
+  },
+  {
+    "id": "06.05-en",
+    "language": "en",
+    "query": "What did the Master say to Yuan Sze about the grain?",
+    "relevantPassageIds": [
+      "analects.06.05"
+    ]
+  },
+  {
+    "id": "06.05-zh",
+    "language": "zh",
+    "query": "老師對元思說什麼關於那九百斗的穀物？",
+    "relevantPassageIds": [
+      "analects.06.05"
+    ]
+  },
+  {
+    "id": "06.06-en",
+    "language": "en",
+    "query": "What kind of animal is the subject of a question about its color and horns?",
+    "relevantPassageIds": [
+      "analects.06.06"
+    ]
+  },
+  {
+    "id": "06.06-zh",
+    "language": "zh",
+    "query": "什麼動物被問到它的顏色和角？",
+    "relevantPassageIds": [
+      "analects.06.06"
+    ]
+  },
+  {
+    "id": "06.07-en",
+    "language": "en",
+    "query": "What did someone achieve for three months straight?",
+    "relevantPassageIds": [
+      "analects.06.07"
+    ]
+  },
+  {
+    "id": "06.07-zh",
+    "language": "zh",
+    "query": "誰有一段時間心意沒有違背仁義？",
+    "relevantPassageIds": [
+      "analects.06.07"
+    ]
+  },
+  {
+    "id": "06.08-en",
+    "language": "en",
+    "query": "What kind of person is described as being able to make decisions easily?",
+    "relevantPassageIds": [
+      "analects.06.08"
+    ]
+  },
+  {
+    "id": "06.08-zh",
+    "language": "zh",
+    "query": "哪個人被描述成容易做出決定？",
+    "relevantPassageIds": [
+      "analects.06.08"
+    ]
+  },
+  {
+    "id": "06.09-en",
+    "language": "en",
+    "query": "What river does someone say they will live on if asked again?",
+    "relevantPassageIds": [
+      "analects.06.09"
+    ]
+  },
+  {
+    "id": "06.09-zh",
+    "language": "zh",
+    "query": "如果有人再邀請他，他會去哪裡居住？",
+    "relevantPassageIds": [
+      "analects.06.09"
+    ]
+  },
+  {
+    "id": "06.10-en",
+    "language": "en",
+    "query": "What did the Master say when he saw his sick friend?",
+    "relevantPassageIds": [
+      "analects.06.10"
+    ]
+  },
+  {
+    "id": "06.10-zh",
+    "language": "zh",
+    "query": "大師看到生病的朋友時說了什麼？",
+    "relevantPassageIds": [
+      "analects.06.10"
+    ]
+  },
+  {
+    "id": "06.11-en",
+    "language": "en",
+    "query": "What did Hui eat and drink from?",
+    "relevantPassageIds": [
+      "analects.06.11"
+    ]
+  },
+  {
+    "id": "06.11-zh",
+    "language": "zh",
+    "query": "迴住在什麼樣的房子裡，吃什麼喝什麼？",
+    "relevantPassageIds": [
+      "analects.06.11"
+    ]
+  },
+  {
+    "id": "06.12-en",
+    "language": "en",
+    "query": "What did someone say was not enough for them?",
+    "relevantPassageIds": [
+      "analects.06.12"
+    ]
+  },
+  {
+    "id": "06.12-zh",
+    "language": "zh",
+    "query": "誰說他們的力不足？",
+    "relevantPassageIds": [
+      "analects.06.12"
+    ]
+  },
+  {
+    "id": "06.13-en",
+    "language": "en",
+    "query": "What did Confucius tell Tsze-hsia to be like?",
+    "relevantPassageIds": [
+      "analects.06.13"
+    ]
+  },
+  {
+    "id": "06.13-zh",
+    "language": "zh",
+    "query": "孔子跟子夏說什麼？",
+    "relevantPassageIds": [
+      "analects.06.13"
+    ]
+  },
+  {
+    "id": "06.14-en",
+    "language": "en",
+    "query": "What is the name of the person who never takes shortcuts?",
+    "relevantPassageIds": [
+      "analects.06.14"
+    ]
+  },
+  {
+    "id": "06.14-zh",
+    "language": "zh",
+    "query": "哪個名字的人從不走捷徑？",
+    "relevantPassageIds": [
+      "analects.06.14"
+    ]
+  },
+  {
+    "id": "06.15-en",
+    "language": "en",
+    "query": "What excuse did someone give for being at the back of a group fleeing?",
+    "relevantPassageIds": [
+      "analects.06.15"
+    ]
+  },
+  {
+    "id": "06.15-zh",
+    "language": "zh",
+    "query": "有人在逃亡時被趕在後面，他用什麼理由解釋？",
+    "relevantPassageIds": [
+      "analects.06.15"
+    ]
+  },
+  {
+    "id": "06.16-en",
+    "language": "en",
+    "query": "What kind of speech is hard to escape in the present age?",
+    "relevantPassageIds": [
+      "analects.06.16"
+    ]
+  },
+  {
+    "id": "06.16-zh",
+    "language": "zh",
+    "query": "什麼樣的說話在現在很難躲避？",
+    "relevantPassageIds": [
+      "analects.06.16"
+    ]
+  },
+  {
+    "id": "06.17-en",
+    "language": "en",
+    "query": "What did Confucius say about going out?",
+    "relevantPassageIds": [
+      "analects.06.17"
+    ]
+  },
+  {
+    "id": "06.17-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於出門？",
+    "relevantPassageIds": [
+      "analects.06.17"
+    ]
+  },
+  {
+    "id": "06.18-en",
+    "language": "en",
+    "query": "What does Confucius say about the balance of practical skills and refinement?",
+    "relevantPassageIds": [
+      "analects.06.18"
+    ]
+  },
+  {
+    "id": "06.18-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於實務技能和修養的平衡？",
+    "relevantPassageIds": [
+      "analects.06.18"
+    ]
+  },
+  {
+    "id": "06.19-en",
+    "language": "en",
+    "query": "What did Confucius say about being born upright?",
+    "relevantPassageIds": [
+      "analects.06.19"
+    ]
+  },
+  {
+    "id": "06.19-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於天生正直？",
+    "relevantPassageIds": [
+      "analects.06.19"
+    ]
+  },
+  {
+    "id": "06.20-en",
+    "language": "en",
+    "query": "What did Confucius say about knowing, loving, and delighting in something?",
+    "relevantPassageIds": [
+      "analects.06.20"
+    ]
+  },
+  {
+    "id": "06.20-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於知道、喜歡和喜歡某事？",
+    "relevantPassageIds": [
+      "analects.06.20"
+    ]
+  },
+  {
+    "id": "06.21-en",
+    "language": "en",
+    "query": "What kind of people can be told the most important things?",
+    "relevantPassageIds": [
+      "analects.06.21"
+    ]
+  },
+  {
+    "id": "06.21-zh",
+    "language": "zh",
+    "query": "誰可以被告知最重要的事情？",
+    "relevantPassageIds": [
+      "analects.06.21"
+    ]
+  },
+  {
+    "id": "06.22-en",
+    "language": "en",
+    "query": "What did Confucius say about respecting spirits?",
+    "relevantPassageIds": [
+      "analects.06.22"
+    ]
+  },
+  {
+    "id": "06.22-zh",
+    "language": "zh",
+    "query": "孔子怎麼說關於尊敬神靈的事？",
+    "relevantPassageIds": [
+      "analects.06.22"
+    ]
+  },
+  {
+    "id": "06.23-en",
+    "language": "en",
+    "query": "What do wise people enjoy?",
+    "relevantPassageIds": [
+      "analects.06.23"
+    ]
+  },
+  {
+    "id": "06.23-zh",
+    "language": "zh",
+    "query": "聰明的人喜歡什麼？",
+    "relevantPassageIds": [
+      "analects.06.23"
+    ]
+  },
+  {
+    "id": "06.24-en",
+    "language": "en",
+    "query": "What two states are mentioned in a saying about change?",
+    "relevantPassageIds": [
+      "analects.06.24"
+    ]
+  },
+  {
+    "id": "06.24-zh",
+    "language": "zh",
+    "query": "哪兩個國家在關於變化的話語中被提及？",
+    "relevantPassageIds": [
+      "analects.06.24"
+    ]
+  },
+  {
+    "id": "06.25-en",
+    "language": "en",
+    "query": "What did Confucius say about a vessel?",
+    "relevantPassageIds": [
+      "analects.06.25"
+    ]
+  },
+  {
+    "id": "06.25-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於一個角的容器？",
+    "relevantPassageIds": [
+      "analects.06.25"
+    ]
+  },
+  {
+    "id": "06.26-en",
+    "language": "en",
+    "query": "What kind of person will go into a well even if someone tells them there is a person in there?",
+    "relevantPassageIds": [
+      "analects.06.26"
+    ]
+  },
+  {
+    "id": "06.26-zh",
+    "language": "zh",
+    "query": "什麼樣的人會聽說井裡有人，還是會跳下去？",
+    "relevantPassageIds": [
+      "analects.06.26"
+    ]
+  },
+  {
+    "id": "06.27-en",
+    "language": "en",
+    "query": "What did Confucius say about learning and propriety?",
+    "relevantPassageIds": [
+      "analects.06.27",
+      "analects.12.15"
+    ]
+  },
+  {
+    "id": "06.27-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於學習和禮儀？",
+    "relevantPassageIds": [
+      "analects.06.27",
+      "analects.12.15"
+    ]
+  },
+  {
+    "id": "06.28-en",
+    "language": "en",
+    "query": "What did the Master swear about?",
+    "relevantPassageIds": [
+      "analects.06.28"
+    ]
+  },
+  {
+    "id": "06.28-zh",
+    "language": "zh",
+    "query": "孔子向誰發誓呢？",
+    "relevantPassageIds": [
+      "analects.06.28"
+    ]
+  },
+  {
+    "id": "06.29-en",
+    "language": "en",
+    "query": "What virtue is described as rare among the people?",
+    "relevantPassageIds": [
+      "analects.06.29"
+    ]
+  },
+  {
+    "id": "06.29-zh",
+    "language": "zh",
+    "query": "什麼美德被說在人們中很少見？",
+    "relevantPassageIds": [
+      "analects.06.29"
+    ]
+  },
+  {
+    "id": "07.01-en",
+    "language": "en",
+    "query": "What did Confucius compare himself to?",
+    "relevantPassageIds": [
+      "analects.07.01"
+    ]
+  },
+  {
+    "id": "07.01-zh",
+    "language": "zh",
+    "query": "孔子把自己比作誰？",
+    "relevantPassageIds": [
+      "analects.07.01"
+    ]
+  },
+  {
+    "id": "07.02-en",
+    "language": "en",
+    "query": "What did Confucius say about teaching others?",
+    "relevantPassageIds": [
+      "analects.07.02"
+    ]
+  },
+  {
+    "id": "07.02-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於教導別人？",
+    "relevantPassageIds": [
+      "analects.07.02"
+    ]
+  },
+  {
+    "id": "07.03-en",
+    "language": "en",
+    "query": "What does Confucius worry about people not being able to do?",
+    "relevantPassageIds": [
+      "analects.07.03"
+    ]
+  },
+  {
+    "id": "07.03-zh",
+    "language": "zh",
+    "query": "孔子擔心人們無法做什麼事？",
+    "relevantPassageIds": [
+      "analects.07.03"
+    ]
+  },
+  {
+    "id": "07.04-en",
+    "language": "en",
+    "query": "What did the Master look like when he wasn't busy?",
+    "relevantPassageIds": [
+      "analects.07.04"
+    ]
+  },
+  {
+    "id": "07.04-zh",
+    "language": "zh",
+    "query": "老師閒著的時候看起來像什麼樣子？",
+    "relevantPassageIds": [
+      "analects.07.04"
+    ]
+  },
+  {
+    "id": "07.05-en",
+    "language": "en",
+    "query": "What kind of dreams did Confucius have?",
+    "relevantPassageIds": [
+      "analects.07.05"
+    ]
+  },
+  {
+    "id": "07.05-zh",
+    "language": "zh",
+    "query": "孔子曾經做什麼夢？",
+    "relevantPassageIds": [
+      "analects.07.05"
+    ]
+  },
+  {
+    "id": "07.06-en",
+    "language": "en",
+    "query": "What are the four things someone should focus on according to this saying?",
+    "relevantPassageIds": [
+      "analects.07.06"
+    ]
+  },
+  {
+    "id": "07.06-zh",
+    "language": "zh",
+    "query": "這個格言提到四件事，分別是什麼？",
+    "relevantPassageIds": [
+      "analects.07.06"
+    ]
+  },
+  {
+    "id": "07.07-en",
+    "language": "en",
+    "query": "What kind of offering did people bring to Confucius?",
+    "relevantPassageIds": [
+      "analects.07.07"
+    ]
+  },
+  {
+    "id": "07.07-zh",
+    "language": "zh",
+    "query": "孔子學生帶來什麼東西上課？",
+    "relevantPassageIds": [
+      "analects.07.07"
+    ]
+  },
+  {
+    "id": "07.08-en",
+    "language": "en",
+    "query": "What did Confucius say about teaching someone who doesn't understand?",
+    "relevantPassageIds": [
+      "analects.07.08"
+    ]
+  },
+  {
+    "id": "07.08-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於教導不懂的人？",
+    "relevantPassageIds": [
+      "analects.07.08"
+    ]
+  },
+  {
+    "id": "07.09-en",
+    "language": "en",
+    "query": "What kind of person was the Master eating near?",
+    "relevantPassageIds": [
+      "analects.07.09"
+    ]
+  },
+  {
+    "id": "07.09-zh",
+    "language": "zh",
+    "query": "大師在誰身邊用餐?",
+    "relevantPassageIds": [
+      "analects.07.09"
+    ]
+  },
+  {
+    "id": "07.10-en",
+    "language": "en",
+    "query": "What did someone stop doing after crying?",
+    "relevantPassageIds": [
+      "analects.07.10"
+    ]
+  },
+  {
+    "id": "07.10-zh",
+    "language": "zh",
+    "query": "誰在哭過後停止了做某事？",
+    "relevantPassageIds": [
+      "analects.07.10"
+    ]
+  },
+  {
+    "id": "07.11-en",
+    "language": "en",
+    "query": "What kind of person would the Master NOT want to work with?",
+    "relevantPassageIds": [
+      "analects.07.11"
+    ]
+  },
+  {
+    "id": "07.11-zh",
+    "language": "zh",
+    "query": "孔子會拒絕和哪一種人合作？",
+    "relevantPassageIds": [
+      "analects.07.11"
+    ]
+  },
+  {
+    "id": "07.12-en",
+    "language": "en",
+    "query": "What kind of job would the speaker do to get rich?",
+    "relevantPassageIds": [
+      "analects.07.12"
+    ]
+  },
+  {
+    "id": "07.12-zh",
+    "language": "zh",
+    "query": "這個人為了賺錢，會做什麼工作？",
+    "relevantPassageIds": [
+      "analects.07.12"
+    ]
+  },
+  {
+    "id": "07.13-en",
+    "language": "en",
+    "query": "What three things did the Master worry about the most?",
+    "relevantPassageIds": [
+      "analects.07.13"
+    ]
+  },
+  {
+    "id": "07.13-zh",
+    "language": "zh",
+    "query": "大師最擔心什麼三件事？",
+    "relevantPassageIds": [
+      "analects.07.13"
+    ]
+  },
+  {
+    "id": "07.14-en",
+    "language": "en",
+    "query": "What kind of music made someone forget about eating meat for three months?",
+    "relevantPassageIds": [
+      "analects.07.14"
+    ]
+  },
+  {
+    "id": "07.14-zh",
+    "language": "zh",
+    "query": "什麼音樂讓一個人三個月忘記吃肉？",
+    "relevantPassageIds": [
+      "analects.07.14"
+    ]
+  },
+  {
+    "id": "07.15-en",
+    "language": "en",
+    "query": "Who did Confucius say were ancient worthies?",
+    "relevantPassageIds": [
+      "analects.07.15"
+    ]
+  },
+  {
+    "id": "07.15-zh",
+    "language": "zh",
+    "query": "孔子說哪兩個是古代賢人？",
+    "relevantPassageIds": [
+      "analects.07.15"
+    ]
+  },
+  {
+    "id": "07.17-en",
+    "language": "en",
+    "query": "What subject did Confucius say he would study if he lived longer?",
+    "relevantPassageIds": [
+      "analects.07.17"
+    ]
+  },
+  {
+    "id": "07.17-zh",
+    "language": "zh",
+    "query": "孔子說如果他多活幾年，會學什麼？",
+    "relevantPassageIds": [
+      "analects.07.17"
+    ]
+  },
+  {
+    "id": "07.18-en",
+    "language": "en",
+    "query": "What subjects did the Master often talk about?",
+    "relevantPassageIds": [
+      "analects.07.18"
+    ]
+  },
+  {
+    "id": "07.18-zh",
+    "language": "zh",
+    "query": "大師常談論什麼話題？",
+    "relevantPassageIds": [
+      "analects.07.18"
+    ]
+  },
+  {
+    "id": "07.19-en",
+    "language": "en",
+    "query": "What did Confucius say about a person who forgets their food and sorrows?",
+    "relevantPassageIds": [
+      "analects.07.19"
+    ]
+  },
+  {
+    "id": "07.19-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於一個忘記吃飯和憂愁的人？",
+    "relevantPassageIds": [
+      "analects.07.19"
+    ]
+  },
+  {
+    "id": "07.20-en",
+    "language": "en",
+    "query": "What did Confucius say about how he learned?",
+    "relevantPassageIds": [
+      "analects.07.20"
+    ]
+  },
+  {
+    "id": "07.20-zh",
+    "language": "zh",
+    "query": "孔子說他怎麼學到東西？",
+    "relevantPassageIds": [
+      "analects.07.20"
+    ]
+  },
+  {
+    "id": "07.21-en",
+    "language": "en",
+    "query": "What kind of topics did the Master avoid discussing?",
+    "relevantPassageIds": [
+      "analects.07.21"
+    ]
+  },
+  {
+    "id": "07.21-zh",
+    "language": "zh",
+    "query": "孔子不談論什麼事情？",
+    "relevantPassageIds": [
+      "analects.07.21"
+    ]
+  },
+  {
+    "id": "07.23-en",
+    "language": "en",
+    "query": "What did Confucius say about someone named Hwan T'ui?",
+    "relevantPassageIds": [
+      "analects.07.23"
+    ]
+  },
+  {
+    "id": "07.23-zh",
+    "language": "zh",
+    "query": "孔子說誰可以跟他做什麼？",
+    "relevantPassageIds": [
+      "analects.07.23"
+    ]
+  },
+  {
+    "id": "07.24-en",
+    "language": "en",
+    "query": "What did the teacher say about his relationship with his students?",
+    "relevantPassageIds": [
+      "analects.07.24"
+    ]
+  },
+  {
+    "id": "07.24-zh",
+    "language": "zh",
+    "query": "老師對學生說什麼呢？",
+    "relevantPassageIds": [
+      "analects.07.24"
+    ]
+  },
+  {
+    "id": "07.25-en",
+    "language": "en",
+    "query": "What four things did the teacher emphasize?",
+    "relevantPassageIds": [
+      "analects.07.25"
+    ]
+  },
+  {
+    "id": "07.25-zh",
+    "language": "zh",
+    "query": "老師教導了什麼四件事？",
+    "relevantPassageIds": [
+      "analects.07.25"
+    ]
+  },
+  {
+    "id": "07.26-en",
+    "language": "en",
+    "query": "What did the Master say was difficult to have?",
+    "relevantPassageIds": [
+      "analects.07.26"
+    ]
+  },
+  {
+    "id": "07.26-zh",
+    "language": "zh",
+    "query": "大師說什麼很難做到？",
+    "relevantPassageIds": [
+      "analects.07.26"
+    ]
+  },
+  {
+    "id": "07.27-en",
+    "language": "en",
+    "query": "What kind of fishing did the Master do?",
+    "relevantPassageIds": [
+      "analects.07.27"
+    ]
+  },
+  {
+    "id": "07.27-zh",
+    "language": "zh",
+    "query": "大師用什麼方法釣魚？",
+    "relevantPassageIds": [
+      "analects.07.27"
+    ]
+  },
+  {
+    "id": "07.28-en",
+    "language": "en",
+    "query": "What did Confucius say about learning from experience?",
+    "relevantPassageIds": [
+      "analects.07.28"
+    ]
+  },
+  {
+    "id": "07.28-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於從經驗中學習？",
+    "relevantPassageIds": [
+      "analects.07.28"
+    ]
+  },
+  {
+    "id": "07.29-en",
+    "language": "en",
+    "query": "What did the disciples doubt after a boy from Hu-hsiang met the Master?",
+    "relevantPassageIds": [
+      "analects.07.29"
+    ]
+  },
+  {
+    "id": "07.29-zh",
+    "language": "zh",
+    "query": "哪個地方的人小孩見到老師後，門徒們懷疑什麼？",
+    "relevantPassageIds": [
+      "analects.07.29"
+    ]
+  },
+  {
+    "id": "07.30-en",
+    "language": "en",
+    "query": "What did Confucius say about being virtuous?",
+    "relevantPassageIds": [
+      "analects.07.30"
+    ]
+  },
+  {
+    "id": "07.30-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於成為有德的人？",
+    "relevantPassageIds": [
+      "analects.07.30"
+    ]
+  },
+  {
+    "id": "07.31-en",
+    "language": "en",
+    "query": "What did Confucius say about a superior man and being a partisan?",
+    "relevantPassageIds": [
+      "analects.07.31"
+    ]
+  },
+  {
+    "id": "07.31-zh",
+    "language": "zh",
+    "query": "孔子說過什麼關於君子和結黨營私的事？",
+    "relevantPassageIds": [
+      "analects.07.31"
+    ]
+  },
+  {
+    "id": "07.32-en",
+    "language": "en",
+    "query": "What did the Master do when someone sang well?",
+    "relevantPassageIds": [
+      "analects.07.32"
+    ]
+  },
+  {
+    "id": "07.32-zh",
+    "language": "zh",
+    "query": "老師跟別人唱歌時，對方唱得好時，老師會做什麼？",
+    "relevantPassageIds": [
+      "analects.07.32"
+    ]
+  },
+  {
+    "id": "07.33-en",
+    "language": "en",
+    "query": "What did Confucius say he hadn't achieved yet?",
+    "relevantPassageIds": [
+      "analects.07.33"
+    ]
+  },
+  {
+    "id": "07.33-zh",
+    "language": "zh",
+    "query": "孔子說他還沒有做到什麼？",
+    "relevantPassageIds": [
+      "analects.07.33"
+    ]
+  },
+  {
+    "id": "07.34-en",
+    "language": "en",
+    "query": "What did Kung-hsi Hwa say about the Master's teaching?",
+    "relevantPassageIds": [
+      "analects.07.34"
+    ]
+  },
+  {
+    "id": "07.34-zh",
+    "language": "zh",
+    "query": "公西華怎麼評論老師的教學？",
+    "relevantPassageIds": [
+      "analects.07.34"
+    ]
+  },
+  {
+    "id": "07.35-en",
+    "language": "en",
+    "query": "What did someone say about praying to spirits in the upper and lower worlds?",
+    "relevantPassageIds": [
+      "analects.07.35"
+    ]
+  },
+  {
+    "id": "07.35-zh",
+    "language": "zh",
+    "query": "什麼人說過要向上下神祗祈禱？",
+    "relevantPassageIds": [
+      "analects.07.35"
+    ]
+  },
+  {
+    "id": "07.36-en",
+    "language": "en",
+    "query": "What does being extravagant lead to?",
+    "relevantPassageIds": [
+      "analects.07.36"
+    ]
+  },
+  {
+    "id": "07.36-zh",
+    "language": "zh",
+    "query": "奢侈會導致什麼？",
+    "relevantPassageIds": [
+      "analects.07.36"
+    ]
+  },
+  {
+    "id": "07.37-en",
+    "language": "en",
+    "query": "What does a superior man feel like?",
+    "relevantPassageIds": [
+      "analects.07.37"
+    ]
+  },
+  {
+    "id": "07.37-zh",
+    "language": "zh",
+    "query": "君子是什麼感覺？",
+    "relevantPassageIds": [
+      "analects.07.37"
+    ]
+  },
+  {
+    "id": "07.38-en",
+    "language": "en",
+    "query": "What kind of person was the Master described as?",
+    "relevantPassageIds": [
+      "analects.07.38"
+    ]
+  },
+  {
+    "id": "07.38-zh",
+    "language": "zh",
+    "query": "這個老師是什麼樣的人？",
+    "relevantPassageIds": [
+      "analects.07.38"
+    ]
+  },
+  {
+    "id": "08.01-en",
+    "language": "en",
+    "query": "What story is there about someone declining to rule a country three times?",
+    "relevantPassageIds": [
+      "analects.08.01"
+    ]
+  },
+  {
+    "id": "08.01-zh",
+    "language": "zh",
+    "query": "誰曾經三次拒絕統治國家？",
+    "relevantPassageIds": [
+      "analects.08.01"
+    ]
+  },
+  {
+    "id": "08.02-en",
+    "language": "en",
+    "query": "What happens when you are careful but don't follow rules?",
+    "relevantPassageIds": [
+      "analects.08.02"
+    ]
+  },
+  {
+    "id": "08.02-zh",
+    "language": "zh",
+    "query": "不守規矩，謹慎會變成什麼樣子？",
+    "relevantPassageIds": [
+      "analects.08.02"
+    ]
+  },
+  {
+    "id": "08.03-en",
+    "language": "en",
+    "query": "What did the philosopher ask his disciples to do for him?",
+    "relevantPassageIds": [
+      "analects.08.03"
+    ]
+  },
+  {
+    "id": "08.03-zh",
+    "language": "zh",
+    "query": "老師叫他的學生做什麼事？",
+    "relevantPassageIds": [
+      "analects.08.03"
+    ]
+  },
+  {
+    "id": "08.04-en",
+    "language": "en",
+    "query": "What does a dying bird sound like?",
+    "relevantPassageIds": [
+      "analects.08.04"
+    ]
+  },
+  {
+    "id": "08.04-zh",
+    "language": "zh",
+    "query": "快要死的鳥叫聲是什麼樣子？",
+    "relevantPassageIds": [
+      "analects.08.04"
+    ]
+  },
+  {
+    "id": "08.05-en",
+    "language": "en",
+    "query": "What did the philosopher's friend do when he was offended?",
+    "relevantPassageIds": [
+      "analects.08.05"
+    ]
+  },
+  {
+    "id": "08.05-zh",
+    "language": "zh",
+    "query": "哲學家朋友被冒犯時做了什麼？",
+    "relevantPassageIds": [
+      "analects.08.05"
+    ]
+  },
+  {
+    "id": "08.06-en",
+    "language": "en",
+    "query": "What story does this quote tell about a person who can be trusted?",
+    "relevantPassageIds": [
+      "analects.08.06"
+    ]
+  },
+  {
+    "id": "08.06-zh",
+    "language": "zh",
+    "query": "這個故事講述一個什麼樣的人可以被信任？",
+    "relevantPassageIds": [
+      "analects.08.06"
+    ]
+  },
+  {
+    "id": "08.07-en",
+    "language": "en",
+    "query": "What heavy burden does a virtuous person carry?",
+    "relevantPassageIds": [
+      "analects.08.07"
+    ]
+  },
+  {
+    "id": "08.07-zh",
+    "language": "zh",
+    "query": "什麼是仁者肩負的重擔？",
+    "relevantPassageIds": [
+      "analects.08.07"
+    ]
+  },
+  {
+    "id": "08.08-en",
+    "language": "en",
+    "query": "What are the three things that help a person develop?",
+    "relevantPassageIds": [
+      "analects.08.08"
+    ]
+  },
+  {
+    "id": "08.08-zh",
+    "language": "zh",
+    "query": "什麼三樣東西可以幫助一個人成長？",
+    "relevantPassageIds": [
+      "analects.08.08"
+    ]
+  },
+  {
+    "id": "08.09-en",
+    "language": "en",
+    "query": "What did Confucius say about how to guide people?",
+    "relevantPassageIds": [
+      "analects.08.09"
+    ]
+  },
+  {
+    "id": "08.09-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於引導人們的方法？",
+    "relevantPassageIds": [
+      "analects.08.09"
+    ]
+  },
+  {
+    "id": "08.10-en",
+    "language": "en",
+    "query": "What does the Master say about someone who is always getting into trouble because they are poor?",
+    "relevantPassageIds": [
+      "analects.08.10"
+    ]
+  },
+  {
+    "id": "08.10-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於那些因為貧窮而常常惹事的人？",
+    "relevantPassageIds": [
+      "analects.08.10"
+    ]
+  },
+  {
+    "id": "08.11-en",
+    "language": "en",
+    "query": "What did Confucius say about someone with great abilities who is also proud and stingy?",
+    "relevantPassageIds": [
+      "analects.08.11"
+    ]
+  },
+  {
+    "id": "08.11-zh",
+    "language": "zh",
+    "query": "孔子說，如果一個人有像周公一樣的才能，但驕傲又小氣，還會做什麼？",
+    "relevantPassageIds": [
+      "analects.08.11"
+    ]
+  },
+  {
+    "id": "08.12-en",
+    "language": "en",
+    "query": "What is hard to find according to Confucius?",
+    "relevantPassageIds": [
+      "analects.08.12"
+    ]
+  },
+  {
+    "id": "08.12-zh",
+    "language": "zh",
+    "query": "孔子說什麼很難找到？",
+    "relevantPassageIds": [
+      "analects.08.12"
+    ]
+  },
+  {
+    "id": "08.13-en",
+    "language": "en",
+    "query": "What does a person do when a country is ruled well?",
+    "relevantPassageIds": [
+      "analects.08.13"
+    ]
+  },
+  {
+    "id": "08.13-zh",
+    "language": "zh",
+    "query": "國勢良好時，該怎麼做？",
+    "relevantPassageIds": [
+      "analects.08.13"
+    ]
+  },
+  {
+    "id": "08.14-en",
+    "language": "en",
+    "query": "What did Confucius say about someone not in a position of power?",
+    "relevantPassageIds": [
+      "analects.08.14",
+      "analects.14.26"
+    ]
+  },
+  {
+    "id": "08.14-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於不在職位的人？",
+    "relevantPassageIds": [
+      "analects.08.14",
+      "analects.14.26"
+    ]
+  },
+  {
+    "id": "08.15-en",
+    "language": "en",
+    "query": "What kind of music filled the ears?",
+    "relevantPassageIds": [
+      "analects.08.15"
+    ]
+  },
+  {
+    "id": "08.15-zh",
+    "language": "zh",
+    "query": "什麼音樂充滿了耳朵？",
+    "relevantPassageIds": [
+      "analects.08.15"
+    ]
+  },
+  {
+    "id": "08.16-en",
+    "language": "en",
+    "query": "What kind of people does Confucius say he doesn't understand?",
+    "relevantPassageIds": [
+      "analects.08.16"
+    ]
+  },
+  {
+    "id": "08.16-zh",
+    "language": "zh",
+    "query": "孔子說他不懂什麼樣的人？",
+    "relevantPassageIds": [
+      "analects.08.16"
+    ]
+  },
+  {
+    "id": "08.17-en",
+    "language": "en",
+    "query": "What does Confucius say about learning?",
+    "relevantPassageIds": [
+      "analects.08.17"
+    ]
+  },
+  {
+    "id": "08.17-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於學習的？",
+    "relevantPassageIds": [
+      "analects.08.17"
+    ]
+  },
+  {
+    "id": "08.18-en",
+    "language": "en",
+    "query": "What did Shun and Yu do with the empire?",
+    "relevantPassageIds": [
+      "analects.08.18"
+    ]
+  },
+  {
+    "id": "08.18-zh",
+    "language": "zh",
+    "query": "舜禹怎麼對待天下呢？",
+    "relevantPassageIds": [
+      "analects.08.18"
+    ]
+  },
+  {
+    "id": "08.19-en",
+    "language": "en",
+    "query": "What did people say about Yao's virtue?",
+    "relevantPassageIds": [
+      "analects.08.19"
+    ]
+  },
+  {
+    "id": "08.19-zh",
+    "language": "zh",
+    "query": "人們怎麼形容堯的德行？",
+    "relevantPassageIds": [
+      "analects.08.19"
+    ]
+  },
+  {
+    "id": "08.20-en",
+    "language": "en",
+    "query": "What ancient ruler had two parts of the empire and served the dynasty of Yin?",
+    "relevantPassageIds": [
+      "analects.08.20"
+    ]
+  },
+  {
+    "id": "08.20-zh",
+    "language": "zh",
+    "query": "哪個古代君主擁有三分天下中的兩部分，並服侍殷朝？",
+    "relevantPassageIds": [
+      "analects.08.20"
+    ]
+  },
+  {
+    "id": "08.21-en",
+    "language": "en",
+    "query": "What kind of clothes did Yu wear for sacrifices?",
+    "relevantPassageIds": [
+      "analects.08.21"
+    ]
+  },
+  {
+    "id": "08.21-zh",
+    "language": "zh",
+    "query": "禹祭祀時穿什麼樣的衣服？",
+    "relevantPassageIds": [
+      "analects.08.21"
+    ]
+  },
+  {
+    "id": "09.01-en",
+    "language": "en",
+    "query": "What three things did the Master rarely discuss?",
+    "relevantPassageIds": [
+      "analects.09.01"
+    ]
+  },
+  {
+    "id": "09.01-zh",
+    "language": "zh",
+    "query": "孔子很少談論什麼三件事？",
+    "relevantPassageIds": [
+      "analects.09.01"
+    ]
+  },
+  {
+    "id": "09.02-en",
+    "language": "en",
+    "query": "What did Confucius say he would practice?",
+    "relevantPassageIds": [
+      "analects.09.02"
+    ]
+  },
+  {
+    "id": "09.02-zh",
+    "language": "zh",
+    "query": "孔子說他要練習什麼？",
+    "relevantPassageIds": [
+      "analects.09.02"
+    ]
+  },
+  {
+    "id": "09.03-en",
+    "language": "en",
+    "query": "What kind of cap does the speaker say is the proper one to wear?",
+    "relevantPassageIds": [
+      "analects.09.03"
+    ]
+  },
+  {
+    "id": "09.03-zh",
+    "language": "zh",
+    "query": "說話者說什麼樣的帽子是合適的？",
+    "relevantPassageIds": [
+      "analects.09.03"
+    ]
+  },
+  {
+    "id": "09.04-en",
+    "language": "en",
+    "query": "What four things was the Master free from?",
+    "relevantPassageIds": [
+      "analects.09.04"
+    ]
+  },
+  {
+    "id": "09.04-zh",
+    "language": "zh",
+    "query": "老師不執著什麼四樣東西？",
+    "relevantPassageIds": [
+      "analects.09.04"
+    ]
+  },
+  {
+    "id": "09.05-en",
+    "language": "en",
+    "query": "What city did someone fear being put in?",
+    "relevantPassageIds": [
+      "analects.09.05"
+    ]
+  },
+  {
+    "id": "09.05-zh",
+    "language": "zh",
+    "query": "誰害怕被關在什麼城市裡？",
+    "relevantPassageIds": [
+      "analects.09.05"
+    ]
+  },
+  {
+    "id": "09.06-en",
+    "language": "en",
+    "query": "What kind of work did the Master do when he was young?",
+    "relevantPassageIds": [
+      "analects.09.06"
+    ]
+  },
+  {
+    "id": "09.06-zh",
+    "language": "zh",
+    "query": "老師年輕時做什麼工作？",
+    "relevantPassageIds": [
+      "analects.09.06"
+    ]
+  },
+  {
+    "id": "09.07-en",
+    "language": "en",
+    "query": "What arts did someone learn because they didn't have a government job?",
+    "relevantPassageIds": [
+      "analects.09.07"
+    ]
+  },
+  {
+    "id": "09.07-zh",
+    "language": "zh",
+    "query": "沒有政府工作的人學了什麼技能？",
+    "relevantPassageIds": [
+      "analects.09.07"
+    ]
+  },
+  {
+    "id": "09.08-en",
+    "language": "en",
+    "query": "What did the Master say about answering questions from someone he considered 'empty-like'?",
+    "relevantPassageIds": [
+      "analects.09.08"
+    ]
+  },
+  {
+    "id": "09.08-zh",
+    "language": "zh",
+    "query": "孔子怎麼回答那些他覺得像空虛的人提出的問題？",
+    "relevantPassageIds": [
+      "analects.09.08"
+    ]
+  },
+  {
+    "id": "09.09-en",
+    "language": "en",
+    "query": "What kind of bird doesn't come to visit?",
+    "relevantPassageIds": [
+      "analects.09.09"
+    ]
+  },
+  {
+    "id": "09.09-zh",
+    "language": "zh",
+    "query": "什麼鳥沒有來過？",
+    "relevantPassageIds": [
+      "analects.09.09"
+    ]
+  },
+  {
+    "id": "09.10-en",
+    "language": "en",
+    "query": "What kind of clothes did people wear that made the Master stand up?",
+    "relevantPassageIds": [
+      "analects.09.10"
+    ]
+  },
+  {
+    "id": "09.10-zh",
+    "language": "zh",
+    "query": "什麼樣的衣服會讓老師起身？",
+    "relevantPassageIds": [
+      "analects.09.10"
+    ]
+  },
+  {
+    "id": "09.11-en",
+    "language": "en",
+    "query": "What did the person say about looking at the teachings?",
+    "relevantPassageIds": [
+      "analects.09.11"
+    ]
+  },
+  {
+    "id": "09.11-zh",
+    "language": "zh",
+    "query": "這個人提到什麼關於觀看教誨的事情？",
+    "relevantPassageIds": [
+      "analects.09.11"
+    ]
+  },
+  {
+    "id": "09.12-en",
+    "language": "en",
+    "query": "What did the Master say about dying in the hands of ministers versus his disciples?",
+    "relevantPassageIds": [
+      "analects.09.12"
+    ]
+  },
+  {
+    "id": "09.12-zh",
+    "language": "zh",
+    "query": "老師說，比起被臣子殺死，倒不如被哪群人殺死？",
+    "relevantPassageIds": [
+      "analects.09.12"
+    ]
+  },
+  {
+    "id": "09.13-en",
+    "language": "en",
+    "query": "What kind of valuable item does someone want to sell?",
+    "relevantPassageIds": [
+      "analects.09.13"
+    ]
+  },
+  {
+    "id": "09.13-zh",
+    "language": "zh",
+    "query": "誰想賣掉美麗的寶石？",
+    "relevantPassageIds": [
+      "analects.09.13"
+    ]
+  },
+  {
+    "id": "09.14-en",
+    "language": "en",
+    "query": "What wild tribes did someone want to live among?",
+    "relevantPassageIds": [
+      "analects.09.14"
+    ]
+  },
+  {
+    "id": "09.14-zh",
+    "language": "zh",
+    "query": "有人想住在哪些部落裡呢？",
+    "relevantPassageIds": [
+      "analects.09.14"
+    ]
+  },
+  {
+    "id": "09.15-en",
+    "language": "en",
+    "query": "What musical traditions were organized after someone returned from Wei to Lu?",
+    "relevantPassageIds": [
+      "analects.09.15"
+    ]
+  },
+  {
+    "id": "09.15-zh",
+    "language": "zh",
+    "query": "哪個地方的人回到魯國後，音樂傳統被整理了？",
+    "relevantPassageIds": [
+      "analects.09.15"
+    ]
+  },
+  {
+    "id": "09.16-en",
+    "language": "en",
+    "query": "What did Confucius say about serving high officials?",
+    "relevantPassageIds": [
+      "analects.09.16"
+    ]
+  },
+  {
+    "id": "09.16-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於侍奉高官？",
+    "relevantPassageIds": [
+      "analects.09.16"
+    ]
+  },
+  {
+    "id": "09.17-en",
+    "language": "en",
+    "query": "What is flowing constantly without stopping?",
+    "relevantPassageIds": [
+      "analects.09.17"
+    ]
+  },
+  {
+    "id": "09.17-zh",
+    "language": "zh",
+    "query": "什麼東西一直流動不停歇？",
+    "relevantPassageIds": [
+      "analects.09.17"
+    ]
+  },
+  {
+    "id": "09.18-en",
+    "language": "en",
+    "query": "What did Confucius say about someone who loves beauty?",
+    "relevantPassageIds": [
+      "analects.09.18",
+      "analects.15.13"
+    ]
+  },
+  {
+    "id": "09.18-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於喜歡美麗的人？",
+    "relevantPassageIds": [
+      "analects.09.18",
+      "analects.15.13"
+    ]
+  },
+  {
+    "id": "09.19-en",
+    "language": "en",
+    "query": "What is the comparison used to describe the process of learning?",
+    "relevantPassageIds": [
+      "analects.09.19"
+    ]
+  },
+  {
+    "id": "09.19-zh",
+    "language": "zh",
+    "query": "什麼比喻被用來描述學習的過程？",
+    "relevantPassageIds": [
+      "analects.09.19"
+    ]
+  },
+  {
+    "id": "09.20-en",
+    "language": "en",
+    "query": "What did Confucius say about a student who never stopped learning?",
+    "relevantPassageIds": [
+      "analects.09.20"
+    ]
+  },
+  {
+    "id": "09.20-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於一個從不停止學習的學生？",
+    "relevantPassageIds": [
+      "analects.09.20"
+    ]
+  },
+  {
+    "id": "09.21-en",
+    "language": "en",
+    "query": "What did Confucius say about Yen Yuan's progress?",
+    "relevantPassageIds": [
+      "analects.09.21"
+    ]
+  },
+  {
+    "id": "09.21-zh",
+    "language": "zh",
+    "query": "孔子說顏淵怎樣進步？",
+    "relevantPassageIds": [
+      "analects.09.21"
+    ]
+  },
+  {
+    "id": "09.22-en",
+    "language": "en",
+    "query": "What kind of plant doesn't produce flowers after sprouting?",
+    "relevantPassageIds": [
+      "analects.09.22"
+    ]
+  },
+  {
+    "id": "09.22-zh",
+    "language": "zh",
+    "query": "什麼植物發芽後不會開花？",
+    "relevantPassageIds": [
+      "analects.09.22"
+    ]
+  },
+  {
+    "id": "09.23-en",
+    "language": "en",
+    "query": "What age does the speaker say someone needs to be known by?",
+    "relevantPassageIds": [
+      "analects.09.23"
+    ]
+  },
+  {
+    "id": "09.23-zh",
+    "language": "zh",
+    "query": "說話者說，到幾歲後才不用尊敬年輕人？",
+    "relevantPassageIds": [
+      "analects.09.23"
+    ]
+  },
+  {
+    "id": "09.24-en",
+    "language": "en",
+    "query": "What does Confucius say about people who only agree with advice but don't change their behavior?",
+    "relevantPassageIds": [
+      "analects.09.24"
+    ]
+  },
+  {
+    "id": "09.24-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於那些只同意建議但不改變行為的人？",
+    "relevantPassageIds": [
+      "analects.09.24"
+    ]
+  },
+  {
+    "id": "09.25-en",
+    "language": "en",
+    "query": "What did Confucius say about choosing friends?",
+    "relevantPassageIds": [
+      "analects.09.25",
+      "analects.01.08"
+    ]
+  },
+  {
+    "id": "09.25-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於選擇朋友的？",
+    "relevantPassageIds": [
+      "analects.09.25",
+      "analects.01.08"
+    ]
+  },
+  {
+    "id": "09.26-en",
+    "language": "en",
+    "query": "What can't be taken from even an ordinary person?",
+    "relevantPassageIds": [
+      "analects.09.26"
+    ]
+  },
+  {
+    "id": "09.26-zh",
+    "language": "zh",
+    "query": "什麼東西連普通人也不能奪走呢？",
+    "relevantPassageIds": [
+      "analects.09.26"
+    ]
+  },
+  {
+    "id": "09.27-en",
+    "language": "en",
+    "query": "What kind of robe was the person wearing?",
+    "relevantPassageIds": [
+      "analects.09.27"
+    ]
+  },
+  {
+    "id": "09.27-zh",
+    "language": "zh",
+    "query": "那個人穿著什麼樣的衣服？",
+    "relevantPassageIds": [
+      "analects.09.27"
+    ]
+  },
+  {
+    "id": "09.28-en",
+    "language": "en",
+    "query": "What kind of trees keep their leaves in the cold?",
+    "relevantPassageIds": [
+      "analects.09.28"
+    ]
+  },
+  {
+    "id": "09.28-zh",
+    "language": "zh",
+    "query": "哪種樹在冬天不會掉葉子？",
+    "relevantPassageIds": [
+      "analects.09.28"
+    ]
+  },
+  {
+    "id": "09.29-en",
+    "language": "en",
+    "query": "What does Confucius say about wise people?",
+    "relevantPassageIds": [
+      "analects.09.29",
+      "analects.14.28"
+    ]
+  },
+  {
+    "id": "09.29-zh",
+    "language": "zh",
+    "query": "孔子說什麼是聰明人？",
+    "relevantPassageIds": [
+      "analects.09.29",
+      "analects.14.28"
+    ]
+  },
+  {
+    "id": "09.30-en",
+    "language": "en",
+    "query": "What does Confucius say about finding people to study with?",
+    "relevantPassageIds": [
+      "analects.09.30"
+    ]
+  },
+  {
+    "id": "09.30-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於尋找一起學習的人？",
+    "relevantPassageIds": [
+      "analects.09.30"
+    ]
+  },
+  {
+    "id": "09.31-en",
+    "language": "en",
+    "query": "What kind of flowers are fluttering and turning?",
+    "relevantPassageIds": [
+      "analects.09.31"
+    ]
+  },
+  {
+    "id": "09.31-zh",
+    "language": "zh",
+    "query": "什麼花在飄動轉呀？",
+    "relevantPassageIds": [
+      "analects.09.31"
+    ]
+  },
+  {
+    "id": "11.01-en",
+    "language": "en",
+    "query": "What did people in the past do that was considered rustic?",
+    "relevantPassageIds": [
+      "analects.11.01"
+    ]
+  },
+  {
+    "id": "11.01-zh",
+    "language": "zh",
+    "query": "以前的人在禮樂方面做什麼被認為是鄉村的？",
+    "relevantPassageIds": [
+      "analects.11.01"
+    ]
+  },
+  {
+    "id": "11.02-en",
+    "language": "en",
+    "query": "What did Confucius say about people who were with him in Ch'an and Ts'ai?",
+    "relevantPassageIds": [
+      "analects.11.02"
+    ]
+  },
+  {
+    "id": "11.02-zh",
+    "language": "zh",
+    "query": "孔子說哪些跟他在陳蔡的人沒辦法進入他的門？",
+    "relevantPassageIds": [
+      "analects.11.02"
+    ]
+  },
+  {
+    "id": "11.03-en",
+    "language": "en",
+    "query": "Who were the four students known for their good character?",
+    "relevantPassageIds": [
+      "analects.11.03"
+    ]
+  },
+  {
+    "id": "11.03-zh",
+    "language": "zh",
+    "query": "哪四個學生以品德著稱？",
+    "relevantPassageIds": [
+      "analects.11.03"
+    ]
+  },
+  {
+    "id": "11.05-en",
+    "language": "en",
+    "query": "What did people say about Min Tsze-ch'ien?",
+    "relevantPassageIds": [
+      "analects.11.05"
+    ]
+  },
+  {
+    "id": "11.05-zh",
+    "language": "zh",
+    "query": "人們怎麼說閔子騫？",
+    "relevantPassageIds": [
+      "analects.11.05"
+    ]
+  },
+  {
+    "id": "11.06-en",
+    "language": "en",
+    "query": "What did Confucius give to Nan Yung?",
+    "relevantPassageIds": [
+      "analects.11.06"
+    ]
+  },
+  {
+    "id": "11.06-zh",
+    "language": "zh",
+    "query": "孔子給南容娶了誰？",
+    "relevantPassageIds": [
+      "analects.11.06"
+    ]
+  },
+  {
+    "id": "11.07-en",
+    "language": "en",
+    "query": "What happened to a student who loved to learn a lot?",
+    "relevantPassageIds": [
+      "analects.11.07",
+      "analects.06.03"
+    ]
+  },
+  {
+    "id": "11.07-zh",
+    "language": "zh",
+    "query": "有一個很愛學的學生，後來怎麼了？",
+    "relevantPassageIds": [
+      "analects.11.07",
+      "analects.06.03"
+    ]
+  },
+  {
+    "id": "11.08-en",
+    "language": "en",
+    "query": "What kind of vehicle did someone ask to sell to make a coffin shell?",
+    "relevantPassageIds": [
+      "analects.11.08"
+    ]
+  },
+  {
+    "id": "11.08-zh",
+    "language": "zh",
+    "query": "誰請賣什麼車子來做棺材外殼？",
+    "relevantPassageIds": [
+      "analects.11.08"
+    ]
+  },
+  {
+    "id": "11.09-en",
+    "language": "en",
+    "query": "What did Confucius say when his student died?",
+    "relevantPassageIds": [
+      "analects.11.09"
+    ]
+  },
+  {
+    "id": "11.09-zh",
+    "language": "zh",
+    "query": "孔子學生過世時，孔子說了什麼？",
+    "relevantPassageIds": [
+      "analects.11.09"
+    ]
+  },
+  {
+    "id": "11.10-en",
+    "language": "en",
+    "query": "What did the disciples say about the Master's grief?",
+    "relevantPassageIds": [
+      "analects.11.10"
+    ]
+  },
+  {
+    "id": "11.10-zh",
+    "language": "zh",
+    "query": "弟子們怎麼形容老師的悲傷？",
+    "relevantPassageIds": [
+      "analects.11.10"
+    ]
+  },
+  {
+    "id": "11.11-en",
+    "language": "en",
+    "query": "What did Confucius say about how his disciples treated him?",
+    "relevantPassageIds": [
+      "analects.11.11"
+    ]
+  },
+  {
+    "id": "11.11-zh",
+    "language": "zh",
+    "query": "孔子怎麼說他的門人對待他？",
+    "relevantPassageIds": [
+      "analects.11.11"
+    ]
+  },
+  {
+    "id": "11.12-en",
+    "language": "en",
+    "query": "What did Confucius say about serving spirits?",
+    "relevantPassageIds": [
+      "analects.11.12"
+    ]
+  },
+  {
+    "id": "11.12-zh",
+    "language": "zh",
+    "query": "孔子怎麼說服鬼神？",
+    "relevantPassageIds": [
+      "analects.11.12"
+    ]
+  },
+  {
+    "id": "11.13-en",
+    "language": "en",
+    "query": "What does the passage say about how Tsze-lu looked?",
+    "relevantPassageIds": [
+      "analects.11.13"
+    ]
+  },
+  {
+    "id": "11.13-zh",
+    "language": "zh",
+    "query": "這段文字提到子路看起來像什麼樣子？",
+    "relevantPassageIds": [
+      "analects.11.13"
+    ]
+  },
+  {
+    "id": "11.14-en",
+    "language": "en",
+    "query": "What did someone say about repairing something in the old style?",
+    "relevantPassageIds": [
+      "analects.11.14"
+    ]
+  },
+  {
+    "id": "11.14-zh",
+    "language": "zh",
+    "query": "有人說要如何修復舊有的東西？",
+    "relevantPassageIds": [
+      "analects.11.14"
+    ]
+  },
+  {
+    "id": "11.15-en",
+    "language": "en",
+    "query": "What musical instrument is mentioned at someone's door?",
+    "relevantPassageIds": [
+      "analects.11.15"
+    ]
+  },
+  {
+    "id": "11.15-zh",
+    "language": "zh",
+    "query": "誰在某人門前提到一種樂器？",
+    "relevantPassageIds": [
+      "analects.11.15"
+    ]
+  },
+  {
+    "id": "11.16-en",
+    "language": "en",
+    "query": "What did Confucius say about Shih and Shang?",
+    "relevantPassageIds": [
+      "analects.11.16"
+    ]
+  },
+  {
+    "id": "11.16-zh",
+    "language": "zh",
+    "query": "孔子說誰比誰好，是師還是商？",
+    "relevantPassageIds": [
+      "analects.11.16"
+    ]
+  },
+  {
+    "id": "11.17-en",
+    "language": "en",
+    "query": "What story is about a rich person who collects taxes?",
+    "relevantPassageIds": [
+      "analects.11.17"
+    ]
+  },
+  {
+    "id": "11.17-zh",
+    "language": "zh",
+    "query": "哪個故事講一個富有的人徵收稅款？",
+    "relevantPassageIds": [
+      "analects.11.17"
+    ]
+  },
+  {
+    "id": "11.18-en",
+    "language": "en",
+    "query": "What is the name of the person who is almost perfect?",
+    "relevantPassageIds": [
+      "analects.11.18"
+    ]
+  },
+  {
+    "id": "11.18-zh",
+    "language": "zh",
+    "query": "誰是快要達到完美的人？",
+    "relevantPassageIds": [
+      "analects.11.18"
+    ]
+  },
+  {
+    "id": "11.19-en",
+    "language": "en",
+    "query": "What did Confucius say about a good person not doing?",
+    "relevantPassageIds": [
+      "analects.11.19"
+    ]
+  },
+  {
+    "id": "11.19-zh",
+    "language": "zh",
+    "query": "孔子說什麼是好人的特徵，不應該做什麼？",
+    "relevantPassageIds": [
+      "analects.11.19"
+    ]
+  },
+  {
+    "id": "11.20-en",
+    "language": "en",
+    "query": "What did Confucius say about how to act on new teachings when you have family?",
+    "relevantPassageIds": [
+      "analects.11.20"
+    ]
+  },
+  {
+    "id": "11.20-zh",
+    "language": "zh",
+    "query": "孔子怎麼說，當你聽說新教導時，應該如何行動，尤其當你有家人時？",
+    "relevantPassageIds": [
+      "analects.11.20"
+    ]
+  },
+  {
+    "id": "11.21-en",
+    "language": "en",
+    "query": "What happened to the Master that made someone think he was dead?",
+    "relevantPassageIds": [
+      "analects.11.21"
+    ]
+  },
+  {
+    "id": "11.21-zh",
+    "language": "zh",
+    "query": "誰讓老師陷入危險，讓人以為他死了？",
+    "relevantPassageIds": [
+      "analects.11.21"
+    ]
+  },
+  {
+    "id": "11.22-en",
+    "language": "en",
+    "query": "What did Confucius say about someone who serves their ruler according to what is right?",
+    "relevantPassageIds": [
+      "analects.11.22"
+    ]
+  },
+  {
+    "id": "11.22-zh",
+    "language": "zh",
+    "query": "孔子說什麼是依照正確的方式服侍君主的？",
+    "relevantPassageIds": [
+      "analects.11.22"
+    ]
+  },
+  {
+    "id": "11.23-en",
+    "language": "en",
+    "query": "What did someone say about common people, officers, and altars?",
+    "relevantPassageIds": [
+      "analects.11.23"
+    ]
+  },
+  {
+    "id": "11.23-zh",
+    "language": "zh",
+    "query": "有人說到百姓、官員和祭壇是什麼？",
+    "relevantPassageIds": [
+      "analects.11.23"
+    ]
+  },
+  {
+    "id": "11.24-en",
+    "language": "en",
+    "query": "What did one of the students say they could do if they ruled a state for three years?",
+    "relevantPassageIds": [
+      "analects.11.24"
+    ]
+  },
+  {
+    "id": "11.24-zh",
+    "language": "zh",
+    "query": "哪位學生說，如果他治理一個國家三年，可以做到什麼？",
+    "relevantPassageIds": [
+      "analects.11.24"
+    ]
+  },
+  {
+    "id": "12.02-en",
+    "language": "en",
+    "query": "What should you do when you go outside?",
+    "relevantPassageIds": [
+      "analects.12.02"
+    ]
+  },
+  {
+    "id": "12.02-zh",
+    "language": "zh",
+    "query": "應該如何待人？",
+    "relevantPassageIds": [
+      "analects.12.02"
+    ]
+  },
+  {
+    "id": "12.03-en",
+    "language": "en",
+    "query": "What did someone say was hard to do?",
+    "relevantPassageIds": [
+      "analects.12.03"
+    ]
+  },
+  {
+    "id": "12.03-zh",
+    "language": "zh",
+    "query": "什麼事情做起來很困難？",
+    "relevantPassageIds": [
+      "analects.12.03"
+    ]
+  },
+  {
+    "id": "12.04-en",
+    "language": "en",
+    "query": "What did someone ask about the superior man?",
+    "relevantPassageIds": [
+      "analects.12.04"
+    ]
+  },
+  {
+    "id": "12.04-zh",
+    "language": "zh",
+    "query": "誰問關於君子的人？",
+    "relevantPassageIds": [
+      "analects.12.04"
+    ]
+  },
+  {
+    "id": "12.05-en",
+    "language": "en",
+    "query": "What did someone say about death and riches?",
+    "relevantPassageIds": [
+      "analects.12.05"
+    ]
+  },
+  {
+    "id": "12.05-zh",
+    "language": "zh",
+    "query": "有人說什麼關於生死和富貴？",
+    "relevantPassageIds": [
+      "analects.12.05"
+    ]
+  },
+  {
+    "id": "12.06-en",
+    "language": "en",
+    "query": "What kind of speech can't influence a truly intelligent person?",
+    "relevantPassageIds": [
+      "analects.12.06"
+    ]
+  },
+  {
+    "id": "12.06-zh",
+    "language": "zh",
+    "query": "什麼樣的言語無法影響真正聰明的人？",
+    "relevantPassageIds": [
+      "analects.12.06"
+    ]
+  },
+  {
+    "id": "12.08-en",
+    "language": "en",
+    "query": "What animal hides are compared to each other?",
+    "relevantPassageIds": [
+      "analects.12.08"
+    ]
+  },
+  {
+    "id": "12.08-zh",
+    "language": "zh",
+    "query": "什麼動物的皮被比喻在一起？",
+    "relevantPassageIds": [
+      "analects.12.08"
+    ]
+  },
+  {
+    "id": "12.09-en",
+    "language": "en",
+    "query": "What should a ruler do when there is a famine and not enough money?",
+    "relevantPassageIds": [
+      "analects.12.09"
+    ]
+  },
+  {
+    "id": "12.09-zh",
+    "language": "zh",
+    "query": "如果人民缺乏食物，君王應該怎麼辦？",
+    "relevantPassageIds": [
+      "analects.12.09"
+    ]
+  },
+  {
+    "id": "12.10-en",
+    "language": "en",
+    "query": "What does the passage say about wanting someone to live and die?",
+    "relevantPassageIds": [
+      "analects.12.10"
+    ]
+  },
+  {
+    "id": "12.10-zh",
+    "language": "zh",
+    "query": "這段話提到什麼關於想要某人活著和死去的情緒？",
+    "relevantPassageIds": [
+      "analects.12.10"
+    ]
+  },
+  {
+    "id": "12.11-en",
+    "language": "en",
+    "query": "What did the Duke say if the roles of ruler and subject were reversed?",
+    "relevantPassageIds": [
+      "analects.12.11"
+    ]
+  },
+  {
+    "id": "12.11-zh",
+    "language": "zh",
+    "query": "如果君主和臣子角色顛倒，國君說了什麼？",
+    "relevantPassageIds": [
+      "analects.12.11"
+    ]
+  },
+  {
+    "id": "12.12-en",
+    "language": "en",
+    "query": "What promise did someone never break?",
+    "relevantPassageIds": [
+      "analects.12.12"
+    ]
+  },
+  {
+    "id": "12.12-zh",
+    "language": "zh",
+    "query": "誰從未食言？",
+    "relevantPassageIds": [
+      "analects.12.12"
+    ]
+  },
+  {
+    "id": "12.13-en",
+    "language": "en",
+    "query": "What did Confucius say about lawsuits?",
+    "relevantPassageIds": [
+      "analects.12.13"
+    ]
+  },
+  {
+    "id": "12.13-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於訴訟？",
+    "relevantPassageIds": [
+      "analects.12.13"
+    ]
+  },
+  {
+    "id": "12.14-en",
+    "language": "en",
+    "query": "What did Confucius say about how to govern?",
+    "relevantPassageIds": [
+      "analects.12.14"
+    ]
+  },
+  {
+    "id": "12.14-zh",
+    "language": "zh",
+    "query": "孔子怎麼說治理國家呢？",
+    "relevantPassageIds": [
+      "analects.12.14"
+    ]
+  },
+  {
+    "id": "12.15-en",
+    "language": "en",
+    "query": "What did Confucius say about studying and rules?",
+    "relevantPassageIds": [
+      "analects.12.15",
+      "analects.06.27"
+    ]
+  },
+  {
+    "id": "12.15-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於學習和禮儀的？",
+    "relevantPassageIds": [
+      "analects.12.15",
+      "analects.06.27"
+    ]
+  },
+  {
+    "id": "12.16-en",
+    "language": "en",
+    "query": "What did Confucius say about how a superior person views the qualities of others?",
+    "relevantPassageIds": [
+      "analects.12.16"
+    ]
+  },
+  {
+    "id": "12.16-zh",
+    "language": "zh",
+    "query": "孔子說，君子如何看待他人的美德和缺點？",
+    "relevantPassageIds": [
+      "analects.12.16"
+    ]
+  },
+  {
+    "id": "12.17-en",
+    "language": "en",
+    "query": "What did Confucius say about leading people with correctness?",
+    "relevantPassageIds": [
+      "analects.12.17"
+    ]
+  },
+  {
+    "id": "12.17-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於用正確的方式領導人民？",
+    "relevantPassageIds": [
+      "analects.12.17"
+    ]
+  },
+  {
+    "id": "12.18-en",
+    "language": "en",
+    "query": "What did Confucius say about how to stop people from stealing?",
+    "relevantPassageIds": [
+      "analects.12.18"
+    ]
+  },
+  {
+    "id": "12.18-zh",
+    "language": "zh",
+    "query": "孔子怎麼說要阻止偷竊呢？",
+    "relevantPassageIds": [
+      "analects.12.18"
+    ]
+  },
+  {
+    "id": "12.19-en",
+    "language": "en",
+    "query": "What does Confucius say about how to rule a country?",
+    "relevantPassageIds": [
+      "analects.12.19"
+    ]
+  },
+  {
+    "id": "12.19-zh",
+    "language": "zh",
+    "query": "孔子怎麼說治理國家？",
+    "relevantPassageIds": [
+      "analects.12.19"
+    ]
+  },
+  {
+    "id": "12.20-en",
+    "language": "en",
+    "query": "What does the passage say about how a person who is truly distinguished acts towards others?",
+    "relevantPassageIds": [
+      "analects.12.20"
+    ]
+  },
+  {
+    "id": "12.20-zh",
+    "language": "zh",
+    "query": "這段文字提到真正傑出的人如何對待他人？",
+    "relevantPassageIds": [
+      "analects.12.20"
+    ]
+  },
+  {
+    "id": "12.21-en",
+    "language": "en",
+    "query": "Where did someone ask about exalting virtue, correcting evil, and discovering delusions?",
+    "relevantPassageIds": [
+      "analects.12.21"
+    ]
+  },
+  {
+    "id": "12.21-zh",
+    "language": "zh",
+    "query": "誰在雨祭壇下詢問如何提升德行、矯正惡習、以及辨別迷惑？",
+    "relevantPassageIds": [
+      "analects.12.21"
+    ]
+  },
+  {
+    "id": "12.23-en",
+    "language": "en",
+    "query": "What did Confucius say about advising a friend who won't listen?",
+    "relevantPassageIds": [
+      "analects.12.23"
+    ]
+  },
+  {
+    "id": "12.23-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於勸告一個不聽話的朋友？",
+    "relevantPassageIds": [
+      "analects.12.23"
+    ]
+  },
+  {
+    "id": "12.24-en",
+    "language": "en",
+    "query": "What did the philosopher say about how friends help a person be virtuous?",
+    "relevantPassageIds": [
+      "analects.12.24"
+    ]
+  },
+  {
+    "id": "12.24-zh",
+    "language": "zh",
+    "query": "什麼人用文化來與朋友相聚，朋友如何幫助他變得更仁慈？",
+    "relevantPassageIds": [
+      "analects.12.24"
+    ]
+  },
+  {
+    "id": "13.01-en",
+    "language": "en",
+    "query": "What did Confucius say about leading by example?",
+    "relevantPassageIds": [
+      "analects.13.01"
+    ]
+  },
+  {
+    "id": "13.01-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於以身作則？",
+    "relevantPassageIds": [
+      "analects.13.01"
+    ]
+  },
+  {
+    "id": "13.02-en",
+    "language": "en",
+    "query": "What did the Master say to do before raising people to office?",
+    "relevantPassageIds": [
+      "analects.13.02"
+    ]
+  },
+  {
+    "id": "13.02-zh",
+    "language": "zh",
+    "query": "老師說要怎麼做才能夠提拔人才？",
+    "relevantPassageIds": [
+      "analects.13.02"
+    ]
+  },
+  {
+    "id": "13.03-en",
+    "language": "en",
+    "query": "What does a superior man do when he doesn't know something?",
+    "relevantPassageIds": [
+      "analects.13.03"
+    ]
+  },
+  {
+    "id": "13.03-zh",
+    "language": "zh",
+    "query": "君子不知道的時候，會怎麼做？",
+    "relevantPassageIds": [
+      "analects.13.03"
+    ]
+  },
+  {
+    "id": "13.04-en",
+    "language": "en",
+    "query": "What did the Master say about Fan Ch'ih after he left?",
+    "relevantPassageIds": [
+      "analects.13.04"
+    ]
+  },
+  {
+    "id": "13.04-zh",
+    "language": "zh",
+    "query": "孔子樊遲離開後說了什麼？",
+    "relevantPassageIds": [
+      "analects.13.04"
+    ]
+  },
+  {
+    "id": "13.05-en",
+    "language": "en",
+    "query": "What does Confucius say about someone who can recite many poems but can't apply their knowledge?",
+    "relevantPassageIds": [
+      "analects.13.05"
+    ]
+  },
+  {
+    "id": "13.05-zh",
+    "language": "zh",
+    "query": "孔子說，即使能背誦很多詩歌，但無法應用到實際上，這有什麼用處呢？",
+    "relevantPassageIds": [
+      "analects.13.05"
+    ]
+  },
+  {
+    "id": "13.06-en",
+    "language": "en",
+    "query": "What did Confucius say about a leader's actions and how people follow them?",
+    "relevantPassageIds": [
+      "analects.13.06"
+    ]
+  },
+  {
+    "id": "13.06-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於領導人的行為和人們是否服從？",
+    "relevantPassageIds": [
+      "analects.13.06"
+    ]
+  },
+  {
+    "id": "13.07-en",
+    "language": "en",
+    "query": "What two places are described as brothers in a philosophical saying?",
+    "relevantPassageIds": [
+      "analects.13.07"
+    ]
+  },
+  {
+    "id": "13.07-zh",
+    "language": "zh",
+    "query": "哪兩個地方被說成是兄弟關係？",
+    "relevantPassageIds": [
+      "analects.13.07"
+    ]
+  },
+  {
+    "id": "13.08-en",
+    "language": "en",
+    "query": "What did someone say when they first started to have money?",
+    "relevantPassageIds": [
+      "analects.13.08"
+    ]
+  },
+  {
+    "id": "13.08-zh",
+    "language": "zh",
+    "query": "人家開始有錢時，說了什麼？",
+    "relevantPassageIds": [
+      "analects.13.08"
+    ]
+  },
+  {
+    "id": "13.09-en",
+    "language": "en",
+    "query": "What did Confucius say about the people when he was in Wei?",
+    "relevantPassageIds": [
+      "analects.13.09"
+    ]
+  },
+  {
+    "id": "13.09-zh",
+    "language": "zh",
+    "query": "孔子在魏國時，對人民說了什麼？",
+    "relevantPassageIds": [
+      "analects.13.09"
+    ]
+  },
+  {
+    "id": "13.10-en",
+    "language": "en",
+    "query": "What time frame did Confucius say he could achieve significant results?",
+    "relevantPassageIds": [
+      "analects.13.10"
+    ]
+  },
+  {
+    "id": "13.10-zh",
+    "language": "zh",
+    "query": "孔子說多久可以完成重要的事情？",
+    "relevantPassageIds": [
+      "analects.13.10"
+    ]
+  },
+  {
+    "id": "13.11-en",
+    "language": "en",
+    "query": "What did Confucius say about good people ruling for a long time?",
+    "relevantPassageIds": [
+      "analects.13.11"
+    ]
+  },
+  {
+    "id": "13.11-zh",
+    "language": "zh",
+    "query": "孔子說好的人統治多久可以廢除死刑?",
+    "relevantPassageIds": [
+      "analects.13.11"
+    ]
+  },
+  {
+    "id": "13.12-en",
+    "language": "en",
+    "query": "What did Confucius say about a ruler and virtue?",
+    "relevantPassageIds": [
+      "analects.13.12"
+    ]
+  },
+  {
+    "id": "13.12-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於君王和仁義？",
+    "relevantPassageIds": [
+      "analects.13.12"
+    ]
+  },
+  {
+    "id": "13.13-en",
+    "language": "en",
+    "query": "What did Confucius say about a minister's conduct?",
+    "relevantPassageIds": [
+      "analects.13.13"
+    ]
+  },
+  {
+    "id": "13.13-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於一個官員的行為？",
+    "relevantPassageIds": [
+      "analects.13.13"
+    ]
+  },
+  {
+    "id": "13.14-en",
+    "language": "en",
+    "query": "What did the Master say about government business?",
+    "relevantPassageIds": [
+      "analects.13.14"
+    ]
+  },
+  {
+    "id": "13.14-zh",
+    "language": "zh",
+    "query": "老師怎麼說關於政事的事情？",
+    "relevantPassageIds": [
+      "analects.13.14"
+    ]
+  },
+  {
+    "id": "13.15-en",
+    "language": "en",
+    "query": "What did Confucius say about a single sentence ruining a country?",
+    "relevantPassageIds": [
+      "analects.13.15"
+    ]
+  },
+  {
+    "id": "13.15-zh",
+    "language": "zh",
+    "query": "孔子說過什麼關於一句話可以毀滅一個國家？",
+    "relevantPassageIds": [
+      "analects.13.15"
+    ]
+  },
+  {
+    "id": "13.16-en",
+    "language": "en",
+    "query": "What did Confucius say about making people happy?",
+    "relevantPassageIds": [
+      "analects.13.16"
+    ]
+  },
+  {
+    "id": "13.16-zh",
+    "language": "zh",
+    "query": "孔子說什麼能讓遠處的人來？",
+    "relevantPassageIds": [
+      "analects.13.16"
+    ]
+  },
+  {
+    "id": "13.17-en",
+    "language": "en",
+    "query": "What did Confucius say about being too eager to achieve results?",
+    "relevantPassageIds": [
+      "analects.13.17"
+    ]
+  },
+  {
+    "id": "13.17-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於急於求成？",
+    "relevantPassageIds": [
+      "analects.13.17"
+    ]
+  },
+  {
+    "id": "13.18-en",
+    "language": "en",
+    "query": "What kind of situation did the Duke of Sheh describe as being 'upright'?",
+    "relevantPassageIds": [
+      "analects.13.18"
+    ]
+  },
+  {
+    "id": "13.18-zh",
+    "language": "zh",
+    "query": "葉公提到什麼情況是「正直」的？",
+    "relevantPassageIds": [
+      "analects.13.18"
+    ]
+  },
+  {
+    "id": "13.19-en",
+    "language": "en",
+    "query": "What did Confucius say about how to behave around uncivilized people?",
+    "relevantPassageIds": [
+      "analects.13.19"
+    ]
+  },
+  {
+    "id": "13.19-zh",
+    "language": "zh",
+    "query": "孔子說，在面對粗野的人群時，應該如何待人處事？",
+    "relevantPassageIds": [
+      "analects.13.19"
+    ]
+  },
+  {
+    "id": "13.20-en",
+    "language": "en",
+    "query": "What did Confucius say about the people who were in charge of government?",
+    "relevantPassageIds": [
+      "analects.13.20"
+    ]
+  },
+  {
+    "id": "13.20-zh",
+    "language": "zh",
+    "query": "孔子怎麼形容當今從政的人？",
+    "relevantPassageIds": [
+      "analects.13.20"
+    ]
+  },
+  {
+    "id": "13.21-en",
+    "language": "en",
+    "query": "What kind of people did Confucius say he would teach?",
+    "relevantPassageIds": [
+      "analects.13.21"
+    ]
+  },
+  {
+    "id": "13.21-zh",
+    "language": "zh",
+    "query": "孔子說他會教導什麼樣的人？",
+    "relevantPassageIds": [
+      "analects.13.21"
+    ]
+  },
+  {
+    "id": "13.22-en",
+    "language": "en",
+    "query": "What saying about constancy is attributed to people from the south?",
+    "relevantPassageIds": [
+      "analects.13.22"
+    ]
+  },
+  {
+    "id": "13.22-zh",
+    "language": "zh",
+    "query": "誰說沒有恆心的人不能當巫醫？",
+    "relevantPassageIds": [
+      "analects.13.22"
+    ]
+  },
+  {
+    "id": "13.24-en",
+    "language": "en",
+    "query": "What did Confucius say about someone who is liked by everyone in their town?",
+    "relevantPassageIds": [
+      "analects.13.24"
+    ]
+  },
+  {
+    "id": "13.24-zh",
+    "language": "zh",
+    "query": "孔子說過什麼，關於一個被鎮上所有人都喜歡的人？",
+    "relevantPassageIds": [
+      "analects.13.24"
+    ]
+  },
+  {
+    "id": "13.25-en",
+    "language": "en",
+    "query": "What kind of people does a superior man use?",
+    "relevantPassageIds": [
+      "analects.13.25"
+    ]
+  },
+  {
+    "id": "13.25-zh",
+    "language": "zh",
+    "query": "君子用什麼樣的人？",
+    "relevantPassageIds": [
+      "analects.13.25"
+    ]
+  },
+  {
+    "id": "13.26-en",
+    "language": "en",
+    "query": "What did Confucius say about the difference between a superior person and a mean person?",
+    "relevantPassageIds": [
+      "analects.13.26"
+    ]
+  },
+  {
+    "id": "13.26-zh",
+    "language": "zh",
+    "query": "孔子說什麼是君子和小人之間的差別？",
+    "relevantPassageIds": [
+      "analects.13.26"
+    ]
+  },
+  {
+    "id": "13.27-en",
+    "language": "en",
+    "query": "What four qualities are near to virtue?",
+    "relevantPassageIds": [
+      "analects.13.27"
+    ]
+  },
+  {
+    "id": "13.27-zh",
+    "language": "zh",
+    "query": "什麼四種特質接近仁德？",
+    "relevantPassageIds": [
+      "analects.13.27"
+    ]
+  },
+  {
+    "id": "13.28-en",
+    "language": "en",
+    "query": "What does the Master say about how a scholar should treat their friends?",
+    "relevantPassageIds": [
+      "analects.13.28"
+    ]
+  },
+  {
+    "id": "13.28-zh",
+    "language": "zh",
+    "query": "孔子怎麼說學者應該如何待朋友？",
+    "relevantPassageIds": [
+      "analects.13.28"
+    ]
+  },
+  {
+    "id": "13.29-en",
+    "language": "en",
+    "query": "What is the minimum amount of time a good person should teach the people before they can be ready for war?",
+    "relevantPassageIds": [
+      "analects.13.29"
+    ]
+  },
+  {
+    "id": "13.29-zh",
+    "language": "zh",
+    "query": "教導人民多久後，他們就可以準備參戰了？",
+    "relevantPassageIds": [
+      "analects.13.29"
+    ]
+  },
+  {
+    "id": "14.01-en",
+    "language": "en",
+    "query": "What is considered shameful when good government exists?",
+    "relevantPassageIds": [
+      "analects.14.01"
+    ]
+  },
+  {
+    "id": "14.01-zh",
+    "language": "zh",
+    "query": "什麼情況下，只考慮薪水是可恥的？",
+    "relevantPassageIds": [
+      "analects.14.01"
+    ]
+  },
+  {
+    "id": "14.02-en",
+    "language": "en",
+    "query": "What kind of person is not fit to be called a scholar according to Confucius?",
+    "relevantPassageIds": [
+      "analects.14.02"
+    ]
+  },
+  {
+    "id": "14.02-zh",
+    "language": "zh",
+    "query": "孔子認為什麼樣的人不適合被稱為學者？",
+    "relevantPassageIds": [
+      "analects.14.02"
+    ]
+  },
+  {
+    "id": "14.03-en",
+    "language": "en",
+    "query": "What kind of language is used when there is good government?",
+    "relevantPassageIds": [
+      "analects.14.03"
+    ]
+  },
+  {
+    "id": "14.03-zh",
+    "language": "zh",
+    "query": "政府好的時候，人們會用怎樣的說話方式？",
+    "relevantPassageIds": [
+      "analects.14.03"
+    ]
+  },
+  {
+    "id": "14.04-en",
+    "language": "en",
+    "query": "What does Confucius say about virtue and speaking well?",
+    "relevantPassageIds": [
+      "analects.14.04"
+    ]
+  },
+  {
+    "id": "14.04-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於有德的人和說話好的人？",
+    "relevantPassageIds": [
+      "analects.14.04"
+    ]
+  },
+  {
+    "id": "14.05-en",
+    "language": "en",
+    "query": "What two people were skilled at unusual things but died unnatural deaths?",
+    "relevantPassageIds": [
+      "analects.14.05"
+    ]
+  },
+  {
+    "id": "14.05-zh",
+    "language": "zh",
+    "query": "誰兩個人很有特殊才能，但死得並非自然死亡？",
+    "relevantPassageIds": [
+      "analects.14.05"
+    ]
+  },
+  {
+    "id": "14.07-en",
+    "language": "en",
+    "query": "What kind of people did Confucius say existed but were not always virtuous?",
+    "relevantPassageIds": [
+      "analects.14.07"
+    ]
+  },
+  {
+    "id": "14.07-zh",
+    "language": "zh",
+    "query": "孔子說哪一種人存在但並不總是仁義？",
+    "relevantPassageIds": [
+      "analects.14.07"
+    ]
+  },
+  {
+    "id": "14.08-en",
+    "language": "en",
+    "query": "What did Confucius say about love and its relationship to discipline?",
+    "relevantPassageIds": [
+      "analects.14.08"
+    ]
+  },
+  {
+    "id": "14.08-zh",
+    "language": "zh",
+    "query": "孔子說愛和什麼關係？",
+    "relevantPassageIds": [
+      "analects.14.08"
+    ]
+  },
+  {
+    "id": "14.09-en",
+    "language": "en",
+    "query": "Who polished the style of a governmental notification?",
+    "relevantPassageIds": [
+      "analects.14.09"
+    ]
+  },
+  {
+    "id": "14.09-zh",
+    "language": "zh",
+    "query": "誰修飾了政府公告的文體？",
+    "relevantPassageIds": [
+      "analects.14.09"
+    ]
+  },
+  {
+    "id": "14.10-en",
+    "language": "en",
+    "query": "What happened to the chief of the Po family?",
+    "relevantPassageIds": [
+      "analects.14.10"
+    ]
+  },
+  {
+    "id": "14.10-zh",
+    "language": "zh",
+    "query": "伯氏失去多少戶人家？",
+    "relevantPassageIds": [
+      "analects.14.10"
+    ]
+  },
+  {
+    "id": "14.11-en",
+    "language": "en",
+    "query": "What is difficult according to the Master?",
+    "relevantPassageIds": [
+      "analects.14.11"
+    ]
+  },
+  {
+    "id": "14.11-zh",
+    "language": "zh",
+    "query": "老師說什麼很難做？",
+    "relevantPassageIds": [
+      "analects.14.11"
+    ]
+  },
+  {
+    "id": "14.12-en",
+    "language": "en",
+    "query": "What is an example of someone who is brave?",
+    "relevantPassageIds": [
+      "analects.14.12"
+    ]
+  },
+  {
+    "id": "14.12-zh",
+    "language": "zh",
+    "query": "哪位人物以勇氣著稱？",
+    "relevantPassageIds": [
+      "analects.14.12"
+    ]
+  },
+  {
+    "id": "14.13-en",
+    "language": "en",
+    "query": "What did Kung-ming Chia say about when his master speaks?",
+    "relevantPassageIds": [
+      "analects.14.13"
+    ]
+  },
+  {
+    "id": "14.13-zh",
+    "language": "zh",
+    "query": "公明賈說什麼時候他的老師會說話？",
+    "relevantPassageIds": [
+      "analects.14.13"
+    ]
+  },
+  {
+    "id": "14.14-en",
+    "language": "en",
+    "query": "What historical figure asked a duke to appoint a successor for him?",
+    "relevantPassageIds": [
+      "analects.14.14"
+    ]
+  },
+  {
+    "id": "14.14-zh",
+    "language": "zh",
+    "query": "哪位歷史人物向魯國公請求指定繼承人？",
+    "relevantPassageIds": [
+      "analects.14.14"
+    ]
+  },
+  {
+    "id": "14.15-en",
+    "language": "en",
+    "query": "What did Confucius say about the Duke of Tsin and the Duke of Qi?",
+    "relevantPassageIds": [
+      "analects.14.15"
+    ]
+  },
+  {
+    "id": "14.15-zh",
+    "language": "zh",
+    "query": "孔子說晉文公和齊桓公怎麼樣？",
+    "relevantPassageIds": [
+      "analects.14.15"
+    ]
+  },
+  {
+    "id": "14.16-en",
+    "language": "en",
+    "query": "What happened to the people who served the Duke Hwan?",
+    "relevantPassageIds": [
+      "analects.14.16"
+    ]
+  },
+  {
+    "id": "14.16-zh",
+    "language": "zh",
+    "query": "誰在桓公身邊被殺了？",
+    "relevantPassageIds": [
+      "analects.14.16"
+    ]
+  },
+  {
+    "id": "14.17-en",
+    "language": "en",
+    "query": "What did people enjoy as a result of Kwan Chung's actions?",
+    "relevantPassageIds": [
+      "analects.14.17"
+    ]
+  },
+  {
+    "id": "14.17-zh",
+    "language": "zh",
+    "query": "管仲的作為讓人民得到了什麼恩惠？",
+    "relevantPassageIds": [
+      "analects.14.17"
+    ]
+  },
+  {
+    "id": "14.18-en",
+    "language": "en",
+    "query": "What official title did Hsien hold?",
+    "relevantPassageIds": [
+      "analects.14.18"
+    ]
+  },
+  {
+    "id": "14.18-zh",
+    "language": "zh",
+    "query": "誰是公叔文子之臣大夫僎？",
+    "relevantPassageIds": [
+      "analects.14.18"
+    ]
+  },
+  {
+    "id": "14.19-en",
+    "language": "en",
+    "query": "Who manages the ancestral temple for the duke of Wei?",
+    "relevantPassageIds": [
+      "analects.14.19"
+    ]
+  },
+  {
+    "id": "14.19-zh",
+    "language": "zh",
+    "query": "衛國公的宗廟由誰管理？",
+    "relevantPassageIds": [
+      "analects.14.19"
+    ]
+  },
+  {
+    "id": "14.20-en",
+    "language": "en",
+    "query": "What did Confucius say about speaking without modesty?",
+    "relevantPassageIds": [
+      "analects.14.20"
+    ]
+  },
+  {
+    "id": "14.20-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於不謙虛說話的？",
+    "relevantPassageIds": [
+      "analects.14.20"
+    ]
+  },
+  {
+    "id": "14.21-en",
+    "language": "en",
+    "query": "What crime did Chan Hang commit?",
+    "relevantPassageIds": [
+      "analects.14.21"
+    ]
+  },
+  {
+    "id": "14.21-zh",
+    "language": "zh",
+    "query": "陳恆做了什麼壞事？",
+    "relevantPassageIds": [
+      "analects.14.21"
+    ]
+  },
+  {
+    "id": "14.22-en",
+    "language": "en",
+    "query": "What did Confucius say about serving a ruler?",
+    "relevantPassageIds": [
+      "analects.14.22"
+    ]
+  },
+  {
+    "id": "14.22-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於侍奉君王的？",
+    "relevantPassageIds": [
+      "analects.14.22"
+    ]
+  },
+  {
+    "id": "14.23-en",
+    "language": "en",
+    "query": "What does Confucius say about how superior and inferior people progress?",
+    "relevantPassageIds": [
+      "analects.14.23"
+    ]
+  },
+  {
+    "id": "14.23-zh",
+    "language": "zh",
+    "query": "孔子說，優秀的人和普通人分別怎麼進步？",
+    "relevantPassageIds": [
+      "analects.14.23"
+    ]
+  },
+  {
+    "id": "14.24-en",
+    "language": "en",
+    "query": "What did people learn for in the past?",
+    "relevantPassageIds": [
+      "analects.14.24"
+    ]
+  },
+  {
+    "id": "14.24-zh",
+    "language": "zh",
+    "query": "以前的人們學習為了什麼？",
+    "relevantPassageIds": [
+      "analects.14.24"
+    ]
+  },
+  {
+    "id": "14.25-en",
+    "language": "en",
+    "query": "What did the messenger say about his master's goals?",
+    "relevantPassageIds": [
+      "analects.14.25"
+    ]
+  },
+  {
+    "id": "14.25-zh",
+    "language": "zh",
+    "query": "傳信者說他主子想做什麼？",
+    "relevantPassageIds": [
+      "analects.14.25"
+    ]
+  },
+  {
+    "id": "14.26-en",
+    "language": "en",
+    "query": "What did Confucius say about someone not in a position of power?",
+    "relevantPassageIds": [
+      "analects.14.26",
+      "analects.08.14"
+    ]
+  },
+  {
+    "id": "14.26-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於不在職位的人？",
+    "relevantPassageIds": [
+      "analects.14.26",
+      "analects.08.14"
+    ]
+  },
+  {
+    "id": "14.27-en",
+    "language": "en",
+    "query": "What did Confucius say about how a superior person acts compared to what they say?",
+    "relevantPassageIds": [
+      "analects.14.27"
+    ]
+  },
+  {
+    "id": "14.27-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於高尚的人行動與言論之間的關係？",
+    "relevantPassageIds": [
+      "analects.14.27"
+    ]
+  },
+  {
+    "id": "14.28-en",
+    "language": "en",
+    "query": "What does the passage say a virtuous person is free from?",
+    "relevantPassageIds": [
+      "analects.14.28",
+      "analects.09.29"
+    ]
+  },
+  {
+    "id": "14.28-zh",
+    "language": "zh",
+    "query": "這段話說有德的人不害怕什麼？",
+    "relevantPassageIds": [
+      "analects.14.28",
+      "analects.09.29"
+    ]
+  },
+  {
+    "id": "14.29-en",
+    "language": "en",
+    "query": "What did Confucius say about Tsze-kung's comparisons?",
+    "relevantPassageIds": [
+      "analects.14.29"
+    ]
+  },
+  {
+    "id": "14.29-zh",
+    "language": "zh",
+    "query": "孔子對子貢比較人怎麼說？",
+    "relevantPassageIds": [
+      "analects.14.29"
+    ]
+  },
+  {
+    "id": "14.30-en",
+    "language": "en",
+    "query": "What did Confucius say about people not knowing him?",
+    "relevantPassageIds": [
+      "analects.14.30"
+    ]
+  },
+  {
+    "id": "14.30-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於人們不認識他？",
+    "relevantPassageIds": [
+      "analects.14.30"
+    ]
+  },
+  {
+    "id": "14.31-en",
+    "language": "en",
+    "query": "What does the passage say about someone who can see through deception?",
+    "relevantPassageIds": [
+      "analects.14.31"
+    ]
+  },
+  {
+    "id": "14.31-zh",
+    "language": "zh",
+    "query": "哪個句子提到能察覺欺騙的人？",
+    "relevantPassageIds": [
+      "analects.14.31"
+    ]
+  },
+  {
+    "id": "14.32-en",
+    "language": "en",
+    "query": "What did someone accuse Confucius of being?",
+    "relevantPassageIds": [
+      "analects.14.32"
+    ]
+  },
+  {
+    "id": "14.32-zh",
+    "language": "zh",
+    "query": "有人指責孔子什麼？",
+    "relevantPassageIds": [
+      "analects.14.32"
+    ]
+  },
+  {
+    "id": "14.33-en",
+    "language": "en",
+    "query": "What kind of animal is described as having good qualities beyond strength?",
+    "relevantPassageIds": [
+      "analects.14.33"
+    ]
+  },
+  {
+    "id": "14.33-zh",
+    "language": "zh",
+    "query": "什麼動物被說有除了力量以外的好品質？",
+    "relevantPassageIds": [
+      "analects.14.33"
+    ]
+  },
+  {
+    "id": "14.34-en",
+    "language": "en",
+    "query": "What does Confucius say about repaying kindness?",
+    "relevantPassageIds": [
+      "analects.14.34"
+    ]
+  },
+  {
+    "id": "14.34-zh",
+    "language": "zh",
+    "query": "孔子怎麼說要報答恩情？",
+    "relevantPassageIds": [
+      "analects.14.34"
+    ]
+  },
+  {
+    "id": "14.35-en",
+    "language": "en",
+    "query": "What did the Master say about how he learned?",
+    "relevantPassageIds": [
+      "analects.14.35"
+    ]
+  },
+  {
+    "id": "14.35-zh",
+    "language": "zh",
+    "query": "老師說什麼關於他如何學習的？",
+    "relevantPassageIds": [
+      "analects.14.35"
+    ]
+  },
+  {
+    "id": "14.36-en",
+    "language": "en",
+    "query": "What did someone want to do to Kung-po Liao?",
+    "relevantPassageIds": [
+      "analects.14.36"
+    ]
+  },
+  {
+    "id": "14.36-zh",
+    "language": "zh",
+    "query": "誰想把公伯寮的屍體放在市場和朝廷？",
+    "relevantPassageIds": [
+      "analects.14.36"
+    ]
+  },
+  {
+    "id": "14.37-en",
+    "language": "en",
+    "query": "What does Confucius say about people retiring from the world?",
+    "relevantPassageIds": [
+      "analects.14.37"
+    ]
+  },
+  {
+    "id": "14.37-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於賢者避世？",
+    "relevantPassageIds": [
+      "analects.14.37"
+    ]
+  },
+  {
+    "id": "14.38-en",
+    "language": "en",
+    "query": "Who did seven people do something to?",
+    "relevantPassageIds": [
+      "analects.14.38"
+    ]
+  },
+  {
+    "id": "14.38-zh",
+    "language": "zh",
+    "query": "七個人做了什麼事？",
+    "relevantPassageIds": [
+      "analects.14.38"
+    ]
+  },
+  {
+    "id": "14.39-en",
+    "language": "en",
+    "query": "What did the gatekeeper say to the person who came from Mr. Kung?",
+    "relevantPassageIds": [
+      "analects.14.39"
+    ]
+  },
+  {
+    "id": "14.39-zh",
+    "language": "zh",
+    "query": "石門的守門人問來者從哪裡時，說了什麼？",
+    "relevantPassageIds": [
+      "analects.14.39"
+    ]
+  },
+  {
+    "id": "14.40-en",
+    "language": "en",
+    "query": "What musical instrument was Confucius playing?",
+    "relevantPassageIds": [
+      "analects.14.40"
+    ]
+  },
+  {
+    "id": "14.40-zh",
+    "language": "zh",
+    "query": "孔子在彈什麼樂器？",
+    "relevantPassageIds": [
+      "analects.14.40"
+    ]
+  },
+  {
+    "id": "14.41-en",
+    "language": "en",
+    "query": "What ancient custom did the prime minister oversee for three years?",
+    "relevantPassageIds": [
+      "analects.14.41"
+    ]
+  },
+  {
+    "id": "14.41-zh",
+    "language": "zh",
+    "query": "古代君主駕崩後，宰相會負責什麼事情三年？",
+    "relevantPassageIds": [
+      "analects.14.41"
+    ]
+  },
+  {
+    "id": "14.42-en",
+    "language": "en",
+    "query": "What did Confucius say about rulers and the people?",
+    "relevantPassageIds": [
+      "analects.14.42"
+    ]
+  },
+  {
+    "id": "14.42-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於君王和人民的？",
+    "relevantPassageIds": [
+      "analects.14.42"
+    ]
+  },
+  {
+    "id": "14.43-en",
+    "language": "en",
+    "query": "What did the Master say about how to give rest to others?",
+    "relevantPassageIds": [
+      "analects.14.43"
+    ]
+  },
+  {
+    "id": "14.43-zh",
+    "language": "zh",
+    "query": "孔子說，要怎麼讓別人安心呢？",
+    "relevantPassageIds": [
+      "analects.14.43"
+    ]
+  },
+  {
+    "id": "14.44-en",
+    "language": "en",
+    "query": "What did the teacher hit the student with?",
+    "relevantPassageIds": [
+      "analects.14.44"
+    ]
+  },
+  {
+    "id": "14.44-zh",
+    "language": "zh",
+    "query": "老師用什麼打學生？",
+    "relevantPassageIds": [
+      "analects.14.44"
+    ]
+  },
+  {
+    "id": "14.45-en",
+    "language": "en",
+    "query": "What kind of seat does the youth like to sit in?",
+    "relevantPassageIds": [
+      "analects.14.45"
+    ]
+  },
+  {
+    "id": "14.45-zh",
+    "language": "zh",
+    "query": "這個年輕人喜歡坐在什麼樣的座位上？",
+    "relevantPassageIds": [
+      "analects.14.45"
+    ]
+  },
+  {
+    "id": "14.46-en",
+    "language": "en",
+    "query": "What two states were considered too high a position for Meng Kung-ch'o?",
+    "relevantPassageIds": [
+      "analects.14.46"
+    ]
+  },
+  {
+    "id": "14.46-zh",
+    "language": "zh",
+    "query": "孟公綽不適合擔任哪兩個國家的高級官職？",
+    "relevantPassageIds": [
+      "analects.14.46"
+    ]
+  },
+  {
+    "id": "15.01-en",
+    "language": "en",
+    "query": "What kind of things did Confucius say he had heard about?",
+    "relevantPassageIds": [
+      "analects.15.01"
+    ]
+  },
+  {
+    "id": "15.01-zh",
+    "language": "zh",
+    "query": "孔子說他曾經聽說過什麼事情？",
+    "relevantPassageIds": [
+      "analects.15.01"
+    ]
+  },
+  {
+    "id": "15.02-en",
+    "language": "en",
+    "query": "What happened to the followers when they were in Chan?",
+    "relevantPassageIds": [
+      "analects.15.02"
+    ]
+  },
+  {
+    "id": "15.02-zh",
+    "language": "zh",
+    "query": "陳絕糧時，跟隨者們發生了什麼事？",
+    "relevantPassageIds": [
+      "analects.15.02"
+    ]
+  },
+  {
+    "id": "15.03-en",
+    "language": "en",
+    "query": "What did the Master say about learning many things?",
+    "relevantPassageIds": [
+      "analects.15.03"
+    ]
+  },
+  {
+    "id": "15.03-zh",
+    "language": "zh",
+    "query": "孔子說他追求什麼？",
+    "relevantPassageIds": [
+      "analects.15.03"
+    ]
+  },
+  {
+    "id": "15.04-en",
+    "language": "en",
+    "query": "What did Confucius say about people who know virtue?",
+    "relevantPassageIds": [
+      "analects.15.04"
+    ]
+  },
+  {
+    "id": "15.04-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於認識德的人？",
+    "relevantPassageIds": [
+      "analects.15.04"
+    ]
+  },
+  {
+    "id": "15.05-en",
+    "language": "en",
+    "query": "What did Shun do to govern efficiently?",
+    "relevantPassageIds": [
+      "analects.15.05"
+    ]
+  },
+  {
+    "id": "15.05-zh",
+    "language": "zh",
+    "query": "舜怎麼治理國家非常有效率？",
+    "relevantPassageIds": [
+      "analects.15.05"
+    ]
+  },
+  {
+    "id": "15.06-en",
+    "language": "en",
+    "query": "What should a person see when standing and when in a carriage?",
+    "relevantPassageIds": [
+      "analects.15.06"
+    ]
+  },
+  {
+    "id": "15.06-zh",
+    "language": "zh",
+    "query": "站著和坐車時，應該看到什麼？",
+    "relevantPassageIds": [
+      "analects.15.06"
+    ]
+  },
+  {
+    "id": "15.07-en",
+    "language": "en",
+    "query": "What is the comparison used to describe someone who is straightforward?",
+    "relevantPassageIds": [
+      "analects.15.07"
+    ]
+  },
+  {
+    "id": "15.07-zh",
+    "language": "zh",
+    "query": "形容正直的人用什麼比喻？",
+    "relevantPassageIds": [
+      "analects.15.07"
+    ]
+  },
+  {
+    "id": "15.08-en",
+    "language": "en",
+    "query": "What does Confucius say about talking to someone you shouldn't?",
+    "relevantPassageIds": [
+      "analects.15.08"
+    ]
+  },
+  {
+    "id": "15.08-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於與不該說話的人說話？",
+    "relevantPassageIds": [
+      "analects.15.08"
+    ]
+  },
+  {
+    "id": "15.09-en",
+    "language": "en",
+    "query": "What did Confucius say about people who are dedicated to virtue?",
+    "relevantPassageIds": [
+      "analects.15.09"
+    ]
+  },
+  {
+    "id": "15.09-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於那些致力於仁德的人？",
+    "relevantPassageIds": [
+      "analects.15.09"
+    ]
+  },
+  {
+    "id": "15.10-en",
+    "language": "en",
+    "query": "What does Confucius say about how to befriend virtuous people?",
+    "relevantPassageIds": [
+      "analects.15.10"
+    ]
+  },
+  {
+    "id": "15.10-zh",
+    "language": "zh",
+    "query": "孔子說要跟什麼樣的人做朋友？",
+    "relevantPassageIds": [
+      "analects.15.10"
+    ]
+  },
+  {
+    "id": "15.11-en",
+    "language": "en",
+    "query": "What kind of music should be played for a ceremony?",
+    "relevantPassageIds": [
+      "analects.15.11"
+    ]
+  },
+  {
+    "id": "15.11-zh",
+    "language": "zh",
+    "query": "什麼樣的音樂應該在典禮上演奏？",
+    "relevantPassageIds": [
+      "analects.15.11"
+    ]
+  },
+  {
+    "id": "15.12-en",
+    "language": "en",
+    "query": "What does Confucius say about planning for the future?",
+    "relevantPassageIds": [
+      "analects.15.12"
+    ]
+  },
+  {
+    "id": "15.12-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於未來的計畫？",
+    "relevantPassageIds": [
+      "analects.15.12"
+    ]
+  },
+  {
+    "id": "15.13-en",
+    "language": "en",
+    "query": "What did Confucius say about someone who loves beauty?",
+    "relevantPassageIds": [
+      "analects.15.13",
+      "analects.09.18"
+    ]
+  },
+  {
+    "id": "15.13-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於喜歡美的人？",
+    "relevantPassageIds": [
+      "analects.15.13",
+      "analects.09.18"
+    ]
+  },
+  {
+    "id": "15.14-en",
+    "language": "en",
+    "query": "What famous person did someone know was virtuous but didn't help get a position for?",
+    "relevantPassageIds": [
+      "analects.15.14"
+    ]
+  },
+  {
+    "id": "15.14-zh",
+    "language": "zh",
+    "query": "誰知道某人很有能力，卻沒有幫他得到官職？",
+    "relevantPassageIds": [
+      "analects.15.14"
+    ]
+  },
+  {
+    "id": "15.15-en",
+    "language": "en",
+    "query": "What did Confucius say about setting expectations?",
+    "relevantPassageIds": [
+      "analects.15.15"
+    ]
+  },
+  {
+    "id": "15.15-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於對別人的要求？",
+    "relevantPassageIds": [
+      "analects.15.15"
+    ]
+  },
+  {
+    "id": "15.16-en",
+    "language": "en",
+    "query": "What did Confucius say about someone who doesn't ask 'What shall I think of this?'",
+    "relevantPassageIds": [
+      "analects.15.16"
+    ]
+  },
+  {
+    "id": "15.16-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於不問『我該怎麼想這個』的人？",
+    "relevantPassageIds": [
+      "analects.15.16"
+    ]
+  },
+  {
+    "id": "15.17-en",
+    "language": "en",
+    "query": "What kind of conversation do people have when they are together all day?",
+    "relevantPassageIds": [
+      "analects.15.17"
+    ]
+  },
+  {
+    "id": "15.17-zh",
+    "language": "zh",
+    "query": "一群人整天在一起時，他們會談論什麼？",
+    "relevantPassageIds": [
+      "analects.15.17"
+    ]
+  },
+  {
+    "id": "15.18-en",
+    "language": "en",
+    "query": "What does a superior man consider essential?",
+    "relevantPassageIds": [
+      "analects.15.18"
+    ]
+  },
+  {
+    "id": "15.18-zh",
+    "language": "zh",
+    "query": "什麼是君子認為最重要的？",
+    "relevantPassageIds": [
+      "analects.15.18"
+    ]
+  },
+  {
+    "id": "15.19-en",
+    "language": "en",
+    "query": "What did Confucius say about a superior man's feelings about his abilities?",
+    "relevantPassageIds": [
+      "analects.15.19"
+    ]
+  },
+  {
+    "id": "15.19-zh",
+    "language": "zh",
+    "query": "孔子說，君子對什麼感到困擾？",
+    "relevantPassageIds": [
+      "analects.15.19"
+    ]
+  },
+  {
+    "id": "15.20-en",
+    "language": "en",
+    "query": "What did Confucius say about being remembered after death?",
+    "relevantPassageIds": [
+      "analects.15.20"
+    ]
+  },
+  {
+    "id": "15.20-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於死後被記住？",
+    "relevantPassageIds": [
+      "analects.15.20"
+    ]
+  },
+  {
+    "id": "15.21-en",
+    "language": "en",
+    "query": "What does a superior person look for?",
+    "relevantPassageIds": [
+      "analects.15.21"
+    ]
+  },
+  {
+    "id": "15.21-zh",
+    "language": "zh",
+    "query": "高尚的人尋找什麼？",
+    "relevantPassageIds": [
+      "analects.15.21"
+    ]
+  },
+  {
+    "id": "15.22-en",
+    "language": "en",
+    "query": "What did Confucius say about how a superior person acts around others?",
+    "relevantPassageIds": [
+      "analects.15.22"
+    ]
+  },
+  {
+    "id": "15.22-zh",
+    "language": "zh",
+    "query": "孔子說，君子怎樣待人呢？",
+    "relevantPassageIds": [
+      "analects.15.22"
+    ]
+  },
+  {
+    "id": "15.23-en",
+    "language": "en",
+    "query": "What did Confucius say about judging people based on their words?",
+    "relevantPassageIds": [
+      "analects.15.23"
+    ]
+  },
+  {
+    "id": "15.23-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於用言語來評斷人？",
+    "relevantPassageIds": [
+      "analects.15.23"
+    ]
+  },
+  {
+    "id": "15.25-en",
+    "language": "en",
+    "query": "What did the Master say about praising people?",
+    "relevantPassageIds": [
+      "analects.15.25"
+    ]
+  },
+  {
+    "id": "15.25-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於讚揚人們？",
+    "relevantPassageIds": [
+      "analects.15.25"
+    ]
+  },
+  {
+    "id": "15.26-en",
+    "language": "en",
+    "query": "What happened to the horse that people used to lend each other?",
+    "relevantPassageIds": [
+      "analects.15.26"
+    ]
+  },
+  {
+    "id": "15.26-zh",
+    "language": "zh",
+    "query": "以前人們會借給別人騎什麼動物？",
+    "relevantPassageIds": [
+      "analects.15.26"
+    ]
+  },
+  {
+    "id": "15.27-en",
+    "language": "en",
+    "query": "What does Confucius say about small acts of unkindness?",
+    "relevantPassageIds": [
+      "analects.15.27"
+    ]
+  },
+  {
+    "id": "15.27-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於做壞事？",
+    "relevantPassageIds": [
+      "analects.15.27"
+    ]
+  },
+  {
+    "id": "15.28-en",
+    "language": "en",
+    "query": "What should you do when a lot of people dislike someone?",
+    "relevantPassageIds": [
+      "analects.15.28"
+    ]
+  },
+  {
+    "id": "15.28-zh",
+    "language": "zh",
+    "query": "很多人討厭某人時，應該怎麼辦？",
+    "relevantPassageIds": [
+      "analects.15.28"
+    ]
+  },
+  {
+    "id": "15.29-en",
+    "language": "en",
+    "query": "What did Confucius say about expanding one's beliefs?",
+    "relevantPassageIds": [
+      "analects.15.29"
+    ]
+  },
+  {
+    "id": "15.29-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於擴展個人的信念？",
+    "relevantPassageIds": [
+      "analects.15.29"
+    ]
+  },
+  {
+    "id": "15.30-en",
+    "language": "en",
+    "query": "What did Confucius say about having faults?",
+    "relevantPassageIds": [
+      "analects.15.30"
+    ]
+  },
+  {
+    "id": "15.30-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於有缺點？",
+    "relevantPassageIds": [
+      "analects.15.30"
+    ]
+  },
+  {
+    "id": "15.32-en",
+    "language": "en",
+    "query": "What does the passage say about the worries of a superior man?",
+    "relevantPassageIds": [
+      "analects.15.32"
+    ]
+  },
+  {
+    "id": "15.32-zh",
+    "language": "zh",
+    "query": "這段話提到君子擔心什麼？",
+    "relevantPassageIds": [
+      "analects.15.32"
+    ]
+  },
+  {
+    "id": "15.33-en",
+    "language": "en",
+    "query": "What happens when someone has enough knowledge but not enough virtue?",
+    "relevantPassageIds": [
+      "analects.15.33"
+    ]
+  },
+  {
+    "id": "15.33-zh",
+    "language": "zh",
+    "query": "知識夠了但德行不夠會怎樣？",
+    "relevantPassageIds": [
+      "analects.15.33"
+    ]
+  },
+  {
+    "id": "15.34-en",
+    "language": "en",
+    "query": "What kind of person can be trusted with important tasks?",
+    "relevantPassageIds": [
+      "analects.15.34"
+    ]
+  },
+  {
+    "id": "15.34-zh",
+    "language": "zh",
+    "query": "什麼樣的人適合處理重要的事情？",
+    "relevantPassageIds": [
+      "analects.15.34"
+    ]
+  },
+  {
+    "id": "15.35-en",
+    "language": "en",
+    "query": "What did the speaker say about people dying from water and fire?",
+    "relevantPassageIds": [
+      "analects.15.35"
+    ]
+  },
+  {
+    "id": "15.35-zh",
+    "language": "zh",
+    "query": "誰說過有人因為踩到水火而死？",
+    "relevantPassageIds": [
+      "analects.15.35"
+    ]
+  },
+  {
+    "id": "15.36-en",
+    "language": "en",
+    "query": "What did Confucius say about a person's duty?",
+    "relevantPassageIds": [
+      "analects.15.36"
+    ]
+  },
+  {
+    "id": "15.36-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於一個人應該做的事？",
+    "relevantPassageIds": [
+      "analects.15.36"
+    ]
+  },
+  {
+    "id": "15.37-en",
+    "language": "en",
+    "query": "What did Confucius say about being firm?",
+    "relevantPassageIds": [
+      "analects.15.37"
+    ]
+  },
+  {
+    "id": "15.37-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於堅定不移？",
+    "relevantPassageIds": [
+      "analects.15.37"
+    ]
+  },
+  {
+    "id": "15.38-en",
+    "language": "en",
+    "query": "What did Confucius say about a minister's priorities?",
+    "relevantPassageIds": [
+      "analects.15.38"
+    ]
+  },
+  {
+    "id": "15.38-zh",
+    "language": "zh",
+    "query": "孔子說什麼是官員的優先順序？",
+    "relevantPassageIds": [
+      "analects.15.38"
+    ]
+  },
+  {
+    "id": "15.39-en",
+    "language": "en",
+    "query": "What did Confucius say about teaching different groups of people?",
+    "relevantPassageIds": [
+      "analects.15.39"
+    ]
+  },
+  {
+    "id": "15.39-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於教導不同的人群？",
+    "relevantPassageIds": [
+      "analects.15.39"
+    ]
+  },
+  {
+    "id": "15.40-en",
+    "language": "en",
+    "query": "What did Confucius say about people with different paths?",
+    "relevantPassageIds": [
+      "analects.15.40"
+    ]
+  },
+  {
+    "id": "15.40-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於不同道路的人？",
+    "relevantPassageIds": [
+      "analects.15.40"
+    ]
+  },
+  {
+    "id": "15.41-en",
+    "language": "en",
+    "query": "What did Confucius say about how to speak?",
+    "relevantPassageIds": [
+      "analects.15.41"
+    ]
+  },
+  {
+    "id": "15.41-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於說話的方式？",
+    "relevantPassageIds": [
+      "analects.15.41"
+    ]
+  },
+  {
+    "id": "15.42-en",
+    "language": "en",
+    "query": "What did the Master say when they reached the place for guests to sit?",
+    "relevantPassageIds": [
+      "analects.15.42"
+    ]
+  },
+  {
+    "id": "15.42-zh",
+    "language": "zh",
+    "query": "請問老師在客人坐的地方說了什麼？",
+    "relevantPassageIds": [
+      "analects.15.42"
+    ]
+  },
+  {
+    "id": "16.01-en",
+    "language": "en",
+    "query": "What animal escapes from its cage in a passage about a ruler's bad decisions?",
+    "relevantPassageIds": [
+      "analects.16.01"
+    ]
+  },
+  {
+    "id": "16.01-zh",
+    "language": "zh",
+    "query": "哪種動物從籠子裡跑出來，在一段關於統治者壞決策的文字中出現？",
+    "relevantPassageIds": [
+      "analects.16.01"
+    ]
+  },
+  {
+    "id": "16.02-en",
+    "language": "en",
+    "query": "What happens to the power of those who control military expeditions when bad government prevails?",
+    "relevantPassageIds": [
+      "analects.16.02"
+    ]
+  },
+  {
+    "id": "16.02-zh",
+    "language": "zh",
+    "query": "當國家治理不善時，掌管軍事行動的人會如何？",
+    "relevantPassageIds": [
+      "analects.16.02"
+    ]
+  },
+  {
+    "id": "16.03-en",
+    "language": "en",
+    "query": "What happened to the descendants of the three Hwan?",
+    "relevantPassageIds": [
+      "analects.16.03"
+    ]
+  },
+  {
+    "id": "16.03-zh",
+    "language": "zh",
+    "query": "三桓的後代怎麼了？",
+    "relevantPassageIds": [
+      "analects.16.03"
+    ]
+  },
+  {
+    "id": "16.05-en",
+    "language": "en",
+    "query": "What are three things that bring enjoyment that Confucius says are good?",
+    "relevantPassageIds": [
+      "analects.16.05"
+    ]
+  },
+  {
+    "id": "16.05-zh",
+    "language": "zh",
+    "query": "孔子認為哪三種享受是有益的？",
+    "relevantPassageIds": [
+      "analects.16.05"
+    ]
+  },
+  {
+    "id": "16.06-en",
+    "language": "en",
+    "query": "What is the word for speaking when it's not your turn?",
+    "relevantPassageIds": [
+      "analects.16.06"
+    ]
+  },
+  {
+    "id": "16.06-zh",
+    "language": "zh",
+    "query": "什麼是沒有機會說話卻還是說話的行為？",
+    "relevantPassageIds": [
+      "analects.16.06"
+    ]
+  },
+  {
+    "id": "16.07-en",
+    "language": "en",
+    "query": "What does Confucius say a young person should guard against?",
+    "relevantPassageIds": [
+      "analects.16.07"
+    ]
+  },
+  {
+    "id": "16.07-zh",
+    "language": "zh",
+    "query": "孔子說年輕人應該避免什麼？",
+    "relevantPassageIds": [
+      "analects.16.07"
+    ]
+  },
+  {
+    "id": "16.08-en",
+    "language": "en",
+    "query": "What are the three things a superior man is supposed to be in awe of?",
+    "relevantPassageIds": [
+      "analects.16.08"
+    ]
+  },
+  {
+    "id": "16.08-zh",
+    "language": "zh",
+    "query": "君子應該畏懼什麼三樣東西？",
+    "relevantPassageIds": [
+      "analects.16.08"
+    ]
+  },
+  {
+    "id": "16.09-en",
+    "language": "en",
+    "query": "What does Confucius say about people who are born knowing things?",
+    "relevantPassageIds": [
+      "analects.16.09"
+    ]
+  },
+  {
+    "id": "16.09-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於天生就懂事的人？",
+    "relevantPassageIds": [
+      "analects.16.09"
+    ]
+  },
+  {
+    "id": "16.10-en",
+    "language": "en",
+    "query": "What are nine things a superior man thinks about?",
+    "relevantPassageIds": [
+      "analects.16.10"
+    ]
+  },
+  {
+    "id": "16.10-zh",
+    "language": "zh",
+    "query": "君子會想什麼九件事？",
+    "relevantPassageIds": [
+      "analects.16.10"
+    ]
+  },
+  {
+    "id": "16.11-en",
+    "language": "en",
+    "query": "What did Confucius say about people who avoid evil?",
+    "relevantPassageIds": [
+      "analects.16.11"
+    ]
+  },
+  {
+    "id": "16.11-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於避開壞事的人？",
+    "relevantPassageIds": [
+      "analects.16.11"
+    ]
+  },
+  {
+    "id": "16.12-en",
+    "language": "en",
+    "query": "What historical figures died of hunger at the foot of a mountain?",
+    "relevantPassageIds": [
+      "analects.16.12"
+    ]
+  },
+  {
+    "id": "16.12-zh",
+    "language": "zh",
+    "query": "哪位歷史人物在某座山腳下因飢餓而死?",
+    "relevantPassageIds": [
+      "analects.16.12"
+    ]
+  },
+  {
+    "id": "16.13-en",
+    "language": "en",
+    "query": "Where did the conversation about learning the Odes take place?",
+    "relevantPassageIds": [
+      "analects.16.13"
+    ]
+  },
+  {
+    "id": "16.13-zh",
+    "language": "zh",
+    "query": "誰在庭下談論學習詩經？",
+    "relevantPassageIds": [
+      "analects.16.13"
+    ]
+  },
+  {
+    "id": "16.14-en",
+    "language": "en",
+    "query": "What do people from other states call a prince's wife?",
+    "relevantPassageIds": [
+      "analects.16.14"
+    ]
+  },
+  {
+    "id": "16.14-zh",
+    "language": "zh",
+    "query": "其他國家的人怎麼稱呼國君的妻子？",
+    "relevantPassageIds": [
+      "analects.16.14"
+    ]
+  },
+  {
+    "id": "17.01-en",
+    "language": "en",
+    "query": "What gift did Yang Ho send to Confucius?",
+    "relevantPassageIds": [
+      "analects.17.01"
+    ]
+  },
+  {
+    "id": "17.01-zh",
+    "language": "zh",
+    "query": "楊和送給孔子什麼禮物？",
+    "relevantPassageIds": [
+      "analects.17.01"
+    ]
+  },
+  {
+    "id": "17.02-en",
+    "language": "en",
+    "query": "What did Confucius say about how people are similar and different?",
+    "relevantPassageIds": [
+      "analects.17.02"
+    ]
+  },
+  {
+    "id": "17.02-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於人們天性相似但習俗相異的？",
+    "relevantPassageIds": [
+      "analects.17.02"
+    ]
+  },
+  {
+    "id": "17.03-en",
+    "language": "en",
+    "query": "What did someone say about how a person of high station and a person of low station are affected by learning?",
+    "relevantPassageIds": [
+      "analects.17.03"
+    ]
+  },
+  {
+    "id": "17.03-zh",
+    "language": "zh",
+    "query": "有人說學道的人，地位高的人和地位低的人有什麼不同嗎？",
+    "relevantPassageIds": [
+      "analects.17.03"
+    ]
+  },
+  {
+    "id": "17.04-en",
+    "language": "en",
+    "query": "Who invited the Master to visit them?",
+    "relevantPassageIds": [
+      "analects.17.04"
+    ]
+  },
+  {
+    "id": "17.04-zh",
+    "language": "zh",
+    "query": "誰邀請老師去拜訪他？",
+    "relevantPassageIds": [
+      "analects.17.04"
+    ]
+  },
+  {
+    "id": "17.05-en",
+    "language": "en",
+    "query": "What are the five things that make up perfect virtue?",
+    "relevantPassageIds": [
+      "analects.17.05"
+    ]
+  },
+  {
+    "id": "17.05-zh",
+    "language": "zh",
+    "query": "什麼五樣東西構成完美的美德？",
+    "relevantPassageIds": [
+      "analects.17.05"
+    ]
+  },
+  {
+    "id": "17.06-en",
+    "language": "en",
+    "query": "What are the six things that lead to foolishness if you don't love learning?",
+    "relevantPassageIds": [
+      "analects.17.06"
+    ]
+  },
+  {
+    "id": "17.06-zh",
+    "language": "zh",
+    "query": "什麼六種喜歡，不愛學習會導致愚蠢？",
+    "relevantPassageIds": [
+      "analects.17.06"
+    ]
+  },
+  {
+    "id": "17.07-en",
+    "language": "en",
+    "query": "What did Confucius compare himself to that couldn't be left alone?",
+    "relevantPassageIds": [
+      "analects.17.07"
+    ]
+  },
+  {
+    "id": "17.07-zh",
+    "language": "zh",
+    "query": "孔子把自己比喻成什麼東西，不能被獨留不管？",
+    "relevantPassageIds": [
+      "analects.17.07"
+    ]
+  },
+  {
+    "id": "17.08-en",
+    "language": "en",
+    "query": "What does learning poetry teach you about serving your family and ruler?",
+    "relevantPassageIds": [
+      "analects.17.08"
+    ]
+  },
+  {
+    "id": "17.08-zh",
+    "language": "zh",
+    "query": "學習詩歌可以教你什麼關於侍奉家人和君王的道理？",
+    "relevantPassageIds": [
+      "analects.17.08"
+    ]
+  },
+  {
+    "id": "17.09-en",
+    "language": "en",
+    "query": "What does the Master compare someone who hasn't studied Chau-nan and Shao-nan to?",
+    "relevantPassageIds": [
+      "analects.17.09"
+    ]
+  },
+  {
+    "id": "17.09-zh",
+    "language": "zh",
+    "query": "孔子把沒有學習周南和召南的人比喻成什麼？",
+    "relevantPassageIds": [
+      "analects.17.09"
+    ]
+  },
+  {
+    "id": "17.10-en",
+    "language": "en",
+    "query": "What does the passage say are the only things that define propriety?",
+    "relevantPassageIds": [
+      "analects.17.10"
+    ]
+  },
+  {
+    "id": "17.10-zh",
+    "language": "zh",
+    "query": "這段話說禮儀只有什麼東西？",
+    "relevantPassageIds": [
+      "analects.17.10"
+    ]
+  },
+  {
+    "id": "17.11-en",
+    "language": "en",
+    "query": "What kind of person is compared to a thief who breaks through a wall?",
+    "relevantPassageIds": [
+      "analects.17.11"
+    ]
+  },
+  {
+    "id": "17.11-zh",
+    "language": "zh",
+    "query": "什麼人被比喻成爬牆偷東西的人？",
+    "relevantPassageIds": [
+      "analects.17.11"
+    ]
+  },
+  {
+    "id": "17.12-en",
+    "language": "en",
+    "query": "What kind of people are thieves of virtue?",
+    "relevantPassageIds": [
+      "analects.17.12"
+    ]
+  },
+  {
+    "id": "17.12-zh",
+    "language": "zh",
+    "query": "誰是道德的賊？",
+    "relevantPassageIds": [
+      "analects.17.12"
+    ]
+  },
+  {
+    "id": "17.13-en",
+    "language": "en",
+    "query": "What did Confucius say about repeating what you hear?",
+    "relevantPassageIds": [
+      "analects.17.13"
+    ]
+  },
+  {
+    "id": "17.13-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於重複聽到的話？",
+    "relevantPassageIds": [
+      "analects.17.13"
+    ]
+  },
+  {
+    "id": "17.14-en",
+    "language": "en",
+    "query": "What kind of people does the passage say are impossible to serve a prince with?",
+    "relevantPassageIds": [
+      "analects.17.14"
+    ]
+  },
+  {
+    "id": "17.14-zh",
+    "language": "zh",
+    "query": "這段話說什麼樣的人不可能一起侍奉君王？",
+    "relevantPassageIds": [
+      "analects.17.14"
+    ]
+  },
+  {
+    "id": "17.15-en",
+    "language": "en",
+    "query": "What kind of behavior did people in the past show when they were considered 'high-minded'?",
+    "relevantPassageIds": [
+      "analects.17.15"
+    ]
+  },
+  {
+    "id": "17.15-zh",
+    "language": "zh",
+    "query": "古代的人們表現出什麼樣的高尚行為？",
+    "relevantPassageIds": [
+      "analects.17.15"
+    ]
+  },
+  {
+    "id": "17.16-en",
+    "language": "en",
+    "query": "What does Confucius say about someone who uses nice words and looks?",
+    "relevantPassageIds": [
+      "analects.17.16",
+      "analects.01.03"
+    ]
+  },
+  {
+    "id": "17.16-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於用好話和看起來好的人？",
+    "relevantPassageIds": [
+      "analects.17.16",
+      "analects.01.03"
+    ]
+  },
+  {
+    "id": "17.17-en",
+    "language": "en",
+    "query": "What color is being compared to vermilion?",
+    "relevantPassageIds": [
+      "analects.17.17"
+    ]
+  },
+  {
+    "id": "17.17-zh",
+    "language": "zh",
+    "query": "什麼顏色被比喻成朱紅色？",
+    "relevantPassageIds": [
+      "analects.17.17"
+    ]
+  },
+  {
+    "id": "17.18-en",
+    "language": "en",
+    "query": "What did Confucius say about how things are created?",
+    "relevantPassageIds": [
+      "analects.17.18"
+    ]
+  },
+  {
+    "id": "17.18-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於萬物如何產生？",
+    "relevantPassageIds": [
+      "analects.17.18"
+    ]
+  },
+  {
+    "id": "17.19-en",
+    "language": "en",
+    "query": "What musical instrument did Confucius play?",
+    "relevantPassageIds": [
+      "analects.17.19"
+    ]
+  },
+  {
+    "id": "17.19-zh",
+    "language": "zh",
+    "query": "孔子彈了什麼樂器？",
+    "relevantPassageIds": [
+      "analects.17.19"
+    ]
+  },
+  {
+    "id": "17.20-en",
+    "language": "en",
+    "query": "What kind of clothes does the person who is asked about feeling at ease wear?",
+    "relevantPassageIds": [
+      "analects.17.20"
+    ]
+  },
+  {
+    "id": "17.20-zh",
+    "language": "zh",
+    "query": "問那個人穿什麼衣服，覺得心安",
+    "relevantPassageIds": [
+      "analects.17.20"
+    ]
+  },
+  {
+    "id": "17.21-en",
+    "language": "en",
+    "query": "What does Confucius say about people who eat all day?",
+    "relevantPassageIds": [
+      "analects.17.21"
+    ]
+  },
+  {
+    "id": "17.21-zh",
+    "language": "zh",
+    "query": "孔子說什麼關於整天吃的人？",
+    "relevantPassageIds": [
+      "analects.17.21"
+    ]
+  },
+  {
+    "id": "17.22-en",
+    "language": "en",
+    "query": "What does the Master say is more important than bravery?",
+    "relevantPassageIds": [
+      "analects.17.22"
+    ]
+  },
+  {
+    "id": "17.22-zh",
+    "language": "zh",
+    "query": "什麼比勇敢更重要？",
+    "relevantPassageIds": [
+      "analects.17.22"
+    ]
+  },
+  {
+    "id": "17.23-en",
+    "language": "en",
+    "query": "What does the Master hate about people who are brave but lack manners?",
+    "relevantPassageIds": [
+      "analects.17.23"
+    ]
+  },
+  {
+    "id": "17.23-zh",
+    "language": "zh",
+    "query": "孔子討厭什麼樣的人？",
+    "relevantPassageIds": [
+      "analects.17.23"
+    ]
+  },
+  {
+    "id": "17.24-en",
+    "language": "en",
+    "query": "What kind of people are hard to deal with according to Confucius?",
+    "relevantPassageIds": [
+      "analects.17.24"
+    ]
+  },
+  {
+    "id": "17.24-zh",
+    "language": "zh",
+    "query": "孔子認為哪兩種人最難相處？",
+    "relevantPassageIds": [
+      "analects.17.24"
+    ]
+  },
+  {
+    "id": "17.25-en",
+    "language": "en",
+    "query": "What age does someone become the object of dislike?",
+    "relevantPassageIds": [
+      "analects.17.25"
+    ]
+  },
+  {
+    "id": "17.25-zh",
+    "language": "zh",
+    "query": "四十歲的人被討厭，會變成什麼樣子？",
+    "relevantPassageIds": [
+      "analects.17.25"
+    ]
+  },
+  {
+    "id": "18.01-en",
+    "language": "en",
+    "query": "What happened to the Viscount of Chi?",
+    "relevantPassageIds": [
+      "analects.18.01"
+    ]
+  },
+  {
+    "id": "18.01-zh",
+    "language": "zh",
+    "query": "箕子後來變成怎麼樣了？",
+    "relevantPassageIds": [
+      "analects.18.01"
+    ]
+  },
+  {
+    "id": "18.02-en",
+    "language": "en",
+    "query": "What job did a man named Hui have that led to him being dismissed three times?",
+    "relevantPassageIds": [
+      "analects.18.02"
+    ]
+  },
+  {
+    "id": "18.02-zh",
+    "language": "zh",
+    "query": "哪個名叫惠的人因為做什麼工作被解雇了三次？",
+    "relevantPassageIds": [
+      "analects.18.02"
+    ]
+  },
+  {
+    "id": "18.03-en",
+    "language": "en",
+    "query": "What kind of treatment did the duke offer Confucius?",
+    "relevantPassageIds": [
+      "analects.18.03"
+    ]
+  },
+  {
+    "id": "18.03-zh",
+    "language": "zh",
+    "query": "齊國公對孔子用什麼樣的禮儀？",
+    "relevantPassageIds": [
+      "analects.18.03"
+    ]
+  },
+  {
+    "id": "18.04-en",
+    "language": "en",
+    "query": "What gift did the people of Ch'i send to Lu?",
+    "relevantPassageIds": [
+      "analects.18.04"
+    ]
+  },
+  {
+    "id": "18.04-zh",
+    "language": "zh",
+    "query": "齊國送給魯國什麼禮物？",
+    "relevantPassageIds": [
+      "analects.18.04"
+    ]
+  },
+  {
+    "id": "18.05-en",
+    "language": "en",
+    "query": "What did a madman sing to Confucius?",
+    "relevantPassageIds": [
+      "analects.18.05"
+    ]
+  },
+  {
+    "id": "18.05-zh",
+    "language": "zh",
+    "query": "一個瘋子在孔子面前唱了什麼？",
+    "relevantPassageIds": [
+      "analects.18.05"
+    ]
+  },
+  {
+    "id": "18.06-en",
+    "language": "en",
+    "query": "What is the name of the person who is working in the field with the other person?",
+    "relevantPassageIds": [
+      "analects.18.06"
+    ]
+  },
+  {
+    "id": "18.06-zh",
+    "language": "zh",
+    "query": "和另一個人在田裡工作的人叫什麼名字？",
+    "relevantPassageIds": [
+      "analects.18.06"
+    ]
+  },
+  {
+    "id": "18.07-en",
+    "language": "en",
+    "query": "What did the old man do with his staff?",
+    "relevantPassageIds": [
+      "analects.18.07"
+    ]
+  },
+  {
+    "id": "18.07-zh",
+    "language": "zh",
+    "query": "老人用他的杖做了什麼？",
+    "relevantPassageIds": [
+      "analects.18.07"
+    ]
+  },
+  {
+    "id": "18.08-en",
+    "language": "en",
+    "query": "Who are the people mentioned as having retired from the world?",
+    "relevantPassageIds": [
+      "analects.18.08"
+    ]
+  },
+  {
+    "id": "18.08-zh",
+    "language": "zh",
+    "query": "書中提到哪些隱居的人？",
+    "relevantPassageIds": [
+      "analects.18.08"
+    ]
+  },
+  {
+    "id": "18.09-en",
+    "language": "en",
+    "query": "What musical instrument did Fang-shu play?",
+    "relevantPassageIds": [
+      "analects.18.09"
+    ]
+  },
+  {
+    "id": "18.09-zh",
+    "language": "zh",
+    "query": "方叔演奏什麼樂器？",
+    "relevantPassageIds": [
+      "analects.18.09"
+    ]
+  },
+  {
+    "id": "18.10-en",
+    "language": "en",
+    "query": "What did the duke of Chau say about dismissing people from their jobs?",
+    "relevantPassageIds": [
+      "analects.18.10"
+    ]
+  },
+  {
+    "id": "18.10-zh",
+    "language": "zh",
+    "query": "周公跟魯公說什麼關於不辭退老臣子？",
+    "relevantPassageIds": [
+      "analects.18.10"
+    ]
+  },
+  {
+    "id": "18.11-en",
+    "language": "en",
+    "query": "Who are the eight officers that belong to Chau?",
+    "relevantPassageIds": [
+      "analects.18.11"
+    ]
+  },
+  {
+    "id": "18.11-zh",
+    "language": "zh",
+    "query": "誰是屬於 Chau 的八位官員？",
+    "relevantPassageIds": [
+      "analects.18.11"
+    ]
+  },
+  {
+    "id": "19.01-en",
+    "language": "en",
+    "query": "What does a scholar do when he sees danger?",
+    "relevantPassageIds": [
+      "analects.19.01"
+    ]
+  },
+  {
+    "id": "19.01-zh",
+    "language": "zh",
+    "query": "學者面對危險時會怎麼做？",
+    "relevantPassageIds": [
+      "analects.19.01"
+    ]
+  },
+  {
+    "id": "19.02-en",
+    "language": "en",
+    "query": "What does someone need to do to be considered to exist or not exist?",
+    "relevantPassageIds": [
+      "analects.19.02"
+    ]
+  },
+  {
+    "id": "19.02-zh",
+    "language": "zh",
+    "query": "一個人要怎麼做才能被認為存在或不存在？",
+    "relevantPassageIds": [
+      "analects.19.02"
+    ]
+  },
+  {
+    "id": "19.03-en",
+    "language": "en",
+    "query": "What does one person say about associating with people who are helpful?",
+    "relevantPassageIds": [
+      "analects.19.03"
+    ]
+  },
+  {
+    "id": "19.03-zh",
+    "language": "zh",
+    "query": "有人說與哪些人交往比較好？",
+    "relevantPassageIds": [
+      "analects.19.03"
+    ]
+  },
+  {
+    "id": "19.04-en",
+    "language": "en",
+    "query": "What kind of activities does the passage say are dangerous to take too far?",
+    "relevantPassageIds": [
+      "analects.19.04"
+    ]
+  },
+  {
+    "id": "19.04-zh",
+    "language": "zh",
+    "query": "文章提到什麼活動如果做太多會危險？",
+    "relevantPassageIds": [
+      "analects.19.04"
+    ]
+  },
+  {
+    "id": "19.05-en",
+    "language": "en",
+    "query": "What does someone who loves to learn recognize each day?",
+    "relevantPassageIds": [
+      "analects.19.05"
+    ]
+  },
+  {
+    "id": "19.05-zh",
+    "language": "zh",
+    "query": "喜歡學習的人每天會認清什麼？",
+    "relevantPassageIds": [
+      "analects.19.05"
+    ]
+  },
+  {
+    "id": "19.06-en",
+    "language": "en",
+    "query": "What does someone need to do to find virtue?",
+    "relevantPassageIds": [
+      "analects.19.06"
+    ]
+  },
+  {
+    "id": "19.06-zh",
+    "language": "zh",
+    "query": "怎樣做才能找到仁義？",
+    "relevantPassageIds": [
+      "analects.19.06"
+    ]
+  },
+  {
+    "id": "19.07-en",
+    "language": "en",
+    "query": "What kind of place do workers use to complete their jobs?",
+    "relevantPassageIds": [
+      "analects.19.07"
+    ]
+  },
+  {
+    "id": "19.07-zh",
+    "language": "zh",
+    "query": "工匠們在哪裡工作完成任務？",
+    "relevantPassageIds": [
+      "analects.19.07"
+    ]
+  },
+  {
+    "id": "19.08-en",
+    "language": "en",
+    "query": "What does a small person do when they make a mistake?",
+    "relevantPassageIds": [
+      "analects.19.08"
+    ]
+  },
+  {
+    "id": "19.08-zh",
+    "language": "zh",
+    "query": "小人物犯錯時會怎麼做？",
+    "relevantPassageIds": [
+      "analects.19.08"
+    ]
+  },
+  {
+    "id": "19.09-en",
+    "language": "en",
+    "query": "What does a superior man look like when you first see him?",
+    "relevantPassageIds": [
+      "analects.19.09"
+    ]
+  },
+  {
+    "id": "19.09-zh",
+    "language": "zh",
+    "query": "遠看時，君子看起來像什麼樣子？",
+    "relevantPassageIds": [
+      "analects.19.09"
+    ]
+  },
+  {
+    "id": "19.10-en",
+    "language": "en",
+    "query": "What does a superior person do before asking their people to work hard?",
+    "relevantPassageIds": [
+      "analects.19.10"
+    ]
+  },
+  {
+    "id": "19.10-zh",
+    "language": "zh",
+    "query": "君子在要求人民勞動之前會做什麼？",
+    "relevantPassageIds": [
+      "analects.19.10"
+    ]
+  },
+  {
+    "id": "19.11-en",
+    "language": "en",
+    "query": "What is the boundary line referred to in a quote about virtues?",
+    "relevantPassageIds": [
+      "analects.19.11"
+    ]
+  },
+  {
+    "id": "19.11-zh",
+    "language": "zh",
+    "query": "哪個關於美德的引言提到界線？",
+    "relevantPassageIds": [
+      "analects.19.11"
+    ]
+  },
+  {
+    "id": "19.12-en",
+    "language": "en",
+    "query": "What does a teacher consider more important to teach?",
+    "relevantPassageIds": [
+      "analects.19.12"
+    ]
+  },
+  {
+    "id": "19.12-zh",
+    "language": "zh",
+    "query": "老師認為什麼比較重要教導學生？",
+    "relevantPassageIds": [
+      "analects.19.12"
+    ]
+  },
+  {
+    "id": "19.13-en",
+    "language": "en",
+    "query": "What does a person do after finishing their duties as an officer?",
+    "relevantPassageIds": [
+      "analects.19.13"
+    ]
+  },
+  {
+    "id": "19.13-zh",
+    "language": "zh",
+    "query": "做官後該做什麼？",
+    "relevantPassageIds": [
+      "analects.19.13"
+    ]
+  },
+  {
+    "id": "19.14-en",
+    "language": "en",
+    "query": "What did Tsze-hsia say about mourning?",
+    "relevantPassageIds": [
+      "analects.19.14"
+    ]
+  },
+  {
+    "id": "19.14-zh",
+    "language": "zh",
+    "query": "子游說什麼關於哀悼的？",
+    "relevantPassageIds": [
+      "analects.19.14"
+    ]
+  },
+  {
+    "id": "19.15-en",
+    "language": "en",
+    "query": "What did Tsze-hsia say about his friend Chang's abilities?",
+    "relevantPassageIds": [
+      "analects.19.15"
+    ]
+  },
+  {
+    "id": "19.15-zh",
+    "language": "zh",
+    "query": "子游說的朋友張有什麼特別能做的事情？",
+    "relevantPassageIds": [
+      "analects.19.15"
+    ]
+  },
+  {
+    "id": "19.16-en",
+    "language": "en",
+    "query": "What kind of person is described as 'imposing'?",
+    "relevantPassageIds": [
+      "analects.19.16"
+    ]
+  },
+  {
+    "id": "19.16-zh",
+    "language": "zh",
+    "query": "誰被形容為『堂堂』的？",
+    "relevantPassageIds": [
+      "analects.19.16"
+    ]
+  },
+  {
+    "id": "19.17-en",
+    "language": "en",
+    "query": "What event makes people show their true nature according to the philosopher?",
+    "relevantPassageIds": [
+      "analects.19.17"
+    ]
+  },
+  {
+    "id": "19.17-zh",
+    "language": "zh",
+    "query": "哪一種場合會讓一個人展現真實本性？",
+    "relevantPassageIds": [
+      "analects.19.17"
+    ]
+  },
+  {
+    "id": "19.18-en",
+    "language": "en",
+    "query": "What story about filial piety involves not changing the father's ministers?",
+    "relevantPassageIds": [
+      "analects.19.18"
+    ]
+  },
+  {
+    "id": "19.18-zh",
+    "language": "zh",
+    "query": "哪個孝順的故事提到不換父親的臣子？",
+    "relevantPassageIds": [
+      "analects.19.18"
+    ]
+  },
+  {
+    "id": "19.19-en",
+    "language": "en",
+    "query": "What did Tsang say to advise the new judge?",
+    "relevantPassageIds": [
+      "analects.19.19"
+    ]
+  },
+  {
+    "id": "19.19-zh",
+    "language": "zh",
+    "query": "曾子給新任法官的建議是什麼？",
+    "relevantPassageIds": [
+      "analects.19.19"
+    ]
+  },
+  {
+    "id": "19.20-en",
+    "language": "en",
+    "query": "What kind of place does a superior man avoid living in?",
+    "relevantPassageIds": [
+      "analects.19.20"
+    ]
+  },
+  {
+    "id": "19.20-zh",
+    "language": "zh",
+    "query": "君子為什麼不喜歡住在低窪的地方？",
+    "relevantPassageIds": [
+      "analects.19.20"
+    ]
+  },
+  {
+    "id": "19.22-en",
+    "language": "en",
+    "query": "Where did Confucius learn from?",
+    "relevantPassageIds": [
+      "analects.19.22"
+    ]
+  },
+  {
+    "id": "19.22-zh",
+    "language": "zh",
+    "query": "孔子從哪裡學到這些道理？",
+    "relevantPassageIds": [
+      "analects.19.22"
+    ]
+  },
+  {
+    "id": "19.23-en",
+    "language": "en",
+    "query": "What is the comparison used to describe the difference between two people's wisdom?",
+    "relevantPassageIds": [
+      "analects.19.23"
+    ]
+  },
+  {
+    "id": "19.23-zh",
+    "language": "zh",
+    "query": "誰用什麼比喻來形容兩個人智慧的差別？",
+    "relevantPassageIds": [
+      "analects.19.23"
+    ]
+  },
+  {
+    "id": "19.24-en",
+    "language": "en",
+    "query": "What natural objects are compared to someone who is very great?",
+    "relevantPassageIds": [
+      "analects.19.24"
+    ]
+  },
+  {
+    "id": "19.24-zh",
+    "language": "zh",
+    "query": "誰被比喻成太陽或月亮？",
+    "relevantPassageIds": [
+      "analects.19.24"
+    ]
+  },
+  {
+    "id": "19.25-en",
+    "language": "en",
+    "query": "What did someone say about someone else being like the heavens?",
+    "relevantPassageIds": [
+      "analects.19.25"
+    ]
+  },
+  {
+    "id": "19.25-zh",
+    "language": "zh",
+    "query": "有人說某人像天一樣難以到達嗎？",
+    "relevantPassageIds": [
+      "analects.19.25"
+    ]
+  },
+  {
+    "id": "20.01-en",
+    "language": "en",
+    "query": "What story is about a ruler giving a dark-colored sacrifice to a god?",
+    "relevantPassageIds": [
+      "analects.20.01"
+    ]
+  },
+  {
+    "id": "20.01-zh",
+    "language": "zh",
+    "query": "什麼故事講述一位君主向神祭獻黑色的祭品？",
+    "relevantPassageIds": [
+      "analects.20.01"
+    ]
+  },
+  {
+    "id": "20.02-en",
+    "language": "en",
+    "query": "What are the five things a leader should do to be good?",
+    "relevantPassageIds": [
+      "analects.20.02"
+    ]
+  },
+  {
+    "id": "20.02-zh",
+    "language": "zh",
+    "query": "領導者應該做什麼五件事才能做好？",
+    "relevantPassageIds": [
+      "analects.20.02"
+    ]
+  },
+  {
+    "id": "20.03-en",
+    "language": "en",
+    "query": "What does Confucius say is impossible without knowing the rules of propriety?",
+    "relevantPassageIds": [
+      "analects.20.03"
+    ]
+  },
+  {
+    "id": "20.03-zh",
+    "language": "zh",
+    "query": "孔子說沒有什麼是無法立的，是什麼？",
+    "relevantPassageIds": [
+      "analects.20.03"
+    ]
+  }
+]

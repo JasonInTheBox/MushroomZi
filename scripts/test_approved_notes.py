@@ -4,6 +4,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import benchmark_approved_notes
+from passage_annotations import PILOT, load_pilot
 from search_analects import BOOKS_DIR
 
 
@@ -11,9 +12,24 @@ def test_fresh_questions_avoid_passages_used_by_earlier_fixtures():
     rows = json.loads(Path("evaluations/approved-notes.json").read_bytes())
     known = {p["id"] for f in BOOKS_DIR.glob("book-*.json") for p in json.loads(f.read_bytes())["passages"]}
     fresh = {pid for row in rows for pid in row["relevantPassageIds"]}
-    earlier = {pid for suite, _, _, targets in benchmark_approved_notes.questions() if suite != "fresh" for pid in targets}
+    later = {"fresh", "book10", "plain"}
+    earlier = {pid for suite, _, _, targets in benchmark_approved_notes.questions() if suite not in later
+               for pid in targets}
     assert len({row["id"] for row in rows}) == len(rows) == 32
     assert fresh <= known and not fresh & earlier
+
+
+def test_draft_copy_loads_as_approved_and_leaves_the_source_alone(tmp_path):
+    source, target = tmp_path / "source.json", tmp_path / "copy.json"
+    data = json.loads(PILOT.read_bytes())
+    for key in ("reviewedBy", "reviewedAt", "reviewNote", "approvedSha256"):
+        data["passages"][0].pop(key, None)
+    data["passages"][0]["reviewStatus"] = "draft"
+    source.write_text(json.dumps(data), encoding="utf-8")
+    before = source.read_bytes()
+    benchmark_approved_notes.approve_drafts(source, target)
+    assert load_pilot(target).passages[0].review_status == "approved"
+    assert source.read_bytes() == before
 
 
 def test_compare_ranks_the_first_relevant_passage(monkeypatch):

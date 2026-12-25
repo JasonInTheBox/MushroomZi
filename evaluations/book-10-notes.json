@@ -1,0 +1,646 @@
+[
+  {
+    "id": "10.01-en1",
+    "language": "en",
+    "query": "What does Confucius look like when he is in his village?",
+    "relevantPassageIds": [
+      "analects.10.01"
+    ]
+  },
+  {
+    "id": "10.01-en2",
+    "language": "en",
+    "query": "How does Confucius behave when speaking to different ranks of officials?",
+    "relevantPassageIds": [
+      "analects.10.01"
+    ]
+  },
+  {
+    "id": "10.01-zh1",
+    "language": "zh",
+    "query": "孔子在鄉里是什麼樣子？",
+    "relevantPassageIds": [
+      "analects.10.01"
+    ]
+  },
+  {
+    "id": "10.01-zh2",
+    "language": "zh",
+    "query": "孔子在跟不同官員說話時表現如何？",
+    "relevantPassageIds": [
+      "analects.10.01"
+    ]
+  },
+  {
+    "id": "10.02-en1",
+    "language": "en",
+    "query": "What happened to someone's face when the prince asked them to greet a visitor?",
+    "relevantPassageIds": [
+      "analects.10.02"
+    ]
+  },
+  {
+    "id": "10.02-en2",
+    "language": "en",
+    "query": "How did someone adjust their robe while greeting other officers?",
+    "relevantPassageIds": [
+      "analects.10.02"
+    ]
+  },
+  {
+    "id": "10.02-zh1",
+    "language": "zh",
+    "query": "王子叫某人接待客人時，他的臉色怎麼樣了？",
+    "relevantPassageIds": [
+      "analects.10.02"
+    ]
+  },
+  {
+    "id": "10.02-zh2",
+    "language": "zh",
+    "query": "當某人向其他官員致意時，他如何調整自己的衣裳？",
+    "relevantPassageIds": [
+      "analects.10.02"
+    ]
+  },
+  {
+    "id": "10.03-en1",
+    "language": "en",
+    "query": "What does someone do when they enter a palace gate?",
+    "relevantPassageIds": [
+      "analects.10.03"
+    ]
+  },
+  {
+    "id": "10.03-en2",
+    "language": "en",
+    "query": "How does someone act when passing the empty space where a prince usually stands?",
+    "relevantPassageIds": [
+      "analects.10.03"
+    ]
+  },
+  {
+    "id": "10.03-zh1",
+    "language": "zh",
+    "query": "進宮門時，人會怎麼做？",
+    "relevantPassageIds": [
+      "analects.10.03"
+    ]
+  },
+  {
+    "id": "10.03-zh2",
+    "language": "zh",
+    "query": "經過王子通常站的地方時，人們會表現出什麼樣的神情？",
+    "relevantPassageIds": [
+      "analects.10.03"
+    ]
+  },
+  {
+    "id": "10.04-en1",
+    "language": "en",
+    "query": "What does someone look like when they are carrying a heavy scepter?",
+    "relevantPassageIds": [
+      "analects.10.04"
+    ]
+  },
+  {
+    "id": "10.04-en2",
+    "language": "en",
+    "query": "What does someone look like when they are giving someone a gift?",
+    "relevantPassageIds": [
+      "analects.10.04"
+    ]
+  },
+  {
+    "id": "10.04-zh1",
+    "language": "zh",
+    "query": "拿著權杖時，人會是什麼樣子？",
+    "relevantPassageIds": [
+      "analects.10.04"
+    ]
+  },
+  {
+    "id": "10.04-zh2",
+    "language": "zh",
+    "query": "給別人東西時，人會是什麼樣子？",
+    "relevantPassageIds": [
+      "analects.10.04"
+    ]
+  },
+  {
+    "id": "10.05-en1",
+    "language": "en",
+    "query": "What kind of fur did someone wear over a black garment?",
+    "relevantPassageIds": [
+      "analects.10.05"
+    ]
+  },
+  {
+    "id": "10.05-en2",
+    "language": "en",
+    "query": "What color was the garment worn over fawn fur?",
+    "relevantPassageIds": [
+      "analects.10.05"
+    ]
+  },
+  {
+    "id": "10.05-zh1",
+    "language": "zh",
+    "query": "穿黑色衣服的人，上面是什麼動物皮？",
+    "relevantPassageIds": [
+      "analects.10.05"
+    ]
+  },
+  {
+    "id": "10.05-zh2",
+    "language": "zh",
+    "query": "穿鹿皮的人，上面穿什麼顏色的衣服？",
+    "relevantPassageIds": [
+      "analects.10.05"
+    ]
+  },
+  {
+    "id": "10.06-en1",
+    "language": "en",
+    "query": "What story is about a person who only eats a little bit of food?",
+    "relevantPassageIds": [
+      "analects.10.06"
+    ]
+  },
+  {
+    "id": "10.06-en2",
+    "language": "en",
+    "query": "What story is about someone who doesn't eat meat that's been kept for too long?",
+    "relevantPassageIds": [
+      "analects.10.06"
+    ]
+  },
+  {
+    "id": "10.06-zh1",
+    "language": "zh",
+    "query": "哪個故事裡提到一個人只吃很少的食物？",
+    "relevantPassageIds": [
+      "analects.10.06"
+    ]
+  },
+  {
+    "id": "10.06-zh2",
+    "language": "zh",
+    "query": "哪個故事裡提到一個人不吃保存太久的肉？",
+    "relevantPassageIds": [
+      "analects.10.06"
+    ]
+  },
+  {
+    "id": "10.07-en1",
+    "language": "en",
+    "query": "What did someone refuse to do if their mat wasn't straight?",
+    "relevantPassageIds": [
+      "analects.10.07"
+    ]
+  },
+  {
+    "id": "10.07-en2",
+    "language": "en",
+    "query": "What was the condition for someone to sit down?",
+    "relevantPassageIds": [
+      "analects.10.07"
+    ]
+  },
+  {
+    "id": "10.07-zh1",
+    "language": "zh",
+    "query": "如果地墊不平，人們會做什麼？",
+    "relevantPassageIds": [
+      "analects.10.07"
+    ]
+  },
+  {
+    "id": "10.07-zh2",
+    "language": "zh",
+    "query": "什麼情況下人們才會坐下？",
+    "relevantPassageIds": [
+      "analects.10.07"
+    ]
+  },
+  {
+    "id": "10.08-en1",
+    "language": "en",
+    "query": "What kind of clothing did someone wear when villagers performed a ceremony?",
+    "relevantPassageIds": [
+      "analects.10.08"
+    ]
+  },
+  {
+    "id": "10.08-en2",
+    "language": "en",
+    "query": "Who left when people carrying staffs went out?",
+    "relevantPassageIds": [
+      "analects.10.08"
+    ]
+  },
+  {
+    "id": "10.08-zh1",
+    "language": "zh",
+    "query": "村民祭拜驅邪時，人們穿著什麼衣服？",
+    "relevantPassageIds": [
+      "analects.10.08"
+    ]
+  },
+  {
+    "id": "10.08-zh2",
+    "language": "zh",
+    "query": "村民們手持棍棒外出時，誰跟著出來？",
+    "relevantPassageIds": [
+      "analects.10.08"
+    ]
+  },
+  {
+    "id": "10.09-en1",
+    "language": "en",
+    "query": "What did someone do when sending a messenger to another country?",
+    "relevantPassageIds": [
+      "analects.10.09"
+    ]
+  },
+  {
+    "id": "10.09-en2",
+    "language": "en",
+    "query": "How many bows did someone give when escorting a messenger away?",
+    "relevantPassageIds": [
+      "analects.10.09"
+    ]
+  },
+  {
+    "id": "10.09-zh1",
+    "language": "zh",
+    "query": "古代的人在派使者到別國時，做了什麼禮儀？",
+    "relevantPassageIds": [
+      "analects.10.09"
+    ]
+  },
+  {
+    "id": "10.09-zh2",
+    "language": "zh",
+    "query": "送別使者時，人們會做多少個躬身禮？",
+    "relevantPassageIds": [
+      "analects.10.09"
+    ]
+  },
+  {
+    "id": "10.10-en1",
+    "language": "en",
+    "query": "Someone gave medicine as a gift and bowed to receive it.",
+    "relevantPassageIds": [
+      "analects.10.10"
+    ]
+  },
+  {
+    "id": "10.10-en2",
+    "language": "en",
+    "query": "A person refused medicine because they didn't know what it was.",
+    "relevantPassageIds": [
+      "analects.10.10"
+    ]
+  },
+  {
+    "id": "10.10-zh1",
+    "language": "zh",
+    "query": "有人送藥品作禮物，並鞠躬領取。",
+    "relevantPassageIds": [
+      "analects.10.10"
+    ]
+  },
+  {
+    "id": "10.10-zh2",
+    "language": "zh",
+    "query": "一個人因為不知道藥是什麼而拒絕服用。",
+    "relevantPassageIds": [
+      "analects.10.10"
+    ]
+  },
+  {
+    "id": "10.11-en1",
+    "language": "en",
+    "query": "What happened that made someone ask if anyone was hurt?",
+    "relevantPassageIds": [
+      "analects.10.11"
+    ]
+  },
+  {
+    "id": "10.11-en2",
+    "language": "en",
+    "query": "What did someone ask about after returning from court?",
+    "relevantPassageIds": [
+      "analects.10.11"
+    ]
+  },
+  {
+    "id": "10.11-zh1",
+    "language": "zh",
+    "query": "誰被傷了，讓人在回宮後詢問?",
+    "relevantPassageIds": [
+      "analects.10.11"
+    ]
+  },
+  {
+    "id": "10.11-zh2",
+    "language": "zh",
+    "query": "在回宮後，有人問了什麼事情?",
+    "relevantPassageIds": [
+      "analects.10.11"
+    ]
+  },
+  {
+    "id": "10.12-en1",
+    "language": "en",
+    "query": "What did someone do with a gift of cooked meat from a prince?",
+    "relevantPassageIds": [
+      "analects.10.12"
+    ]
+  },
+  {
+    "id": "10.12-en2",
+    "language": "en",
+    "query": "What did someone do with a gift of a live animal from a prince?",
+    "relevantPassageIds": [
+      "analects.10.12"
+    ]
+  },
+  {
+    "id": "10.12-zh1",
+    "language": "zh",
+    "query": "從君那里收到熟肉禮物，人們會怎麼做？",
+    "relevantPassageIds": [
+      "analects.10.12"
+    ]
+  },
+  {
+    "id": "10.12-zh2",
+    "language": "zh",
+    "query": "從君那里收到活動物禮物，人們會怎麼做？",
+    "relevantPassageIds": [
+      "analects.10.12"
+    ]
+  },
+  {
+    "id": "10.13-en1",
+    "language": "en",
+    "query": "What direction was the person's head facing when the prince visited?",
+    "relevantPassageIds": [
+      "analects.10.13"
+    ]
+  },
+  {
+    "id": "10.13-en2",
+    "language": "en",
+    "query": "What kind of clothing did the person wear when the prince visited?",
+    "relevantPassageIds": [
+      "analects.10.13"
+    ]
+  },
+  {
+    "id": "10.13-zh1",
+    "language": "zh",
+    "query": "王子來看望病人時，病人頭朝哪邊？",
+    "relevantPassageIds": [
+      "analects.10.13"
+    ]
+  },
+  {
+    "id": "10.13-zh2",
+    "language": "zh",
+    "query": "病人王子來看望時穿著什麼衣服？",
+    "relevantPassageIds": [
+      "analects.10.13"
+    ]
+  },
+  {
+    "id": "10.14-en1",
+    "language": "en",
+    "query": "What kind of transportation did someone use to go to see the prince?",
+    "relevantPassageIds": [
+      "analects.10.14"
+    ]
+  },
+  {
+    "id": "10.14-en2",
+    "language": "en",
+    "query": "What did someone do when they received an order from the prince?",
+    "relevantPassageIds": [
+      "analects.10.14"
+    ]
+  },
+  {
+    "id": "10.14-zh1",
+    "language": "zh",
+    "query": "誰接到王子命令時，沒有等車子準備就出發?",
+    "relevantPassageIds": [
+      "analects.10.14"
+    ]
+  },
+  {
+    "id": "10.14-zh2",
+    "language": "zh",
+    "query": "有人接到王子命令後，立刻做了什麼?",
+    "relevantPassageIds": [
+      "analects.10.14"
+    ]
+  },
+  {
+    "id": "10.15-en1",
+    "language": "en",
+    "query": "What kind of place did someone ask questions in?",
+    "relevantPassageIds": [
+      "analects.10.15",
+      "analects.03.15"
+    ]
+  },
+  {
+    "id": "10.15-en2",
+    "language": "en",
+    "query": "Who asked questions about everything in a temple?",
+    "relevantPassageIds": [
+      "analects.10.15",
+      "analects.03.15"
+    ]
+  },
+  {
+    "id": "10.15-zh1",
+    "language": "zh",
+    "query": "有人在什麼地方問問題？",
+    "relevantPassageIds": [
+      "analects.10.15",
+      "analects.03.15"
+    ]
+  },
+  {
+    "id": "10.15-zh2",
+    "language": "zh",
+    "query": "誰在廟裡問所有的事情？",
+    "relevantPassageIds": [
+      "analects.10.15",
+      "analects.03.15"
+    ]
+  },
+  {
+    "id": "10.16-en1",
+    "language": "en",
+    "query": "What kind of gift made someone bow?",
+    "relevantPassageIds": [
+      "analects.10.16"
+    ]
+  },
+  {
+    "id": "10.16-en2",
+    "language": "en",
+    "query": "Who did the speaker bury when they had no family?",
+    "relevantPassageIds": [
+      "analects.10.16"
+    ]
+  },
+  {
+    "id": "10.16-zh1",
+    "language": "zh",
+    "query": "什麼禮物會讓人鞠躬？",
+    "relevantPassageIds": [
+      "analects.10.16"
+    ]
+  },
+  {
+    "id": "10.16-zh2",
+    "language": "zh",
+    "query": "當沒有親人時，誰被說話者埋葬？",
+    "relevantPassageIds": [
+      "analects.10.16"
+    ]
+  },
+  {
+    "id": "10.17-en1",
+    "language": "en",
+    "query": "What did the person do in bed that wasn't like a corpse?",
+    "relevantPassageIds": [
+      "analects.10.17"
+    ]
+  },
+  {
+    "id": "10.17-en2",
+    "language": "en",
+    "query": "How did the person act at home?",
+    "relevantPassageIds": [
+      "analects.10.17"
+    ]
+  },
+  {
+    "id": "10.17-zh1",
+    "language": "zh",
+    "query": "這個人睡覺時怎麼樣不像屍體？",
+    "relevantPassageIds": [
+      "analects.10.17"
+    ]
+  },
+  {
+    "id": "10.17-zh2",
+    "language": "zh",
+    "query": "這個人在家裡怎麼表現？",
+    "relevantPassageIds": [
+      "analects.10.17"
+    ]
+  },
+  {
+    "id": "10.18-en1",
+    "language": "en",
+    "query": "What did he do when he saw someone in mourning clothes?",
+    "relevantPassageIds": [
+      "analects.10.18"
+    ]
+  },
+  {
+    "id": "10.18-en2",
+    "language": "en",
+    "query": "What did he do when he saw someone with a lot of food?",
+    "relevantPassageIds": [
+      "analects.10.18"
+    ]
+  },
+  {
+    "id": "10.18-zh1",
+    "language": "zh",
+    "query": "看到穿孝服的人時，他做了什麼？",
+    "relevantPassageIds": [
+      "analects.10.18"
+    ]
+  },
+  {
+    "id": "10.18-zh2",
+    "language": "zh",
+    "query": "看到食物豐富時，他做了什麼？",
+    "relevantPassageIds": [
+      "analects.10.18"
+    ]
+  },
+  {
+    "id": "10.19-en1",
+    "language": "en",
+    "query": "What did someone do before getting into a carriage?",
+    "relevantPassageIds": [
+      "analects.10.19"
+    ]
+  },
+  {
+    "id": "10.19-en2",
+    "language": "en",
+    "query": "What should someone not do while riding in a carriage?",
+    "relevantPassageIds": [
+      "analects.10.19"
+    ]
+  },
+  {
+    "id": "10.19-zh1",
+    "language": "zh",
+    "query": "上車前的人會做什麼動作？",
+    "relevantPassageIds": [
+      "analects.10.19"
+    ]
+  },
+  {
+    "id": "10.19-zh2",
+    "language": "zh",
+    "query": "在馬車裡，不應該做什麼事？",
+    "relevantPassageIds": [
+      "analects.10.19"
+    ]
+  },
+  {
+    "id": "10.20-en1",
+    "language": "en",
+    "query": "What bird flew around and landed after someone saw it?",
+    "relevantPassageIds": [
+      "analects.10.20"
+    ]
+  },
+  {
+    "id": "10.20-en2",
+    "language": "en",
+    "query": "What did someone say about a bird on a hill bridge?",
+    "relevantPassageIds": [
+      "analects.10.20"
+    ]
+  },
+  {
+    "id": "10.20-zh1",
+    "language": "zh",
+    "query": "什麼鳥被看到後，會飛起來然後降落？",
+    "relevantPassageIds": [
+      "analects.10.20"
+    ]
+  },
+  {
+    "id": "10.20-zh2",
+    "language": "zh",
+    "query": "有人說什麼關於山梁上的鳥？",
+    "relevantPassageIds": [
+      "analects.10.20"
+    ]
+  }
+]

@@ -1,16 +1,32 @@
 """Compare the assistant's search with and without the approved notes. Offline, no language model."""
+import argparse
 import json
 from pathlib import Path
+import tempfile
 
 from answer_evaluation import target_passage
 from benchmark_annotations import cases, metrics
 from benchmark_evidence import holdout
 from benchmark_semantic_search import group_candidates
-from passage_annotations import PILOT
+from passage_annotations import PILOT, content_sha256
 from retrieval_api import build_candidates
 
 
+def approve_drafts(source, target):
+    """Write a throwaway copy with drafts approved, so a rewrite can be measured before its review."""
+    data = json.loads(source.read_bytes())
+    for row in data["passages"]:
+        if row["reviewStatus"] == "draft":
+            row.update(reviewStatus="approved", reviewedBy="benchmark", reviewedAt="benchmark",
+                       approvedSha256=content_sha256(row))
+    target.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+
 def questions():
+    # Written by gemma2 from the passages alone and not read before the rewritten notes were measured.
+    for suite, name in (("book10", "book-10-notes"), ("plain", "plain-notes")):
+        for item in json.loads(Path(f"evaluations/{name}.json").read_bytes()):
+            yield suite, item["id"], item["query"], item["relevantPassageIds"]
     for item in json.loads(Path("evaluations/approved-notes.json").read_bytes()):
         yield "fresh", item["id"], item["query"], item["relevantPassageIds"]
     # The notes may have been written with these earlier questions in view.
@@ -41,7 +57,16 @@ def compare(rankers, rows):
 
 
 def main():
-    rankers = {"without": build_candidates(), "with": build_candidates(annotations_path=PILOT)}
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--notes", type=Path, default=PILOT, help="Annotations file, such as an earlier version.")
+    parser.add_argument("--drafts", action="store_true", help="Measure drafts as if they were approved.")
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory() as folder:
+        notes = args.notes
+        if args.drafts:
+            notes = Path(folder) / "notes.json"
+            approve_drafts(args.notes, notes)
+        rankers = {"without": build_candidates(), "with": build_candidates(annotations_path=notes)}
     rows = compare(rankers, questions())
     for row in rows:
         print(json.dumps(row, ensure_ascii=False))
