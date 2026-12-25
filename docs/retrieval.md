@@ -298,7 +298,24 @@ A further 461 teachings now follow the Book 10 style. The original 20 pilot note
 
 Against the earlier notes, 131 of the 922 questions entered the top three and 50 left. Books 1 and 2 fell from 52/70 to 40/70. Restoring their earlier notes gave only 41/70 and fewer first places, so the loss comes from competition with fuller notes elsewhere. Many generated questions are vague, such as what Confucius said about learning, and fit several passages. That lowers every column.
 
-The fresh questions had been read before this rewrite, so treat that row as supporting evidence. The owner has approved the rewritten notes. They reach live search only when `MUSHROOM_ZI_ANNOTATIONS_PATH` points at the file. Their effect on generated answers has not been measured.
+The fresh questions had been read before this rewrite, so treat that row as supporting evidence. The owner has approved the rewritten notes. They reach live search only when `MUSHROOM_ZI_ANNOTATIONS_PATH` points at the file. See [their effect on answers](#answers-with-the-approved-notes).
+
+### Answers with the approved notes
+
+[`benchmark_approved_answers.py`](../scripts/benchmark_approved_answers.py) sends 200 questions through the private answer route twice, with and without the notes. It needs the semantic environment and the Ollama tunnel. The [new questions](../evaluations/approved-answers.json) are 20 unanswerable ones and a seeded sample of 120 written by gemma2. The rest come from earlier sets.
+
+| Qwen3 8B | Without notes | With notes |
+|---|---:|---:|
+| Right passage cited, of 164 answerable | 67 | **80** |
+| Another passage cited, or the clause missing | 16 | 20 |
+| Refused although answerable | 81 | 64 |
+| Unanswerable questions refused, of 36 | **36** | 34 |
+
+The notes gained 25 right citations and lost 12. A two-sided sign test gives p = 0.047, so treat the gain as likely, not settled. Median time was unchanged. A right citation does not certify the explanation, and some explanations with right citations are inaccurate.
+
+Both false answers name the river in 9.17, in English and Chinese. The original says only 川上. In Chinese, Qwen invented 濟水 and the reviewer approved it. Without the notes the reviewer rejected similar drafts for the same passage. The result repeated in a second run. The notes do not mention a river name, so the weakness is in the review of invented details. The later [invented detail check](ai-system.md#invented-detail-experiment) withholds the Chinese answer. The English one remains.
+
+The first run ended after 184 questions on a temporary 503. The remaining 16 were run separately with the same code.
 
 ### Candidate depth and answer quality
 

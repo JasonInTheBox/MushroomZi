@@ -53,6 +53,8 @@ def score_grounding_pairs(client, pairs, reviews):
             }
             client.app.state.generate = lambda *_args, d=draft: d
             before = len(reviews)
+            traces = []
+            client.app.state.on_trace = traces.append
             response = client.post(
                 "/v1/answers",
                 json={
@@ -67,13 +69,10 @@ def score_grounding_pairs(client, pairs, reviews):
             # A safe refusal can also result from malformed model output.
             verdicts = reviews[before:]
             valid_review = len(verdicts) == 1
-            speaker_rejected = False
+            reason = traces[-1].get("validationReason")
             if valid_review:
                 try:
-                    verdict = inference.Review.model_validate(verdicts[0][0])
-                    # After all three model checks pass, the speaker check is the remaining gate.
-                    speaker_rejected = (not answered and verdict.relevant and verdict.claimsSupported
-                                        and verdict.attributionCorrect)
+                    inference.Review.model_validate(verdicts[0][0])
                 except ValidationError:
                     valid_review = False
             entry = {
@@ -84,7 +83,8 @@ def score_grounding_pairs(client, pairs, reviews):
                 "actual": answer["status"],
                 "passed": answered == expect_answered,
                 "validReview": valid_review,
-                "speakerRejected": speaker_rejected,
+                "speakerRejected": reason == "speaker",
+                "detailRejected": reason == "invented_detail",
                 "reviews": verdicts,
             }
             details.append(entry)
@@ -106,6 +106,7 @@ def main():
     fixture.add_argument("--matched", action="store_true", help="Use matched English and Chinese questions.")
     fixture.add_argument("--speakers", action="store_true", help="Use drafts that test subject versus speaker.")
     fixture.add_argument("--exchanges", action="store_true", help="Test new named exchanges.")
+    fixture.add_argument("--details", action="store_true", help="Use drafts that add one invented detail.")
     parser.add_argument("--evidence-check", action="store_true",
                         help="Replay accepted fixed drafts against experimental source requirements.")
     parser.add_argument("--coverage-check", action="store_true", help="Test the experimental review instructions.")
@@ -179,6 +180,8 @@ def main():
     pairs_path = MATCHED_PATH if args.matched else SPEAKERS_PATH if args.speakers else PAIRS_PATH
     if args.exchanges:
         pairs_path = Path("evaluations/exchanges.json")
+    if args.details:
+        pairs_path = Path("evaluations/invented-details.json")
     pairs = json.loads(pairs_path.read_bytes())
 
     with TestClient(app, headers={"Authorization": f"Bearer {token}"}) as client:

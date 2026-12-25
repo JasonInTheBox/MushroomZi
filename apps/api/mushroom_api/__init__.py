@@ -105,6 +105,14 @@ def load_originals():
     return originals, revision
 
 
+def load_translations():
+    """Legge's public-domain English by passage, used only to check answers."""
+    return {passage["id"]: item["text"]
+            for path in sorted(Path("content/books/analects").glob("book-*.json"))
+            for passage in json.loads(path.read_bytes())["passages"]
+            for item in passage["translations"] if item["translator"] == "James Legge"}
+
+
 SPEAKER_ALIASES = {
     "子": "孔子", "confucius": "孔子", "the master": "孔子",
     "zigong": "子貢", "zi gong": "子貢", "tsze-kung": "子貢",
@@ -225,7 +233,8 @@ def draft_has_quote(evidence, draft):
     )
 
 
-def checked_answer(question, evidence, draft, revision, review, approved_turns_by_id=None, *, only_describes=None):
+def checked_answer(question, evidence, draft, revision, review, approved_turns_by_id=None, *, only_describes=None,
+                   translations=None):
     original = evidence.get(draft.passageId) if draft else None
     reason = None
     if not evidence:
@@ -255,6 +264,11 @@ def checked_answer(question, evidence, draft, revision, review, approved_turns_b
                     classify = only_describes or inference.only_describes
                     if not classify(draft.explanation, verdict.answerSpeaker):
                         reason = "speaker"
+            if not reason:
+                with observability.stage("detailMs"):
+                    translation = (translations or {}).get(draft.passageId, "")
+                    if inference.invents_detail(original["text"], translation, draft.explanation):
+                        reason = "invented_detail"
     if reason:
         observability.record(validationReason=reason)
         notice = ("I couldn't verify an answer from the available passages." if question.locale == "en"
@@ -276,6 +290,7 @@ def checked_answer(question, evidence, draft, revision, review, approved_turns_b
 def create_app(retrieve=None, fetch_jwks=None, store=None, annotations_path=None):
     authenticate = auth.build_authenticator(fetch_jwks=fetch_jwks)
     originals, revision = load_originals()
+    translations = load_translations()
     ann_path = Path(annotations_path) if annotations_path else (
         Path(os.getenv("MUSHROOM_ZI_ANNOTATIONS_PATH", "")) if os.getenv("MUSHROOM_ZI_ANNOTATIONS_PATH") else None
     )
@@ -293,7 +308,7 @@ def create_app(retrieve=None, fetch_jwks=None, store=None, annotations_path=None
 
     def verify_answer(question, evidence, draft, rev, review_fn):
         return checked_answer(question, evidence, draft, rev, review_fn, approved_turns_by_id=approved_turns,
-                              only_describes=app.state.only_describes)
+                              only_describes=app.state.only_describes, translations=translations)
 
     database_url = os.getenv("MUSHROOM_ZI_DATABASE_URL", "").strip()
     if store is not None:

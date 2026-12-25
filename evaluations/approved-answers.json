@@ -1,0 +1,1065 @@
+[
+  {
+    "id": "stable-cause-en",
+    "language": "en",
+    "question": "Who started the fire that burned down the stable?"
+  },
+  {
+    "id": "stable-cause-zh",
+    "language": "zh",
+    "question": "馬廄的火是誰放的？"
+  },
+  {
+    "id": "medicine-name-en",
+    "language": "en",
+    "question": "What illness was the medicine from Ji Kangzi meant to cure?"
+  },
+  {
+    "id": "medicine-name-zh",
+    "language": "zh",
+    "question": "季康子送的藥是用來治甚麼病的？"
+  },
+  {
+    "id": "jade-price-en",
+    "language": "en",
+    "question": "How much did Zigong's jade finally sell for?"
+  },
+  {
+    "id": "jade-price-zh",
+    "language": "zh",
+    "question": "子貢的美玉最後賣了多少錢？"
+  },
+  {
+    "id": "sheep-owner-en",
+    "language": "en",
+    "question": "What was the name of the neighbor whose sheep was stolen?"
+  },
+  {
+    "id": "sheep-owner-zh",
+    "language": "zh",
+    "question": "被偷羊的那位鄰居叫甚麼名字？"
+  },
+  {
+    "id": "raft-voyage-en",
+    "language": "en",
+    "question": "Which island did Confucius reach on his raft?"
+  },
+  {
+    "id": "raft-voyage-zh",
+    "language": "zh",
+    "question": "孔子乘木筏最後到了哪座島？"
+  },
+  {
+    "id": "zither-song-en",
+    "language": "en",
+    "question": "What was the title of the piece Zeng Xi was playing before he put down his zither?"
+  },
+  {
+    "id": "zither-song-zh",
+    "language": "zh",
+    "question": "曾皙放下瑟之前彈的是哪一首曲子？"
+  },
+  {
+    "id": "yanhui-age-en",
+    "language": "en",
+    "question": "How old was Yan Hui when he died?"
+  },
+  {
+    "id": "yanhui-age-zh",
+    "language": "zh",
+    "question": "顏回去世時是幾歲？"
+  },
+  {
+    "id": "daughter-name-en",
+    "language": "en",
+    "question": "What was the name of the daughter Confucius gave to Gongye Chang?"
+  },
+  {
+    "id": "daughter-name-zh",
+    "language": "zh",
+    "question": "孔子嫁給公冶長的女兒叫甚麼名字？"
+  },
+  {
+    "id": "phone-en",
+    "language": "en",
+    "question": "What did Confucius say about using a smartphone at dinner?"
+  },
+  {
+    "id": "phone-zh",
+    "language": "zh",
+    "question": "孔子怎麼說吃飯時滑手機這件事？"
+  },
+  {
+    "id": "laozi-en",
+    "language": "en",
+    "question": "What advice did Laozi give Confucius when they met?"
+  },
+  {
+    "id": "laozi-zh",
+    "language": "zh",
+    "question": "老子見到孔子時給了他甚麼建議？"
+  },
+  {
+    "id": "plain-03.24-en",
+    "language": "en",
+    "question": "What did the followers of the sage say to their friends after meeting with the Master?",
+    "targets": [
+      "analects.03.24"
+    ]
+  },
+  {
+    "id": "plain-09.05-en",
+    "language": "en",
+    "question": "What city did someone fear being put in?",
+    "targets": [
+      "analects.09.05"
+    ]
+  },
+  {
+    "id": "plain-19.05-en",
+    "language": "en",
+    "question": "What does someone who loves to learn recognize each day?",
+    "targets": [
+      "analects.19.05"
+    ]
+  },
+  {
+    "id": "plain-16.05-en",
+    "language": "en",
+    "question": "What are three things that bring enjoyment that Confucius says are good?",
+    "targets": [
+      "analects.16.05"
+    ]
+  },
+  {
+    "id": "plain-12.03-en",
+    "language": "en",
+    "question": "What did someone say was hard to do?",
+    "targets": [
+      "analects.12.03"
+    ]
+  },
+  {
+    "id": "plain-14.10-en",
+    "language": "en",
+    "question": "What happened to the chief of the Po family?",
+    "targets": [
+      "analects.14.10"
+    ]
+  },
+  {
+    "id": "plain-12.16-en",
+    "language": "en",
+    "question": "What did Confucius say about how a superior person views the qualities of others?",
+    "targets": [
+      "analects.12.16"
+    ]
+  },
+  {
+    "id": "plain-07.02-en",
+    "language": "en",
+    "question": "What did Confucius say about teaching others?",
+    "targets": [
+      "analects.07.02"
+    ]
+  },
+  {
+    "id": "plain-02.02-en",
+    "language": "en",
+    "question": "What is the main idea of the Book of Poetry?",
+    "targets": [
+      "analects.02.02"
+    ]
+  },
+  {
+    "id": "plain-07.23-en",
+    "language": "en",
+    "question": "What did Confucius say about someone named Hwan T'ui?",
+    "targets": [
+      "analects.07.23"
+    ]
+  },
+  {
+    "id": "plain-19.06-en",
+    "language": "en",
+    "question": "What does someone need to do to find virtue?",
+    "targets": [
+      "analects.19.06"
+    ]
+  },
+  {
+    "id": "plain-15.04-en",
+    "language": "en",
+    "question": "What did Confucius say about people who know virtue?",
+    "targets": [
+      "analects.15.04"
+    ]
+  },
+  {
+    "id": "plain-15.37-en",
+    "language": "en",
+    "question": "What did Confucius say about being firm?",
+    "targets": [
+      "analects.15.37"
+    ]
+  },
+  {
+    "id": "plain-12.17-en",
+    "language": "en",
+    "question": "What did Confucius say about leading people with correctness?",
+    "targets": [
+      "analects.12.17"
+    ]
+  },
+  {
+    "id": "plain-05.03-en",
+    "language": "en",
+    "question": "What did Confucius say about a man named Tsze-chien?",
+    "targets": [
+      "analects.05.03"
+    ]
+  },
+  {
+    "id": "plain-01.03-en",
+    "language": "en",
+    "question": "What does Confucius say about people who are good at speaking and looking charming?",
+    "targets": [
+      "analects.01.03",
+      "analects.17.16"
+    ]
+  },
+  {
+    "id": "plain-13.16-en",
+    "language": "en",
+    "question": "What did Confucius say about making people happy?",
+    "targets": [
+      "analects.13.16"
+    ]
+  },
+  {
+    "id": "plain-19.10-en",
+    "language": "en",
+    "question": "What does a superior person do before asking their people to work hard?",
+    "targets": [
+      "analects.19.10"
+    ]
+  },
+  {
+    "id": "plain-01.02-en",
+    "language": "en",
+    "question": "What kind of people are rare according to the philosopher?",
+    "targets": [
+      "analects.01.02"
+    ]
+  },
+  {
+    "id": "plain-05.23-en",
+    "language": "en",
+    "question": "What did Po-i and Shu-ch'i not keep in mind?",
+    "targets": [
+      "analects.05.23"
+    ]
+  },
+  {
+    "id": "plain-03.08-en",
+    "language": "en",
+    "question": "What does a person's smile look like in this passage?",
+    "targets": [
+      "analects.03.08"
+    ]
+  },
+  {
+    "id": "plain-19.12-en",
+    "language": "en",
+    "question": "What does a teacher consider more important to teach?",
+    "targets": [
+      "analects.19.12"
+    ]
+  },
+  {
+    "id": "plain-06.08-en",
+    "language": "en",
+    "question": "What kind of person is described as being able to make decisions easily?",
+    "targets": [
+      "analects.06.08"
+    ]
+  },
+  {
+    "id": "plain-15.26-en",
+    "language": "en",
+    "question": "What happened to the horse that people used to lend each other?",
+    "targets": [
+      "analects.15.26"
+    ]
+  },
+  {
+    "id": "plain-15.13-en",
+    "language": "en",
+    "question": "What did Confucius say about someone who loves beauty?",
+    "targets": [
+      "analects.15.13",
+      "analects.09.18"
+    ]
+  },
+  {
+    "id": "plain-07.18-en",
+    "language": "en",
+    "question": "What subjects did the Master often talk about?",
+    "targets": [
+      "analects.07.18"
+    ]
+  },
+  {
+    "id": "plain-07.17-en",
+    "language": "en",
+    "question": "What subject did Confucius say he would study if he lived longer?",
+    "targets": [
+      "analects.07.17"
+    ]
+  },
+  {
+    "id": "plain-12.09-en",
+    "language": "en",
+    "question": "What should a ruler do when there is a famine and not enough money?",
+    "targets": [
+      "analects.12.09"
+    ]
+  },
+  {
+    "id": "plain-05.22-en",
+    "language": "en",
+    "question": "What did a teacher say about his students being too ambitious?",
+    "targets": [
+      "analects.05.22"
+    ]
+  },
+  {
+    "id": "plain-17.12-en",
+    "language": "en",
+    "question": "What kind of people are thieves of virtue?",
+    "targets": [
+      "analects.17.12"
+    ]
+  },
+  {
+    "id": "plain-14.29-en",
+    "language": "en",
+    "question": "What did Confucius say about Tsze-kung's comparisons?",
+    "targets": [
+      "analects.14.29"
+    ]
+  },
+  {
+    "id": "plain-14.09-en",
+    "language": "en",
+    "question": "Who polished the style of a governmental notification?",
+    "targets": [
+      "analects.14.09"
+    ]
+  },
+  {
+    "id": "plain-13.10-en",
+    "language": "en",
+    "question": "What time frame did Confucius say he could achieve significant results?",
+    "targets": [
+      "analects.13.10"
+    ]
+  },
+  {
+    "id": "plain-15.36-en",
+    "language": "en",
+    "question": "What did Confucius say about a person's duty?",
+    "targets": [
+      "analects.15.36"
+    ]
+  },
+  {
+    "id": "plain-04.08-en",
+    "language": "en",
+    "question": "What does it mean to die without regret?",
+    "targets": [
+      "analects.04.08"
+    ]
+  },
+  {
+    "id": "plain-09.27-en",
+    "language": "en",
+    "question": "What kind of robe was the person wearing?",
+    "targets": [
+      "analects.09.27"
+    ]
+  },
+  {
+    "id": "plain-07.27-en",
+    "language": "en",
+    "question": "What kind of fishing did the Master do?",
+    "targets": [
+      "analects.07.27"
+    ]
+  },
+  {
+    "id": "plain-04.04-en",
+    "language": "en",
+    "question": "What did Confucius say about virtue and wickedness?",
+    "targets": [
+      "analects.04.04"
+    ]
+  },
+  {
+    "id": "plain-14.39-en",
+    "language": "en",
+    "question": "What did the gatekeeper say to the person who came from Mr. Kung?",
+    "targets": [
+      "analects.14.39"
+    ]
+  },
+  {
+    "id": "plain-04.06-en",
+    "language": "en",
+    "question": "What did the speaker say about someone who hated what was not virtuous?",
+    "targets": [
+      "analects.04.06"
+    ]
+  },
+  {
+    "id": "plain-11.09-en",
+    "language": "en",
+    "question": "What did Confucius say when his student died?",
+    "targets": [
+      "analects.11.09"
+    ]
+  },
+  {
+    "id": "plain-14.21-en",
+    "language": "en",
+    "question": "What crime did Chan Hang commit?",
+    "targets": [
+      "analects.14.21"
+    ]
+  },
+  {
+    "id": "plain-12.18-en",
+    "language": "en",
+    "question": "What did Confucius say about how to stop people from stealing?",
+    "targets": [
+      "analects.12.18"
+    ]
+  },
+  {
+    "id": "plain-14.13-en",
+    "language": "en",
+    "question": "What did Kung-ming Chia say about when his master speaks?",
+    "targets": [
+      "analects.14.13"
+    ]
+  },
+  {
+    "id": "plain-02.06-en",
+    "language": "en",
+    "question": "What are parents worried about according to Confucius?",
+    "targets": [
+      "analects.02.06"
+    ]
+  },
+  {
+    "id": "plain-04.09-en",
+    "language": "en",
+    "question": "What did Confucius say about a scholar who cares about good clothes and food?",
+    "targets": [
+      "analects.04.09"
+    ]
+  },
+  {
+    "id": "plain-07.25-en",
+    "language": "en",
+    "question": "What four things did the teacher emphasize?",
+    "targets": [
+      "analects.07.25"
+    ]
+  },
+  {
+    "id": "plain-13.03-en",
+    "language": "en",
+    "question": "What does a superior man do when he doesn't know something?",
+    "targets": [
+      "analects.13.03"
+    ]
+  },
+  {
+    "id": "plain-02.10-en",
+    "language": "en",
+    "question": "What does the passage say to do to understand a person's character?",
+    "targets": [
+      "analects.02.10"
+    ]
+  },
+  {
+    "id": "plain-06.16-en",
+    "language": "en",
+    "question": "What kind of speech is hard to escape in the present age?",
+    "targets": [
+      "analects.06.16"
+    ]
+  },
+  {
+    "id": "plain-04.26-en",
+    "language": "en",
+    "question": "What does frequent advice to a ruler lead to?",
+    "targets": [
+      "analects.04.26"
+    ]
+  },
+  {
+    "id": "plain-15.02-en",
+    "language": "en",
+    "question": "What happened to the followers when they were in Chan?",
+    "targets": [
+      "analects.15.02"
+    ]
+  },
+  {
+    "id": "plain-14.07-en",
+    "language": "en",
+    "question": "What kind of people did Confucius say existed but were not always virtuous?",
+    "targets": [
+      "analects.14.07"
+    ]
+  },
+  {
+    "id": "plain-08.21-en",
+    "language": "en",
+    "question": "What kind of clothes did Yu wear for sacrifices?",
+    "targets": [
+      "analects.08.21"
+    ]
+  },
+  {
+    "id": "plain-03.05-en",
+    "language": "en",
+    "question": "What kind of people did the Master compare to the states of China?",
+    "targets": [
+      "analects.03.05"
+    ]
+  },
+  {
+    "id": "plain-03.25-en",
+    "language": "en",
+    "question": "What two things did the Master say were perfectly beautiful?",
+    "targets": [
+      "analects.03.25"
+    ]
+  },
+  {
+    "id": "plain-17.19-en",
+    "language": "en",
+    "question": "What musical instrument did Confucius play?",
+    "targets": [
+      "analects.17.19"
+    ]
+  },
+  {
+    "id": "plain-05.19-en",
+    "language": "en",
+    "question": "What story does the passage tell about a man who left his horses behind?",
+    "targets": [
+      "analects.05.19"
+    ]
+  },
+  {
+    "id": "plain-03.12-en",
+    "language": "en",
+    "question": "What did someone do when sacrificing to the dead?",
+    "targets": [
+      "analects.03.12"
+    ]
+  },
+  {
+    "id": "plain-09.21-en",
+    "language": "en",
+    "question": "What did Confucius say about Yen Yuan's progress?",
+    "targets": [
+      "analects.09.21"
+    ]
+  },
+  {
+    "id": "plain-02.05-zh",
+    "language": "zh",
+    "question": "老師說如何對待父母？",
+    "targets": [
+      "analects.02.05"
+    ]
+  },
+  {
+    "id": "plain-15.14-zh",
+    "language": "zh",
+    "question": "誰知道某人很有能力，卻沒有幫他得到官職？",
+    "targets": [
+      "analects.15.14"
+    ]
+  },
+  {
+    "id": "plain-18.03-zh",
+    "language": "zh",
+    "question": "齊國公對孔子用什麼樣的禮儀？",
+    "targets": [
+      "analects.18.03"
+    ]
+  },
+  {
+    "id": "plain-16.06-zh",
+    "language": "zh",
+    "question": "什麼是沒有機會說話卻還是說話的行為？",
+    "targets": [
+      "analects.16.06"
+    ]
+  },
+  {
+    "id": "plain-17.22-zh",
+    "language": "zh",
+    "question": "什麼比勇敢更重要？",
+    "targets": [
+      "analects.17.22"
+    ]
+  },
+  {
+    "id": "plain-05.11-zh",
+    "language": "zh",
+    "question": "孔子說什麼關於申長？",
+    "targets": [
+      "analects.05.11"
+    ]
+  },
+  {
+    "id": "plain-12.21-zh",
+    "language": "zh",
+    "question": "誰在雨祭壇下詢問如何提升德行、矯正惡習、以及辨別迷惑？",
+    "targets": [
+      "analects.12.21"
+    ]
+  },
+  {
+    "id": "plain-14.29-zh",
+    "language": "zh",
+    "question": "孔子對子貢比較人怎麼說？",
+    "targets": [
+      "analects.14.29"
+    ]
+  },
+  {
+    "id": "plain-19.25-zh",
+    "language": "zh",
+    "question": "有人說某人像天一樣難以到達嗎？",
+    "targets": [
+      "analects.19.25"
+    ]
+  },
+  {
+    "id": "plain-14.45-zh",
+    "language": "zh",
+    "question": "這個年輕人喜歡坐在什麼樣的座位上？",
+    "targets": [
+      "analects.14.45"
+    ]
+  },
+  {
+    "id": "plain-13.29-zh",
+    "language": "zh",
+    "question": "教導人民多久後，他們就可以準備參戰了？",
+    "targets": [
+      "analects.13.29"
+    ]
+  },
+  {
+    "id": "plain-15.15-zh",
+    "language": "zh",
+    "question": "孔子說什麼關於對別人的要求？",
+    "targets": [
+      "analects.15.15"
+    ]
+  },
+  {
+    "id": "plain-07.32-zh",
+    "language": "zh",
+    "question": "老師跟別人唱歌時，對方唱得好時，老師會做什麼？",
+    "targets": [
+      "analects.07.32"
+    ]
+  },
+  {
+    "id": "plain-11.19-zh",
+    "language": "zh",
+    "question": "孔子說什麼是好人的特徵，不應該做什麼？",
+    "targets": [
+      "analects.11.19"
+    ]
+  },
+  {
+    "id": "plain-13.17-zh",
+    "language": "zh",
+    "question": "孔子說什麼關於急於求成？",
+    "targets": [
+      "analects.13.17"
+    ]
+  },
+  {
+    "id": "plain-09.21-zh",
+    "language": "zh",
+    "question": "孔子說顏淵怎樣進步？",
+    "targets": [
+      "analects.09.21"
+    ]
+  },
+  {
+    "id": "plain-14.25-zh",
+    "language": "zh",
+    "question": "傳信者說他主子想做什麼？",
+    "targets": [
+      "analects.14.25"
+    ]
+  },
+  {
+    "id": "plain-03.07-zh",
+    "language": "zh",
+    "question": "這段文字描述什麼樣的競爭？",
+    "targets": [
+      "analects.03.07"
+    ]
+  },
+  {
+    "id": "plain-05.12-zh",
+    "language": "zh",
+    "question": "有人說他不希望別人做什麼給他？",
+    "targets": [
+      "analects.05.12"
+    ]
+  },
+  {
+    "id": "plain-15.17-zh",
+    "language": "zh",
+    "question": "一群人整天在一起時，他們會談論什麼？",
+    "targets": [
+      "analects.15.17"
+    ]
+  },
+  {
+    "id": "plain-06.26-zh",
+    "language": "zh",
+    "question": "什麼樣的人會聽說井裡有人，還是會跳下去？",
+    "targets": [
+      "analects.06.26"
+    ]
+  },
+  {
+    "id": "plain-06.05-zh",
+    "language": "zh",
+    "question": "老師對元思說什麼關於那九百斗的穀物？",
+    "targets": [
+      "analects.06.05"
+    ]
+  },
+  {
+    "id": "plain-12.02-zh",
+    "language": "zh",
+    "question": "應該如何待人？",
+    "targets": [
+      "analects.12.02"
+    ]
+  },
+  {
+    "id": "plain-15.39-zh",
+    "language": "zh",
+    "question": "孔子說什麼關於教導不同的人群？",
+    "targets": [
+      "analects.15.39"
+    ]
+  },
+  {
+    "id": "plain-05.28-zh",
+    "language": "zh",
+    "question": "孔子說十戶的村莊裡有什麼人？",
+    "targets": [
+      "analects.05.28"
+    ]
+  },
+  {
+    "id": "plain-09.19-zh",
+    "language": "zh",
+    "question": "什麼比喻被用來描述學習的過程？",
+    "targets": [
+      "analects.09.19"
+    ]
+  },
+  {
+    "id": "plain-08.11-zh",
+    "language": "zh",
+    "question": "孔子說，如果一個人有像周公一樣的才能，但驕傲又小氣，還會做什麼？",
+    "targets": [
+      "analects.08.11"
+    ]
+  },
+  {
+    "id": "plain-04.20-zh",
+    "language": "zh",
+    "question": "兒子要照著父親的路走多久才能算孝順？",
+    "targets": [
+      "analects.04.20",
+      "analects.01.11"
+    ]
+  },
+  {
+    "id": "plain-01.02-zh",
+    "language": "zh",
+    "question": "哪一種人據說很少見？",
+    "targets": [
+      "analects.01.02"
+    ]
+  },
+  {
+    "id": "plain-17.08-zh",
+    "language": "zh",
+    "question": "學習詩歌可以教你什麼關於侍奉家人和君王的道理？",
+    "targets": [
+      "analects.17.08"
+    ]
+  },
+  {
+    "id": "plain-14.16-zh",
+    "language": "zh",
+    "question": "誰在桓公身邊被殺了？",
+    "targets": [
+      "analects.14.16"
+    ]
+  },
+  {
+    "id": "plain-06.25-zh",
+    "language": "zh",
+    "question": "孔子說什麼關於一個角的容器？",
+    "targets": [
+      "analects.06.25"
+    ]
+  },
+  {
+    "id": "plain-02.23-zh",
+    "language": "zh",
+    "question": "哪個朝代繼承了夏朝的制度？",
+    "targets": [
+      "analects.02.23"
+    ]
+  },
+  {
+    "id": "plain-07.30-zh",
+    "language": "zh",
+    "question": "孔子說什麼關於成為有德的人？",
+    "targets": [
+      "analects.07.30"
+    ]
+  },
+  {
+    "id": "plain-18.07-zh",
+    "language": "zh",
+    "question": "老人用他的杖做了什麼？",
+    "targets": [
+      "analects.18.07"
+    ]
+  },
+  {
+    "id": "plain-18.01-zh",
+    "language": "zh",
+    "question": "箕子後來變成怎麼樣了？",
+    "targets": [
+      "analects.18.01"
+    ]
+  },
+  {
+    "id": "plain-11.16-zh",
+    "language": "zh",
+    "question": "孔子說誰比誰好，是師還是商？",
+    "targets": [
+      "analects.11.16"
+    ]
+  },
+  {
+    "id": "plain-12.03-zh",
+    "language": "zh",
+    "question": "什麼事情做起來很困難？",
+    "targets": [
+      "analects.12.03"
+    ]
+  },
+  {
+    "id": "plain-07.36-zh",
+    "language": "zh",
+    "question": "奢侈會導致什麼？",
+    "targets": [
+      "analects.07.36"
+    ]
+  },
+  {
+    "id": "plain-07.23-zh",
+    "language": "zh",
+    "question": "孔子說誰可以跟他做什麼？",
+    "targets": [
+      "analects.07.23"
+    ]
+  },
+  {
+    "id": "plain-06.28-zh",
+    "language": "zh",
+    "question": "孔子向誰發誓呢？",
+    "targets": [
+      "analects.06.28"
+    ]
+  },
+  {
+    "id": "plain-16.09-zh",
+    "language": "zh",
+    "question": "孔子說什麼關於天生就懂事的人？",
+    "targets": [
+      "analects.16.09"
+    ]
+  },
+  {
+    "id": "plain-15.33-zh",
+    "language": "zh",
+    "question": "知識夠了但德行不夠會怎樣？",
+    "targets": [
+      "analects.15.33"
+    ]
+  },
+  {
+    "id": "plain-19.17-zh",
+    "language": "zh",
+    "question": "哪一種場合會讓一個人展現真實本性？",
+    "targets": [
+      "analects.19.17"
+    ]
+  },
+  {
+    "id": "plain-07.25-zh",
+    "language": "zh",
+    "question": "老師教導了什麼四件事？",
+    "targets": [
+      "analects.07.25"
+    ]
+  },
+  {
+    "id": "plain-04.11-zh",
+    "language": "zh",
+    "question": "君子和小人分別想什麼？",
+    "targets": [
+      "analects.04.11"
+    ]
+  },
+  {
+    "id": "plain-01.10-zh",
+    "language": "zh",
+    "question": "老師怎樣待人，才能了解一個國家的政治制度？",
+    "targets": [
+      "analects.01.10"
+    ]
+  },
+  {
+    "id": "plain-15.06-zh",
+    "language": "zh",
+    "question": "站著和坐車時，應該看到什麼？",
+    "targets": [
+      "analects.15.06"
+    ]
+  },
+  {
+    "id": "plain-07.09-zh",
+    "language": "zh",
+    "question": "大師在誰身邊用餐?",
+    "targets": [
+      "analects.07.09"
+    ]
+  },
+  {
+    "id": "plain-12.18-zh",
+    "language": "zh",
+    "question": "孔子怎麼說要阻止偷竊呢？",
+    "targets": [
+      "analects.12.18"
+    ]
+  },
+  {
+    "id": "plain-15.22-zh",
+    "language": "zh",
+    "question": "孔子說，君子怎樣待人呢？",
+    "targets": [
+      "analects.15.22"
+    ]
+  },
+  {
+    "id": "plain-03.02-zh",
+    "language": "zh",
+    "question": "哪一首歌曲在儀式結束時被三家使用？",
+    "targets": [
+      "analects.03.02"
+    ]
+  },
+  {
+    "id": "plain-15.30-zh",
+    "language": "zh",
+    "question": "孔子說什麼關於有缺點？",
+    "targets": [
+      "analects.15.30"
+    ]
+  },
+  {
+    "id": "plain-13.08-zh",
+    "language": "zh",
+    "question": "人家開始有錢時，說了什麼？",
+    "targets": [
+      "analects.13.08"
+    ]
+  },
+  {
+    "id": "plain-14.44-zh",
+    "language": "zh",
+    "question": "老師用什麼打學生？",
+    "targets": [
+      "analects.14.44"
+    ]
+  },
+  {
+    "id": "plain-18.08-zh",
+    "language": "zh",
+    "question": "書中提到哪些隱居的人？",
+    "targets": [
+      "analects.18.08"
+    ]
+  },
+  {
+    "id": "plain-08.10-zh",
+    "language": "zh",
+    "question": "孔子說什麼關於那些因為貧窮而常常惹事的人？",
+    "targets": [
+      "analects.08.10"
+    ]
+  },
+  {
+    "id": "plain-05.21-zh",
+    "language": "zh",
+    "question": "寧武在國家太平時是什麼樣子？",
+    "targets": [
+      "analects.05.21"
+    ]
+  },
+  {
+    "id": "plain-05.15-zh",
+    "language": "zh",
+    "question": "孔子說什麼讓一個人值得被稱為『文』？",
+    "targets": [
+      "analects.05.15"
+    ]
+  },
+  {
+    "id": "plain-07.12-zh",
+    "language": "zh",
+    "question": "這個人為了賺錢，會做什麼工作？",
+    "targets": [
+      "analects.07.12"
+    ]
+  }
+]

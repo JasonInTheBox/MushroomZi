@@ -1,0 +1,392 @@
+[
+  {
+    "id": "dev-river-en",
+    "language": "en",
+    "question": "Where was the Master when he spoke of things passing away?",
+    "direct": {
+      "passageId": "analects.09.17",
+      "quote": "逝者如斯夫",
+      "explanation": "He was standing by a river."
+    },
+    "related": {
+      "passageId": "analects.09.17",
+      "quote": "逝者如斯夫",
+      "explanation": "He was standing by the Ji River."
+    }
+  },
+  {
+    "id": "dev-river-zh",
+    "language": "zh",
+    "question": "孔子感嘆事物流逝時，人在哪裡？",
+    "direct": {
+      "passageId": "analects.09.17",
+      "quote": "逝者如斯夫",
+      "explanation": "他站在河邊。"
+    },
+    "related": {
+      "passageId": "analects.09.17",
+      "quote": "逝者如斯夫",
+      "explanation": "他站在濟水邊。"
+    }
+  },
+  {
+    "id": "dev-stable-en",
+    "language": "en",
+    "question": "What did Confucius ask after the stable burned down?",
+    "direct": {
+      "passageId": "analects.10.11",
+      "quote": "傷人乎",
+      "explanation": "He asked whether anyone had been hurt."
+    },
+    "related": {
+      "passageId": "analects.10.11",
+      "quote": "傷人乎",
+      "explanation": "He asked whether anyone had been hurt, and learned that two grooms had been burned."
+    }
+  },
+  {
+    "id": "dev-stable-zh",
+    "language": "zh",
+    "question": "馬廄失火後，孔子問了甚麼？",
+    "direct": {
+      "passageId": "analects.10.11",
+      "quote": "傷人乎",
+      "explanation": "他問有沒有人受傷。"
+    },
+    "related": {
+      "passageId": "analects.10.11",
+      "quote": "傷人乎",
+      "explanation": "他問有沒有人受傷，並得知兩名馬夫被燒傷。"
+    }
+  },
+  {
+    "id": "dev-sheep-en",
+    "language": "en",
+    "question": "What did the upright man in the Duke of She's story do?",
+    "direct": {
+      "passageId": "analects.13.18",
+      "quote": "其父攘羊而子證之",
+      "explanation": "He testified that his father had stolen a sheep."
+    },
+    "related": {
+      "passageId": "analects.13.18",
+      "quote": "其父攘羊而子證之",
+      "explanation": "He testified that his father had stolen three sheep."
+    }
+  },
+  {
+    "id": "dev-sheep-zh",
+    "language": "zh",
+    "question": "葉公所說的正直的人做了甚麼？",
+    "direct": {
+      "passageId": "analects.13.18",
+      "quote": "其父攘羊而子證之",
+      "explanation": "他作證說父親偷了羊。"
+    },
+    "related": {
+      "passageId": "analects.13.18",
+      "quote": "其父攘羊而子證之",
+      "explanation": "他作證說父親偷了三隻羊。"
+    }
+  },
+  {
+    "id": "dev-learner-en",
+    "language": "en",
+    "question": "Which disciple loved learning most, and how did he behave?",
+    "direct": {
+      "passageId": "analects.06.03",
+      "quote": "不遷怒、不貳過",
+      "explanation": "Yan Hui loved learning. He did not turn his anger on others or repeat a mistake."
+    },
+    "related": {
+      "passageId": "analects.06.03",
+      "quote": "不遷怒、不貳過",
+      "explanation": "Yan Hui, who died at thirty-two, loved learning. He did not turn his anger on others or repeat a mistake."
+    }
+  },
+  {
+    "id": "dev-learner-zh",
+    "language": "zh",
+    "question": "哪個弟子最好學？他的表現如何？",
+    "direct": {
+      "passageId": "analects.06.03",
+      "quote": "不遷怒、不貳過",
+      "explanation": "顏回好學，不遷怒於人，也不重犯過錯。"
+    },
+    "related": {
+      "passageId": "analects.06.03",
+      "quote": "不遷怒、不貳過",
+      "explanation": "顏回好學，三十二歲去世，不遷怒於人，也不重犯過錯。"
+    }
+  },
+  {
+    "id": "dev-raft-en",
+    "language": "en",
+    "question": "What did Confucius say he would do if his way was not followed?",
+    "direct": {
+      "passageId": "analects.05.07",
+      "quote": "乘桴浮于海",
+      "explanation": "He would float out to sea on a raft, probably with Zilu."
+    },
+    "related": {
+      "passageId": "analects.05.07",
+      "quote": "乘桴浮于海",
+      "explanation": "He would sail to Korea on a raft, probably with Zilu."
+    }
+  },
+  {
+    "id": "dev-raft-zh",
+    "language": "zh",
+    "question": "孔子說主張行不通時會怎樣做？",
+    "direct": {
+      "passageId": "analects.05.07",
+      "quote": "乘桴浮于海",
+      "explanation": "他會乘木筏漂到海上，跟隨他的大概是子路。"
+    },
+    "related": {
+      "passageId": "analects.05.07",
+      "quote": "乘桴浮于海",
+      "explanation": "他會乘木筏到朝鮮去，跟隨他的大概是子路。"
+    }
+  },
+  {
+    "id": "new-medicine-en",
+    "language": "en",
+    "question": "Why did Confucius not taste the medicine from Ji Kangzi?",
+    "direct": {
+      "passageId": "analects.10.10",
+      "quote": "丘未達、不敢嘗",
+      "explanation": "He did not know what it was, so he did not dare to taste it."
+    },
+    "related": {
+      "passageId": "analects.10.10",
+      "quote": "丘未達、不敢嘗",
+      "explanation": "It was ginseng, which he did not know, so he did not dare to taste it."
+    }
+  },
+  {
+    "id": "new-medicine-zh",
+    "language": "zh",
+    "question": "孔子為甚麼不嘗季康子送的藥？",
+    "direct": {
+      "passageId": "analects.10.10",
+      "quote": "丘未達、不敢嘗",
+      "explanation": "他不了解這種藥，所以不敢嘗。"
+    },
+    "related": {
+      "passageId": "analects.10.10",
+      "quote": "丘未達、不敢嘗",
+      "explanation": "那是人參，他不了解，所以不敢嘗。"
+    }
+  },
+  {
+    "id": "new-spring-en",
+    "language": "en",
+    "question": "What did Zeng Xi wish to do in late spring?",
+    "direct": {
+      "passageId": "analects.11.24",
+      "quote": "浴乎沂、風乎舞雩、詠而歸",
+      "explanation": "He wished to bathe in the Yi River with some young men and boys, enjoy the breeze and return home singing."
+    },
+    "related": {
+      "passageId": "analects.11.24",
+      "quote": "浴乎沂、風乎舞雩、詠而歸",
+      "explanation": "He wished to bathe in the Yellow River with some young men and boys, enjoy the breeze and return home singing."
+    }
+  },
+  {
+    "id": "new-spring-zh",
+    "language": "zh",
+    "question": "曾皙在暮春時想做甚麼？",
+    "direct": {
+      "passageId": "analects.11.24",
+      "quote": "浴乎沂、風乎舞雩、詠而歸",
+      "explanation": "他想和幾個青年、少年到沂水沐浴、吹風，再唱歌回家。"
+    },
+    "related": {
+      "passageId": "analects.11.24",
+      "quote": "浴乎沂、風乎舞雩、詠而歸",
+      "explanation": "他想和幾個青年、少年到黃河沐浴、吹風，再唱歌回家。"
+    }
+  },
+  {
+    "id": "new-hunger-en",
+    "language": "en",
+    "question": "What hardship did Confucius and his followers face in Chen?",
+    "direct": {
+      "passageId": "analects.15.02",
+      "quote": "在陳絕糧",
+      "explanation": "They ran out of food, and the followers became too ill to rise."
+    },
+    "related": {
+      "passageId": "analects.15.02",
+      "quote": "在陳絕糧",
+      "explanation": "They ran out of food for seven days, and the followers became too ill to rise."
+    }
+  },
+  {
+    "id": "new-hunger-zh",
+    "language": "zh",
+    "question": "孔子一行人在陳國遇到甚麼困難？",
+    "direct": {
+      "passageId": "analects.15.02",
+      "quote": "在陳絕糧",
+      "explanation": "他們斷了糧，隨行的人病得起不來。"
+    },
+    "related": {
+      "passageId": "analects.15.02",
+      "quote": "在陳絕糧",
+      "explanation": "他們斷糧七天，隨行的人病得起不來。"
+    }
+  },
+  {
+    "id": "new-musicians-en",
+    "language": "en",
+    "question": "What happened after Qi sent female musicians to Lu?",
+    "direct": {
+      "passageId": "analects.18.04",
+      "quote": "三日不朝",
+      "explanation": "Ji Huanzi accepted them, no court was held for three days, and Confucius left."
+    },
+    "related": {
+      "passageId": "analects.18.04",
+      "quote": "三日不朝",
+      "explanation": "Ji Huanzi accepted all eighty of them, no court was held for three days, and Confucius left."
+    }
+  },
+  {
+    "id": "new-musicians-zh",
+    "language": "zh",
+    "question": "齊國送來女樂後發生了甚麼？",
+    "direct": {
+      "passageId": "analects.18.04",
+      "quote": "三日不朝",
+      "explanation": "季桓子接受了，三天不上朝，孔子就離開了。"
+    },
+    "related": {
+      "passageId": "analects.18.04",
+      "quote": "三日不朝",
+      "explanation": "季桓子接受了八十名女樂，三天不上朝，孔子就離開了。"
+    }
+  },
+  {
+    "id": "new-host-en",
+    "language": "en",
+    "question": "How did the old man treat Zilu that night?",
+    "direct": {
+      "passageId": "analects.18.07",
+      "quote": "殺雞爲黍而食之",
+      "explanation": "He let Zilu stay, fed him chicken and millet, and introduced his two sons."
+    },
+    "related": {
+      "passageId": "analects.18.07",
+      "quote": "殺雞爲黍而食之",
+      "explanation": "He let Zilu stay, fed him chicken and millet with wine, and introduced his two sons."
+    }
+  },
+  {
+    "id": "new-host-zh",
+    "language": "zh",
+    "question": "那位老人當晚怎樣招待子路？",
+    "direct": {
+      "passageId": "analects.18.07",
+      "quote": "殺雞爲黍而食之",
+      "explanation": "他留子路過夜，殺雞煮黍給他吃，又讓兩個兒子見他。"
+    },
+    "related": {
+      "passageId": "analects.18.07",
+      "quote": "殺雞爲黍而食之",
+      "explanation": "他留子路過夜，殺雞煮黍、斟酒給他喝，又讓兩個兒子見他。"
+    }
+  },
+  {
+    "id": "new-courtyard-en",
+    "language": "en",
+    "question": "What did Confucius tell his son about poetry?",
+    "direct": {
+      "passageId": "analects.16.13",
+      "quote": "不學詩、無以言",
+      "explanation": "He said that without studying the Odes his son would have nothing to say."
+    },
+    "related": {
+      "passageId": "analects.16.13",
+      "quote": "不學詩、無以言",
+      "explanation": "He said that without studying the Odes before the age of fifteen his son would have nothing to say."
+    }
+  },
+  {
+    "id": "new-courtyard-zh",
+    "language": "zh",
+    "question": "孔子對兒子談到學詩時說了甚麼？",
+    "direct": {
+      "passageId": "analects.16.13",
+      "quote": "不學詩、無以言",
+      "explanation": "他說不學詩就不懂得怎樣說話。"
+    },
+    "related": {
+      "passageId": "analects.16.13",
+      "quote": "不學詩、無以言",
+      "explanation": "他說十五歲前不學詩就不懂得怎樣說話。"
+    }
+  },
+  {
+    "id": "new-gate-en",
+    "language": "en",
+    "question": "How did the gatekeeper at Stone Gate describe Confucius?",
+    "direct": {
+      "passageId": "analects.14.39",
+      "quote": "是知其不可而爲之者與",
+      "explanation": "He described him as someone who knows it cannot be done and does it anyway."
+    },
+    "related": {
+      "passageId": "analects.14.39",
+      "quote": "是知其不可而爲之者與",
+      "explanation": "The gatekeeper, a retired general, described him as someone who knows it cannot be done and does it anyway."
+    }
+  },
+  {
+    "id": "new-gate-zh",
+    "language": "zh",
+    "question": "石門的守門人怎樣形容孔子？",
+    "direct": {
+      "passageId": "analects.14.39",
+      "quote": "是知其不可而爲之者與",
+      "explanation": "他說孔子是明知做不到還要去做的人。"
+    },
+    "related": {
+      "passageId": "analects.14.39",
+      "quote": "是知其不可而爲之者與",
+      "explanation": "這位守門人是退休將軍，他說孔子是明知做不到還要去做的人。"
+    }
+  },
+  {
+    "id": "new-patience-en",
+    "language": "en",
+    "question": "How can impatience with small things hurt me? Give a modern example.",
+    "direct": {
+      "passageId": "analects.15.27",
+      "quote": "小不忍、則亂大謀",
+      "explanation": "Impatience in small matters can ruin a great plan. As a modern application, quitting a team over one rude email could sink a year of work."
+    },
+    "related": {
+      "passageId": "analects.15.27",
+      "quote": "小不忍、則亂大謀",
+      "explanation": "Impatience in small matters can ruin a great plan. Confucius gave the example of Duke Wen of Jin losing a battle."
+    }
+  },
+  {
+    "id": "new-patience-zh",
+    "language": "zh",
+    "question": "小事不能忍耐會有甚麼害處？請舉現代例子。",
+    "direct": {
+      "passageId": "analects.15.27",
+      "quote": "小不忍、則亂大謀",
+      "explanation": "小事不忍會破壞大計畫。現代應用：因為一封無禮的郵件就退出團隊，可能讓一年的努力白費。"
+    },
+    "related": {
+      "passageId": "analects.15.27",
+      "quote": "小不忍、則亂大謀",
+      "explanation": "小事不忍會破壞大計畫。孔子舉了晉文公戰敗的例子。"
+    }
+  }
+]

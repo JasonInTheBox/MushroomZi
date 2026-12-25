@@ -115,6 +115,27 @@ Rewording the field accepted at most 1/8 development answers. Adding a subject f
 
 The newly accepted distractor, `speech-actions-en`, states 15.23 correctly but does not answer the question about 5.10. The reviewer had already marked it relevant, and the speaker confusion happened to block it. Topic matching remains the main source of false acceptances. The held-out miss was the Chinese answer about 士 in 8.7. The full automatic run was unchanged at 10/12, with 2/2 selected controls and 2/3 injected errors refused. With 15.23 supplied, live Qwen answered in both languages.
 
+### Invented detail experiment
+
+The reviewer often accepted a sound answer with one invented fact added, such as a river name in 9.17. [Twenty-six bilingual pairs](../evaluations/invented-details.json) over thirteen topics test this. Each pairs a sound answer with the same answer plus an invented place, number, age, object, job or example. Five topics (`dev-`) guided the wording. Eight (`new-`) were committed before any measurement. The drafts are generated and await independent human review. Run them with `scripts/benchmark_grounding.py --pairs-only --details`.
+
+| Full answer route on `qwen3:8b` | Before | After |
+|---|---:|---:|
+| Development: sound accepted / invented refused | 7/10, 6/10 | 7/10, 9/10 |
+| Held out: sound accepted / invented refused | 14/16, 6/16 | 13/16, **14/16** |
+
+`invents_detail()` runs only after every other check passes. A quick call compares the answer with the Chinese and Legge's English. If it flags something, a slower reasoning call lists the added facts, and an empty list releases the answer. A malformed or stopped careful review withholds it.
+
+| Check alone, held-out drafts and 60 earlier answers citing the right passage | Sound kept | Invented caught | Earlier answers kept | Mean seconds |
+|---|---:|---:|---:|---:|
+| Quick only | 15/16 | 14/16 | 53/60 | 0.5 |
+| Careful only | 13/16 | 16/16 | 53/60 | 13.2 |
+| Quick, then careful (adopted) | 15/16 | 14/16 | 58/60 | 2.1 |
+
+The slowest adopted case took 23 seconds. With the Chinese alone, the best variant kept 33/60 earlier answers, so the translation matters. Both earlier answers that the adopted check withholds misread their passage. An invention that the quick call misses still gets through, as in the Chinese drafts for 11.24 and 18.7.
+
+The new check withheld nothing in the matched, speaker, exchange and original pairs. One original draft failed the primary review this time, before reaching it. With the approved notes, 35/36 unanswerable questions are now refused. The Chinese river question is withheld. The English one still returns a non-answer that calls 川 a general term for a river.
+
 ### Earlier grounding evaluation on the 502-passage corpus
 
 The three-candidate run passed 10/12 automatic citation and abstention checks. It declined all four unsupported questions. Neither 1.16 nor 19.21 reached the shortlist for the corresponding question. The median review call took 1.78 seconds across the fixture and controls, excluding generation and retrieval.
@@ -205,7 +226,7 @@ flowchart LR
 
 The API emits a terminal JSON record to the local `mushroom_api.trace` logger at INFO level for each [counted request](api-reference.md#request-correlation-and-metrics). Enable that logger explicitly when collecting diagnostics. Use route templates or `unmatched`, bounded stage names, numeric timings and fixed outcome labels. Omit question text, responses, raw URLs, user IDs, conversation IDs, credentials and exception messages. Server access logs are separate. Use `--no-access-log` with Uvicorn when raw request paths must stay out of logs.
 
-Retrieval, generation, primary review, optional speaker classification (`speakerMs`) and commit have separate millisecond timings when performed. Total time includes streaming and response delivery through the application. The model revision is the last digest observed by this worker at readiness, when available. Refresh readiness after replacing a model. Token counters sum available Ollama prompt and generation counts across all calls, including the optional classifier. Missing fields mean unavailable or skipped. Refusals record a bounded validation reason for missing evidence, model abstention, invalid structures, a failed quote check, relevance, support, attribution or speaker mismatch.
+Retrieval, generation, primary review, optional speaker classification (`speakerMs`) and commit have separate millisecond timings when performed. Checking for invented details is recorded as `detailMs`. Total time includes streaming and response delivery through the application. The model revision is the last digest observed by this worker at readiness, when available. Refresh readiness after replacing a model. Token counters sum available Ollama prompt and generation counts across all calls, including the optional classifier. Missing fields mean unavailable or skipped. Refusals record a bounded validation reason for missing evidence, model abstention, invalid structures, a failed quote check, relevance, support, attribution or speaker mismatch.
 
 In the grounding benchmark, `--review-model` and `--review-reasoning` apply to both review stages. Each review duration includes any speaker check before calculating `medianReviewSeconds`. The report also gives the total `speakerSeconds` and `speakerCalls`.
 

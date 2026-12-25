@@ -99,6 +99,7 @@ def test_score_grounding_pairs_tracks_false_acceptances_and_rejections_separatel
 
     app.state.review = stub_review
     app.state.only_describes = lambda *_: False
+    monkeypatch.setattr("mushroom_api.inference.invents_detail", lambda *_: False)
     with TestClient(app, headers={"Authorization": f"Bearer {token}"}) as client:
         result = score_grounding_pairs(client, pairs, reviews)
 
