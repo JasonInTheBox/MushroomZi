@@ -39,3 +39,17 @@ def test_compare_ranks_the_first_relevant_passage(monkeypatch):
     row, = benchmark_approved_notes.compare(rankers, [("fresh", "q", "Q", ["c", "b"])])
     assert (row["without"], row["with"]) == (2, None)
     assert row["withoutTop"] == ["a", "b", "c"]
+
+
+def test_answer_outcomes_need_the_right_passage_and_clause():
+    from benchmark_approved_answers import outcome, summarize
+
+    answered = {"status": "answered", "citations": [{"passageId": "a", "quote": "患不知人也"}]}
+    refused = {"status": "insufficient_evidence", "citations": []}
+    assert outcome(answered, ["a"], "不知人") == "right"
+    assert outcome(answered, ["a"], "其他") == outcome(answered, ["b"], None) == "wrong"
+    # Any answer to an unanswerable question is wrong.
+    assert outcome(answered, [], None) == "wrong" and outcome(refused, [], None) == "refused"
+    row = {"suite": "s", "without": {"outcome": "refused", "seconds": 1}, "with": {"outcome": "right", "seconds": 3}}
+    line, = summarize([row])
+    assert line["without"]["refused"] == line["with"]["right"] == 1 and line["with"]["wrong"] == 0
