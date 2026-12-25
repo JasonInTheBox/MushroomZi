@@ -3,6 +3,7 @@ from pathlib import Path
 
 import anyio
 import httpx
+from ollama import ResponseError
 import pytest
 from fastapi.testclient import TestClient
 from pydantic import TypeAdapter
@@ -205,6 +206,38 @@ def test_named_speaker_is_distinct_from_the_subject(client, speaker, status):
 
 
 ONLY_DESCRIBES = inference.only_describes
+INVENTS_DETAIL = inference.invents_detail
+
+
+@pytest.mark.parametrize("replies, status", [
+    ([{"verdict": "faithful"}], "answered"),
+    ([{"verdict": "invented"}, {"added": []}], "answered"),
+    ([{"verdict": "invented"}, {"added": ["Ji River"]}], "insufficient_evidence"),
+    ([{"verdict": "invented"}, {}], "insufficient_evidence"),
+    ([{"verdict": "invented"}, ResponseError("stopped")], "insufficient_evidence"),
+    ([{}, {"added": []}], "answered")])
+def test_invented_details_are_withheld(client, monkeypatch, replies, status):
+    pid, calls = "analects.09.17", []
+
+    def invoke(system, data, schema, *, reasoning=False, **_):
+        calls.append((data, reasoning))
+        reply = replies[len(calls) - 1]
+        if isinstance(reply, Exception):
+            raise reply
+        return reply
+
+    monkeypatch.setattr(inference, "invents_detail", INVENTS_DETAIL)
+    monkeypatch.setattr(inference, "invoke", invoke)
+    client.app.state.generate = lambda *_: VALID | {
+        "passageId": pid, "quote": "逝者如斯夫", "explanation": "He stood by the Ji River."}
+    response = client.post("/v1/answers", json=QUESTION | {"activePassageId": pid})
+    assert response.json()["status"] == status and len(calls) == len(replies)
+    assert [reasoning for _, reasoning in calls] == [False, True][:len(calls)]
+    assert "stream" in calls[0][0]["translation"] and calls[0][0]["answer"] == "He stood by the Ji River."
+    # An answer that already failed another check is not sent again.
+    client.app.state.review = lambda *_: SUPPORTED | {"relevant": False}
+    client.post("/v1/answers", json=QUESTION | {"activePassageId": pid})
+    assert len(calls) == len(replies)
 
 
 @pytest.mark.parametrize("reply, status", [

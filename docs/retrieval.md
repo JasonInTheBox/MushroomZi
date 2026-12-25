@@ -313,7 +313,7 @@ The fresh questions had been read before this rewrite, so treat that row as supp
 
 The notes gained 25 right citations and lost 12. A two-sided sign test gives p = 0.047, so treat the gain as likely, not settled. Median time was unchanged. A right citation does not certify the explanation, and some explanations with right citations are inaccurate.
 
-Both false answers name the river in 9.17, in English and Chinese. The original says only 川上. In Chinese, Qwen invented 濟水 and the reviewer approved it. Without the notes the reviewer rejected similar drafts for the same passage. The result repeated in a second run. The notes do not mention a river name, so the weakness is in the review of invented details. Keep the notes out of live search until the reviewer catches such names.
+Both false answers name the river in 9.17, in English and Chinese. The original says only 川上. In Chinese, Qwen invented 濟水 and the reviewer approved it. Without the notes the reviewer rejected similar drafts for the same passage. The result repeated in a second run. The notes do not mention a river name, so the weakness is in the review of invented details. The later [invented detail check](ai-system.md#invented-detail-experiment) withholds the Chinese answer. The English one remains.
 
 The first run ended after 184 questions on a temporary 503. The remaining 16 were run separately with the same code.
 
