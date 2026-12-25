@@ -1,4 +1,5 @@
-"""Compare live answers with and without the approved notes, through the private answer route."""
+"""Compare live answers with and without the approved notes or Legge's translation, through the private answer route."""
+import argparse
 import functools
 import json
 import os
@@ -12,11 +13,15 @@ from benchmark_evidence import holdout
 from passage_annotations import PILOT
 
 
-def cases():
-    """Yield suite, id, language, question, target passages and the clause a correct quote must contain."""
-    for item in json.loads(Path("evaluations/approved-answers.json").read_bytes()):
+def written(name):
+    for item in json.loads(Path(f"evaluations/{name}.json").read_bytes()):
         targets = item.get("targets", [])
         yield "sampled" if targets else "unanswerable", item["id"], item["language"], item["question"], targets, None
+
+
+def cases():
+    """Yield suite, id, language, question, target passages and the clause a correct quote must contain."""
+    yield from written("approved-answers")
     for name in ("open-inference", "adaptive-retrieval"):
         for item in json.loads(Path(f"evaluations/{name}.json").read_bytes()):
             target = target_passage(item)
@@ -48,21 +53,39 @@ def summarize(rows):
 
 def main():
     from fastapi.testclient import TestClient
+    from mushroom_api import inference, load_translations
     import retrieval_api
 
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--translations", action="store_true",
+                        help="compare drafting without and with Legge's English, on its own questions")
+    parser.add_argument("--notes", action="store_true", help="with --translations, search with the notes in both runs")
+    args = parser.parse_args()
+    if args.notes and not args.translations:
+        parser.error("--notes needs --translations")
     token = secrets.token_hex()
     os.environ["MUSHROOM_ZI_API_TOKEN"] = token
     # The baseline must not pick up an operator's own setting.
     os.environ.pop("MUSHROOM_ZI_ANNOTATIONS_PATH", None)
     retrieval_api.load_encoder = functools.lru_cache(None)(retrieval_api.load_encoder)
-    apps = {"without": retrieval_api.create_app(), "with": retrieval_api.create_app(PILOT)}
+    if args.translations:
+        notes = PILOT if args.notes else None
+        apps = {name: retrieval_api.create_app(notes) for name in ("without", "with")}
+        english = load_translations()
+        apps["without"].state.generate = lambda question, texts, _: inference.generate(question, texts)
+        # The app only passes Legge with the notes, so pass it here to measure it alone as well.
+        apps["with"].state.generate = lambda question, texts, _: inference.generate(
+            question, texts, {pid: english[pid] for pid in texts})
+    else:
+        apps = {"without": retrieval_api.create_app(), "with": retrieval_api.create_app(PILOT)}
     clients = {name: TestClient(app, headers={"Authorization": f"Bearer {token}"}) for name, app in apps.items()}
     traces = {name: [] for name in apps}
     for name, app in apps.items():
         app.state.on_trace = traces[name].append
         clients[name].get("/readyz").raise_for_status()
     rows = []
-    for suite, key, language, question, targets, support in cases():
+    for suite, key, language, question, targets, support in (
+            written("translated-drafts") if args.translations else cases()):
         row = dict(suite=suite, case=key, question=question, targets=targets)
         for name, client in clients.items():
             start = perf_counter()

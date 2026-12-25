@@ -106,7 +106,7 @@ def load_originals():
 
 
 def load_translations():
-    """Legge's public-domain English by passage, used only to check answers."""
+    """Legge's public-domain English by passage, used to draft and check answers, never as a citation."""
     return {passage["id"]: item["text"]
             for path in sorted(Path("content/books/analects").glob("book-*.json"))
             for passage in json.loads(path.read_bytes())["passages"]
@@ -302,7 +302,9 @@ def create_app(retrieve=None, fetch_jwks=None, store=None, annotations_path=None
             return None
         with observability.stage("generateMs"):
             try:
-                return inference.Draft.model_validate(app.state.generate(question, texts))
+                # Without the approved notes, Legge's English led Qwen to cite more wrong passages.
+                english = {pid: translations[pid] for pid in texts} if ann_path else None
+                return inference.Draft.model_validate(app.state.generate(question, texts, english))
             except (ValidationError, json.JSONDecodeError):
                 return None
 
