@@ -48,7 +48,7 @@ def summarize(rows):
             policy: {**{kind: sum(row[policy]["outcome"] == kind for row in group)
                         for kind in ("right", "wrong", "refused")},
                      "medianSeconds": round(median(row[policy]["seconds"] for row in group), 2)}
-            for policy in ("without", "with")}}
+            for policy in ("without", "with", "now") if policy in group[0]}}
 
 
 def main():
@@ -60,13 +60,16 @@ def main():
     parser.add_argument("--translations", action="store_true",
                         help="compare drafting without and with Legge's English, on its own questions")
     parser.add_argument("--notes", action="store_true", help="with --translations, search with the notes in both runs")
+    parser.add_argument("--questions", help="answer evaluations/NAME.json once with the default settings")
     args = parser.parse_args()
     if args.notes and not args.translations:
         parser.error("--notes needs --translations")
     token = secrets.token_hex()
     os.environ["MUSHROOM_ZI_API_TOKEN"] = token
     retrieval_api.load_encoder = functools.lru_cache(None)(retrieval_api.load_encoder)
-    if args.translations:
+    if args.questions:
+        apps = {"now": retrieval_api.create_app()}
+    elif args.translations:
         notes = PILOT if args.notes else "off"
         apps = {name: retrieval_api.create_app(notes) for name in ("without", "with")}
         english = load_translations()
@@ -83,7 +86,7 @@ def main():
         clients[name].get("/readyz").raise_for_status()
     rows = []
     for suite, key, language, question, targets, support in (
-            written("translated-drafts") if args.translations else cases()):
+            written(args.questions or "translated-drafts") if args.questions or args.translations else cases()):
         row = dict(suite=suite, case=key, question=question, targets=targets)
         for name, client in clients.items():
             start = perf_counter()

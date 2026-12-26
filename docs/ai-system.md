@@ -59,7 +59,7 @@ A follow-up A/B/C experiment on [`evaluations/grounding-matched.json`](../evalua
 | Reviewer config (`qwen3:8b`) | Direct accepted (EN / ZH) | Distractors rejected (EN / ZH) | Invalid reviews | Median review time |
 |---|---:|---:|---:|---:|
 | Default + placeholder cleanup | **12/12** (`6/6`, `6/6`) | 9/12 (`4/6`, `5/6`) | 0 | **2.05 s** |
-| `--with-legge` (English reference) | 12/12 (`6/6`, `6/6`) | 9/12 (`4/6`, `5/6`) | 0 | 2.10 s |
+| English reference (`--with-legge`, since adopted) | 12/12 (`6/6`, `6/6`) | 9/12 (`4/6`, `5/6`) | 0 | 2.10 s |
 | `--review-reasoning` (`num_predict=1024`) | 10/12 (`5/6`, `5/6`) | **11/12** (`6/6`, `5/6`) | 2 | 12.33 s |
 
 Normalizing generic non-speaker placeholders (`"answer"`, `"none"`, `"n/a"`, etc.) raised direct acceptance to **12/12** (0 false rejections) at **2.05 s**. Adding the Legge English reference did not change scores. Enabling `reasoning=True` cut false acceptances from 3 to **1** (`11/12` distractors rejected, `6/6` EN), but increased median latency 6× (`12.33 s`) and caused 2 `num_predict=1024` truncations (`invalidReviews=2`). Keep `reasoning=False` + placeholder cleanup as the interactive default and reserve reasoning mode for offline high-precision audits.
@@ -135,6 +135,28 @@ The reviewer often accepted a sound answer with one invented fact added, such as
 The slowest adopted case took 23 seconds. With the Chinese alone, the best variant kept 33/60 earlier answers, so the translation matters. Both earlier answers that the adopted check withholds misread their passage. An invention that the quick call misses still gets through, as in the Chinese drafts for 11.24 and 18.7.
 
 The new check withheld nothing in the matched, speaker, exchange and original pairs. One original draft failed the primary review this time, before reaching it. With the approved notes, 35/36 unanswerable questions are now refused. The Chinese river question is withheld. The English one still returns a non-answer that calls 川 a general term for a river.
+
+### Refusals with the right passage in hand
+
+Of 102 already-seen first questions whose passage reached Qwen, 24 were refused. The checks refused 16, Qwen abstained on 5 and 3 had a miscopied quote. Recorded drafts showed three causes, each now fixed:
+
+- **The reviewer read only the Chinese.** It could describe the question and the passage the same way and still call the answer irrelevant. It now also reads Legge's English, with the Chinese authoritative. Replaying the same drafts accepted 8 more from the right passage and lost none.
+- **The speaker check missed everyday words.** 老師 now means Confucius. "You" and "the speaker" no longer count as named speakers.
+- **Quotes failed on one variant or misread character**, such as 慎 for 愼, or a changed space. A quote of five or more characters now resolves to the closest span of the passage if at most one character in five differs. The citation shows the source's own wording.
+
+The [184 unseen questions](../evaluations/fewer-refusals.json) were committed first, on passages the last two comparisons did not use. Run them with `scripts/benchmark_approved_answers.py --questions fewer-refusals`.
+
+| Unseen questions on `qwen3:8b` | Before | After |
+|---|---:|---:|
+| Right passage cited, of 160 answerable | 74 | **78** |
+| Another passage cited | 23 | 25 |
+| Refused although answerable | 63 | 57 |
+| Unanswerable questions refused, of 24 | 23 | 23 |
+| Median seconds, answerable | 4.7 | 4.6 |
+
+Four right citations were gained and none lost (sign test, p = 0.125), a smaller gain than the replay suggested and not yet settled. In the fixed pair sets, the detail, matched and exchange sets each refused one more bad draft, the detail set accepted one more sound draft, and nothing got worse. With the right passage in hand, 78 of 107 questions are now answered right, up from 74. For the other 53 questions search did not put the passage in the top three, although 29 ranked it fourth to tenth. Those 53 account for 23 of the 25 wrong citations.
+
+The reviewer now accepts one unsupported answer it used to refuse, on which wine Confucius preferred, and refuses another it used to accept.
 
 ### Follow-up questions
 

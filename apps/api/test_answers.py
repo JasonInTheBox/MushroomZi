@@ -144,7 +144,7 @@ def test_model_slot_rejects_overlap_and_is_released(client):
                                     {"answerSpeaker": "人"}, {"sourceSpeaker": "子貢", "answerSpeaker": "子貢"},
                                     {"attributionCorrect": False}, {"claimsSupported": "yes"}, {"extra": True}])
 def test_grounding_requires_three_explicit_checks(client, change):
-    def review(question, original, draft):
+    def review(question, original, draft, translation):
         assert original.startswith("子曰") and draft.quote in original
         assert client.post("/v1/answers", json=QUESTION).status_code == 429
         return SUPPORTED | change
@@ -275,6 +275,37 @@ def test_drafting_reads_legge_only_with_the_notes_and_cannot_quote_it(monkeypatc
     assert VALID["quote"] in passage["text"]
     assert ("I do not know men" in passage.get("translation", "")) == bool(notes)
     assert response["status"] == "insufficient_evidence" and response["citations"] == []
+
+
+def test_reviewer_reads_legge_for_the_cited_passage(client):
+    seen = []
+    client.app.state.review = lambda *args: seen.append(args) or SUPPORTED
+    assert client.post("/v1/answers", json=QUESTION).json()["status"] == "answered"
+    assert VALID["quote"] in seen[0][1] and "I do not know men" in seen[0][3]
+
+
+@pytest.mark.parametrize("pid, copied, cited", [
+    # Another form of the same character, a misread character, and missing spaces.
+    ("analects.08.02", "慎而無禮則葸。", "愼而無禮則葸"),
+    ("analects.19.11", "大德不踰閩。", "大德不踰閑"),
+    ("analects.02.04", "五十而知天命。", "五十而知天命"),
+    # Too different, too short to be sure, or not from this passage.
+    ("analects.08.02", "慎而有禮則安", None),
+    ("analects.01.16", "患不知仁", None),
+    ("analects.01.16", "己所不欲、勿施於人", None),
+])
+def test_slightly_miscopied_quotes_cite_the_source_text(client, pid, copied, cited):
+    client.app.state.generate = lambda *_: VALID | {"passageId": pid, "quote": copied}
+    citations = client.post("/v1/answers", json=QUESTION | {"activePassageId": pid}).json()["citations"]
+    assert [c["quote"] for c in citations] == ([cited] if cited else [])
+
+
+@pytest.mark.parametrize("name, status", [
+    ("老師", "answered"), ("You", "answered"), ("說話者", "answered"), ("the speaker", "answered"),
+    ("子貢", "insufficient_evidence")])
+def test_everyday_words_for_the_speaker(client, name, status):
+    client.app.state.review = lambda *_: SUPPORTED | {"answerSpeaker": name}
+    assert client.post("/v1/answers", json=QUESTION).json()["status"] == status
 
 
 @pytest.mark.parametrize("reply, status", [

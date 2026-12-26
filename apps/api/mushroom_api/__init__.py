@@ -106,7 +106,7 @@ def load_originals():
 
 
 def load_translations():
-    """Legge's public-domain English by passage, used to draft and check answers, never as a citation."""
+    """Legge's public-domain English by passage, used to draft, review and check answers, never as a citation."""
     return {passage["id"]: item["text"]
             for path in sorted(Path("content/books/analects").glob("book-*.json"))
             for passage in json.loads(path.read_bytes())["passages"]
@@ -114,7 +114,7 @@ def load_translations():
 
 
 SPEAKER_ALIASES = {
-    "子": "孔子", "confucius": "孔子", "the master": "孔子",
+    "子": "孔子", "confucius": "孔子", "the master": "孔子", "老師": "孔子",
     "zigong": "子貢", "zi gong": "子貢", "tsze-kung": "子貢",
     "zengzi": "曾子", "tsang": "曾子", "youzi": "有子",
 }
@@ -195,7 +195,8 @@ def approved_turn_speaker(turns: list[dict], alias_map: dict[str, str], text: st
     return next(iter(speakers)) if len(speakers) == 1 else "__ambiguous__"
 
 
-EMPTY_SPEAKER_PLACEHOLDERS = {"", "无", "無", "none", "n/a", "unknown", "answer", "the passage"}
+EMPTY_SPEAKER_PLACEHOLDERS = {"", "无", "無", "none", "n/a", "unknown", "answer", "the passage",
+                              "you", "the speaker", "說話者"}
 
 
 def speaker_matches(verdict, text, quote="", approved_turns=None):
@@ -236,6 +237,22 @@ def speaker_matches(verdict, text, quote="", approved_turns=None):
     return any(re.search(r"(?<![一-鿿])" + re.escape(name) + r"(?:對)?曰", prefix) for name in forms)
 
 
+def source_quote(text, quote):
+    """Find the source wording of a slightly miscopied quote, such as 慎 for 愼 or a changed space."""
+    if quote in text:
+        return quote
+    source = [(i, char) for i, char in enumerate(text) if re.match(r"[一-鿿]", char)]
+    copied = re.findall(r"[一-鿿]", quote)
+    if len(copied) < 5:
+        return quote
+    # The best window of equal length. At most one character in five may differ.
+    score, start = max(((sum(a == b for (_, a), b in zip(source[i:], copied)), -i)
+                        for i in range(len(source) - len(copied) + 1)), default=(0, 0))
+    if score * 5 < len(copied) * 4:
+        return quote
+    return text[source[-start][0]:source[-start + len(copied) - 1][0] + 1]
+
+
 def draft_has_quote(evidence, draft):
     original = evidence.get(draft.passageId) if draft else None
     return bool(
@@ -247,6 +264,7 @@ def draft_has_quote(evidence, draft):
 def checked_answer(question, evidence, draft, revision, review, approved_turns_by_id=None, *, only_describes=None,
                    translations=None):
     original = evidence.get(draft.passageId) if draft else None
+    translation = (translations or {}).get(draft.passageId, "") if draft else ""
     reason = None
     if not evidence:
         reason = "no_candidates"
@@ -260,7 +278,8 @@ def checked_answer(question, evidence, draft, revision, review, approved_turns_b
         turns = approved_turns_by_id.get(draft.passageId) if approved_turns_by_id else None
         try:
             with observability.stage("reviewMs"):
-                verdict = inference.Review.model_validate(review(question, original["text"], draft))
+                verdict = inference.Review.model_validate(review(
+                    question, original["text"], draft, translation))
         except (ValidationError, json.JSONDecodeError):
             reason = "invalid_review"
         else:
@@ -277,7 +296,6 @@ def checked_answer(question, evidence, draft, revision, review, approved_turns_b
                         reason = "speaker"
             if not reason:
                 with observability.stage("detailMs"):
-                    translation = (translations or {}).get(draft.passageId, "")
                     if inference.invents_detail(original["text"], translation, draft.explanation):
                         reason = "invented_detail"
     if reason:
@@ -313,7 +331,10 @@ def create_app(retrieve=None, fetch_jwks=None, store=None, annotations_path=None
             try:
                 # Without the approved notes, Legge's English led Qwen to cite more wrong passages.
                 english = {pid: translations[pid] for pid in texts} if ann_path else None
-                return inference.Draft.model_validate(app.state.generate(question, texts, english))
+                draft = inference.Draft.model_validate(app.state.generate(question, texts, english))
+                if draft.passageId in texts:
+                    draft.quote = source_quote(texts[draft.passageId], draft.quote)
+                return draft
             except (ValidationError, json.JSONDecodeError):
                 return None
 
