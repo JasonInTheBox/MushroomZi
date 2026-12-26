@@ -110,8 +110,6 @@ def main():
     parser.add_argument("--evidence-check", action="store_true",
                         help="Replay accepted fixed drafts against experimental source requirements.")
     parser.add_argument("--coverage-check", action="store_true", help="Test the experimental review instructions.")
-    parser.add_argument("--with-legge", action="store_true",
-                        help="Supply the reviewed Legge English translation alongside original for English reviews.")
     parser.add_argument("--review-reasoning", action="store_true",
                         help="Enable bounded chain-of-thought reasoning on the reviewer model.")
     parser.add_argument("--review-model", default=inference.MODEL,
@@ -138,23 +136,15 @@ def main():
     else:
         app = create_app()
     reviews = []
-    legge_by_id = {}
-    if args.with_legge:
-        for book_file in sorted(Path("content/books/analects").glob("book-*.json")):
-            for item in json.loads(book_file.read_bytes())["passages"]:
-                en = next((t["text"] for t in item.get("translations", []) if t.get("language") == "en"), "")
-                if en:
-                    legge_by_id[item["id"]] = en
 
-    def timed_review(question, original, draft):
+    def timed_review(question, original, draft, translation):
         start = perf_counter()
-        ref = legge_by_id.get(draft.passageId, "") if (args.with_legge and question.locale == "en") else ""
         result = inference.review(
             question,
             original,
             draft,
+            translation,
             extra_checks=COVERAGE_CHECK if args.coverage_check else "",
-            reference_translation=ref,
             reasoning=args.review_reasoning,
             model_name=args.review_model,
             num_predict=1024 if args.review_reasoning else 256,
@@ -190,7 +180,6 @@ def main():
                    "reviewer": "coverage" if args.coverage_check else "default",
                    "reviewModel": args.review_model,
                    "reviewReasoning": args.review_reasoning,
-                   "withLegge": args.with_legge,
                    "fixture": pairs_path.stem}
 
         if args.annotation_pilot:

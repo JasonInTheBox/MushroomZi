@@ -21,10 +21,12 @@ def test_fresh_questions_avoid_passages_used_by_earlier_fixtures():
     assert fresh <= known and not fresh & earlier
 
 
-def test_translation_questions_use_passages_the_first_answer_comparison_did_not():
+@pytest.mark.parametrize("name, before", [
+    ("translated-drafts", ["approved-answers"]), ("fewer-refusals", ["approved-answers", "translated-drafts"])])
+def test_later_answer_questions_use_unseen_passages(name, before):
     from benchmark_approved_answers import written
 
-    rows, earlier = list(written("translated-drafts")), list(written("approved-answers"))
+    rows, earlier = list(written(name)), [row for file in before for row in written(file)]
     targets = [pid for row in rows for pid in row[4]]
     assert len({row[1] for row in rows}) == len(rows) == 184
     assert sum(row[0] == "unanswerable" for row in rows) == 24
