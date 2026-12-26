@@ -31,7 +31,7 @@ VALUES = {
     "validationReason": {"no_candidates", "no_answer", "invalid_draft", "invalid_quote",
                          "invalid_review", "irrelevant", "unsupported", "attribution", "speaker", "invented_detail"},
 }
-STAGES = {"retrieveMs", "generateMs", "reviewMs", "speakerMs", "detailMs", "commitMs", "totalMs"}
+STAGES = {"rewriteMs", "retrieveMs", "generateMs", "reviewMs", "speakerMs", "detailMs", "commitMs", "totalMs"}
 _current: ContextVar[dict | None] = ContextVar("request_trace", default=None)
 
 

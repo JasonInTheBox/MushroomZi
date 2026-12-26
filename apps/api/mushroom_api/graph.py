@@ -6,7 +6,7 @@ from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
 from langsmith import tracing_context
 
-from .conversations import MAX_HISTORY_TURNS, MessageRecord, build_followup_query
+from .conversations import MAX_HISTORY_TURNS, MessageRecord
 from . import inference, observability
 
 
@@ -23,6 +23,7 @@ class TurnState(TypedDict):
     rebuilt_from_transcript: bool
     summary: str
     recent: list[dict[str, str]]
+    last_cited: str | None
     rewritten_query: str
     evidence_ids: list[str]
     answer: dict | None
@@ -65,10 +66,11 @@ class ConversationGraph:
         builder = StateGraph(TurnState)
 
         def rewrite(state: TurnState) -> dict:
-            if state["active_passage_id"]:
+            if not state["recent"]:
                 return {"rewritten_query": state["question"]}
-            questions = [m["text"] for m in state["recent"] if m["role"] == "user"]
-            return {"rewritten_query": build_followup_query(state["question"], questions)}
+            with observability.stage("rewriteMs"):
+                return {"rewritten_query": inference.standalone_question(
+                    state["question"], state["summary"], state["recent"])}
 
         def retrieve(state: TurnState) -> dict:
             with observability.stage("retrieveMs"):
@@ -76,15 +78,16 @@ class ConversationGraph:
                 if pid:
                     ids = [pid] if pid in self._originals else []
                 else:
-                    ids = [key for key in self._retrieve_fn(state["rewritten_query"])[:3] if key in self._originals]
+                    # Search can miss the passage under discussion when the rewritten question is still vague.
+                    found = [state["last_cited"], *self._retrieve_fn(state["rewritten_query"])[:3]]
+                    ids = [key for key in dict.fromkeys(found) if key in self._originals]
                 return {"evidence_ids": ids}
 
         def generate_and_verify(state: TurnState) -> dict:
             evidence = {key: self._originals[key] for key in state["evidence_ids"] if key in self._originals}
             texts = {key: item["text"] for key, item in evidence.items()}
 
-            req = inference.Prompt(state["question"], state["locale"], state["active_passage_id"],
-                                   state["summary"], state["recent"])
+            req = inference.Prompt(state["rewritten_query"], state["locale"], followup=bool(state["recent"]))
             draft = self._generate(req, texts)
             result = self._checked_answer_fn(req, evidence, draft, self._revision, self._get_review())
             return {
@@ -131,6 +134,8 @@ class ConversationGraph:
             "rebuilt_from_transcript": True,
             "summary": summary,
             "recent": recent,
+            "last_cited": next((m.citations[0].passageId for m in reversed(history[-2 * MAX_HISTORY_TURNS:])
+                                if m.citations), None),
             "rewritten_query": "",
             "evidence_ids": [],
             "answer": None,
