@@ -45,7 +45,7 @@ Provide a daily passage with the original text, attributed English translation, 
 
 Mushroom Zi is inspired by a disciple of Confucius. Its voice is curious, humble, reflective, approachable, and intellectually honest. It must not impersonate Confucius.
 
-Planned capabilities:
+A private prototype answers questions about passages with a cited quote and supports follow-ups. Its [accuracy](ai-system.md#what-limits-accuracy) is not yet good enough for other readers. The other capabilities are planned.
 
 1. **Ask Mushroom Zi:** answer questions about the text, concepts, passages, and interpretations.
 2. **Situational guidance:** find teachings relevant to a personal or everyday situation.
