@@ -44,7 +44,7 @@ def test_no_default_token(monkeypatch):
 
 
 def test_verified_citation_and_language(client):
-    def generate(question, texts):
+    def generate(question, texts, translations):
         assert question.locale == "zh" and VALID["quote"] in texts[VALID["passageId"]]
         return VALID | {"explanation": "先反省自己是否了解別人。"}
 
@@ -65,7 +65,7 @@ def test_automatic_answer_is_bound_to_one_supplied_original(monkeypatch):
     app.state.review = lambda *args: SUPPORTED
     question = {"locale": "en", "question": "How should I respond to being misunderstood?"}
     with TestClient(app, headers={"Authorization": f"Bearer {TOKEN}"}) as session:
-        def generate(request, texts):
+        def generate(request, texts, translations):
             assert list(texts) == ids[:3]
             assert VALID["quote"] in texts["analects.01.16"]
             return VALID
@@ -238,6 +238,25 @@ def test_invented_details_are_withheld(client, monkeypatch, replies, status):
     client.app.state.review = lambda *_: SUPPORTED | {"relevant": False}
     client.post("/v1/answers", json=QUESTION | {"activePassageId": pid})
     assert len(calls) == len(replies)
+
+
+@pytest.mark.parametrize("notes", [None, "content/annotations/analects-pilot.json"])
+def test_drafting_reads_legge_only_with_the_notes_and_cannot_quote_it(monkeypatch, notes):
+    monkeypatch.setenv("MUSHROOM_ZI_API_TOKEN", TOKEN)
+    monkeypatch.delenv("MUSHROOM_ZI_ANNOTATIONS_PATH", raising=False)
+    drafts = []
+
+    def invoke(system, data, schema, **_):
+        drafts.append(data["passages"])
+        return VALID | {"quote": "I will be afflicted that I do not know men"}
+
+    monkeypatch.setattr(inference, "invoke", invoke)
+    with TestClient(create_app(annotations_path=notes), headers={"Authorization": f"Bearer {TOKEN}"}) as session:
+        response = session.post("/v1/answers", json=QUESTION).json()
+    passage, = drafts[0]
+    assert VALID["quote"] in passage["text"]
+    assert ("I do not know men" in passage.get("translation", "")) == bool(notes)
+    assert response["status"] == "insufficient_evidence" and response["citations"] == []
 
 
 @pytest.mark.parametrize("reply, status", [

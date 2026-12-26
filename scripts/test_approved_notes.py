@@ -19,6 +19,16 @@ def test_fresh_questions_avoid_passages_used_by_earlier_fixtures():
     assert fresh <= known and not fresh & earlier
 
 
+def test_translation_questions_use_passages_the_first_answer_comparison_did_not():
+    from benchmark_approved_answers import written
+
+    rows, earlier = list(written("translated-drafts")), list(written("approved-answers"))
+    targets = [pid for row in rows for pid in row[4]]
+    assert len({row[1] for row in rows}) == len(rows) == 184
+    assert sum(row[0] == "unanswerable" for row in rows) == 24
+    assert not set(targets) & {pid for row in earlier for pid in row[4]}
+
+
 def test_draft_copy_loads_as_approved_and_leaves_the_source_alone(tmp_path):
     source, target = tmp_path / "source.json", tmp_path / "copy.json"
     data = json.loads(PILOT.read_bytes())

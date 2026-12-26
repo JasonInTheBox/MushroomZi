@@ -298,7 +298,7 @@ A further 461 teachings now follow the Book 10 style. The original 20 pilot note
 
 Against the earlier notes, 131 of the 922 questions entered the top three and 50 left. Books 1 and 2 fell from 52/70 to 40/70. Restoring their earlier notes gave only 41/70 and fewer first places, so the loss comes from competition with fuller notes elsewhere. Many generated questions are vague, such as what Confucius said about learning, and fit several passages. That lowers every column.
 
-The fresh questions had been read before this rewrite, so treat that row as supporting evidence. The owner has approved the rewritten notes. They reach live search only when `MUSHROOM_ZI_ANNOTATIONS_PATH` points at the file. See [their effect on answers](#answers-with-the-approved-notes).
+The fresh questions had been read before this rewrite, so treat that row as supporting evidence. The owner has approved the rewritten notes. They reach live search, and turn on [drafting with Legge](#drafting-with-legges-translation), only when `MUSHROOM_ZI_ANNOTATIONS_PATH` points at the file. See [their effect on answers](#answers-with-the-approved-notes).
 
 ### Answers with the approved notes
 
@@ -316,6 +316,24 @@ The notes gained 25 right citations and lost 12. A two-sided sign test gives p =
 Both false answers name the river in 9.17, in English and Chinese. The original says only 川上. In Chinese, Qwen invented 濟水 and the reviewer approved it. Without the notes the reviewer rejected similar drafts for the same passage. The result repeated in a second run. The notes do not mention a river name, so the weakness is in the review of invented details. The later [invented detail check](ai-system.md#invented-detail-experiment) withholds the Chinese answer. The English one remains.
 
 The first run ended after 184 questions on a temporary 503. The remaining 16 were run separately with the same code.
+
+### Drafting with Legge's translation
+
+Qwen drafted answers from the classical Chinese alone and often gave up even with the right passage in hand. This experiment also gives the draft step James Legge's English for each of the three passages. The quote must still come from the Chinese, and the server rejects any quote that does not.
+
+The [184 questions](../evaluations/translated-drafts.json) were committed before the prompt was written: 160 sampled from passages the comparison above did not use, and 24 unanswerable. The prompt was not changed after a development run on 80 older questions. Run it with `scripts/benchmark_approved_answers.py --translations`, and add `--notes` for the last two columns.
+
+| Qwen3 8B | Neither | Legge only | Notes only | Notes and Legge |
+|---|---:|---:|---:|---:|
+| Right passage cited, of 160 answerable | 47 | 52 | 66 | **75** |
+| Another passage cited | 23 | 33 | 24 | 23 |
+| Refused although answerable | 90 | 75 | 70 | 62 |
+| Unanswerable questions refused, of 24 | 24 | 23 | 23 | 22 |
+| Median seconds | 3.5 | 4.5 | 4.3 | 4.6 |
+
+Together they gained 33 right citations and lost 5 (two-sided sign test, p < 0.001). Legge's own share is less certain: 16 gained and 7 lost on top of the notes (p = 0.09), 10 and 5 without them (p = 0.30). Without the notes it also led Qwen to cite ten more other passages, because search more often misses the right one. On one reading, about 6 of the 14 new ones still answer their question fairly, as many questions are vague. So the app passes Legge to the draft step only when the approved notes are on. That rule was chosen after seeing these results.
+
+With both on, the two answers to unanswerable questions say that the passage does not give the detail. They invent nothing but should be refusals. A right citation does not certify the explanation. Questions were generated from the passages and Legge's English, so real readers may see a different gain. Most of the gain is in Chinese (19 to 35 of 80, against 28 to 40 of 80 in English).
 
 ### Candidate depth and answer quality
 

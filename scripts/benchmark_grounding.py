@@ -205,9 +205,9 @@ def main():
                     data["activePassageId"] = pid
                 candidates = []
 
-                def capture_candidates(question, texts):
+                def capture_candidates(question, texts, translations):
                     candidates.extend(texts)
-                    return inference.generate(question, texts) if draft is None else draft
+                    return inference.generate(question, texts, translations) if draft is None else draft
 
                 app.state.generate = capture_candidates
                 before = len(reviews)
