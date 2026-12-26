@@ -1,0 +1,1403 @@
+[
+  {
+    "id": "yan-hui-siblings-en",
+    "language": "en",
+    "question": "How many brothers did Yan Hui have?"
+  },
+  {
+    "id": "yan-hui-siblings-zh",
+    "language": "zh",
+    "question": "顏回有幾個兄弟？"
+  },
+  {
+    "id": "carriage-color-en",
+    "language": "en",
+    "question": "What color was Confucius's carriage?"
+  },
+  {
+    "id": "carriage-color-zh",
+    "language": "zh",
+    "question": "孔子的馬車是甚麼顏色的？"
+  },
+  {
+    "id": "sima-niu-home-en",
+    "language": "en",
+    "question": "Which city was Sima Niu born in?"
+  },
+  {
+    "id": "sima-niu-home-zh",
+    "language": "zh",
+    "question": "司馬牛在哪座城市出生？"
+  },
+  {
+    "id": "boat-size-en",
+    "language": "en",
+    "question": "How large was the boat that Ao moved over land?"
+  },
+  {
+    "id": "boat-size-zh",
+    "language": "zh",
+    "question": "奡在陸地上推動的船有多大？"
+  },
+  {
+    "id": "tiger-escape-en",
+    "language": "en",
+    "question": "Who let the tiger escape from its cage?"
+  },
+  {
+    "id": "tiger-escape-zh",
+    "language": "zh",
+    "question": "是誰讓老虎從籠子裡逃出來的？"
+  },
+  {
+    "id": "wine-kind-en",
+    "language": "en",
+    "question": "What kind of wine did Confucius prefer?"
+  },
+  {
+    "id": "wine-kind-zh",
+    "language": "zh",
+    "question": "孔子最喜歡哪一種酒？"
+  },
+  {
+    "id": "duke-jing-horses-names-en",
+    "language": "en",
+    "question": "What were the names of Duke Jing of Qi's horses?"
+  },
+  {
+    "id": "duke-jing-horses-names-zh",
+    "language": "zh",
+    "question": "齊景公的馬叫甚麼名字？"
+  },
+  {
+    "id": "jie-yu-age-en",
+    "language": "en",
+    "question": "How old was the madman of Chu who sang to Confucius?"
+  },
+  {
+    "id": "jie-yu-age-zh",
+    "language": "zh",
+    "question": "對孔子唱歌的楚國狂人幾歲？"
+  },
+  {
+    "id": "mother-advice-en",
+    "language": "en",
+    "question": "What advice did Confucius receive from his mother?"
+  },
+  {
+    "id": "mother-advice-zh",
+    "language": "zh",
+    "question": "孔子的母親給了他甚麼建議？"
+  },
+  {
+    "id": "email-en",
+    "language": "en",
+    "question": "What did Confucius say about answering email late at night?"
+  },
+  {
+    "id": "email-zh",
+    "language": "zh",
+    "question": "孔子怎麼說深夜回電子郵件？"
+  },
+  {
+    "id": "sunzi-en",
+    "language": "en",
+    "question": "What did Sunzi teach Confucius about war?"
+  },
+  {
+    "id": "sunzi-zh",
+    "language": "zh",
+    "question": "孫子教了孔子甚麼關於打仗的事？"
+  },
+  {
+    "id": "temple-cost-en",
+    "language": "en",
+    "question": "How much did the grand temple in Lu cost to build?"
+  },
+  {
+    "id": "temple-cost-zh",
+    "language": "zh",
+    "question": "魯國的太廟花了多少錢建造？"
+  },
+  {
+    "id": "plain-05.08-en",
+    "language": "en",
+    "question": "What is the name of the person who is described as standing with a sash girt in a court?",
+    "targets": [
+      "analects.05.08"
+    ]
+  },
+  {
+    "id": "plain-15.20-zh",
+    "language": "zh",
+    "question": "孔子說什麼關於死後被記住？",
+    "targets": [
+      "analects.15.20"
+    ]
+  },
+  {
+    "id": "plain-17.06-en",
+    "language": "en",
+    "question": "What are the six things that lead to foolishness if you don't love learning?",
+    "targets": [
+      "analects.17.06"
+    ]
+  },
+  {
+    "id": "plain-19.20-zh",
+    "language": "zh",
+    "question": "君子為什麼不喜歡住在低窪的地方？",
+    "targets": [
+      "analects.19.20"
+    ]
+  },
+  {
+    "id": "plain-04.03-en",
+    "language": "en",
+    "question": "What did Confucius say about who can love or hate others?",
+    "targets": [
+      "analects.04.03"
+    ]
+  },
+  {
+    "id": "plain-11.05-zh",
+    "language": "zh",
+    "question": "人們怎麼說閔子騫？",
+    "targets": [
+      "analects.11.05"
+    ]
+  },
+  {
+    "id": "plain-08.08-en",
+    "language": "en",
+    "question": "What are the three things that help a person develop?",
+    "targets": [
+      "analects.08.08"
+    ]
+  },
+  {
+    "id": "plain-13.07-zh",
+    "language": "zh",
+    "question": "哪兩個地方被說成是兄弟關係？",
+    "targets": [
+      "analects.13.07"
+    ]
+  },
+  {
+    "id": "plain-15.18-en",
+    "language": "en",
+    "question": "What does a superior man consider essential?",
+    "targets": [
+      "analects.15.18"
+    ]
+  },
+  {
+    "id": "book-10-10.17-zh1",
+    "language": "zh",
+    "question": "這個人睡覺時怎麼樣不像屍體？",
+    "targets": [
+      "analects.10.17"
+    ]
+  },
+  {
+    "id": "plain-03.09-en",
+    "language": "en",
+    "question": "What two dynasties did the Master say he could describe the ceremonies of?",
+    "targets": [
+      "analects.03.09"
+    ]
+  },
+  {
+    "id": "plain-06.13-zh",
+    "language": "zh",
+    "question": "孔子跟子夏說什麼？",
+    "targets": [
+      "analects.06.13"
+    ]
+  },
+  {
+    "id": "plain-03.20-en",
+    "language": "en",
+    "question": "What kind of music does Confucius say is enjoyable but not over the top?",
+    "targets": [
+      "analects.03.20"
+    ]
+  },
+  {
+    "id": "book-10-10.05-zh2",
+    "language": "zh",
+    "question": "穿鹿皮的人，上面穿什麼顏色的衣服？",
+    "targets": [
+      "analects.10.05"
+    ]
+  },
+  {
+    "id": "plain-14.34-en",
+    "language": "en",
+    "question": "What does Confucius say about repaying kindness?",
+    "targets": [
+      "analects.14.34"
+    ]
+  },
+  {
+    "id": "plain-02.13-zh",
+    "language": "zh",
+    "question": "孔子說什麼是君子行為的表現？",
+    "targets": [
+      "analects.02.13"
+    ]
+  },
+  {
+    "id": "plain-14.24-en",
+    "language": "en",
+    "question": "What did people learn for in the past?",
+    "targets": [
+      "analects.14.24"
+    ]
+  },
+  {
+    "id": "plain-11.20-zh",
+    "language": "zh",
+    "question": "孔子怎麼說，當你聽說新教導時，應該如何行動，尤其當你有家人時？",
+    "targets": [
+      "analects.11.20"
+    ]
+  },
+  {
+    "id": "book-10-10.19-en2",
+    "language": "en",
+    "question": "What should someone not do while riding in a carriage?",
+    "targets": [
+      "analects.10.19"
+    ]
+  },
+  {
+    "id": "plain-19.23-zh",
+    "language": "zh",
+    "question": "誰用什麼比喻來形容兩個人智慧的差別？",
+    "targets": [
+      "analects.19.23"
+    ]
+  },
+  {
+    "id": "plain-11.10-en",
+    "language": "en",
+    "question": "What did the disciples say about the Master's grief?",
+    "targets": [
+      "analects.11.10"
+    ]
+  },
+  {
+    "id": "plain-01.09-zh",
+    "language": "zh",
+    "question": "怎樣才能讓百姓變得有德行？",
+    "targets": [
+      "analects.01.09"
+    ]
+  },
+  {
+    "id": "plain-11.01-en",
+    "language": "en",
+    "question": "What did people in the past do that was considered rustic?",
+    "targets": [
+      "analects.11.01"
+    ]
+  },
+  {
+    "id": "plain-15.12-zh",
+    "language": "zh",
+    "question": "孔子說什麼關於未來的計畫？",
+    "targets": [
+      "analects.15.12"
+    ]
+  },
+  {
+    "id": "plain-14.01-en",
+    "language": "en",
+    "question": "What is considered shameful when good government exists?",
+    "targets": [
+      "analects.14.01"
+    ]
+  },
+  {
+    "id": "plain-03.26-zh",
+    "language": "zh",
+    "question": "孔子說到什麼，關於一個位高的人不慷慨？",
+    "targets": [
+      "analects.03.26"
+    ]
+  },
+  {
+    "id": "plain-19.03-en",
+    "language": "en",
+    "question": "What does one person say about associating with people who are helpful?",
+    "targets": [
+      "analects.19.03"
+    ]
+  },
+  {
+    "id": "plain-13.22-zh",
+    "language": "zh",
+    "question": "誰說沒有恆心的人不能當巫醫？",
+    "targets": [
+      "analects.13.22"
+    ]
+  },
+  {
+    "id": "plain-05.18-en",
+    "language": "en",
+    "question": "What kind of decorations were on the pillars of a house?",
+    "targets": [
+      "analects.05.18"
+    ]
+  },
+  {
+    "id": "plain-03.14-zh",
+    "language": "zh",
+    "question": "誰說某個朝代的規矩完整優雅？",
+    "targets": [
+      "analects.03.14"
+    ]
+  },
+  {
+    "id": "plain-12.05-en",
+    "language": "en",
+    "question": "What did someone say about death and riches?",
+    "targets": [
+      "analects.12.05"
+    ]
+  },
+  {
+    "id": "plain-13.19-zh",
+    "language": "zh",
+    "question": "孔子說，在面對粗野的人群時，應該如何待人處事？",
+    "targets": [
+      "analects.13.19"
+    ]
+  },
+  {
+    "id": "plain-05.27-en",
+    "language": "en",
+    "question": "What did Confucius say about people who recognize their own mistakes?",
+    "targets": [
+      "analects.05.27"
+    ]
+  },
+  {
+    "id": "plain-13.12-zh",
+    "language": "zh",
+    "question": "孔子說什麼關於君王和仁義？",
+    "targets": [
+      "analects.13.12"
+    ]
+  },
+  {
+    "id": "plain-13.11-en",
+    "language": "en",
+    "question": "What did Confucius say about good people ruling for a long time?",
+    "targets": [
+      "analects.13.11"
+    ]
+  },
+  {
+    "id": "plain-15.35-zh",
+    "language": "zh",
+    "question": "誰說過有人因為踩到水火而死？",
+    "targets": [
+      "analects.15.35"
+    ]
+  },
+  {
+    "id": "plain-13.09-en",
+    "language": "en",
+    "question": "What did Confucius say about the people when he was in Wei?",
+    "targets": [
+      "analects.13.09"
+    ]
+  },
+  {
+    "id": "plain-15.27-zh",
+    "language": "zh",
+    "question": "孔子說什麼關於做壞事？",
+    "targets": [
+      "analects.15.27"
+    ]
+  },
+  {
+    "id": "plain-04.22-en",
+    "language": "en",
+    "question": "What did the ancients fear if they spoke their words?",
+    "targets": [
+      "analects.04.22"
+    ]
+  },
+  {
+    "id": "plain-14.20-zh",
+    "language": "zh",
+    "question": "孔子說什麼關於不謙虛說話的？",
+    "targets": [
+      "analects.14.20"
+    ]
+  },
+  {
+    "id": "plain-04.05-en",
+    "language": "en",
+    "question": "What do people desire that they shouldn't hold if not obtained properly?",
+    "targets": [
+      "analects.04.05"
+    ]
+  },
+  {
+    "id": "plain-06.23-zh",
+    "language": "zh",
+    "question": "聰明的人喜歡什麼？",
+    "targets": [
+      "analects.06.23"
+    ]
+  },
+  {
+    "id": "plain-05.06-en",
+    "language": "en",
+    "question": "What did someone say they couldn't be sure about?",
+    "targets": [
+      "analects.05.06"
+    ]
+  },
+  {
+    "id": "plain-16.14-zh",
+    "language": "zh",
+    "question": "其他國家的人怎麼稱呼國君的妻子？",
+    "targets": [
+      "analects.16.14"
+    ]
+  },
+  {
+    "id": "plain-08.01-en",
+    "language": "en",
+    "question": "What story is there about someone declining to rule a country three times?",
+    "targets": [
+      "analects.08.01"
+    ]
+  },
+  {
+    "id": "plain-15.09-zh",
+    "language": "zh",
+    "question": "孔子說什麼關於那些致力於仁德的人？",
+    "targets": [
+      "analects.15.09"
+    ]
+  },
+  {
+    "id": "plain-17.10-en",
+    "language": "en",
+    "question": "What does the passage say are the only things that define propriety?",
+    "targets": [
+      "analects.17.10"
+    ]
+  },
+  {
+    "id": "plain-01.12-zh",
+    "language": "zh",
+    "question": "古代君王之道，什麼品質最好？",
+    "targets": [
+      "analects.01.12"
+    ]
+  },
+  {
+    "id": "plain-01.06-en",
+    "language": "en",
+    "question": "What should a young person do when they are at home?",
+    "targets": [
+      "analects.01.06"
+    ]
+  },
+  {
+    "id": "plain-13.13-zh",
+    "language": "zh",
+    "question": "孔子說什麼關於一個官員的行為？",
+    "targets": [
+      "analects.13.13"
+    ]
+  },
+  {
+    "id": "plain-06.24-en",
+    "language": "en",
+    "question": "What two states are mentioned in a saying about change?",
+    "targets": [
+      "analects.06.24"
+    ]
+  },
+  {
+    "id": "plain-05.01-zh",
+    "language": "zh",
+    "question": "誰因為什麼罪名被囚禁？",
+    "targets": [
+      "analects.05.01"
+    ]
+  },
+  {
+    "id": "plain-07.21-en",
+    "language": "en",
+    "question": "What kind of topics did the Master avoid discussing?",
+    "targets": [
+      "analects.07.21"
+    ]
+  },
+  {
+    "id": "plain-07.10-zh",
+    "language": "zh",
+    "question": "誰在哭過後停止了做某事？",
+    "targets": [
+      "analects.07.10"
+    ]
+  },
+  {
+    "id": "plain-02.09-en",
+    "language": "en",
+    "question": "What did the teacher say about Hui after observing him?",
+    "targets": [
+      "analects.02.09"
+    ]
+  },
+  {
+    "id": "plain-11.06-zh",
+    "language": "zh",
+    "question": "孔子給南容娶了誰？",
+    "targets": [
+      "analects.11.06"
+    ]
+  },
+  {
+    "id": "plain-07.35-en",
+    "language": "en",
+    "question": "What did someone say about praying to spirits in the upper and lower worlds?",
+    "targets": [
+      "analects.07.35"
+    ]
+  },
+  {
+    "id": "plain-06.15-zh",
+    "language": "zh",
+    "question": "有人在逃亡時被趕在後面，他用什麼理由解釋？",
+    "targets": [
+      "analects.06.15"
+    ]
+  },
+  {
+    "id": "plain-04.12-en",
+    "language": "en",
+    "question": "What does someone who always acts in their own self-interest get?",
+    "targets": [
+      "analects.04.12"
+    ]
+  },
+  {
+    "id": "plain-12.24-zh",
+    "language": "zh",
+    "question": "什麼人用文化來與朋友相聚，朋友如何幫助他變得更仁慈？",
+    "targets": [
+      "analects.12.24"
+    ]
+  },
+  {
+    "id": "plain-15.42-en",
+    "language": "en",
+    "question": "What did the Master say when they reached the place for guests to sit?",
+    "targets": [
+      "analects.15.42"
+    ]
+  },
+  {
+    "id": "plain-02.07-zh",
+    "language": "zh",
+    "question": "孔子怎麼說，照顧父母跟照顧動物有什麼不同呢？",
+    "targets": [
+      "analects.02.07"
+    ]
+  },
+  {
+    "id": "plain-14.23-en",
+    "language": "en",
+    "question": "What does Confucius say about how superior and inferior people progress?",
+    "targets": [
+      "analects.14.23"
+    ]
+  },
+  {
+    "id": "plain-12.04-zh",
+    "language": "zh",
+    "question": "誰問關於君子的人？",
+    "targets": [
+      "analects.12.04"
+    ]
+  },
+  {
+    "id": "plain-13.06-en",
+    "language": "en",
+    "question": "What did Confucius say about a leader's actions and how people follow them?",
+    "targets": [
+      "analects.13.06"
+    ]
+  },
+  {
+    "id": "plain-08.04-zh",
+    "language": "zh",
+    "question": "快要死的鳥叫聲是什麼樣子？",
+    "targets": [
+      "analects.08.04"
+    ]
+  },
+  {
+    "id": "plain-07.15-en",
+    "language": "en",
+    "question": "Who did Confucius say were ancient worthies?",
+    "targets": [
+      "analects.07.15"
+    ]
+  },
+  {
+    "id": "plain-11.08-zh",
+    "language": "zh",
+    "question": "誰請賣什麼車子來做棺材外殼？",
+    "targets": [
+      "analects.11.08"
+    ]
+  },
+  {
+    "id": "plain-15.05-en",
+    "language": "en",
+    "question": "What did Shun do to govern efficiently?",
+    "targets": [
+      "analects.15.05"
+    ]
+  },
+  {
+    "id": "plain-17.02-zh",
+    "language": "zh",
+    "question": "孔子說什麼關於人們天性相似但習俗相異的？",
+    "targets": [
+      "analects.17.02"
+    ]
+  },
+  {
+    "id": "plain-07.01-en",
+    "language": "en",
+    "question": "What did Confucius compare himself to?",
+    "targets": [
+      "analects.07.01"
+    ]
+  },
+  {
+    "id": "plain-08.16-zh",
+    "language": "zh",
+    "question": "孔子說他不懂什麼樣的人？",
+    "targets": [
+      "analects.08.16"
+    ]
+  },
+  {
+    "id": "plain-03.17-en",
+    "language": "en",
+    "question": "What kind of animal was offered as part of a ceremony?",
+    "targets": [
+      "analects.03.17"
+    ]
+  },
+  {
+    "id": "plain-13.18-zh",
+    "language": "zh",
+    "question": "葉公提到什麼情況是「正直」的？",
+    "targets": [
+      "analects.13.18"
+    ]
+  },
+  {
+    "id": "plain-17.01-en",
+    "language": "en",
+    "question": "What gift did Yang Ho send to Confucius?",
+    "targets": [
+      "analects.17.01"
+    ]
+  },
+  {
+    "id": "plain-09.01-zh",
+    "language": "zh",
+    "question": "孔子很少談論什麼三件事？",
+    "targets": [
+      "analects.09.01"
+    ]
+  },
+  {
+    "id": "plain-09.15-en",
+    "language": "en",
+    "question": "What musical traditions were organized after someone returned from Wei to Lu?",
+    "targets": [
+      "analects.09.15"
+    ]
+  },
+  {
+    "id": "book-10-10.04-zh2",
+    "language": "zh",
+    "question": "給別人東西時，人會是什麼樣子？",
+    "targets": [
+      "analects.10.04"
+    ]
+  },
+  {
+    "id": "plain-08.15-en",
+    "language": "en",
+    "question": "What kind of music filled the ears?",
+    "targets": [
+      "analects.08.15"
+    ]
+  },
+  {
+    "id": "plain-14.42-zh",
+    "language": "zh",
+    "question": "孔子說什麼關於君王和人民的？",
+    "targets": [
+      "analects.14.42"
+    ]
+  },
+  {
+    "id": "plain-09.02-en",
+    "language": "en",
+    "question": "What did Confucius say he would practice?",
+    "targets": [
+      "analects.09.02"
+    ]
+  },
+  {
+    "id": "plain-15.38-zh",
+    "language": "zh",
+    "question": "孔子說什麼是官員的優先順序？",
+    "targets": [
+      "analects.15.38"
+    ]
+  },
+  {
+    "id": "plain-01.07-en",
+    "language": "en",
+    "question": "What does a person do to show they are virtuous?",
+    "targets": [
+      "analects.01.07"
+    ]
+  },
+  {
+    "id": "plain-13.26-zh",
+    "language": "zh",
+    "question": "孔子說什麼是君子和小人之間的差別？",
+    "targets": [
+      "analects.13.26"
+    ]
+  },
+  {
+    "id": "plain-06.07-en",
+    "language": "en",
+    "question": "What did someone achieve for three months straight?",
+    "targets": [
+      "analects.06.07"
+    ]
+  },
+  {
+    "id": "book-10-10.02-zh2",
+    "language": "zh",
+    "question": "當某人向其他官員致意時，他如何調整自己的衣裳？",
+    "targets": [
+      "analects.10.02"
+    ]
+  },
+  {
+    "id": "plain-12.11-en",
+    "language": "en",
+    "question": "What did the Duke say if the roles of ruler and subject were reversed?",
+    "targets": [
+      "analects.12.11"
+    ]
+  },
+  {
+    "id": "plain-03.01-zh",
+    "language": "zh",
+    "question": "孔子覺得什麼表演令人無法忍受？",
+    "targets": [
+      "analects.03.01"
+    ]
+  },
+  {
+    "id": "plain-07.14-en",
+    "language": "en",
+    "question": "What kind of music made someone forget about eating meat for three months?",
+    "targets": [
+      "analects.07.14"
+    ]
+  },
+  {
+    "id": "plain-03.18-zh",
+    "language": "zh",
+    "question": "孔子說什麼關於服侍君王時遵守規矩的？",
+    "targets": [
+      "analects.03.18"
+    ]
+  },
+  {
+    "id": "plain-08.19-en",
+    "language": "en",
+    "question": "What did people say about Yao's virtue?",
+    "targets": [
+      "analects.08.19"
+    ]
+  },
+  {
+    "id": "plain-19.15-zh",
+    "language": "zh",
+    "question": "子游說的朋友張有什麼特別能做的事情？",
+    "targets": [
+      "analects.19.15"
+    ]
+  },
+  {
+    "id": "plain-11.23-en",
+    "language": "en",
+    "question": "What did someone say about common people, officers, and altars?",
+    "targets": [
+      "analects.11.23"
+    ]
+  },
+  {
+    "id": "plain-05.04-zh",
+    "language": "zh",
+    "question": "誰被比喻成什麼樣的器皿？",
+    "targets": [
+      "analects.05.04"
+    ]
+  },
+  {
+    "id": "plain-15.07-en",
+    "language": "en",
+    "question": "What is the comparison used to describe someone who is straightforward?",
+    "targets": [
+      "analects.15.07"
+    ]
+  },
+  {
+    "id": "plain-19.09-zh",
+    "language": "zh",
+    "question": "遠看時，君子看起來像什麼樣子？",
+    "targets": [
+      "analects.19.09"
+    ]
+  },
+  {
+    "id": "plain-14.04-en",
+    "language": "en",
+    "question": "What does Confucius say about virtue and speaking well?",
+    "targets": [
+      "analects.14.04"
+    ]
+  },
+  {
+    "id": "plain-08.13-zh",
+    "language": "zh",
+    "question": "國勢良好時，該怎麼做？",
+    "targets": [
+      "analects.08.13"
+    ]
+  },
+  {
+    "id": "plain-07.34-en",
+    "language": "en",
+    "question": "What did Kung-hsi Hwa say about the Master's teaching?",
+    "targets": [
+      "analects.07.34"
+    ]
+  },
+  {
+    "id": "plain-14.19-zh",
+    "language": "zh",
+    "question": "衛國公的宗廟由誰管理？",
+    "targets": [
+      "analects.14.19"
+    ]
+  },
+  {
+    "id": "plain-18.09-en",
+    "language": "en",
+    "question": "What musical instrument did Fang-shu play?",
+    "targets": [
+      "analects.18.09"
+    ]
+  },
+  {
+    "id": "book-10-10.18-zh1",
+    "language": "zh",
+    "question": "看到穿孝服的人時，他做了什麼？",
+    "targets": [
+      "analects.10.18"
+    ]
+  },
+  {
+    "id": "plain-02.21-en",
+    "language": "en",
+    "question": "What did Confucius say about filial piety and government?",
+    "targets": [
+      "analects.02.21"
+    ]
+  },
+  {
+    "id": "plain-02.08-zh",
+    "language": "zh",
+    "question": "孔子說什麼關於年輕人幫忙年長者做事情？",
+    "targets": [
+      "analects.02.08"
+    ]
+  },
+  {
+    "id": "plain-17.21-en",
+    "language": "en",
+    "question": "What does Confucius say about people who eat all day?",
+    "targets": [
+      "analects.17.21"
+    ]
+  },
+  {
+    "id": "plain-13.25-zh",
+    "language": "zh",
+    "question": "君子用什麼樣的人？",
+    "targets": [
+      "analects.13.25"
+    ]
+  },
+  {
+    "id": "plain-04.07-en",
+    "language": "en",
+    "question": "What does observing someone's faults tell you about them?",
+    "targets": [
+      "analects.04.07"
+    ]
+  },
+  {
+    "id": "plain-19.08-zh",
+    "language": "zh",
+    "question": "小人物犯錯時會怎麼做？",
+    "targets": [
+      "analects.19.08"
+    ]
+  },
+  {
+    "id": "plain-11.11-en",
+    "language": "en",
+    "question": "What did Confucius say about how his disciples treated him?",
+    "targets": [
+      "analects.11.11"
+    ]
+  },
+  {
+    "id": "plain-17.17-zh",
+    "language": "zh",
+    "question": "什麼顏色被比喻成朱紅色？",
+    "targets": [
+      "analects.17.17"
+    ]
+  },
+  {
+    "id": "plain-09.14-en",
+    "language": "en",
+    "question": "What wild tribes did someone want to live among?",
+    "targets": [
+      "analects.09.14"
+    ]
+  },
+  {
+    "id": "plain-08.06-zh",
+    "language": "zh",
+    "question": "這個故事講述一個什麼樣的人可以被信任？",
+    "targets": [
+      "analects.08.06"
+    ]
+  },
+  {
+    "id": "plain-06.02-en",
+    "language": "en",
+    "question": "What did Chung-kung say about governing people simply?",
+    "targets": [
+      "analects.06.02"
+    ]
+  },
+  {
+    "id": "plain-15.16-zh",
+    "language": "zh",
+    "question": "孔子說什麼關於不問『我該怎麼想這個』的人？",
+    "targets": [
+      "analects.15.16"
+    ]
+  },
+  {
+    "id": "plain-11.17-en",
+    "language": "en",
+    "question": "What story is about a rich person who collects taxes?",
+    "targets": [
+      "analects.11.17"
+    ]
+  },
+  {
+    "id": "plain-17.07-zh",
+    "language": "zh",
+    "question": "孔子把自己比喻成什麼東西，不能被獨留不管？",
+    "targets": [
+      "analects.17.07"
+    ]
+  },
+  {
+    "id": "plain-06.14-en",
+    "language": "en",
+    "question": "What is the name of the person who never takes shortcuts?",
+    "targets": [
+      "analects.06.14"
+    ]
+  },
+  {
+    "id": "plain-13.05-zh",
+    "language": "zh",
+    "question": "孔子說，即使能背誦很多詩歌，但無法應用到實際上，這有什麼用處呢？",
+    "targets": [
+      "analects.13.05"
+    ]
+  },
+  {
+    "id": "plain-13.02-en",
+    "language": "en",
+    "question": "What did the Master say to do before raising people to office?",
+    "targets": [
+      "analects.13.02"
+    ]
+  },
+  {
+    "id": "plain-02.18-zh",
+    "language": "zh",
+    "question": "聽到的懷疑的事情應該怎麼辦？",
+    "targets": [
+      "analects.02.18"
+    ]
+  },
+  {
+    "id": "plain-15.25-en",
+    "language": "en",
+    "question": "What did the Master say about praising people?",
+    "targets": [
+      "analects.15.25"
+    ]
+  },
+  {
+    "id": "plain-05.17-zh",
+    "language": "zh",
+    "question": "孔子說什麼關於晏平仲與人相處的？",
+    "targets": [
+      "analects.05.17"
+    ]
+  },
+  {
+    "id": "plain-11.02-en",
+    "language": "en",
+    "question": "What did Confucius say about people who were with him in Ch'an and Ts'ai?",
+    "targets": [
+      "analects.11.02"
+    ]
+  },
+  {
+    "id": "plain-18.04-zh",
+    "language": "zh",
+    "question": "齊國送給魯國什麼禮物？",
+    "targets": [
+      "analects.18.04"
+    ]
+  },
+  {
+    "id": "plain-11.18-en",
+    "language": "en",
+    "question": "What is the name of the person who is almost perfect?",
+    "targets": [
+      "analects.11.18"
+    ]
+  },
+  {
+    "id": "plain-02.04-zh",
+    "language": "zh",
+    "question": "哪個年齡的人說他們知道天命？",
+    "targets": [
+      "analects.02.04"
+    ]
+  },
+  {
+    "id": "plain-07.29-en",
+    "language": "en",
+    "question": "What did the disciples doubt after a boy from Hu-hsiang met the Master?",
+    "targets": [
+      "analects.07.29"
+    ]
+  },
+  {
+    "id": "plain-11.24-zh",
+    "language": "zh",
+    "question": "哪位學生說，如果他治理一個國家三年，可以做到什麼？",
+    "targets": [
+      "analects.11.24"
+    ]
+  },
+  {
+    "id": "plain-07.24-en",
+    "language": "en",
+    "question": "What did the teacher say about his relationship with his students?",
+    "targets": [
+      "analects.07.24"
+    ]
+  },
+  {
+    "id": "plain-15.03-zh",
+    "language": "zh",
+    "question": "孔子說他追求什麼？",
+    "targets": [
+      "analects.15.03"
+    ]
+  },
+  {
+    "id": "plain-18.05-en",
+    "language": "en",
+    "question": "What did a madman sing to Confucius?",
+    "targets": [
+      "analects.18.05"
+    ]
+  },
+  {
+    "id": "plain-09.06-zh",
+    "language": "zh",
+    "question": "老師年輕時做什麼工作？",
+    "targets": [
+      "analects.09.06"
+    ]
+  },
+  {
+    "id": "plain-16.11-en",
+    "language": "en",
+    "question": "What did Confucius say about people who avoid evil?",
+    "targets": [
+      "analects.16.11"
+    ]
+  },
+  {
+    "id": "plain-05.20-zh",
+    "language": "zh",
+    "question": "誰說做事情可以考慮兩次？",
+    "targets": [
+      "analects.05.20"
+    ]
+  },
+  {
+    "id": "plain-11.21-en",
+    "language": "en",
+    "question": "What happened to the Master that made someone think he was dead?",
+    "targets": [
+      "analects.11.21"
+    ]
+  },
+  {
+    "id": "book-10-10.10-zh2",
+    "language": "zh",
+    "question": "一個人因為不知道藥是什麼而拒絕服用。",
+    "targets": [
+      "analects.10.10"
+    ]
+  },
+  {
+    "id": "plain-14.15-en",
+    "language": "en",
+    "question": "What did Confucius say about the Duke of Tsin and the Duke of Qi?",
+    "targets": [
+      "analects.14.15"
+    ]
+  },
+  {
+    "id": "plain-19.14-zh",
+    "language": "zh",
+    "question": "子游說什麼關於哀悼的？",
+    "targets": [
+      "analects.19.14"
+    ]
+  },
+  {
+    "id": "plain-16.12-en",
+    "language": "en",
+    "question": "What historical figures died of hunger at the foot of a mountain?",
+    "targets": [
+      "analects.16.12"
+    ]
+  },
+  {
+    "id": "plain-02.22-zh",
+    "language": "zh",
+    "question": "孔子用什麼東西比喻沒有誠信的人？",
+    "targets": [
+      "analects.02.22"
+    ]
+  },
+  {
+    "id": "plain-07.37-en",
+    "language": "en",
+    "question": "What does a superior man feel like?",
+    "targets": [
+      "analects.07.37"
+    ]
+  },
+  {
+    "id": "plain-12.15-zh",
+    "language": "zh",
+    "question": "孔子說什麼關於學習和禮儀的？",
+    "targets": [
+      "analects.12.15",
+      "analects.06.27"
+    ]
+  },
+  {
+    "id": "book-10-10.06-en1",
+    "language": "en",
+    "question": "What story is about a person who only eats a little bit of food?",
+    "targets": [
+      "analects.10.06"
+    ]
+  },
+  {
+    "id": "plain-15.23-zh",
+    "language": "zh",
+    "question": "孔子說什麼關於用言語來評斷人？",
+    "targets": [
+      "analects.15.23"
+    ]
+  },
+  {
+    "id": "plain-03.04-en",
+    "language": "en",
+    "question": "What did Confucius say about ceremonies for celebrations?",
+    "targets": [
+      "analects.03.04"
+    ]
+  },
+  {
+    "id": "plain-09.31-zh",
+    "language": "zh",
+    "question": "什麼花在飄動轉呀？",
+    "targets": [
+      "analects.09.31"
+    ]
+  },
+  {
+    "id": "plain-14.11-en",
+    "language": "en",
+    "question": "What is difficult according to the Master?",
+    "targets": [
+      "analects.14.11"
+    ]
+  },
+  {
+    "id": "plain-02.24-zh",
+    "language": "zh",
+    "question": "孔子認為什麼是奉承行為？",
+    "targets": [
+      "analects.02.24"
+    ]
+  },
+  {
+    "id": "plain-14.18-en",
+    "language": "en",
+    "question": "What official title did Hsien hold?",
+    "targets": [
+      "analects.14.18"
+    ]
+  },
+  {
+    "id": "plain-20.02-zh",
+    "language": "zh",
+    "question": "領導者應該做什麼五件事才能做好？",
+    "targets": [
+      "analects.20.02"
+    ]
+  },
+  {
+    "id": "plain-04.10-en",
+    "language": "en",
+    "question": "What does Confucius say about how a superior person views the world?",
+    "targets": [
+      "analects.04.10"
+    ]
+  },
+  {
+    "id": "plain-11.22-zh",
+    "language": "zh",
+    "question": "孔子說什麼是依照正確的方式服侍君主的？",
+    "targets": [
+      "analects.11.22"
+    ]
+  },
+  {
+    "id": "book-10-10.09-en1",
+    "language": "en",
+    "question": "What did someone do when sending a messenger to another country?",
+    "targets": [
+      "analects.10.09"
+    ]
+  },
+  {
+    "id": "plain-13.15-zh",
+    "language": "zh",
+    "question": "孔子說過什麼關於一句話可以毀滅一個國家？",
+    "targets": [
+      "analects.13.15"
+    ]
+  },
+  {
+    "id": "plain-07.08-en",
+    "language": "en",
+    "question": "What did Confucius say about teaching someone who doesn't understand?",
+    "targets": [
+      "analects.07.08"
+    ]
+  },
+  {
+    "id": "plain-14.38-zh",
+    "language": "zh",
+    "question": "七個人做了什麼事？",
+    "targets": [
+      "analects.14.38"
+    ]
+  },
+  {
+    "id": "plain-09.11-en",
+    "language": "en",
+    "question": "What did the person say about looking at the teachings?",
+    "targets": [
+      "analects.09.11"
+    ]
+  },
+  {
+    "id": "plain-07.13-zh",
+    "language": "zh",
+    "question": "大師最擔心什麼三件事？",
+    "targets": [
+      "analects.07.13"
+    ]
+  },
+  {
+    "id": "plain-16.07-en",
+    "language": "en",
+    "question": "What does Confucius say a young person should guard against?",
+    "targets": [
+      "analects.16.07"
+    ]
+  },
+  {
+    "id": "plain-11.15-zh",
+    "language": "zh",
+    "question": "誰在某人門前提到一種樂器？",
+    "targets": [
+      "analects.11.15"
+    ]
+  }
+]
