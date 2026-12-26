@@ -140,6 +140,17 @@ def approved_content_sha256(row: dict) -> str:
     return hashlib.sha256(json.dumps(content, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
+def resolve_annotations(path=None, default=None) -> Path | None:
+    """Pick the notes file: explicit path, then the environment, then default. "off" turns the notes off."""
+    path = path or os.getenv("MUSHROOM_ZI_ANNOTATIONS_PATH") or default
+    if not path or str(path) == "off":
+        return None
+    # A mistyped path would silently draft with Legge but search without the notes, which did worse.
+    if not Path(path).is_file():
+        raise RuntimeError(f"Annotations file not found: {path}")
+    return Path(path)
+
+
 def load_approved_turns(path: Path | None, originals: dict) -> dict[str, tuple[list[dict], dict[str, str]]]:
     """Load approved turn spans whose source and approved content are both unchanged."""
     if path is None or not path.exists():
@@ -291,9 +302,7 @@ def create_app(retrieve=None, fetch_jwks=None, store=None, annotations_path=None
     authenticate = auth.build_authenticator(fetch_jwks=fetch_jwks)
     originals, revision = load_originals()
     translations = load_translations()
-    ann_path = Path(annotations_path) if annotations_path else (
-        Path(os.getenv("MUSHROOM_ZI_ANNOTATIONS_PATH", "")) if os.getenv("MUSHROOM_ZI_ANNOTATIONS_PATH") else None
-    )
+    ann_path = resolve_annotations(annotations_path)
     approved_turns = load_approved_turns(ann_path, originals)
 
     def generate(question, texts):

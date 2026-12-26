@@ -113,10 +113,10 @@ Build the first static release in GitHub Actions and use the verified artifact f
 
 ### A-013 · Passage annotations and evidence
 
-**Status** — Offline Phase 9A pilot. No change to production ranking.
+**Status** — Approved notes are on by default in the private retrieval worker. The public reader's search does not use them.
 
 The source edition and the editorial interpretation have different revision cycles. Store draft annotations in a [separate JSON file](../content/annotations/analects-pilot.json) keyed by stable passage ID and the SHA-256 digest of the original UTF-8 text. Keep translations, generated search terms, scholarly readings and relevance judgments separate. A source edit invalidates the corresponding annotation until the offsets and wording are checked again.
 
-Use the existing local search stack to measure annotation fields independently. Index draft fields only in the offline benchmark. Pass ranked IDs back to the existing source resolver. The API continues to validate quotations against published originals. This preserves the evidence boundary and avoids adding a graph database, external API or online build dependency. Revisit after [review and retrieval evaluation](retrieval.md#phase-9a-structured-passage-pilot).
+Use the existing local search stack to measure annotation fields independently. Index draft fields only in the offline benchmark. Approved teaching notes and speaker turns are live since they [raised right citations](retrieval.md#drafting-with-legges-translation) from 47 to 75 of 160 together with Legge's translation in drafting. Most were approved in bulk without individual reading, so they only affect ranking and speaker checks and are never cited. Pass ranked IDs back to the existing source resolver. The API continues to validate quotations against published originals. This preserves the evidence boundary and avoids adding a graph database, external API or online build dependency. Revisit after [review and retrieval evaluation](retrieval.md#phase-9a-structured-passage-pilot).
 
 The pre-2.0 decision history remains in Git at `758cc67:docs/architecture-decisions.md`. Completed milestone plans and specs are available in the same revision under docs/superpowers/. The corpus mapping review remains linked from the migration plan.

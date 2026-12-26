@@ -65,11 +65,9 @@ def main():
         parser.error("--notes needs --translations")
     token = secrets.token_hex()
     os.environ["MUSHROOM_ZI_API_TOKEN"] = token
-    # The baseline must not pick up an operator's own setting.
-    os.environ.pop("MUSHROOM_ZI_ANNOTATIONS_PATH", None)
     retrieval_api.load_encoder = functools.lru_cache(None)(retrieval_api.load_encoder)
     if args.translations:
-        notes = PILOT if args.notes else None
+        notes = PILOT if args.notes else "off"
         apps = {name: retrieval_api.create_app(notes) for name in ("without", "with")}
         english = load_translations()
         apps["without"].state.generate = lambda question, texts, _: inference.generate(question, texts)
@@ -77,7 +75,7 @@ def main():
         apps["with"].state.generate = lambda question, texts, _: inference.generate(
             question, texts, {pid: english[pid] for pid in texts})
     else:
-        apps = {"without": retrieval_api.create_app(), "with": retrieval_api.create_app(PILOT)}
+        apps = {"without": retrieval_api.create_app("off"), "with": retrieval_api.create_app(PILOT)}
     clients = {name: TestClient(app, headers={"Authorization": f"Bearer {token}"}) for name, app in apps.items()}
     traces = {name: [] for name in apps}
     for name, app in apps.items():

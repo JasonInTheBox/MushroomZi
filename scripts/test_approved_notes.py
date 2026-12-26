@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
+import pytest
+
 import benchmark_approved_notes
 from passage_annotations import PILOT, load_pilot
 from search_analects import BOOKS_DIR
@@ -27,6 +29,17 @@ def test_translation_questions_use_passages_the_first_answer_comparison_did_not(
     assert len({row[1] for row in rows}) == len(rows) == 184
     assert sum(row[0] == "unanswerable" for row in rows) == 24
     assert not set(targets) & {pid for row in earlier for pid in row[4]}
+
+
+def test_private_server_uses_the_notes_unless_turned_off(monkeypatch):
+    mushroom_api = pytest.importorskip("mushroom_api")
+    import retrieval_api
+
+    monkeypatch.delenv("MUSHROOM_ZI_ANNOTATIONS_PATH", raising=False)
+    monkeypatch.setattr(retrieval_api, "build_retriever", lambda annotations_path: annotations_path)
+    monkeypatch.setattr(mushroom_api, "create_app", lambda retrieve, annotations_path: (retrieve, annotations_path))
+    assert retrieval_api.create_app() == (PILOT, PILOT)
+    assert retrieval_api.create_app("off") == (None, "off")
 
 
 def test_draft_copy_loads_as_approved_and_leaves_the_source_alone(tmp_path):

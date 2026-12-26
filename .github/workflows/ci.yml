@@ -80,7 +80,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       db:
-        image: public.ecr.aws/supabase/postgres:17.12.0.006
+        image: ghcr.io/supabase/postgres:17.12.0.006
         env:
           POSTGRES_PASSWORD: postgres
         ports:
@@ -108,7 +108,7 @@ jobs:
             -e GOTRUE_SITE_URL=http://localhost \
             -e API_EXTERNAL_URL=http://localhost \
             -e GOTRUE_JWT_SECRET=unused-ci-placeholder-value-32-chars \
-            public.ecr.aws/supabase/gotrue:v2.199.0 auth migrate
+            ghcr.io/supabase/gotrue:v2.199.0 auth migrate
       - name: Apply project migrations and import the corpus
         run: |
           for file in db/migrations/*.sql; do

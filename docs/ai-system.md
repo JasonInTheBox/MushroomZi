@@ -1,6 +1,6 @@
 # AI workflows, validation and observability
 
-**Evaluation status.** The model comparisons below predate the full [annotation set](retrieval.md#source-coverage) and have not been rerun. The approved notes stay out of live search after their [first ranking comparison](retrieval.md#approved-notes-in-live-search).
+**Evaluation status.** The model comparisons below predate the full [annotation set](retrieval.md#source-coverage) and have not been rerun. The approved notes are now on by default in the private retrieval worker, after [measuring them together with Legge's translation](retrieval.md#drafting-with-legges-translation).
 
 The private API supports [single-turn answers](api-reference.md#private-passage-prototype) and [conversations](api-reference.md#private-conversations). The diagram also includes planned steps such as repair.
 
