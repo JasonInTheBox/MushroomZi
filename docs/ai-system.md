@@ -1,12 +1,12 @@
 # AI workflows, validation and observability
 
-**Evaluation status.** The model comparisons below predate the full [annotation set](retrieval.md#source-coverage) and have not been rerun. The approved notes are now on by default in the private retrieval worker, after [measuring them together with Legge's translation](retrieval.md#drafting-with-legges-translation).
+**Current behavior.** The private retrieval worker searches with the approved notes, drafts and reviews with [Legge's translation](retrieval.md#drafting-with-legges-translation), checks for [invented details](#invented-detail-experiment) and [rewrites follow-ups](#follow-up-questions). [What limits accuracy](#what-limits-accuracy) gives the latest results. Earlier experiments below describe the system as it was when they ran.
 
 The private API supports [single-turn answers](api-reference.md#private-passage-prototype) and [conversations](api-reference.md#private-conversations). The diagram also includes planned steps such as repair.
 
 ### Checking a generated explanation
 
-The API first checks passage membership and exact quote text. Only a draft that passes reaches a fresh model call. The reviewer receives the original, question, quote and explanation without other candidates. Conversation turns also include bounded history as untrusted context. It identifies the requested topic, the passage topic and the two speaker labels before judging relevance, factual support and attribution. Missing or invalid reviews withhold the draft. A remaining speaker mismatch can trigger a [subject check](#subject-and-speaker-experiment). The same model performs generation and verification by default, so agreement does not establish correctness.
+The API first checks passage membership and exact quote text. Only a draft that passes reaches a fresh model call. The reviewer receives the original, Legge's translation, question, quote and explanation without other candidates. In a conversation it receives the rewritten question, not the history. It identifies the requested topic, the passage topic and the two speaker labels before judging relevance, factual support and attribution. Missing or invalid reviews withhold the draft. A remaining speaker mismatch can trigger a [subject check](#subject-and-speaker-experiment). An answer that passes is then checked for [invented details](#invented-detail-experiment). The same model performs generation and verification by default, so agreement does not establish correctness.
 
 With the [retrieval worker environment](api-reference.md#optional-retrieval-worker) and the private Ollama tunnel active, run the following from the repository root.
 
@@ -19,7 +19,7 @@ The runner creates an in-process client with an ephemeral token. It prints fixtu
 
 ### Annotation-assisted retrieval experiment
 
-Use `scripts/benchmark_grounding.py --annotation-pilot` with the retrieval worker environment above to test the [Phase 9A index](retrieval.md#phase-9a-structured-passage-pilot). Only the top three passage IDs cross into the API by default. Append `--pilot-depth 1` for the first result alone. Generation and review receive the resolved original Chinese through the existing evidence path. Draft summaries, alias lists, suggested speakers and expected answers stay outside the model prompt. Selected controls and injected drafts bypass search. The live API does not load the pilot.
+Use `scripts/benchmark_grounding.py --annotation-pilot` with the retrieval worker environment above to test the [Phase 9A index](retrieval.md#phase-9a-structured-passage-pilot). Only the top three passage IDs cross into the API by default. Append `--pilot-depth 1` for the first result alone. Generation and review receive the resolved original Chinese through the existing evidence path. Draft summaries, alias lists, suggested speakers and expected answers stay outside the model prompt. Selected controls and injected drafts bypass search. At that time the live API did not load the pilot.
 
 The live three-passage pilot passed 10/12 automatic checks, equal to the unenriched baseline. It recovered 1.16. On the workplace question, Qwen selected 15.24 over first-ranked 6.30 and the API withheld the draft. On the eclipse question it declined despite 19.21 ranking first. The fixed controls remained 2/2 for supplied passages, 2/3 for rejecting injected errors and 11/12 across the original paired drafts.
 
@@ -136,6 +136,30 @@ The slowest adopted case took 23 seconds. With the Chinese alone, the best varia
 
 The new check withheld nothing in the matched, speaker, exchange and original pairs. One original draft failed the primary review this time, before reaching it. With the approved notes, 35/36 unanswerable questions are now refused. The Chinese river question is withheld. The English one still returns a non-answer that calls 川 a general term for a river.
 
+### What limits accuracy
+
+A right citation is not the same as a right answer. Claude read all 104 answers given on the last [184 unseen questions](../evaluations/fewer-refusals.json) mainly against Legge's translation. This was one reading by an AI, not a scholarly review, so treat the counts as approximate.
+
+| Answers shown to the reader | Count | Sound on one reading |
+|---|---:|---:|
+| Cited the expected passage | 78 | 69 |
+| Cited another passage | 25 | 15 |
+| Answered an unanswerable question | 1 | 0 |
+| **All** | **104** | **84 (81%)** |
+
+So about one shown answer in five is wrong, misleading or beside the point, and 57 of 160 answerable questions are refused. The causes, largest first:
+
+1. **Search misses.** For 53 of 160 questions the expected passage was not in the top three. They produced 23 of the 25 other citations and 30 of the 57 refusals. Many of these questions are vague, so some misses are fair alternatives.
+2. **Misreading with the right passage in hand.** Nine explanations are wrong or do not answer. For 2.8 the answer says Confucius asks the young to help their elders, when he asks whether that alone is filial. For 11.8 it calls Yan Lu's request to sell the Master's carriage a sign of respect. For 11.23 it translates 社稷 as officers.
+3. **The reviewer is the same model.** Qwen approved every one of those errors. A model tends to repeat its own misreadings, so more checks by it add less each time.
+4. **Refusing and answering trade off.** A looser check releases sound and unsound answers together.
+5. **No trusted answer key.** The questions, chats and pairs are generated, and no independent reader has checked them or the answers. Progress beyond a few points cannot be measured reliably.
+6. **The text itself.** Many passages are terse and read differently by different scholars. For those there is no single right interpretation to reach.
+
+The server can guarantee some things in code: the quote is verbatim from the cited passage, the passage exists, and links and attribution come from the corpus. It cannot guarantee that an explanation is right. Showing an error rate below 1% with 95% confidence would take about 300 independently reviewed answers with no error.
+
+The closest route to dependable answers is to rely less on free generation: show the passage and Legge first with the explanation labeled as generated, and serve human-reviewed answers for common questions. Better search, a different model as reviewer and a stronger drafting model can lower the error rate but not remove it.
+
 ### Refusals with the right passage in hand
 
 Of 102 already-seen first questions whose passage reached Qwen, 24 were refused. The checks refused 16, Qwen abstained on 5 and 3 had a miscopied quote. Recorded drafts showed three causes, each now fixed:
@@ -212,7 +236,7 @@ Pydantic checks output shape. The server then resolves handles against that requ
 | Representation | Ownership and lifetime |
 |---|---|
 | Conversations and messages | SQL transcript is the source of truth. A transaction allocates a sequence and claims a unique turn ID. Final messages commit only after validation and rechecking the active claim. Expiry marks an abandoned attempt stale before a new attempt starts. Fence final writes by the attempt's lease version under the same conversation row lock. |
-| Short-term memory | Each turn reads the committed transcript. Generation and review receive the last three pairs (400 characters per message) and the last 400 characters of joined older questions as untrusted context. Only selected originals supply evidence. A pinned passage bypasses retrieval. Otherwise recent questions inform the retrieval query. |
+| Short-term memory | Each turn reads the committed transcript. Only the rewrite step reads history: the last three pairs (400 characters per message) and the last 400 characters of joined older questions, as untrusted data. Search, drafting and review receive the rewritten question. Only selected originals supply evidence. A pinned passage bypasses retrieval. Otherwise the last cited passage joins the three search results. |
 | Checkpoint | LangGraph stores intermediate state in process memory per conversation. Compare the last committed sequence on each invocation and rebuild context from the transcript even for repeated questions. Return completed retries from storage. Deletion purges the checkpoint after any running graph exits. Use a single worker. |
 | Long-term memory | Explicit personal notes or opted-in preferences could later provide durable context. Phase 8 omits automatic durable retrieval of private details. |
 | Context window | Token budget of one invocation. Reserve output and current question first, then system instructions and evidence, recent references, compact history and approved preferences. Compress by selecting spans and descriptions while preserving original quote provenance. |

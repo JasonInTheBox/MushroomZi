@@ -43,8 +43,8 @@ flowchart LR
 |---|---|
 | `web/` | Keep the existing frontend, add Vitest and Playwright there. Move to `apps/web/` only when useful. |
 | `apps/api/` | Installable Python package, routes, schemas, corpus, retrieval, RAG, agents and Pytest. Introduce modules when their consumers exist. |
-| `content/` | Editorial books in `books/analects/`, draft offline pilot annotations in `annotations/`, schema and source metadata. Raw Legge TXT lives separately in `raw/analects/`. [Corpus migration](corpus-source-migration.md) records the path and source provenance. |
-| `supabase/` | Versioned migrations, synthetic seeds and RLS tests. |
+| `content/` | Editorial books in `books/analects/`, approved passage notes in `annotations/`, schema and source metadata. Raw Legge TXT lives separately in `raw/analects/`. [Corpus migration](corpus-source-migration.md) records the path and source provenance. |
+| `db/` | Versioned migrations and RLS tests. |
 | `scripts/` | Corpus tools, indexing, evaluation and maintenance entry points. |
 | `evaluations/`, `artifacts/` | Reviewed fixtures and reproducible manifests/reports in Git; ignored derived indexes and raw benchmarks. |
 | `mcp_server/`, `infrastructure/` | FastMCP transport and tests; Compose and deployment files when needed. |
