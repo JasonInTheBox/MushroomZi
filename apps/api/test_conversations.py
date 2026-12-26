@@ -11,10 +11,11 @@ import jwt
 import psycopg
 import pytest
 
-from mushroom_api import create_app
+from mushroom_api import create_app, inference
 from mushroom_api.conversations import PostgresConversationStore, StaleLeaseError, request_hash
 
 
+STANDALONE_QUESTION = inference.standalone_question
 ISSUER = "http://127.0.0.1:54321/auth/v1"
 VALID = {"status": "answered", "passageId": "analects.01.16", "quote": "患不知人也",
          "explanation": "Focus on understanding others."}
@@ -117,29 +118,64 @@ def test_turn_idempotency_conflict_and_recovery(monkeypatch):
         assert [m["sequence"] for m in detail["messages"]] == [1, 2]
 
 
-def test_followup_retrieval_uses_bounded_recent_history(monkeypatch):
-    seen_queries = []
+def test_followup_is_rewritten_once_for_search_draft_and_review(monkeypatch):
+    queries, asked, seen = [], [], []
 
-    def fake_retrieve(query):
-        seen_queries.append(query)
-        return ["analects.01.16"]
+    def invoke(system, data, schema, *, examples=()):
+        seen.append((data, examples))
+        return {"question": "What does boldness turn into without propriety?"}
 
-    app, headers_for = make_jwt_setup(monkeypatch, retrieve=fake_retrieve)
-    with TestClient(app) as client:
-        h_a = headers_for("user-a")
-        cid = client.post("/v1/conversations", headers=h_a).json()["id"]
-        for i in range(5):
-            resp = client.post(
-                f"/v1/conversations/{cid}/turns",
-                json={"turnId": str(uuid4()), "question": f"Q{i}", "locale": "en"},
-                headers=h_a,
-            )
-            assert resp.status_code == 200
+    app, headers = make_jwt_setup(monkeypatch, retrieve=lambda q: queries.append(q) or ["analects.01.16"])
+    app.state.generate = lambda question, *_: asked.append(question.question) or VALID
+    app.state.review = lambda question, *_: asked.append(question.question) or SUPPORTED
+    monkeypatch.setattr(inference, "standalone_question", STANDALONE_QUESTION)
+    monkeypatch.setattr(inference, "invoke", invoke)
+    with TestClient(app, headers=headers("user-a")) as client:
+        cid = client.post("/v1/conversations").json()["id"]
+        for question in ("What does carefulness turn into?", "And boldness?"):
+            assert client.post(f"/v1/conversations/{cid}/turns", json={
+                "turnId": str(uuid4()), "question": question, "locale": "en"}).status_code == 200
+        messages = client.get(f"/v1/conversations/{cid}").json()["messages"]
+    first, rewritten = "What does carefulness turn into?", "What does boldness turn into without propriety?"
+    assert queries == [first, rewritten] and asked == [first, first, rewritten, rewritten]
+    # The first question needs no rewrite, and the reader's own words stay in the transcript.
+    (data, examples), = seen
+    assert first in data and VALID["explanation"] in data and "And boldness?" in data and examples
+    assert messages[2]["text"] == "And boldness?"
 
-    assert seen_queries[0] == "Q0"
-    assert seen_queries[1] == "Q0 | Q1"
-    # Bounded to last 3 prior user turns plus current question (Q1, Q2, Q3, Q4).
-    assert seen_queries[4] == "Q1 | Q2 | Q3 | Q4"
+
+@pytest.mark.parametrize("reply", [{}, {"question": "  "}, {"question": "x" * 501}, ValueError("not JSON")])
+def test_failed_rewrite_keeps_the_readers_question(monkeypatch, reply):
+    def invoke(*_, **__):
+        if isinstance(reply, ValueError):
+            raise json.JSONDecodeError("bad", "", 0)
+        return reply
+
+    monkeypatch.setattr(inference, "invoke", invoke)
+    assert STANDALONE_QUESTION("And boldness?", "", [{"role": "user", "text": "Q"}]) == "And boldness?"
+
+
+def test_followup_also_sees_the_passage_cited_last(monkeypatch):
+    found, offered = ["analects.01.16", "analects.01.01", "analects.02.04"], []
+    app, headers = make_jwt_setup(monkeypatch, retrieve=lambda _: list(found))
+    app.state.generate = lambda question, texts, _: offered.append(list(texts)) or replies.pop(0)
+    refused = {"status": "insufficient_evidence", "passageId": "", "quote": "", "explanation": ""}
+    replies = [VALID, refused, VALID, VALID]
+    with TestClient(app, headers=headers("user-a")) as client:
+        cid = client.post("/v1/conversations").json()["id"]
+
+        def ask(pid=None):
+            assert client.post(f"/v1/conversations/{cid}/turns", json={"turnId": str(uuid4()), "question": "Why?",
+                               "locale": "en", "activePassageId": pid}).status_code == 200
+
+        ask()
+        found[:] = ["analects.03.01", "analects.03.02", "analects.03.03"]
+        ask()
+        ask()  # A refusal in between does not lose the passage.
+        ask("analects.01.16")  # An open passage stays the only source.
+    assert offered == [["analects.01.16", "analects.01.01", "analects.02.04"],
+                       *[["analects.01.16", "analects.03.01", "analects.03.02", "analects.03.03"]] * 2,
+                       ["analects.01.16"]]
 
 
 def test_model_failure_releases_turn_lease_for_retry(monkeypatch):
@@ -195,7 +231,7 @@ def test_langgraph_checkpoint_reconciles_after_wipe_and_purges_on_delete(monkeyp
         snap2 = app.state.conv_graph._graph.get_state(cfg)
         assert snap2.values["rebuilt_from_transcript"] is True
         assert snap2.values["completed_sequence"] == 4
-        assert seen_queries == ["Q0", "Q0 | Q1"]
+        assert seen_queries == ["Q0", "Q1"]
 
         graph = app.state.conv_graph._graph
         graph.update_state(cfg, {"completed_sequence": 999, "summary": "stale"}, as_node="generate_and_verify")
@@ -209,7 +245,7 @@ def test_langgraph_checkpoint_reconciles_after_wipe_and_purges_on_delete(monkeyp
         assert restored["rebuilt_from_transcript"] is True
         assert restored["completed_sequence"] == 6
         assert "stale" not in restored["summary"]
-        assert seen_queries[-1] == "Q0 | Q1 | Q2"
+        assert seen_queries[-1] == "Q2"
 
         # Deleting the conversation purges its LangGraph checkpoint.
         assert client.delete(f"/v1/conversations/{cid}", headers=h_a).status_code == 204
@@ -316,20 +352,13 @@ def test_repeated_text_keeps_distinct_turns(monkeypatch):
             response = client.post(f"/v1/conversations/{cid}/turns", json={
                 "question": text, "locale": "en", "turnId": str(uuid4())})
             assert response.status_code == 200
-        assert queries[-1] == "second | repeat | repeat | last"
+        assert queries == ["first", "second", "repeat", "repeat", "last"]
 
 
-def test_pinned_followup_context_reaches_both_prompts_after_checkpoint_loss(monkeypatch):
-    from mushroom_api import inference
+def test_pinned_followup_history_is_bounded_after_checkpoint_loss(monkeypatch):
     calls = []
-
-    def record(system, data, schema):
-        calls.append(data)
-        return VALID if schema is inference.Draft else SUPPORTED
-
     app, headers = make_jwt_setup(monkeypatch)
-    app.state.generate, app.state.review = inference.generate, inference.review
-    monkeypatch.setattr(inference, "invoke", record)
+    monkeypatch.setattr(inference, "standalone_question", lambda *args: calls.append(args) or "Standalone?")
     with TestClient(app, headers=headers("user-a")) as client:
         cid = client.post("/v1/conversations").json()["id"]
         url = f"/v1/conversations/{cid}/turns"
@@ -339,10 +368,7 @@ def test_pinned_followup_context_reaches_both_prompts_after_checkpoint_loss(monk
             result = client.post(url, json=dict(turnId=str(uuid4()), question=question,
                                  locale="en", activePassageId="analects.01.16"))
             assert result.json()["status"] == "answered"
-        assert "recentMessages" not in calls[0]
-        for data in calls[-2:]:
-            assert data["earlierQuestions"] == "x" * 400
-            assert [m["text"] for m in data["recentMessages"][::2]] == ["A", "B", "C"]
-            assert data["recentMessages"][-1] == {"role": "assistant", "text": VALID["explanation"]}
-            assert data["question"] == "Explain that"
-        assert len(calls[-2]["passages"]) == 1
+    question, summary, recent = calls[-1]
+    assert question == "Explain that" and summary == "x" * 400
+    assert [m["text"] for m in recent[::2]] == ["A", "B", "C"]
+    assert recent[-1] == {"role": "assistant", "text": VALID["explanation"]}

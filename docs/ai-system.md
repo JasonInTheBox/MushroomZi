@@ -136,6 +136,26 @@ The slowest adopted case took 23 seconds. With the Chinese alone, the best varia
 
 The new check withheld nothing in the matched, speaker, exchange and original pairs. One original draft failed the primary review this time, before reaching it. With the approved notes, 35/36 unanswerable questions are now refused. The Chinese river question is withheld. The English one still returns a non-answer that calls 川 a general term for a river.
 
+### Follow-up questions
+
+Most follow-ups such as "And what about boldness?" were refused. Traces of eight development topics showed two causes. Search used the earlier questions pasted together and missed 4 of 12 passages. Qwen, given the raw history, often answered the previous question again, and the reviewer accepted it.
+
+Each follow-up is now rewritten once into a complete question, which search, drafting and review all use. The transcript keeps the reader's own words. Qwen copied the question unchanged until it was shown worked examples as chat turns. An invalid rewrite falls back to the original question. The last cited passage also joins the three search results, because a rewrite can still be vague.
+
+[Forty-four bilingual chats](../evaluations/follow-ups.json) supply a correct first turn and test only the second. Fourteen topics (`new-`) were committed before any measurement. The chats are generated and await independent human review. Run them with `scripts/benchmark_followups.py --set new`.
+
+| Held-out follow-ups on `qwen3:8b` | Before | After |
+|---|---:|---:|
+| Right passage cited, same topic, of 18 | 9 | 11 |
+| Right passage cited, new topic, of 4 | 0 | 1 |
+| Wrong passage or part cited, of 22 | 2 | **0** |
+| Unanswerable follow-ups answered anyway, of 6 | 3 | **0** |
+| Median seconds | 4.6 | 5.3 |
+
+Seven right citations were gained and four lost, so the gain in right answers is not settled. The drop in false answers from five to none is the clearer result. With a passage already open, 12 of 18 same-topic follow-ups were right before and 11 after, and none of the six unanswerable ones were answered either way.
+
+About half of answerable follow-ups are still refused. In two longer live chats all five follow-ups were refused, although the right passage was among the candidates for three. On the held-out chats the most common cause is Qwen abstaining with the right passage in hand, then the reviewer calling the answer irrelevant. In the development and live chats the speaker check also refused sound answers that quote the question in a dialogue instead of the reply.
+
 ### Earlier grounding evaluation on the 502-passage corpus
 
 The three-candidate run passed 10/12 automatic citation and abstention checks. It declined all four unsupported questions. Neither 1.16 nor 19.21 reached the shortlist for the corresponding question. The median review call took 1.78 seconds across the fixture and controls, excluding generation and retrieval.
@@ -226,7 +246,7 @@ flowchart LR
 
 The API emits a terminal JSON record to the local `mushroom_api.trace` logger at INFO level for each [counted request](api-reference.md#request-correlation-and-metrics). Enable that logger explicitly when collecting diagnostics. Use route templates or `unmatched`, bounded stage names, numeric timings and fixed outcome labels. Omit question text, responses, raw URLs, user IDs, conversation IDs, credentials and exception messages. Server access logs are separate. Use `--no-access-log` with Uvicorn when raw request paths must stay out of logs.
 
-Retrieval, generation, primary review, optional speaker classification (`speakerMs`) and commit have separate millisecond timings when performed. Checking for invented details is recorded as `detailMs`. Total time includes streaming and response delivery through the application. The model revision is the last digest observed by this worker at readiness, when available. Refresh readiness after replacing a model. Token counters sum available Ollama prompt and generation counts across all calls, including the optional classifier. Missing fields mean unavailable or skipped. Refusals record a bounded validation reason for missing evidence, model abstention, invalid structures, a failed quote check, relevance, support, attribution or speaker mismatch.
+Follow-up rewriting (`rewriteMs`), retrieval, generation, primary review, optional speaker classification (`speakerMs`) and commit have separate millisecond timings when performed. Checking for invented details is recorded as `detailMs`. Total time includes streaming and response delivery through the application. The model revision is the last digest observed by this worker at readiness, when available. Refresh readiness after replacing a model. Token counters sum available Ollama prompt and generation counts across all calls, including the optional classifier. Missing fields mean unavailable or skipped. Refusals record a bounded validation reason for missing evidence, model abstention, invalid structures, a failed quote check, relevance, support, attribution or speaker mismatch.
 
 In the grounding benchmark, `--review-model` and `--review-reasoning` apply to both review stages. Each review duration includes any speaker check before calculating `medianReviewSeconds`. The report also gives the total `speakerSeconds` and `speakerCalls`.
 

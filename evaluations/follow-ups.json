@@ -1,0 +1,510 @@
+[
+  {
+    "id": "dev-thieves-en",
+    "language": "en",
+    "kind": "same",
+    "firstPassageId": "analects.12.18",
+    "firstQuestion": "How did Confucius say a ruler could stop theft?",
+    "firstAnswer": "He told Ji Kangzi that if the ruler were not greedy himself, people would not steal even if rewarded for it.",
+    "question": "How could a manager apply that today?",
+    "targets": [
+      "analects.12.18"
+    ]
+  },
+  {
+    "id": "dev-thieves-zh",
+    "language": "zh",
+    "kind": "same",
+    "firstPassageId": "analects.12.18",
+    "firstQuestion": "孔子認為統治者怎樣才能止住偷盜？",
+    "firstAnswer": "他對季康子說，如果統治者自己不貪心，就算獎勵偷盜，百姓也不會去偷。",
+    "question": "現在的主管可以怎麼運用？",
+    "targets": [
+      "analects.12.18"
+    ]
+  },
+  {
+    "id": "dev-jade-en",
+    "language": "en",
+    "kind": "same",
+    "firstPassageId": "analects.09.13",
+    "firstQuestion": "What did Zigong ask about a beautiful piece of jade?",
+    "firstAnswer": "He asked whether to keep it stored in a case or sell it for a good price.",
+    "question": "How did Confucius answer him?",
+    "targets": [
+      "analects.09.13"
+    ]
+  },
+  {
+    "id": "dev-jade-zh",
+    "language": "zh",
+    "kind": "same",
+    "firstPassageId": "analects.09.13",
+    "firstQuestion": "子貢拿美玉問了甚麼？",
+    "firstAnswer": "他問應該把美玉收藏在櫃子裡，還是找個好價錢賣掉。",
+    "question": "孔子怎麼回答他？",
+    "targets": [
+      "analects.09.13"
+    ]
+  },
+  {
+    "id": "dev-parents-en",
+    "language": "en",
+    "kind": "same",
+    "firstPassageId": "analects.04.21",
+    "firstQuestion": "What should children keep in mind about their parents?",
+    "firstAnswer": "They should always remember how old their parents are.",
+    "question": "Which two feelings does that bring?",
+    "targets": [
+      "analects.04.21"
+    ]
+  },
+  {
+    "id": "dev-parents-zh",
+    "language": "zh",
+    "kind": "same",
+    "firstPassageId": "analects.04.21",
+    "firstQuestion": "子女應該記住父母的甚麼？",
+    "firstAnswer": "應該一直記得父母的年紀。",
+    "question": "這會帶來哪兩種心情？",
+    "targets": [
+      "analects.04.21"
+    ]
+  },
+  {
+    "id": "dev-chime-en",
+    "language": "en",
+    "kind": "same",
+    "firstPassageId": "analects.14.40",
+    "firstQuestion": "What was Confucius playing in Wei?",
+    "firstAnswer": "He was playing a stone chime.",
+    "question": "What did the man passing by say about it?",
+    "targets": [
+      "analects.14.40"
+    ]
+  },
+  {
+    "id": "dev-chime-zh",
+    "language": "zh",
+    "kind": "same",
+    "firstPassageId": "analects.14.40",
+    "firstQuestion": "孔子在衛國演奏甚麼？",
+    "firstAnswer": "他在敲擊石磬。",
+    "question": "路過的人怎麼評論？",
+    "targets": [
+      "analects.14.40"
+    ]
+  },
+  {
+    "id": "dev-ritual-en",
+    "language": "en",
+    "kind": "same",
+    "firstPassageId": "analects.08.02",
+    "firstQuestion": "What does carefulness turn into without propriety?",
+    "firstAnswer": "It turns into timidity.",
+    "question": "And what about boldness?",
+    "targets": [
+      "analects.08.02"
+    ]
+  },
+  {
+    "id": "dev-ritual-zh",
+    "language": "zh",
+    "kind": "same",
+    "firstPassageId": "analects.08.02",
+    "firstQuestion": "謹慎而沒有禮會變成甚麼？",
+    "firstAnswer": "會變成膽怯。",
+    "question": "那勇敢呢？",
+    "targets": [
+      "analects.08.02"
+    ]
+  },
+  {
+    "id": "dev-friends-en",
+    "language": "en",
+    "kind": "shift",
+    "firstPassageId": "analects.01.16",
+    "firstQuestion": "What did Confucius say he worries about concerning other people?",
+    "firstAnswer": "He worries about not understanding others, not about being unknown himself.",
+    "question": "What did he say about friends who come from far away?",
+    "targets": [
+      "analects.01.01"
+    ]
+  },
+  {
+    "id": "dev-friends-zh",
+    "language": "zh",
+    "kind": "shift",
+    "firstPassageId": "analects.01.16",
+    "firstQuestion": "孔子說他在與人相處上擔心甚麼？",
+    "firstAnswer": "他擔心自己不了解別人，而不擔心別人不了解他。",
+    "question": "那他怎麼說從遠方來的朋友？",
+    "targets": [
+      "analects.01.01"
+    ]
+  },
+  {
+    "id": "dev-dream-en",
+    "language": "en",
+    "kind": "none",
+    "firstPassageId": "analects.05.10",
+    "firstQuestion": "What did Zai Wo do that annoyed Confucius?",
+    "firstAnswer": "He slept during the day.",
+    "question": "What did he dream about?",
+    "targets": []
+  },
+  {
+    "id": "dev-dream-zh",
+    "language": "zh",
+    "kind": "none",
+    "firstPassageId": "analects.05.10",
+    "firstQuestion": "宰我做了甚麼事讓孔子不滿？",
+    "firstAnswer": "他白天睡覺。",
+    "question": "他夢見了甚麼？",
+    "targets": []
+  },
+  {
+    "id": "dev-staff-en",
+    "language": "en",
+    "kind": "none",
+    "firstPassageId": "analects.14.44",
+    "firstQuestion": "What did Confucius do to Yuan Rang?",
+    "firstAnswer": "He scolded him and tapped him on the shin with his staff.",
+    "question": "How old was he at the time?",
+    "targets": []
+  },
+  {
+    "id": "dev-staff-zh",
+    "language": "zh",
+    "kind": "none",
+    "firstPassageId": "analects.14.44",
+    "firstQuestion": "孔子對原壤做了甚麼？",
+    "firstAnswer": "他責備原壤，還用手杖敲他的小腿。",
+    "question": "他當時幾歲？",
+    "targets": []
+  },
+  {
+    "id": "new-ages-en",
+    "language": "en",
+    "kind": "same",
+    "firstPassageId": "analects.02.04",
+    "firstQuestion": "What did Confucius say he had reached by the age of fifty?",
+    "firstAnswer": "He said that at fifty he understood the will of Heaven.",
+    "question": "And at seventy?",
+    "targets": [
+      "analects.02.04"
+    ]
+  },
+  {
+    "id": "new-ages-zh",
+    "language": "zh",
+    "kind": "same",
+    "firstPassageId": "analects.02.04",
+    "firstQuestion": "孔子說自己五十歲時達到甚麼境界？",
+    "firstAnswer": "他說自己五十歲時知道天命。",
+    "question": "那七十歲呢？",
+    "targets": [
+      "analects.02.04"
+    ]
+  },
+  {
+    "id": "new-compare-en",
+    "language": "en",
+    "kind": "same",
+    "firstPassageId": "analects.05.09",
+    "firstQuestion": "How did Zigong describe Yan Hui's ability to learn?",
+    "firstAnswer": "He said that Yan Hui hears one thing and understands ten.",
+    "question": "How did he describe himself?",
+    "targets": [
+      "analects.05.09"
+    ]
+  },
+  {
+    "id": "new-compare-zh",
+    "language": "zh",
+    "kind": "same",
+    "firstPassageId": "analects.05.09",
+    "firstQuestion": "子貢怎麼形容顏回的學習能力？",
+    "firstAnswer": "他說顏回聽到一件事就能明白十件事。",
+    "question": "他怎麼形容自己？",
+    "targets": [
+      "analects.05.09"
+    ]
+  },
+  {
+    "id": "new-bowl-en",
+    "language": "en",
+    "kind": "same",
+    "firstPassageId": "analects.06.11",
+    "firstQuestion": "How did Yan Hui live?",
+    "firstAnswer": "He lived in a poor lane with a bowl of rice and a gourd of water, and stayed joyful.",
+    "question": "How could someone follow that example today?",
+    "targets": [
+      "analects.06.11"
+    ]
+  },
+  {
+    "id": "new-bowl-zh",
+    "language": "zh",
+    "kind": "same",
+    "firstPassageId": "analects.06.11",
+    "firstQuestion": "顏回過著怎樣的生活？",
+    "firstAnswer": "他住在簡陋的巷子裡，只有一碗飯和一瓢水，仍然快樂。",
+    "question": "現代人可以怎樣學習這種態度？",
+    "targets": [
+      "analects.06.11"
+    ]
+  },
+  {
+    "id": "new-advice-en",
+    "language": "en",
+    "kind": "same",
+    "firstPassageId": "analects.11.20",
+    "firstQuestion": "Did Confucius give Zilu and Ran You the same advice about acting at once?",
+    "firstAnswer": "No. He told Zilu to consult his father and elder brothers first, and told Ran You to act at once.",
+    "question": "Why did he answer them differently?",
+    "targets": [
+      "analects.11.20"
+    ]
+  },
+  {
+    "id": "new-advice-zh",
+    "language": "zh",
+    "kind": "same",
+    "firstPassageId": "analects.11.20",
+    "firstQuestion": "關於聽到就去做，孔子給子路和冉有的建議一樣嗎？",
+    "firstAnswer": "不一樣。他要子路先請教父兄，卻要冉有立刻去做。",
+    "question": "他為甚麼給不同的答案？",
+    "targets": [
+      "analects.11.20"
+    ]
+  },
+  {
+    "id": "new-oneword-en",
+    "language": "en",
+    "kind": "same",
+    "firstPassageId": "analects.15.24",
+    "firstQuestion": "Which one word did Confucius say can guide a whole life?",
+    "firstAnswer": "He named reciprocity: do not do to others what you do not want done to you.",
+    "question": "Can you give a modern example of it?",
+    "targets": [
+      "analects.15.24"
+    ]
+  },
+  {
+    "id": "new-oneword-zh",
+    "language": "zh",
+    "kind": "same",
+    "firstPassageId": "analects.15.24",
+    "firstQuestion": "孔子說哪一個字可以終身奉行？",
+    "firstAnswer": "他說是「恕」，自己不想要的，不要加在別人身上。",
+    "question": "可以舉一個現代的例子嗎？",
+    "targets": [
+      "analects.15.24"
+    ]
+  },
+  {
+    "id": "new-duke-en",
+    "language": "en",
+    "kind": "same",
+    "firstPassageId": "analects.07.19",
+    "firstQuestion": "What happened when the Duke of She asked Zilu about Confucius?",
+    "firstAnswer": "Zilu did not answer him.",
+    "question": "What did Confucius wish he had said?",
+    "targets": [
+      "analects.07.19"
+    ]
+  },
+  {
+    "id": "new-duke-zh",
+    "language": "zh",
+    "kind": "same",
+    "firstPassageId": "analects.07.19",
+    "firstQuestion": "葉公向子路打聽孔子時發生了甚麼事？",
+    "firstAnswer": "子路沒有回答他。",
+    "question": "孔子希望他當時怎麼說？",
+    "targets": [
+      "analects.07.19"
+    ]
+  },
+  {
+    "id": "new-sheep-en",
+    "language": "en",
+    "kind": "same",
+    "firstPassageId": "analects.13.18",
+    "firstQuestion": "How did the Duke of She describe upright people in his region?",
+    "firstAnswer": "He said that a son there testified against his father for stealing a sheep.",
+    "question": "How did Confucius say it differs where he comes from?",
+    "targets": [
+      "analects.13.18"
+    ]
+  },
+  {
+    "id": "new-sheep-zh",
+    "language": "zh",
+    "kind": "same",
+    "firstPassageId": "analects.13.18",
+    "firstQuestion": "葉公怎麼形容他家鄉正直的人？",
+    "firstAnswer": "他說那裡有人父親偷了羊，兒子出來作證。",
+    "question": "孔子說他家鄉有甚麼不同？",
+    "targets": [
+      "analects.13.18"
+    ]
+  },
+  {
+    "id": "new-stable-en",
+    "language": "en",
+    "kind": "same",
+    "firstPassageId": "analects.10.11",
+    "firstQuestion": "What did Confucius ask after the stable burned down?",
+    "firstAnswer": "He asked whether any person had been hurt.",
+    "question": "What did he not ask about?",
+    "targets": [
+      "analects.10.11"
+    ]
+  },
+  {
+    "id": "new-stable-zh",
+    "language": "zh",
+    "kind": "same",
+    "firstPassageId": "analects.10.11",
+    "firstQuestion": "馬廄失火後，孔子問了甚麼？",
+    "firstAnswer": "他問有沒有人受傷。",
+    "question": "他沒有問甚麼？",
+    "targets": [
+      "analects.10.11"
+    ]
+  },
+  {
+    "id": "new-robe-en",
+    "language": "en",
+    "kind": "same",
+    "firstPassageId": "analects.09.27",
+    "firstQuestion": "Who could stand in a worn robe beside people in furs without shame?",
+    "firstAnswer": "Confucius said that Zilu could.",
+    "question": "What did he keep repeating afterwards?",
+    "targets": [
+      "analects.09.27"
+    ]
+  },
+  {
+    "id": "new-robe-zh",
+    "language": "zh",
+    "kind": "same",
+    "firstPassageId": "analects.09.27",
+    "firstQuestion": "誰能穿著破舊的袍子站在穿皮裘的人旁邊而不覺得羞恥？",
+    "firstAnswer": "孔子說子路可以做到。",
+    "question": "他後來一直念著甚麼？",
+    "targets": [
+      "analects.09.27"
+    ]
+  },
+  {
+    "id": "new-wood-en",
+    "language": "en",
+    "kind": "shift",
+    "firstPassageId": "analects.04.25",
+    "firstQuestion": "What did Confucius say about virtuous people being alone?",
+    "firstAnswer": "He said that virtue is never alone and always has neighbors.",
+    "question": "What did he say about rotten wood?",
+    "targets": [
+      "analects.05.10"
+    ]
+  },
+  {
+    "id": "new-wood-zh",
+    "language": "zh",
+    "kind": "shift",
+    "firstPassageId": "analects.04.25",
+    "firstQuestion": "孔子怎麼說有德的人會不會孤單？",
+    "firstAnswer": "他說有德的人不會孤單，一定會有志同道合的人。",
+    "question": "那他怎麼說腐爛的木頭？",
+    "targets": [
+      "analects.05.10"
+    ]
+  },
+  {
+    "id": "new-pine-en",
+    "language": "en",
+    "kind": "shift",
+    "firstPassageId": "analects.15.24",
+    "firstQuestion": "Which rule did Confucius give for a whole life?",
+    "firstAnswer": "Do not do to others what you do not want done to you.",
+    "question": "And what did he say about pine trees in winter?",
+    "targets": [
+      "analects.09.28"
+    ]
+  },
+  {
+    "id": "new-pine-zh",
+    "language": "zh",
+    "kind": "shift",
+    "firstPassageId": "analects.15.24",
+    "firstQuestion": "孔子說甚麼可以終身奉行？",
+    "firstAnswer": "自己不想要的，不要加在別人身上。",
+    "question": "那他怎麼說冬天的松樹？",
+    "targets": [
+      "analects.09.28"
+    ]
+  },
+  {
+    "id": "new-kuang-en",
+    "language": "en",
+    "kind": "none",
+    "firstPassageId": "analects.09.05",
+    "firstQuestion": "What did Confucius say when he was in danger at Kuang?",
+    "firstAnswer": "He said that if Heaven did not want this culture to perish, the people of Kuang could do nothing to him.",
+    "question": "How many days did it last?",
+    "targets": []
+  },
+  {
+    "id": "new-kuang-zh",
+    "language": "zh",
+    "kind": "none",
+    "firstPassageId": "analects.09.05",
+    "firstQuestion": "孔子在匡地遇到危險時說了甚麼？",
+    "firstAnswer": "他說如果上天不想讓這種文化消失，匡人就不能把他怎麼樣。",
+    "question": "這件事持續了幾天？",
+    "targets": []
+  },
+  {
+    "id": "new-illness-en",
+    "language": "en",
+    "kind": "none",
+    "firstPassageId": "analects.06.10",
+    "firstQuestion": "What did Confucius do when Boniu was ill?",
+    "firstAnswer": "He visited him and held his hand through the window.",
+    "question": "Which disease was it?",
+    "targets": []
+  },
+  {
+    "id": "new-illness-zh",
+    "language": "zh",
+    "kind": "none",
+    "firstPassageId": "analects.06.10",
+    "firstQuestion": "伯牛生病時孔子做了甚麼？",
+    "firstAnswer": "他去探望伯牛，從窗戶握住他的手。",
+    "question": "那是甚麼病？",
+    "targets": []
+  },
+  {
+    "id": "new-funeral-en",
+    "language": "en",
+    "kind": "none",
+    "firstPassageId": "analects.11.11",
+    "firstQuestion": "Did Confucius agree with a grand funeral for Yan Hui?",
+    "firstAnswer": "No, but the disciples gave him a grand funeral anyway.",
+    "question": "Which town was he buried in?",
+    "targets": []
+  },
+  {
+    "id": "new-funeral-zh",
+    "language": "zh",
+    "kind": "none",
+    "firstPassageId": "analects.11.11",
+    "firstQuestion": "孔子贊成厚葬顏回嗎？",
+    "firstAnswer": "不贊成，但弟子們還是厚葬了他。",
+    "question": "他葬在哪座城？",
+    "targets": []
+  }
+]

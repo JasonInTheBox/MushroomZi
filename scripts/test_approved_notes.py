@@ -31,6 +31,17 @@ def test_translation_questions_use_passages_the_first_answer_comparison_did_not(
     assert not set(targets) & {pid for row in earlier for pid in row[4]}
 
 
+def test_follow_up_chats_are_bilingual_and_name_real_passages():
+    rows = json.loads(Path("evaluations/follow-ups.json").read_bytes())
+    known = {p["id"] for f in BOOKS_DIR.glob("book-*.json") for p in json.loads(f.read_bytes())["passages"]}
+    assert len({row["id"] for row in rows}) == len(rows) == 44
+    assert {row["firstPassageId"] for row in rows} | {pid for row in rows for pid in row["targets"]} <= known
+    topics = [{row["id"][:-3] for row in rows if row["language"] == lang} for lang in ("en", "zh")]
+    assert topics[0] == topics[1]
+    # Only the unanswerable follow-ups expect a refusal.
+    assert all(bool(row["targets"]) == (row["kind"] != "none") for row in rows)
+
+
 def test_private_server_uses_the_notes_unless_turned_off(monkeypatch):
     mushroom_api = pytest.importorskip("mushroom_api")
     import retrieval_api

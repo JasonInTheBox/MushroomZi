@@ -73,14 +73,6 @@ def request_hash(question: str, locale: str, active_passage_id: str | None) -> s
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
-def build_followup_query(question: str, questions: list[str]) -> str:
-    """Attach bounded recent user turns so retrieval resolves short follow-ups without unbounded growth."""
-    recent_users = questions[-MAX_HISTORY_TURNS:]
-    if not recent_users:
-        return question
-    return " | ".join([*recent_users, question])
-
-
 @dataclass
 class _Thread:
     id: str
