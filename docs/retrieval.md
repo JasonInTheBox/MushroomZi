@@ -267,7 +267,7 @@ The three additional citations were the English questions about Yan Hui, Zai Yu 
 | Earlier questions on the original 20 notes | 40/52 | 48/52 |
 | Earlier questions on other passages | 37/44 | 39/44 |
 
-The fresh set gained three targets and lost two, so it shows no clear benefit. Most of the earlier gain comes from passages in the original pilot, which many earlier questions were written to test. The other 482 teachings are shorter, with a median of 11 English words against 15.5, and often omit the scene. The 10.11 teaching mentions injuries and horses but not the fire. Leave `MUSHROOM_ZI_ANNOTATIONS_PATH` unset for retrieval until fuller teachings improve a new fresh set. The questions above are now diagnostic.
+The fresh set gained three targets and lost two, so it shows no clear benefit. Most of the earlier gain comes from passages in the original pilot, which many earlier questions were written to test. The other 482 teachings are shorter, with a median of 11 English words against 15.5, and often omit the scene. The 10.11 teaching mentions injuries and horses but not the fire. So the notes stayed off until the [rewrites below](#plain-rewrite-of-the-other-books) improved unseen questions. The questions above are now diagnostic.
 
 ### Book 10 rewrite
 
@@ -298,7 +298,7 @@ A further 461 teachings now follow the Book 10 style. The original 20 pilot note
 
 Against the earlier notes, 131 of the 922 questions entered the top three and 50 left. Books 1 and 2 fell from 52/70 to 40/70. Restoring their earlier notes gave only 41/70 and fewer first places, so the loss comes from competition with fuller notes elsewhere. Many generated questions are vague, such as what Confucius said about learning, and fit several passages. That lowers every column.
 
-The fresh questions had been read before this rewrite, so treat that row as supporting evidence. The owner has approved the rewritten notes. They reach live search, and turn on [drafting with Legge](#drafting-with-legges-translation), only when `MUSHROOM_ZI_ANNOTATIONS_PATH` points at the file. See [their effect on answers](#answers-with-the-approved-notes).
+The fresh questions had been read before this rewrite, so treat that row as supporting evidence. The owner has approved the rewritten notes. The private retrieval worker uses them by default, together with [drafting with Legge](#drafting-with-legges-translation). Set `MUSHROOM_ZI_ANNOTATIONS_PATH=off` to turn both off. See [their effect on answers](#answers-with-the-approved-notes).
 
 ### Answers with the approved notes
 
@@ -334,6 +334,11 @@ The [184 questions](../evaluations/translated-drafts.json) were committed before
 Together they gained 33 right citations and lost 5 (two-sided sign test, p < 0.001). Legge's own share is less certain: 16 gained and 7 lost on top of the notes (p = 0.09), 10 and 5 without them (p = 0.30). Without the notes it also led Qwen to cite ten more other passages, because search more often misses the right one. On one reading, about 6 of the 14 new ones still answer their question fairly, as many questions are vague. So the app passes Legge to the draft step only when the approved notes are on. That rule was chosen after seeing these results.
 
 With both on, the two answers to unanswerable questions say that the passage does not give the detail. They invent nothing but should be refusals. A right citation does not certify the explanation. Questions were generated from the passages and Legge's English, so real readers may see a different gain. Most of the gain is in Chinese (19 to 35 of 80, against 28 to 40 of 80 in English).
+
+The owner then turned both on by default in the private retrieval worker. Two smaller checks of that setting:
+
+- **Passage already chosen by the reader:** on 40 of the questions, 32 were answered without the notes and Legge and 30 with them. That is too close to call, so the gain comes from search, not from questions about an open passage.
+- **Follow-up questions:** in five two-turn chats, one follow-up was answered without them and none with them. Follow-ups are weak either way and need their own work.
 
 ### Candidate depth and answer quality
 

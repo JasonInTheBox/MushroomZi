@@ -1,5 +1,4 @@
 """Operator-only API with a resident CPU index and local or tunneled Ollama."""
-import os
 from pathlib import Path
 
 from benchmark_search import bm25_query, build_bm25_index
@@ -7,7 +6,7 @@ from benchmark_semantic_search import (
     cached_embeddings, encoder_fingerprint, fused_candidates, group_candidates, load_encoder, top_evidence,
     verify_weights,
 )
-from passage_annotations import load_pilot
+from passage_annotations import PILOT, load_pilot
 from search_analects import BOOKS_DIR, TextRecord, build_records, evidence_scores
 
 
@@ -75,10 +74,8 @@ def build_retriever(make_dense=dense_scorer, annotations_path: Path | None = Non
     return retrieve
 
 
-def create_app(annotations_path: Path | None = None):
-    from mushroom_api import create_app as api
+def create_app(annotations_path: Path | str | None = None):
+    from mushroom_api import create_app as api, resolve_annotations
 
-    resolved = annotations_path or (
-        Path(os.getenv("MUSHROOM_ZI_ANNOTATIONS_PATH", "")) if os.getenv("MUSHROOM_ZI_ANNOTATIONS_PATH") else None
-    )
-    return api(retrieve=build_retriever(annotations_path=resolved), annotations_path=resolved)
+    notes = resolve_annotations(annotations_path, PILOT)
+    return api(retrieve=build_retriever(annotations_path=notes), annotations_path=notes or "off")

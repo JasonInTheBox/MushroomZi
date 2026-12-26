@@ -240,6 +240,24 @@ def test_invented_details_are_withheld(client, monkeypatch, replies, status):
     assert len(calls) == len(replies)
 
 
+def test_annotations_setting(monkeypatch, tmp_path):
+    from mushroom_api import resolve_annotations
+
+    chosen, default = tmp_path / "chosen.json", tmp_path / "default.json"
+    chosen.touch()
+    default.touch()
+    monkeypatch.delenv("MUSHROOM_ZI_ANNOTATIONS_PATH", raising=False)
+    assert resolve_annotations() is None and resolve_annotations(default=default) == default
+    monkeypatch.setenv("MUSHROOM_ZI_ANNOTATIONS_PATH", str(chosen))
+    assert resolve_annotations(default=default) == chosen
+    assert resolve_annotations("off", default) is None
+    monkeypatch.setenv("MUSHROOM_ZI_ANNOTATIONS_PATH", "off")
+    assert resolve_annotations(default=default) is None
+    monkeypatch.setenv("MUSHROOM_ZI_ANNOTATIONS_PATH", str(tmp_path / "typo.json"))
+    with pytest.raises(RuntimeError):
+        resolve_annotations(default=default)
+
+
 @pytest.mark.parametrize("notes", [None, "content/annotations/analects-pilot.json"])
 def test_drafting_reads_legge_only_with_the_notes_and_cannot_quote_it(monkeypatch, notes):
     monkeypatch.setenv("MUSHROOM_ZI_API_TOKEN", TOKEN)
