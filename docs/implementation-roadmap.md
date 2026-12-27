@@ -22,6 +22,20 @@ Phase 0 architecture is documented. The Phase 1 [Legge source migration](corpus-
 
 The [adaptive evidence depth benchmark](retrieval.md#adaptive-evidence-depth) reached 18/20 on the pilot. All policies tied on the new questions. Retain the current three-candidate default.
 
+## Current blockers
+
+Checked on 2026-12-25.
+
+| Blocks | What is missing | Who |
+|---|---|---|
+| Trusting the answers | About one shown answer in five is unsound, and no independent reader has reviewed the questions or answers. [What limits accuracy](ai-system.md#what-limits-accuracy) | Owner to find a reader, then engineering |
+| Beta access | The private host, HTTPS and access policy ([Tailscale gate](deployment.md#external-gates)) are not set up. The assistant needs the PC with Ollama to be on and answers one request at a time. | Owner, then engineering |
+| Beta accounts | Choose the cohort and how long conversations are kept. Complete the signed-in browser walkthrough and reopen a saved conversation. | Owner |
+| Deleted chats | `0006_purge_deleted_conversations.sql` must run once on any real database that hid deleted conversations. It is irreversible. | Owner |
+| Safe merging | `main` has no branch protection, so a pull request can merge with failing checks. | Owner |
+| Security before a beta | The API has no dedicated low-privilege database role. Conversation routes return an unhandled 500 when the database is down. A token with an unknown key ID forces a signing-key fetch each time. The public site sends no CSP, frame or content-type headers. Python dependencies are ranges without a lock file. | Engineering |
+| Public site content | The live site predates the commentary for 28 of the 30 daily passages. It needs a [staged deployment](deployment.md#external-gates). | Owner to approve |
+
 ## Next implementation chunk
 
 All 20 books have detailed coverage. The [first Phase 9B metadata audit](retrieval.md#phase-9b-metadata-audit) checked 502 passages and 861 segments. The owner has approved all 502 entries, 498 of them in bulk without individual reading. No speaker is unresolved. Next, review the [wording discrepancies](retrieval.md#books-420-review) where the local evidence permits. Approved notes gave [no clear gain on fresh questions](retrieval.md#approved-notes-in-live-search), so they stayed out of live search until the later rewrite. The [Book 10 rewrite](retrieval.md#book-10-rewrite) in plain words raised top-three hits from 63/80 to 73/80, mostly in Chinese. The [other books](retrieval.md#plain-rewrite-of-the-other-books) followed, raising 922 unseen questions from 521 to 602 top-three hits. With the notes, Qwen cited the right passage for 80 of 164 questions, up from 67, but [approved an invented river name](retrieval.md#answers-with-the-approved-notes). The [invented detail check](ai-system.md#invented-detail-experiment) now refuses 14/16 held-out inventions, up from 6/16. [Drafting with Legge's translation](retrieval.md#drafting-with-legges-translation) raised right citations on 160 unseen questions from 66 to 75 with the notes, against 47 with neither. The owner has turned on the notes, and Legge with them, by default in the private retrieval worker. [Follow-up questions](ai-system.md#follow-up-questions) are now rewritten into complete questions, which cut false answers on held-out chats from 5 to 0, but about half are still refused. Giving the reviewer Legge and two smaller fixes [reduced refusals](ai-system.md#refusals-with-the-right-passage-in-hand) from 63 to 57 of 160 unseen questions. Next, improve search: 23 of the 25 remaining wrong citations are search misses, and 29 of the 53 missed passages rank fourth to tenth.

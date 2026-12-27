@@ -1,6 +1,6 @@
 # Mushroom Zi 蘑菇子
 
-A bilingual *Analects* reader and applied AI engineering learning project. The public app includes static reading, a daily passage and browser search. [Open Mushroom Zi](https://mushroom-zi.vercel.app)
+A bilingual *Analects* reader and applied AI engineering learning project. The public app includes static reading, a daily passage and browser search. [Open Mushroom Zi](https://mushroom-zi.vercel.app). A private assistant is in development and [not yet reliable enough](docs/ai-system.md#what-limits-accuracy) for other readers.
 
 For project context, see the [source migration](docs/corpus-source-migration.md), [architecture and decisions](docs/architecture-decisions.md), and [implementation roadmap](docs/implementation-roadmap.md).
 
@@ -8,7 +8,11 @@ For project context, see the [source migration](docs/corpus-source-migration.md)
 |---|---|
 | `content/books/analects/` | Working copy of the existing Analects corpus, one JSON file per book. Schemas remain in `content/schema/`. |
 | `content/raw/analects/james-legge.txt` | Git-ignored Project Gutenberg #4094 snapshot used to replay the migration. |
-| `scripts/` | Python corpus validator, reviewed HTML importer, local search baseline, and tests |
+| `content/annotations/` | Approved passage notes used by the private assistant's search |
+| `apps/api/` | Private FastAPI assistant that answers with cited passages through local Ollama |
+| `db/` | PostgreSQL migrations and access tests |
+| `evaluations/` | Fixed question sets for search and answers |
+| `scripts/` | Python corpus validator, reviewed HTML importer, local search, benchmarks, private retrieval server, and tests |
 | `web/` | Next.js static site that renders the corpus |
 
 ## Setup
@@ -42,7 +46,8 @@ The reader uses system font stacks, so the production build does not need to fet
 | root | [Local semantic benchmark](docs/retrieval.md#phase-4-local-semantic-benchmark) | Compare BGE-M3 and TF-IDF on the same bilingual queries and check local pgvector |
 | root | [Local hybrid benchmark](docs/retrieval.md#phase-5-local-hybrid-benchmark) | Reuse document vectors and compare seven ranking strategies |
 | root | [Bilingual inference benchmark](docs/deployment.md#bilingual-inference-benchmark) | Compare local models on supplied Analects evidence, abstention and response time |
-| root | [Private passage API](docs/api-reference.md#private-passage-prototype) | Ask Qwen a question about one selected original passage over loopback |
+| root | [Private passage API](docs/api-reference.md#private-passage-prototype) | Ask Qwen about one selected passage over loopback |
+| root | [Private retrieval server](docs/api-reference.md#optional-retrieval-worker) | Ask Qwen a question and let it find the passage |
 | `web/` | `npm run dev` | Generate a local search index, then serve http://localhost:3000, including draft translations and notes |
 | `web/` | `npm run build` | Validate, generate rights-filtered search data, and export the static site to `web/out/` |
 | `web/` | `npm run lint` | ESLint |
